@@ -1,5 +1,5 @@
 /**
- * The typed client for Zuby Agent Cloud's backend (appu.bot/app; protocol `cloud.ts`),
+ * The typed client for Zuby Agent Cloud's backend (zuby.bot/app; protocol `cloud.ts`),
  * used by the Mac's core (`services/cloudAccount.ts`) and the phone. Plain fetch, zod-checked answers, errors as
  * `CloudApiError` with the backend's own code (`CloudErrorCode`) so callers can branch (on hold, plan ended…).
  * It holds a session token; the PKCE helpers make the apps' browser sign-in (§6.5: the page signs in with Firebase).
@@ -10,13 +10,13 @@ import {
   ConnectTicketResponseSchema, type ConnectTicketResponse,
   CloudNoticesSchema, CloudOverviewSchema, CloudPairResponseSchema, CloudPairedDevicesSchema, CloudPlanChangePreviewSchema, CloudPlanChangeResponseSchema, CloudPortalResponseSchema, CloudSessionSchema, CloudTeamSchema, CloudWorkspaceSchema,
   type CloudCreditSettings, type CloudPromo, type CloudBackupList, type CloudRepairRequest, type CloudRepairResponse, type CloudTeam, type CloudTeamLogins, type CloudTeamRole, type CloudAccessLog, type CloudAccount, type CloudAuthTokenResponse, type CloudCatalog, type CloudCheckoutRequest, type CloudCheckoutResponse, type CloudComputer, type CloudDesktopLink, type CloudDevice, type CloudErrorCode, type CloudPairedDevices, type CloudNotices, type CloudOverview, type CloudPairResponse, type CloudPlanChangePreview, type CloudPlanChangeRequest, type CloudPlanChangeResponse, type CloudPortalResponse, type CloudSession, type CloudWorkspace,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { brainPathFor } from './brainSocket';
-import { CREDITS_PATHS, CreditsHistorySchema, CreditsSchema, type Credits, type CreditsHistory } from '@appubot/protocol';
-import { HeyAppuCloudTokenSchema, type HeyAppuCloudToken } from '@appubot/protocol';
-import { CloudSupportIdentitySchema, type CloudSupportIdentity } from '@appubot/protocol';
-import { SANDBOX_PATHS, SandboxComputersSchema, SandboxScreenSchema, SandboxStatusSchema, type SandboxComputers, type SandboxPick, type SandboxScreen, type SandboxStart, type SandboxStatus } from '@appubot/protocol';
-import { CloudServerClaimSchema, CloudServerClaimStatusSchema, CloudServerGrantSchema, type CloudServerClaim, type CloudServerClaimStatus, type CloudServerGrant } from '@appubot/protocol';
+import { CREDITS_PATHS, CreditsHistorySchema, CreditsSchema, type Credits, type CreditsHistory } from '@zuby/protocol';
+import { HeyZubyCloudTokenSchema, type HeyZubyCloudToken } from '@zuby/protocol';
+import { CloudSupportIdentitySchema, type CloudSupportIdentity } from '@zuby/protocol';
+import { SANDBOX_PATHS, SandboxComputersSchema, SandboxScreenSchema, SandboxStatusSchema, type SandboxComputers, type SandboxPick, type SandboxScreen, type SandboxStart, type SandboxStatus } from '@zuby/protocol';
+import { CloudServerClaimSchema, CloudServerClaimStatusSchema, CloudServerGrantSchema, type CloudServerClaim, type CloudServerClaimStatus, type CloudServerGrant } from '@zuby/protocol';
 
 /** a refusal as the backend sends it: a code this app has no word for (a newer one) keeps its code and its message */
 const AnyRefusalSchema = z.object({ error: CloudErrorSchema.shape.error.extend({ code: z.string().min(1) }) });
@@ -41,7 +41,7 @@ export class CloudApiError extends Error {
 export type CloudScope = string | { team?: string; computer?: string };
 
 export interface CloudApiOptions {
-  /** the backend's origin; default `CLOUD_API_URL` (staging: https://account-staging.appubot.com) */
+  /** the backend's origin; default `CLOUD_API_URL` (staging: https://account-staging.zuby.com) */
   baseUrl?: string;
   /** the session token, if signed in already */
   token?: string | null;
@@ -213,9 +213,9 @@ export class CloudApi {
   /** this account's place in the free day: the pass-through's address and the day's token (the same one however often it is asked) */
   startPromo(): Promise<CloudCreditSettings> { return this.call('POST', '/promo/start', CloudCreditSettingsSchema, {}); }
 
-  // --- Hey Appu on Zuby Agent AI ---
-  /** a short-lived token for Hey Appu's fast lane (its planner and fast checks on the plan's credit), and the lane's address */
-  heyAppuToken(): Promise<HeyAppuCloudToken> { return this.call('POST', '/heyappu/token', HeyAppuCloudTokenSchema, {}); }
+  // --- Hey Zuby on Zuby Agent AI ---
+  /** a short-lived token for Hey Zuby's fast lane (its planner and fast checks on the plan's credit), and the lane's address */
+  heyZubyToken(): Promise<HeyZubyCloudToken> { return this.call('POST', '/heyZuby/token', HeyZubyCloudTokenSchema, {}); }
 
   // --- billing (§6.6) ---
   /** the plans on sale with Dodo's prices (the apps never carry a price of their own) */
@@ -291,7 +291,7 @@ const okSchema = z.object({ ok: z.literal(true) });
 // ---------------------------------------------------------------------------------------------------------------
 // PKCE for the apps' browser sign-in (§6.5): the app makes a verifier, opens `/sign-in?challenge&state&redirect`
 // (the page signs in with Firebase: Google, Apple, email + password), and when `<redirect>?code&state` comes back,
-// redeems the code with the verifier. The desktop returns to `appubot://cloud/signed-in`; the phone to its own link.
+// redeems the code with the verifier. The desktop returns to `zuby://cloud/signed-in`; the phone to its own link.
 
 export interface PkceStart { verifier: string; challenge: string; state: string; url: string }
 

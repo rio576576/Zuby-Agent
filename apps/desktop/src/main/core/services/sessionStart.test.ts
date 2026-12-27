@@ -28,7 +28,7 @@ const until = async (test: () => boolean, ms = 15_000) => {
 
 describe('a session that waited for an install', () => {
   it('opens on the agent the chat moved to while it waited', async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-session-start-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-session-start-'));
     let runtime!: FakeRuntime;
     let release!: () => void;
     const installed = new Promise<void>((r) => { release = r; });

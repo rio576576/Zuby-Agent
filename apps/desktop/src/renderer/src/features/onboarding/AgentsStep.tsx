@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Provider } from '@appubot/protocol';
-import { providerLogin } from '@appubot/chat-core';
+import type { Provider } from '@zuby/protocol';
+import { providerLogin } from '@zuby/chat-core';
 import { ChevronDown, RefreshCw } from '../../components/ui/icons';
 import { Icon, cn } from '../../components/ui';
 import { call } from '../../lib/actions';

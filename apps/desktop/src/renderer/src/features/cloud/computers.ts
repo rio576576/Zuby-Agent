@@ -1,5 +1,5 @@
-import type { CloudAccountView } from '@appubot/protocol';
-import { onBrain, computerNameSteps, computerOfSlot, computerSlot, ownServers, serverPlaces, serverSignal, serverSlot, serverState, type ServerCheck, type ServerSignal, type ServerState } from '@appubot/chat-core';
+import type { CloudAccountView } from '@zuby/protocol';
+import { onBrain, computerNameSteps, computerOfSlot, computerSlot, ownServers, serverPlaces, serverSignal, serverSlot, serverState, type ServerCheck, type ServerSignal, type ServerState } from '@zuby/chat-core';
 import { ui } from '../../lib/store';
 import { IS_WEB } from '../../lib/platform';
 import { paywallStart } from './cloudAccount';

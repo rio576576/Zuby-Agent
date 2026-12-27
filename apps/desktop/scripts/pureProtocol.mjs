@@ -11,7 +11,7 @@ const KEEP = new Set(['Literal', 'Identifier', 'ArrowFunctionExpression', 'Funct
 /** @returns {import('vite').Plugin} */
 export function pureProtocol() {
   return {
-    name: 'appubot-pure-protocol',
+    name: 'zuby-pure-protocol',
     enforce: 'post',
     transform(code, id) {
       if (!/[\\/]packages[\\/](protocol|client)[\\/]src[\\/][^?]*\.ts$/.test(id) || /\.test\.ts$/.test(id)) return null;

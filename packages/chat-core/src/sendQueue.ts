@@ -7,7 +7,7 @@
  *
  * Pure: the apps keep the messages and call these.
  */
-import { unreadMark, type Message, type Part } from '@appubot/protocol';
+import { unreadMark, type Message, type Part } from '@zuby/protocol';
 import { t } from './i18n';
 
 export const LOCAL_PREFIX = 'local:';

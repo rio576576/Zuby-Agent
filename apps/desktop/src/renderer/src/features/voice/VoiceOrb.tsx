@@ -4,7 +4,7 @@
 // WebGL, or if the canvas fails: a CSS sphere in the same colours that pulses gently with the level.
 import { Component, Suspense, lazy, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { mixHex, orbTones } from '@appubot/chat-core';
+import { mixHex, orbTones } from '@zuby/chat-core';
 import { useReading } from './speech';
 import { useVoiceState, type VoicePhase } from './useVoiceConversation';
 

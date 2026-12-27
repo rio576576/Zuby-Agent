@@ -1,8 +1,8 @@
 // Settings › Voice's downloaded files: the stored models in the page's order (hearing first, then the voices), named
 // by what they are; and what a call still needs from the person, the only call state the page shows. The model lists
 // themselves are chat-core's `voiceModelRows`. Pure, so it's tested without the window.
-import { VOICE_MODELS, findVoiceModel, type CallWith, type LiveCallStatus, type VoiceModelId, type VoiceModelStatus } from '@appubot/protocol';
-import { t } from '@appubot/chat-core';
+import { VOICE_MODELS, findVoiceModel, type CallWith, type LiveCallStatus, type VoiceModelId, type VoiceModelStatus } from '@zuby/protocol';
+import { t } from '@zuby/chat-core';
 
 /** "Speech · Parakeet v3", "Voice · Kokoro" */
 export const storedLabel = (m: Pick<VoiceModelStatus, 'id' | 'kind' | 'name'>): string =>

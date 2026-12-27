@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { appendFileSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { USAGE_WORKFLOWS_DIR, UsageSummarySchema, type Provider } from '@appubot/protocol';
+import { USAGE_WORKFLOWS_DIR, UsageSummarySchema, type Provider } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { checkRole } from '../handlers';
 import { silentLogger } from '../util';
@@ -49,22 +49,22 @@ describe('parseClaudeLine', () => {
     expect(r).toMatchObject({ key: 'claude:msg_1:req_1', model: 'claude-opus-4-5-20251101', input: 10, output: 100, cacheRead: 1000, cacheWrite: 200, cacheWrite1h: 50, bot: false });
   });
   it('marks a request made in a bot’s folder', () => {
-    expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/AppuBot/appu' }), '/Users/me/Zuby Agent')?.bot).toBe(true);
-    expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/AppuBotOther' }), '/Users/me/Zuby Agent')?.bot).toBe(false);
+    expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/Zuby Agent/zuby' }), '/Users/me/Zuby Agent')?.bot).toBe(true);
+    expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/ZubyAgentOther' }), '/Users/me/Zuby Agent')?.bot).toBe(false);
   });
   it('names the bot folder a request ran in', () => {
-    expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/AppuBot/appu/site' }), '/Users/me/Zuby Agent')).toMatchObject({ bot: true, dir: 'appu' });
+    expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/Zuby Agent/zuby/site' }), '/Users/me/Zuby Agent')).toMatchObject({ bot: true, dir: 'zuby' });
     expect(parseClaudeLine(claudeLine({ cwd: '/Users/me/Zuby Agent' }), '/Users/me/Zuby Agent')?.dir).toBeUndefined();
-    expect(botPlace('/Users/me/AppuBot/rivet/', '/Users/me/AppuBot/', 'darwin')).toEqual({ bot: true, dir: 'rivet' });
+    expect(botPlace('/Users/me/Zuby Agent/rivet/', '/Users/me/Zuby Agent/', 'darwin')).toEqual({ bot: true, dir: 'rivet' });
     expect(botPlace('C:\\Users\\me\\Zuby Agent\\Rivet\\src', 'C:\\Users\\me\\Zuby Agent', 'win32')).toEqual({ bot: true, dir: 'rivet' });
     expect(botPlace('/Users/me/code', '/Users/me/Zuby Agent', 'darwin')).toEqual({ bot: false });
     expect(botPlace(undefined, '/Users/me/Zuby Agent', 'darwin')).toEqual({ bot: false });
   });
   it('knows a bot’s folder on Windows whatever its slashes and case', () => {
-    expect(inBotsRoot('c:/users/me/appubot/appu', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(true);
+    expect(inBotsRoot('c:/users/me/zuby/zuby', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(true);
     expect(inBotsRoot('C:\\Users\\me\\Zuby Agent\\', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(true);
-    expect(inBotsRoot('C:\\Users\\me\\AppuBotOther', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(false);
-    expect(inBotsRoot('/Users/me/appubot/appu', '/Users/me/Zuby Agent', 'darwin')).toBe(false);
+    expect(inBotsRoot('C:\\Users\\me\\ZubyAgentOther', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(false);
+    expect(inBotsRoot('/Users/me/zuby/zuby', '/Users/me/Zuby Agent', 'darwin')).toBe(false);
   });
   it('skips user lines, placeholders and broken lines', () => {
     expect(parseClaudeLine(JSON.stringify({ type: 'user', message: { usage: { input_tokens: 5 } } }))).toBeNull();
@@ -76,7 +76,7 @@ describe('parseClaudeLine', () => {
 describe('parseCodexLine', () => {
   it('takes the model from turn_context, splits cached input out and counts a re-emitted event once', () => {
     const state = codexState();
-    const recs = codexLines('/Users/me/AppuBot/appu').map((l) => parseCodexLine(l, state, '/Users/me/Zuby Agent')).filter((r): r is UsageRecord => !!r);
+    const recs = codexLines('/Users/me/Zuby Agent/zuby').map((l) => parseCodexLine(l, state, '/Users/me/Zuby Agent')).filter((r): r is UsageRecord => !!r);
     expect(recs).toHaveLength(3);
     expect(recs[0]).toMatchObject({ model: 'gpt-5.5', input: 200, cacheRead: 800, output: 50, bot: true });
     // the re-emitted one has the same key, so the summary drops it
@@ -250,7 +250,7 @@ describe('summarize', () => {
 
 describe('readJsonLines', () => {
   let dir: string;
-  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-usage-lines-')); });
+  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-usage-lines-')); });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
   it('hands over marked lines, leaves a half-written last line for later and reads on from an offset', async () => {
@@ -286,18 +286,18 @@ describe('UsageService', () => {
   ];
 
   beforeAll(() => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-usage-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-usage-'));
     home = join(root, 'home');
     const bots = join(home, 'Zuby Agent');
     const claudeDir = join(home, '.claude', 'projects', '-Users-me-code');
-    const workDir = join(home, '.claude-work', 'projects', '-Users-me-AppuBot-appu', 'session-1', 'subagents');
+    const workDir = join(home, '.claude-work', 'projects', '-Users-me-Zuby Agent-zuby', 'session-1', 'subagents');
     const codexDir = join(home, '.codex', 'sessions', '2026', '10', '28');
     for (const d of [claudeDir, workDir, codexDir]) mkdirSync(d, { recursive: true });
     providers[1]!.profile!.home = join(home, '.claude-work');
     // one message over two content-block lines, and a second message
     writeFileSync(join(claudeDir, 's1.jsonl'), [claudeLine({}), claudeLine({}), claudeLine({ id: 'msg_2', req: 'req_2', model: 'claude-sonnet-4-6' }), '{"type":"user","message":{"content":"hi"}}'].join('\n') + '\n');
     writeFileSync(join(workDir, 'agent-1.jsonl'), claudeLine({ id: 'msg_3', req: 'req_3', cwd: bots, model: 'claude-haiku-4-5' }) + '\n');
-    writeFileSync(join(codexDir, 'rollout-1.jsonl'), codexLines(join(bots, 'appu')).join('\n') + '\n');
+    writeFileSync(join(codexDir, 'rollout-1.jsonl'), codexLines(join(bots, 'zuby')).join('\n') + '\n');
     // a file untouched for months is never read
     const old = join(claudeDir, 'old.jsonl');
     writeFileSync(old, claudeLine({ id: 'msg_old', req: 'r', ts: at(90) }) + '\n');
@@ -386,11 +386,11 @@ const openCodeMessage = (o: Record<string, unknown> = {}): string => JSON.string
 
 describe('parseOpenCodeMessage', () => {
   it('reads an assistant message, reasoning as output, and a positive cost as its own', () => {
-    expect(parseOpenCodeMessage(openCodeMessage(), '/bots', { cwd: '/bots/appu' })).toMatchObject({
+    expect(parseOpenCodeMessage(openCodeMessage(), '/bots', { cwd: '/bots/zuby' })).toMatchObject({
       key: 'opencode:msg_a', model: 'claude-sonnet-4-5', input: 100, output: 25, cacheRead: 300, cacheWrite: 10, bot: true,
     });
     expect(parseOpenCodeMessage(openCodeMessage())?.costUsd).toBeUndefined();
-    expect(parseOpenCodeMessage(openCodeMessage({ cost: 0.25, path: { cwd: '/elsewhere' } }), '/bots', { cwd: '/bots/appu' })).toMatchObject({ costUsd: 0.25, bot: false });
+    expect(parseOpenCodeMessage(openCodeMessage({ cost: 0.25, path: { cwd: '/elsewhere' } }), '/bots', { cwd: '/bots/zuby' })).toMatchObject({ costUsd: 0.25, bot: false });
   });
   it('reads v2 messages (`model.id`) with the row’s id and time', () => {
     const v2 = JSON.stringify({ model: { id: 'gpt-5.5', providerID: 'openai' }, time: {}, tokens: { input: 1, output: 2, reasoning: 0, cache: { read: 0, write: 0 } } });
@@ -406,7 +406,7 @@ describe('parseOpenCodeMessage', () => {
 describe('parsePiLine', () => {
   const at0 = at(0);
   const lines = [
-    JSON.stringify({ type: 'session', id: 'pi-s1', cwd: '/bots/appu', timestamp: at0 }),
+    JSON.stringify({ type: 'session', id: 'pi-s1', cwd: '/bots/zuby', timestamp: at0 }),
     JSON.stringify({ type: 'message', id: 'e1', timestamp: at0, message: { role: 'assistant', provider: 'anthropic', model: 'claude-sonnet-4-5', usage: { input: 10, output: 20, cacheRead: 300, cacheWrite: 40, cost: { total: 0.01 } } } }),
     JSON.stringify({ type: 'message', id: 'e2', timestamp: at0, message: { role: 'toolResult', usage: { input: 5, output: 0, cost: { total: 0 } } } }),
     JSON.stringify({ type: 'message', id: 'e3', timestamp: at0, message: { role: 'user', usage: { input: 5 } } }),
@@ -441,7 +441,7 @@ describe('Gemini CLI', () => {
 });
 
 describe('parseCopilotRow', () => {
-  const row = { id: 7, model: 'gpt-5.3-codex', input_tokens: 2000, output_tokens: 60, cache_read_tokens: 1500, cache_write_tokens: 0, created_at: at(0), cwd: '/bots/appu' };
+  const row = { id: 7, model: 'gpt-5.3-codex', input_tokens: 2000, output_tokens: 60, cache_read_tokens: 1500, cache_write_tokens: 0, created_at: at(0), cwd: '/bots/zuby' };
   it('takes the cached tokens out of the input, preferring the row’s own split', () => {
     expect(parseCopilotRow(row, '/bots')).toMatchObject({ key: 'copilot:7', input: 500, cacheRead: 1500, output: 60, bot: true });
     const details = JSON.stringify([{ tokenType: 'input', tokenCount: 480 }, { tokenType: 'cache_read', tokenCount: 1500 }]);
@@ -477,7 +477,7 @@ describe('models of the other agents', () => {
 
 describe('SQLite readers', () => {
   let dir: string;
-  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-usage-db-')); });
+  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-usage-db-')); });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
   it('reads OpenCode’s both tables once per message while it writes (WAL), and its older JSON files', async () => {
@@ -489,7 +489,7 @@ describe('SQLite readers', () => {
     db.exec('CREATE TABLE session_v2 (id TEXT, directory TEXT)');
     db.exec('CREATE TABLE message (id TEXT, session_id TEXT, time_created INTEGER, data TEXT)');
     db.exec('CREATE TABLE session_message (id TEXT, session_id TEXT, type TEXT, time_created INTEGER, data TEXT)');
-    db.prepare('INSERT INTO session_v2 VALUES (?, ?)').run('ses_1', '/bots/appu');
+    db.prepare('INSERT INTO session_v2 VALUES (?, ?)').run('ses_1', '/bots/zuby');
     const insert = db.prepare('INSERT INTO message VALUES (?, ?, ?, ?)');
     for (let i = 0; i < 130; i++) insert.run(`msg_${i}`, 'ses_1', NOW - 1000, openCodeMessage({ id: `msg_${i}` }));
     insert.run('old', 'ses_1', NOW - 40 * 86_400_000, openCodeMessage({ id: 'old', time: { created: NOW - 40 * 86_400_000 } }));
@@ -514,7 +514,7 @@ describe('SQLite readers', () => {
     const db = new DatabaseSync(path);
     db.exec('CREATE TABLE sessions (id TEXT PRIMARY KEY, cwd TEXT)');
     db.exec('CREATE TABLE assistant_usage_events (id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT, model TEXT NOT NULL, input_tokens INTEGER, output_tokens INTEGER, cache_read_tokens INTEGER, cache_write_tokens INTEGER, created_at TEXT)');
-    db.prepare('INSERT INTO sessions VALUES (?, ?)').run('c1', '/bots/appu');
+    db.prepare('INSERT INTO sessions VALUES (?, ?)').run('c1', '/bots/zuby');
     const insert = db.prepare('INSERT INTO assistant_usage_events (session_id, model, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)');
     insert.run('c1', 'gpt-5.3-codex', 2000, 60, 1500, 0, at(0));
     insert.run('c2', 'gpt-5.4-mini', 100, 10, 0, 0, at(40));
@@ -531,10 +531,10 @@ describe('UsageService with every agent', () => {
   const bots = '/Users/me/Zuby Agent';
 
   beforeAll(() => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-usage-all-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-usage-all-'));
     const home = join(root, 'home');
-    const grokDir = join(home, '.grok', 'sessions', encodeURIComponent(`${bots}/appu`), 'sess-1');
-    const geminiChats = join(home, '.gemini', 'tmp', 'appu', 'chats');
+    const grokDir = join(home, '.grok', 'sessions', encodeURIComponent(`${bots}/zuby`), 'sess-1');
+    const geminiChats = join(home, '.gemini', 'tmp', 'zuby', 'chats');
     const piDir = join(home, '.pi', 'agent', 'sessions', '--Users-me-code--');
     const openCodeDir = join(home, '.local', 'share', 'opencode');
     const copilotDir = join(home, '.copilot');
@@ -542,7 +542,7 @@ describe('UsageService with every agent', () => {
     writeFileSync(join(grokDir, 'updates.jsonl'), `${grokLine({ ms: NOW - 1000 })}\n`);
     // other files of a Grok session are never read
     writeFileSync(join(grokDir, 'events.jsonl'), `${grokLine({ prompt: 'p2', ms: NOW - 1000 })}\n`);
-    writeFileSync(join(home, '.gemini', 'tmp', 'appu', '.project_root'), `${bots}/appu\n`);
+    writeFileSync(join(home, '.gemini', 'tmp', 'zuby', '.project_root'), `${bots}/zuby\n`);
     const gem = { id: 'g1', timestamp: at(0), type: 'gemini', model: 'gemini-3-flash-preview', tokens: { input: 100, output: 10, cached: 0, thoughts: 0, tool: 0, total: 110 } };
     writeFileSync(join(geminiChats, 'session-a.json'), JSON.stringify({ sessionId: 'a', messages: [gem] }, null, 2));
     writeFileSync(join(geminiChats, 'session-b.jsonl'), [JSON.stringify({ sessionId: 'b', kind: 'main' }), JSON.stringify({ ...gem, id: 'g2', tokens: undefined }), JSON.stringify({ ...gem, id: 'g2' })].join('\n') + '\n');
@@ -632,16 +632,16 @@ describe('use by chat', () => {
   });
 
   it('keeps which chat a session ran for in its file, and knows each chat’s current session besides', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-usage-chats-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-usage-chats-'));
     try {
       const home = join(root, 'home');
       const bots = join(home, 'Zuby Agent');
-      const dir = join(home, '.claude', 'projects', '-Users-me-AppuBot-appu');
+      const dir = join(home, '.claude', 'projects', '-Users-me-Zuby Agent-zuby');
       mkdirSync(dir, { recursive: true });
       mkdirSync(join(root, 'data'));
       writeFileSync(join(dir, 's.jsonl'), [
-        withSession(claudeLine({ id: 'm1', req: 'r1', cwd: join(bots, 'appu') }), 'sess-old'),
-        withSession(claudeLine({ id: 'm2', req: 'r2', cwd: join(bots, 'appu') }), 'sess-now'),
+        withSession(claudeLine({ id: 'm1', req: 'r1', cwd: join(bots, 'zuby') }), 'sess-old'),
+        withSession(claudeLine({ id: 'm2', req: 'r2', cwd: join(bots, 'zuby') }), 'sess-now'),
       ].join('\n') + '\n');
       const ctx = (threads: { id: string; acpSessionId?: string }[]) => ({
         deps: { homeDir: home }, paths: { botsRoot: bots, dataDir: join(root, 'data') }, log: silentLogger,

@@ -3,8 +3,8 @@
  * HTML (`parse_mode: 'HTML'`; anything of the user's goes through `escapeHtml`). Pure: the runner in channels.ts does
  * the calls and keeps the menus it sent (their buttons only carry an index, `k:<n>`).
  */
-import { type Bot, type Provider, type Routine, type Thread, offeredModels, offersFastMode } from '@appubot/protocol';
-import { cronToHuman, effortText, escapeHtml as esc, modeText, providerLogin, timeAgo } from '@appubot/chat-core';
+import { type Bot, type Provider, type Routine, type Thread, offeredModels, offersFastMode } from '@zuby/protocol';
+import { cronToHuman, effortText, escapeHtml as esc, modeText, providerLogin, timeAgo } from '@zuby/chat-core';
 import { t } from '../i18n';
 
 type CommandGroup = 'Chats' | 'Settings' | 'More';

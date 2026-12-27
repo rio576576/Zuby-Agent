@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { en, unknownKeys } from '@appubot/chat-core';
+import { en, unknownKeys } from '@zuby/chat-core';
 
 // the desktop app's src and chat-core's: every key they read by name is one en.ts has
 const root = join(__dirname, '../../../../../..');

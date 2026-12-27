@@ -3,7 +3,7 @@ import {
   createModelCapabilities,
   type ProviderInstanceId,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import { z } from "zod";
 
 import type { AcpRegistryLiveConfiguration } from "./acpProbe";

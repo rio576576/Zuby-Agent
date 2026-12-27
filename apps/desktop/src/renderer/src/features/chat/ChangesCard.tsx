@@ -9,7 +9,7 @@ import { SHOW_IN_FOLDER } from '../../lib/platform';
 import { useRemoteComputer } from '../cloud/remoteFiles';
 import { DisclosureChevron, DisclosureRegion } from './Disclosure';
 import { DiffStat } from './ToolDetails';
-import { basename, type FileChange } from '@appubot/chat-core';
+import { basename, type FileChange } from '@zuby/chat-core';
 import { tn, useT } from '../../lib/i18n';
 
 const MAX_FILES = 5;

@@ -55,10 +55,10 @@ export default function App() {
     if (to === 'settings') { if (ready()) openSettingsHere((id as SettingsSection | 'cloud' | undefined) ?? 'general'); }
     // a workflow, an app or a Marketplace item asked for mid-setup opens once setup is done
     else if (to === 'workflow') { if (id) followWhenReady(ready, () => openWorkflow(id, step)); }
-    // Open in Zuby Agent on an app's page at appu.bot: the Marketplace's Apps with that app open, adding it (a link that
+    // Open in Zuby Agent on an app's page at zuby.bot: the Marketplace's Apps with that app open, adding it (a link that
     // launched the app waits until the window is on its computer)
     else if (to === 'apps') whenPlaced(() => followWhenReady(ready, () => openMarketApps({ slug: id || undefined, add: true })));
-    // Add on a bot's or a skill's page at appu.bot: the Marketplace with it open, added only by its Add
+    // Add on a bot's or a skill's page at zuby.bot: the Marketplace with it open, added only by its Add
     else if (to === 'marketplace') whenPlaced(() => { if (id) followWhenReady(ready, () => openMarketItem(id)); });
     else if (to === 'newBot') ui.openModal({ kind: 'new-bot' });
     // a room opened from the bots at the top of the screen, on the thread its ask came from

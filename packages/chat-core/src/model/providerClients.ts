@@ -1,4 +1,4 @@
-import { modelShortName, ProviderDriverKind } from "@appubot/protocol";
+import { modelShortName, ProviderDriverKind } from "@zuby/protocol";
 
 /** The model families each kind of agent is the home of: under its own mark a model drops its family's name. */
 const MODEL_FAMILIES_BY_DRIVER: Partial<Record<ProviderDriverKind, ReadonlyArray<string>>> = {

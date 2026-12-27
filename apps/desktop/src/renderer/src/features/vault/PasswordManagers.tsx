@@ -4,7 +4,7 @@
  * Details (`BotPanel`'s Vaults row); their logins are typed for it the way the Vault's own are.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { PASSWORD_MANAGER_NAMES, type PasswordManagerId, type PasswordManagerState } from '@appubot/protocol';
+import { PASSWORD_MANAGER_NAMES, type PasswordManagerId, type PasswordManagerState } from '@zuby/protocol';
 import { Button, Dialog, Field, Input, Skeleton, cn } from '../../components/ui';
 import { call, confirm } from '../../lib/actions';
 import { activeComputer } from '../../lib/gateway';

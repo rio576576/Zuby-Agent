@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
-import type { Part } from '@appubot/protocol';
-import { isOldThreadLine } from '@appubot/chat-core';
+import type { Part } from '@zuby/protocol';
+import { isOldThreadLine } from '@zuby/chat-core';
 import { AlertCircle, AlertTriangle, ChevronDown, Info } from '../../components/ui/icons';
 import { Icon, cn } from '../../components/ui';
 import { TaskCheck, TaskLabel } from '../../components/rare/TaskCheck';

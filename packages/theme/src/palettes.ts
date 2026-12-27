@@ -5,7 +5,7 @@
  * on it (cards, the composer, menus), the ink (text) and the accent (buttons, links, rings, the chosen thing).
  * Everything else the app draws is made of those: muted text, hairlines, borders, bubbles and fills are the ink at
  * low alpha, soft fills the accent at low alpha, and the link a darker (light) or lighter (dark) accent that reads
- * on the page. `appubot` is the app as tokens.css draws it and adds no CSS.
+ * on the page. `zuby` is the app as tokens.css draws it and adds no CSS.
  *
  * The built-in ones keep the default's lightness steps (the sidebar a step darker than the page, raised white in
  * light and a step lighter in dark) with a little chroma in one hue, and put the colour in the accent.
@@ -27,11 +27,11 @@ export interface Palette {
   dark: PaletteScheme;
 }
 
-export const DEFAULT_PALETTE = 'appubot';
+export const DEFAULT_PALETTE = 'zuby';
 
 export const PALETTES: readonly Palette[] = [
   {
-    id: 'appubot', name: 'Zuby Agent',
+    id: 'zuby', name: 'Zuby Agent',
     light: { side: '#efeff0', page: '#fdfdfd', raised: '#ffffff', ink: '#1c1c1c', accent: '#ee7944' },
     dark: { side: '#0e0e0e', page: '#121212', raised: '#1f1f1f', ink: '#fcfcfc', accent: '#f58056' },
   },

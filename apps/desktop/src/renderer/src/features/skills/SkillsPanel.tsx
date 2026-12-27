@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Bot, Skill } from '@appubot/protocol';
+import type { Bot, Skill } from '@zuby/protocol';
 import { BookOpen, ChevronRight, GraduationCap, Pencil, Sparkles } from '../../components/ui/icons';
 import { Badge, Button, EmptyState, Icon, Skeleton, type BadgeTone } from '../../components/ui';
 import { PanelPage } from '../../components/layout/PanelPage';
 import { PanelCard, PanelScroll } from '../../components/layout/PanelRows';
 import { call, confirm } from '../../lib/actions';
-import { timeAgo } from '@appubot/chat-core';
+import { timeAgo } from '@zuby/chat-core';
 import { useNow } from '../../lib/hooks';
 import { getState, selectSelectedBot, selectSelectedThread, setState, ui, upsertBy, useStore } from '../../lib/store';
 import { isLocalId } from '../../lib/outbox';

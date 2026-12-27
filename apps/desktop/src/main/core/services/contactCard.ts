@@ -6,8 +6,8 @@
  * again, and each channel (one bot's, on one computer) keeps its own. A channel set to `contactCard: false` sends none.
  */
 import { createHash } from 'node:crypto';
-import { botAvatarSvg, botFigure, botPhotoSvg } from '@appubot/chat-core';
-import type { Bot } from '@appubot/protocol';
+import { botAvatarSvg, botFigure, botPhotoSvg } from '@zuby/chat-core';
+import type { Bot } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { StoredMessenger } from '../store';
 import { safeName } from './files';

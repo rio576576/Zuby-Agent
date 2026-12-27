@@ -10,7 +10,7 @@
 import {
   CLOUD_HEARERS, DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, VOICE_MODELS, isCloudHearer, isCloudReader, newId,
   type CloudReader, type CloudVoice, type CloudVoiceProvider, type FileAttachment, type Settings, type VoiceModelId, type VoiceModelStatus, type VoiceStatus,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { GatewayError } from '../lib/gateway';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';

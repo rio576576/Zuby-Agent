@@ -4,7 +4,7 @@
  * `todayItems`). Nothing goes out on a day with nothing to say, or with the switch off.
  */
 import { join } from 'node:path';
-import { todayCounts, todayItems } from '@appubot/chat-core';
+import { todayCounts, todayItems } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { mayUse, onTeam, personFor, seesChat, type Caller } from '../memberAccess';
 import { JsonFile } from '../store';

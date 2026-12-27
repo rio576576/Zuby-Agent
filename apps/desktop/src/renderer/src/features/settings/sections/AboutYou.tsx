@@ -2,7 +2,7 @@
 // `set`). Each new thread carries it first; bots add what they learn, quietly.
 // Drawn like Global › Instructions: the Markdown card, the count and the buttons in its footer.
 import { useEffect, useState } from 'react';
-import { ABOUT_MAX } from '@appubot/chat-core';
+import { ABOUT_MAX } from '@zuby/chat-core';
 import { Button, MarkdownEditor } from '../../../components/ui';
 import { call } from '../../../lib/actions';
 import { useT } from '../../../lib/i18n';

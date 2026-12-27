@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SettingsSchema, type Settings } from '@appubot/protocol';
+import { SettingsSchema, type Settings } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { deepMerge, silentLogger } from '../util';
 import {
@@ -66,7 +66,7 @@ class FakeHost implements PowerHost {
 }
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-power-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-power-')); });
 afterEach(() => { rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); });
 
 function setup(o: { host?: FakeHost | null; power?: Partial<Settings['power']> } = {}) {
@@ -455,10 +455,10 @@ describe('power helpers', () => {
   });
 
   it('keeps one rule file per user, with no dot in its name', () => {
-    expect(lidRulePath('sarthak')).toBe('/etc/sudoers.d/appubot_pmset_sarthak');
-    expect(lidRulePath('jane.doe')).toBe('/etc/sudoers.d/appubot_pmset_jane_doe');
-    expect(lidRulePath('a-b_c')).toBe('/etc/sudoers.d/appubot_pmset_a-b_c');
-    expect(lidRulePath('../x y')).toBe('/etc/sudoers.d/appubot_pmset____x_y');
+    expect(lidRulePath('sarthak')).toBe('/etc/sudoers.d/zuby_pmset_sarthak');
+    expect(lidRulePath('jane.doe')).toBe('/etc/sudoers.d/zuby_pmset_jane_doe');
+    expect(lidRulePath('a-b_c')).toBe('/etc/sudoers.d/zuby_pmset_a-b_c');
+    expect(lidRulePath('../x y')).toBe('/etc/sudoers.d/zuby_pmset____x_y');
   });
 
   it('reads the boot time from sysctl (not usec)', () => {
@@ -468,18 +468,18 @@ describe('power helpers', () => {
 
   it('writes a LaunchAgent that runs the recovery once at login, paths as plain arguments', () => {
     const plist = recoveryPlist({
-      label: 'ai.appubot.desktop.power-recovery', script: 'echo "a" && b < c',
-      markerDir: '/Users/x/Library/Application Support/Zuby Agent', plistPath: '/Users/x/Library/LaunchAgents/ai.appubot.desktop.power-recovery.plist',
+      label: 'ai.zuby.desktop.power-recovery', script: 'echo "a" && b < c',
+      markerDir: '/Users/x/Library/Application Support/Zuby Agent', plistPath: '/Users/x/Library/LaunchAgents/ai.zuby.desktop.power-recovery.plist',
     });
-    expect(plist).toContain('<key>Label</key><string>ai.appubot.desktop.power-recovery</string>');
+    expect(plist).toContain('<key>Label</key><string>ai.zuby.desktop.power-recovery</string>');
     expect(plist).toContain('<key>RunAtLoad</key><true/>');
     expect(plist).toContain([
       '    <string>/bin/sh</string>',
       '    <string>-c</string>',
       '    <string>echo &quot;a&quot; &amp;&amp; b &lt; c</string>',
-      '    <string>ai.appubot.desktop.power-recovery</string>',
+      '    <string>ai.zuby.desktop.power-recovery</string>',
       '    <string>/Users/x/Library/Application Support/Zuby Agent</string>',
-      '    <string>/Users/x/Library/LaunchAgents/ai.appubot.desktop.power-recovery.plist</string>',
+      '    <string>/Users/x/Library/LaunchAgents/ai.zuby.desktop.power-recovery.plist</string>',
     ].join('\n'));
     expect(plist).not.toContain('KeepAlive');
   });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APPUBOT_AI_PROVIDER_ID, agentModels, findCatalogModel, modelRoute, optionRowId, reasoningSelect, rowSelections, startRowId, type AgentSessionRow, type CatalogModel } from './index';
+import { ZUBY_AI_PROVIDER_ID, agentModels, findCatalogModel, modelRoute, optionRowId, reasoningSelect, rowSelections, startRowId, type AgentSessionRow, type CatalogModel } from './index';
 
 const lv = (...ids: string[]) => ids.map((id) => ({ id, name: id.charAt(0).toUpperCase() + id.slice(1) }));
 const levels = (m: CatalogModel | undefined) => reasoningSelect(m?.capabilities?.optionDescriptors)?.options.map((o) => o.id + (o.isDefault ? '*' : '')) ?? [];
@@ -156,7 +156,7 @@ describe("Zuby Agent AI's models", () => {
   ];
 
   it('lists the Sonnet and Haiku models its credit pays for, with the levels the Claude Code tab shows for them', () => {
-    const ai = agentModels({ providerId: APPUBOT_AI_PROVIDER_ID, rows, startModelId: 'haiku' });
+    const ai = agentModels({ providerId: ZUBY_AI_PROVIDER_ID, rows, startModelId: 'haiku' });
     const own = agentModels({ providerId: 'claude-code', rows: [] });
     expect(ai.models.map((m) => m.id)).toEqual(['sonnet', 'claude-sonnet-5', 'claude-sonnet-4-6', 'haiku', 'claude-haiku-4-5']);
     for (const m of ai.models) {
@@ -168,20 +168,20 @@ describe("Zuby Agent AI's models", () => {
   });
 
   it('shows Haiku 4.5 its Thinking switch and no model a fast mode', () => {
-    const { models } = agentModels({ providerId: APPUBOT_AI_PROVIDER_ID, rows, startModelId: 'haiku' });
+    const { models } = agentModels({ providerId: ZUBY_AI_PROVIDER_ID, rows, startModelId: 'haiku' });
     expect(switches(byId(models, 'claude-haiku-4-5'))).toEqual(['thinking']);
     expect(models.flatMap(switches)).not.toContain('fastMode');
   });
 
   it('lists only Sonnet and Haiku before a session is read too', () => {
-    const { models } = agentModels({ providerId: APPUBOT_AI_PROVIDER_ID, rows: [] });
+    const { models } = agentModels({ providerId: ZUBY_AI_PROVIDER_ID, rows: [] });
     expect(models.length).toBeGreaterThan(0);
     expect(models.every((m) => /sonnet|haiku/.test(m.id))).toBe(true);
   });
 
   it('offers no Context Window: the credit pays for a model at its own window', () => {
     for (const listed of [[], [...rows, { id: 'claude-sonnet-4-6[1m]', name: 'Sonnet 4.6 (1M)' }]]) {
-      const { models } = agentModels({ providerId: APPUBOT_AI_PROVIDER_ID, rows: listed });
+      const { models } = agentModels({ providerId: ZUBY_AI_PROVIDER_ID, rows: listed });
       expect(models.flatMap((m) => m.capabilities?.optionDescriptors ?? []).some((d) => d.id === 'contextWindow')).toBe(false);
       expect(models.some((m) => m.optionModelIds)).toBe(false);
     }
@@ -248,7 +248,7 @@ describe("any other agent's models", () => {
 
   it("gives a listed model what its agent states beside its levels, never the agent's own mode", () => {
     const style = { id: 'style', label: 'Style', type: 'select' as const, options: [{ id: 'brief', label: 'Brief' }, { id: 'full', label: 'Full' }], currentValue: 'brief' };
-    const mode = { id: '_appubot/session-mode', label: 'Mode', type: 'select' as const, role: 'mode' as const, options: [{ id: 'ask', label: 'Ask' }], currentValue: 'ask' };
+    const mode = { id: '_zuby/session-mode', label: 'Mode', type: 'select' as const, role: 'mode' as const, options: [{ id: 'ask', label: 'Ask' }], currentValue: 'ask' };
     const thought = { id: 'thought_level', label: 'Thinking', type: 'select' as const, role: 'reasoning' as const, options: [{ id: 'low', label: 'Low' }, { id: 'high', label: 'High' }], currentValue: 'low' };
     const { models } = agentModels({ providerId: 'some-agent', rows: [{ id: 'a/one', name: 'One', efforts: lv('low', 'high'), options: [mode, thought, style] }, { id: 'a/two', name: 'Two', options: [mode, thought] }, { id: 'a/three', name: 'Three', efforts: [], options: [style] }] });
     // the levels read for it are its one reasoning option; what else it states follows

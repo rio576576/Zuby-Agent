@@ -3,7 +3,7 @@
  * goes out through an account needs (a reply or a reaction goes back where the run's message came in, so only a run a
  * message started has somewhere to send it).
  */
-import { WORKFLOW_BRANDS, type WorkflowNode, type WorkflowService, type WorkflowTrigger } from '@appubot/protocol';
+import { WORKFLOW_BRANDS, type WorkflowNode, type WorkflowService, type WorkflowTrigger } from '@zuby/protocol';
 import { t } from './i18n';
 
 type Output = Extract<WorkflowNode, { kind: 'output' }>;

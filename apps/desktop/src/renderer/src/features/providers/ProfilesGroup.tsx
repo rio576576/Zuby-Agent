@@ -7,7 +7,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Plus, X } from '../../components/ui/icons';
-import type { FoundProfile, Provider } from '@appubot/protocol';
+import type { FoundProfile, Provider } from '@zuby/protocol';
 import { Badge, Button, Icon, Input, cn } from '../../components/ui';
 import { call } from '../../lib/actions';
 import { terminalLabel } from '../../lib/platform';
@@ -15,7 +15,7 @@ import { byId, pushToast, setState, upsertBy, useStore } from '../../lib/store';
 import { ProviderMark } from './ProviderRow';
 import { useCloudLink } from '../cloud/cloudClient';
 import { CloudSignInDialog } from '../cloud/CloudAgentLogin';
-import { deviceSignIn } from '@appubot/chat-core';
+import { deviceSignIn } from '@zuby/chat-core';
 import { SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE } from '../settings/sections/shared';
 import { t, useT } from '../../lib/i18n';
 

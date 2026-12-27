@@ -6,9 +6,9 @@
  * person stays where they were, and a toast says so with Try again.
  */
 import { create } from 'zustand';
-import { relayCheck, relaySession, retryRelaySoon } from '@appubot/client';
-import { fromBase64Url, type CloudServerConnection } from '@appubot/protocol';
-import { SERVER_CHECK_TIMEOUT_MS, type ServerCheck } from '@appubot/chat-core';
+import { relayCheck, relaySession, retryRelaySoon } from '@zuby/client';
+import { fromBase64Url, type CloudServerConnection } from '@zuby/protocol';
+import { SERVER_CHECK_TIMEOUT_MS, type ServerCheck } from '@zuby/chat-core';
 
 /** by server id: the last check's answer, and the one being checked now (`busy`) */
 export const useServerChecks = create<{ checks: Record<string, ServerCheck>; busy: string | null }>()(() => ({ checks: {}, busy: null }));

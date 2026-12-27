@@ -1,6 +1,6 @@
 // Launch bench of the production build (out/, `electron-vite build`) run as `electron .`, the way the dev harness runs
 // it: a data folder of its own (two bots, one with a 600-message thread), its own gateway port, an invisible
-// click-through window (APPUBOT_DEV_CAPTURE), and the startup trace (APPUBOT_STARTUP_TRACE). Never touches the user's
+// click-through window (ZUBY_DEV_CAPTURE), and the startup trace (ZUBY_STARTUP_TRACE). Never touches the user's
 // own app (its data, port 7890 or its window).
 //
 //   node bench/startup.mjs [--cold 3] [--runs 6] [--build] [--settle 10] [--idle 30] [--json out.json] [--port 7991]
@@ -35,14 +35,14 @@ if (!existsSync(join(DESKTOP, 'out/main/index.js'))) throw new Error('no build i
 
 /* ---------- a data folder: two bots, the first with a long thread ---------- */
 const { benchMessages } = await import('../src/renderer/src/dev/benchThread.ts');
-const data = mkdtempSync(join(tmpdir(), 'appubot-bench-data-'));
+const data = mkdtempSync(join(tmpdir(), 'zuby-bench-data-'));
 const now = Date.now();
 const bot = (id, slug, name, color) => ({
   id, slug, name, emoji: '🪔', color, shape: 'circle', job: 'General assistant on this Mac', instructions: '', providerId: 'claude-code',
   modeId: 'bypassPermissions', effort: 'medium', fast: false, workspace: join(data, 'bots', slug), computerUse: true, autoApprove: 'safe',
   appsOff: [], pinned: false, createdAt: now - 86_400_000, updatedAt: now - 86_400_000,
 });
-const bots = [bot('bot_bench_appu', 'appu', 'Appu', '#FF7A1F'), bot('bot_bench_ledger', 'ledger', 'Ledger', '#2E8EFF')];
+const bots = [bot('bot_bench_zuby', 'zuby', 'zuby', '#FF7A1F'), bot('bot_bench_ledger', 'ledger', 'Ledger', '#2E8EFF')];
 const LONG = 600;
 const threadId = 'th_bench_long';
 const messages = benchMessages(threadId, LONG, now - 120_000);
@@ -65,13 +65,13 @@ const lists = { at: now, v: 2, models: [{ id: 'default', name: 'Default' }], eff
 writeFileSync(join(data, 'provider-choices.json'), JSON.stringify(Object.fromEntries(['claude-code', 'codex', 'cursor', 'grok', 'copilot', 'opencode'].map((id) => [id, lists]))));
 
 /* ---------- one launch ---------- */
-const MARKS = ['win:nav-start', 'win:script-loaded', 'appubot:bundle-evaluated', 'first-paint', 'first-contentful-paint', 'appubot:hydrated', 'appubot:main-painted', 'appubot:transcript-painted'];
+const MARKS = ['win:nav-start', 'win:script-loaded', 'zuby:bundle-evaluated', 'first-paint', 'first-contentful-paint', 'zuby:hydrated', 'zuby:main-painted', 'zuby:transcript-painted'];
 
 async function launch() {
   const trace = join(data, `trace-${Date.now()}.json`);
   const env = {
-    ...process.env, APPUBOT_DATA_DIR: data, APPUBOT_BOTS_ROOT: join(data, 'bots'), APPUBOT_PORT: String(PORT),
-    APPUBOT_DEV_CAPTURE: join(data, 'capture.png'), APPUBOT_STARTUP_TRACE: trace,
+    ...process.env, ZUBY_DATA_DIR: data, ZUBY_BOTS_ROOT: join(data, 'bots'), ZUBY_PORT: String(PORT),
+    ZUBY_DEV_CAPTURE: join(data, 'capture.png'), ZUBY_STARTUP_TRACE: trace,
   };
   delete env.ELECTRON_RUN_AS_NODE;
   delete env.ELECTRON_RENDERER_URL;
@@ -85,13 +85,13 @@ async function launch() {
   const cdp = await Cdp.attach(target.webSocketDebuggerUrl);
   const read = () => cdp.eval(`(() => { const o = {}; const t = performance.timeOrigin;
     for (const e of performance.getEntriesByType('paint')) o[e.name] = t + e.startTime;
-    for (const e of performance.getEntriesByType('mark')) if (e.name.startsWith('appubot:')) o[e.name] = t + e.startTime;
+    for (const e of performance.getEntriesByType('mark')) if (e.name.startsWith('zuby:')) o[e.name] = t + e.startTime;
     // the renderer's page starting to load, and its entry script read (the bundle, before it is compiled and run)
     o['win:nav-start'] = t;
     const js = performance.getEntriesByType('resource').find((e) => e.name.includes('/assets/index-') && e.name.endsWith('.js'));
     if (js) o['win:script-loaded'] = t + js.responseEnd;
     return o; })()`);
-  const renderer = await waitFor(async () => { const o = await read(); return o['appubot:transcript-painted'] ? o : null; }, { timeout: 60_000, what: 'the transcript', every: 25 });
+  const renderer = await waitFor(async () => { const o = await read(); return o['zuby:transcript-painted'] ? o : null; }, { timeout: 60_000, what: 'the transcript', every: 25 });
   await sleep(300);
   const main = JSON.parse(readFileSync(trace, 'utf8'));
   const times = {};
@@ -147,7 +147,7 @@ await last.cdp.eval(`(async () => {
     el.scrollTop = 0; await new Promise((r) => setTimeout(r, 450));
     same = rows() === last ? same + 1 : 0; last = rows();
   }
-  window.dispatchEvent(new CustomEvent('appubot:transcript-find', { detail: { threadId: el.dataset.transcript, all: true } }));
+  window.dispatchEvent(new CustomEvent('zuby:transcript-find', { detail: { threadId: el.dataset.transcript, all: true } }));
   await new Promise((r) => setTimeout(r, 1500));
 })()`);
 const rows = await last.cdp.eval(`document.querySelectorAll('[data-message-id]').length`);

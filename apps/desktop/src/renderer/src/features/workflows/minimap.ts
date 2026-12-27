@@ -1,6 +1,6 @@
 // The minimap's picture of the board: the steps by kind, the notes, shapes and text, the ink as lines, and the part
 // of the board in view, all fitted into a small fixed frame; and the way back from a point on it to the board.
-import type { WorkflowInk, WorkflowNode, WorkflowText } from '@appubot/protocol';
+import type { WorkflowInk, WorkflowNode, WorkflowText } from '@zuby/protocol';
 import { strokeBox, strokePath } from './annotations';
 import { around, type BoardDoc } from './boardOps';
 import { boxOf, type Box, type Camera, type Point } from './geometry';

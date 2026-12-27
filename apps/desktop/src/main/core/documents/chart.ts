@@ -3,7 +3,7 @@
  * same drawing goes into a dashboard tile (colours as the page's theme variables, so it follows light and dark), a
  * PDF (the print colours) and a Word file (as a picture). Every mark carries a <title>, the hover's tooltip.
  */
-import type { ChartSpec } from '@appubot/protocol';
+import type { ChartSpec } from '@zuby/protocol';
 import { esc, formatValue } from './format';
 
 export interface ChartPalette { fg: string; muted: string; grid: string; series: readonly string[]; font: string; ground: string }

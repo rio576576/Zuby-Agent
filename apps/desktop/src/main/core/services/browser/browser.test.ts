@@ -12,7 +12,7 @@ import { renderSnapshot, shortUrl, signInBlocked, type AXNode } from './snapshot
 describe('which browser', () => {
   it('prefers a named browser, then the real Chrome binary over a wrapper, and only lists what exists', () => {
     const have = new Set(['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/custom/chrome']);
-    const list = browserCandidates({ platform: 'linux', arch: 'x64', env: { APPUBOT_BROWSER_PATH: ' /custom/chrome ' }, exists: (p) => have.has(p) });
+    const list = browserCandidates({ platform: 'linux', arch: 'x64', env: { ZUBY_BROWSER_PATH: ' /custom/chrome ' }, exists: (p) => have.has(p) });
     expect(list).toEqual(['/custom/chrome', '/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium']);
   });
 

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AlertTriangle, Cloud, Laptop, Info, Server } from '../../components/ui/icons';
-import { teamTint } from '@appubot/chat-core';
+import { teamTint } from '@zuby/chat-core';
 import { Icon, LogoMark, SETTINGS_CARD, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, cn } from '../../components/ui';
 
 /*

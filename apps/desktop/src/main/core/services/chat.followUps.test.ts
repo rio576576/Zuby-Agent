@@ -7,9 +7,9 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Events, MessageSchema, type Bot, type Message, type Thread } from '@appubot/protocol';
-import type { TurnOp } from '@appubot/agent-runtime';
-import { FOLLOW_UP_MAX_CHARS } from '@appubot/chat-core';
+import { Events, MessageSchema, type Bot, type Message, type Thread } from '@zuby/protocol';
+import type { TurnOp } from '@zuby/agent-runtime';
+import { FOLLOW_UP_MAX_CHARS } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import { OPENING_NOTE_AFTER_MS } from './chat';
 import { FOLLOW_UPS_PARAGRAPH, renderAgentInstructions, renderInstructionsPreface } from './bots';
@@ -55,7 +55,7 @@ const streamed = (sent: typeof events): string => sent.flatMap((e) => (e.event =
 const BLOCK = '\n\n<followups>\nEmail it to the team\nMake it shorter\n</followups>\n';
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-followups-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-followups-'));
   core = make(root);
   await core.start();
   core.ctx.bus.on((e) => { events.push(e as { event: string; payload: Record<string, unknown> }); });

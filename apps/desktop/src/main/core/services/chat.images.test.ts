@@ -6,8 +6,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot } from '@appubot/protocol';
-import type { PromptBlock } from '@appubot/agent-runtime';
+import type { Bot } from '@zuby/protocol';
+import type { PromptBlock } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import type { ImageCodec } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -47,7 +47,7 @@ async function send(data: Uint8Array): Promise<Extract<PromptBlock, { type: 'ima
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-images-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-images-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

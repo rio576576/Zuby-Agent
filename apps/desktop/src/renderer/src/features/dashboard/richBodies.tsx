@@ -2,7 +2,7 @@
 // gauge, a calendar heatmap, a timeline, a small kanban board, and a video or a sound the computer keeps. Each fills its
 // card's body; colours are the board's (dashboard.css), so they follow light and dark.
 import { useMemo, useState, type KeyboardEvent } from 'react';
-import type { DashboardCard, DashboardTone } from '@appubot/protocol';
+import type { DashboardCard, DashboardTone } from '@zuby/protocol';
 import { ArrowDown, ArrowUp } from '../../components/ui/icons';
 import { Icon, Tooltip, cn } from '../../components/ui';
 import { CodeView } from '../chat/Markdown';

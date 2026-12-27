@@ -196,7 +196,7 @@ describe('Billing', async () => {
       expect(html).toContain('>Choose a plan<');
       expect(html).toContain('data-center=""');
       expect(html).toContain('class="pw"');
-      // no code entry: codes come as appu.bot/p/<code> links
+      // no code entry: codes come as zuby.bot/p/<code> links
       expect(html).not.toContain('Have a code?');
       expect(clickables.some((c) => /code/i.test(c.name))).toBe(false);
       expect(html).not.toContain('class="pw" data-row');
@@ -377,7 +377,7 @@ describe('Billing', async () => {
   describe('the Add a computer cards', async () => {
     const { PlanCards, usePlanChoice } = await import('../cloud/Paywall');
     const picked = vi.fn();
-    const Cards = ({ view }: { view: import('@appubot/protocol').CloudAccountView }) => createElement(PlanCards, { view, choice: usePlanChoice({ kind: 'personal' }), layout: 'site', mode: 'add', onPick: picked });
+    const Cards = ({ view }: { view: import('@zuby/protocol').CloudAccountView }) => createElement(PlanCards, { view, choice: usePlanChoice({ kind: 'personal' }), layout: 'site', mode: 'add', onPick: picked });
 
     it('are Billing\'s own for the personal plans, each button adding that plan, with no trial, Free card or people', async () => {
       const view = await mockView('running');

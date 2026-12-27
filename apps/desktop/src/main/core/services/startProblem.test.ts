@@ -22,7 +22,7 @@ const until = async (test: () => boolean, ms = 15_000) => {
 const greetings = (c: Core, botId: string): number => c.services.threads.history(botId, { limit: 20 }).messages.filter((m) => m.role === 'agent' && m.via === 'system' && m.status === 'complete').length;
 
 async function start(): Promise<Core> {
-  root = mkdtempSync(join(tmpdir(), 'appubot-start-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-start-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

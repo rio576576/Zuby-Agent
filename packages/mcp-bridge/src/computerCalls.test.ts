@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ComputerActionSchema } from '@appubot/protocol';
+import { ComputerActionSchema } from '@zuby/protocol';
 import { computerCalls } from './computerCalls';
 import { computerTools } from './tools';
 

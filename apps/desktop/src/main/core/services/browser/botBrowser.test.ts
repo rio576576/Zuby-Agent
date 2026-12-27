@@ -1,5 +1,5 @@
 /**
- * A bot's own browser end to end on a real Chromium (the one on this computer, or APPUBOT_TEST_BROWSER): a page served
+ * A bot's own browser end to end on a real Chromium (the one on this computer, or ZUBY_TEST_BROWSER): a page served
  * here, filled in, a file attached, sent, a download, a new tab, take control and hand back, and the move to the
  * person's own browser. Skipped where there is no browser.
  */
@@ -8,11 +8,11 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { BrowserAction } from '@appubot/protocol';
+import type { BrowserAction } from '@zuby/protocol';
 import { BotBrowsers } from './botBrowser';
 import { browserCandidates } from './chromium';
 
-const binary = process.env.APPUBOT_TEST_BROWSER || browserCandidates()[0];
+const binary = process.env.ZUBY_TEST_BROWSER || browserCandidates()[0];
 
 const PAGE = '<!doctype html><title>Shop</title><h1>Shop</h1>'
   + '<a href="/next" target="_blank">Next in a new tab</a> <a href="/file.txt" download>Get the file</a>'

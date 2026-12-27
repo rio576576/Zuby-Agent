@@ -24,7 +24,7 @@ export function isWebp(bytes: Uint8Array): boolean {
 
 export function registerChatPictureIpc(dataDir: string): void {
   const file = chatPicturePath(dataDir);
-  ipcMain.handle('appubot:chatPicture', async (e, req: { op?: string; bytes?: unknown }) => {
+  ipcMain.handle('zuby:chatPicture', async (e, req: { op?: string; bytes?: unknown }) => {
     switch (req?.op) {
       case 'pick': {
         const win = BrowserWindow.fromWebContents(e.sender);

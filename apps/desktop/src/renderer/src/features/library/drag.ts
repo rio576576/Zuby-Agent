@@ -1,6 +1,6 @@
 // Dragging in the Library, pure: what is being dragged, what it is over, and whether it may land there (and why
 // not). The page (useDrag.tsx) follows the pointer; its tests share these.
-import { ANY_BOT, LIBRARY_FOLDER_DEPTH, branchHeight, folderBranch, folderLevel, type LibraryFolder, type LibraryItem } from '@appubot/protocol';
+import { ANY_BOT, LIBRARY_FOLDER_DEPTH, branchHeight, folderBranch, folderLevel, type LibraryFolder, type LibraryItem } from '@zuby/protocol';
 import { canNest } from './folders';
 
 /** how far the pointer goes before a press becomes a drag */

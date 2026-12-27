@@ -6,7 +6,7 @@
  * have taken some 2 GB on a cloud computer with 4.
  *
  * Only what the apps send: one file part (the first named `file` is kept, others are read past) and short text fields,
- * as browsers' FormData, undici's, React Native's and `@appubot/client`'s `multipartBody`/`uploadStream` write them.
+ * as browsers' FormData, undici's, React Native's and `@zuby/client`'s `multipartBody`/`uploadStream` write them.
  */
 import { open, rm, type FileHandle } from 'node:fs/promises';
 

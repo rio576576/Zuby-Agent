@@ -1,4 +1,4 @@
-/** IPC handlers for every `appubot:*` channel the preload exposes (see src/preload/api.d.ts). */
+/** IPC handlers for every `zuby:*` channel the preload exposes (see src/preload/api.d.ts). */
 import { execFile, spawn } from 'node:child_process';
 import { cancelAuthRelay, catchAuthReturn, type AuthRelayRequest } from './authRelay';
 import { chmodSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -55,7 +55,7 @@ export function openInTerminal(command: string): Promise<void> {
  * programs). Scripts from earlier runs go after a day (cmd.exe reads a batch file as it runs, so not sooner).
  */
 function terminalScript(ext: string, body: string): string {
-  const dir = join(tmpdir(), 'appubot-terminal');
+  const dir = join(tmpdir(), 'zuby-terminal');
   mkdirSync(dir, { recursive: true });
   for (const f of readdirSync(dir)) {
     try { if (Date.now() - statSync(join(dir, f)).mtimeMs > 86_400_000) rmSync(join(dir, f), { force: true }); } catch { /* in use */ }
@@ -134,39 +134,39 @@ export function registerIpc(core: Core): void {
   registerVoiceBarIpc();
   registerDashboardWindowIpc();
   registerSupportChatIpc(core.ctx.log, () => core.services.cloudAccount.supportIdentity());
-  ipcMain.handle('appubot:getGateway', () => ({
+  ipcMain.handle('zuby:getGateway', () => ({
     url: `http://127.0.0.1:${core.gateway.port}`,
     token: core.ownerToken,
     deviceId: 'desktop',
   }));
   // this Mac's name as Finder shows it (the switcher's row, Settings › Account), read again on every ask
-  ipcMain.handle('appubot:computerName', () => refreshComputerName());
+  ipcMain.handle('zuby:computerName', () => refreshComputerName());
   // whether the person is at this Mac (window in front, or input lately with the screen unlocked): the window tells an
   // Zuby Agent computer it shows, so their phones aren't pushed meanwhile (cloudPresence.ts)
-  ipcMain.handle('appubot:atComputer', () => core.ctx.s.notifications.atComputer());
+  ipcMain.handle('zuby:atComputer', () => core.ctx.s.notifications.atComputer());
   // typing or clicking in the window counts as using Zuby Agent (a downloaded update waits), whichever computer is on
   // screen: this Mac's gateway hears nothing of what is sent to an Zuby Agent computer
-  ipcMain.on('appubot:usedApp', () => core.ctx.s.appUpdate.noteActivity());
+  ipcMain.on('zuby:usedApp', () => core.ctx.s.appUpdate.noteActivity());
   // the window's analytics: the person's own catalog events and features only (AnalyticsService checks each), this
   // app's own whichever computer is on screen
-  ipcMain.on('appubot:analytics', (_e, m: { op?: string; event?: unknown; feature?: unknown; props?: unknown; error?: { name?: unknown; message?: unknown; stack?: unknown } }) => {
+  ipcMain.on('zuby:analytics', (_e, m: { op?: string; event?: unknown; feature?: unknown; props?: unknown; error?: { name?: unknown; message?: unknown; stack?: unknown } }) => {
     const props = m?.props && typeof m.props === 'object' ? m.props as Record<string, unknown> : undefined;
     if (m?.op === 'track' && typeof m.event === 'string') core.ctx.s.analytics.trackFromWindow(m.event, props);
     else if (m?.op === 'feature' && typeof m.feature === 'string') core.ctx.s.analytics.featureFromWindow(m.feature);
     else if (m?.op === 'traits' && props) core.ctx.s.analytics.setTraits(props);
     else if (m?.op === 'error' && m.error) core.ctx.s.analytics.windowError({ name: String(m.error.name ?? ''), message: String(m.error.message ?? ''), stack: String(m.error.stack ?? '') });
   });
-  ipcMain.handle('appubot:openExternal', (_e, url: string) => openExternalSafe(String(url)));
+  ipcMain.handle('zuby:openExternal', (_e, url: string) => openExternalSafe(String(url)));
   // an agent's sign-in on your Zuby Agent computer, finished in this computer's browser: its return is caught here
-  ipcMain.handle('appubot:authRelay', (_e, req: AuthRelayRequest) => catchAuthReturn({ url: String(req?.url), port: Number(req?.port), path: String(req?.path) }, openExternalSafe));
-  ipcMain.handle('appubot:authRelayCancel', (_e, port: number) => { cancelAuthRelay(Number(port)); });
-  ipcMain.handle('appubot:showInFolder', (_e, p: string) => { shell.showItemInFolder(String(p)); });
+  ipcMain.handle('zuby:authRelay', (_e, req: AuthRelayRequest) => catchAuthReturn({ url: String(req?.url), port: Number(req?.port), path: String(req?.path) }, openExternalSafe));
+  ipcMain.handle('zuby:authRelayCancel', (_e, port: number) => { cancelAuthRelay(Number(port)); });
+  ipcMain.handle('zuby:showInFolder', (_e, p: string) => { shell.showItemInFolder(String(p)); });
   // every package the app carries with its licence, as the plain file each build writes (scripts/notices.mjs): opened in
   // the person's own text app from Settings › About › Credits; false where this build has none
-  ipcMain.handle('appubot:openNotices', async () => {
+  ipcMain.handle('zuby:openNotices', async () => {
     const file = app.isPackaged
       ? join(process.resourcesPath, 'THIRD_PARTY_NOTICES.txt')
-      : join(app.getAppPath(), 'node_modules', '.cache', 'appubot-notices', 'THIRD_PARTY_NOTICES.txt');
+      : join(app.getAppPath(), 'node_modules', '.cache', 'zuby-notices', 'THIRD_PARTY_NOTICES.txt');
     if (!existsSync(file)) return false;
     return !(await shell.openPath(file));
   });
@@ -176,8 +176,8 @@ export function registerIpc(core: Core): void {
   registerDirectoryIpc();
   registerGithubStarIpc(core, openExternalSafe);
   registerWindowGlass();
-  // a file the window made (a bot's .appubot export), saved where the person picks; its path, or null when cancelled
-  ipcMain.handle('appubot:saveFile', async (e, req: { name: string; text: string; filter?: { name: string; extensions: string[] } }) => {
+  // a file the window made (a bot's .zuby export), saved where the person picks; its path, or null when cancelled
+  ipcMain.handle('zuby:saveFile', async (e, req: { name: string; text: string; filter?: { name: string; extensions: string[] } }) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     const opts = { defaultPath: join(app.getPath('downloads'), String(req?.name ?? 'file').replace(/[\\/:*?"<>|]/g, '-')), ...(req?.filter ? { filters: [req.filter] } : {}) };
     const res = win ? await dialog.showSaveDialog(win, opts) : await dialog.showSaveDialog(opts);
@@ -185,7 +185,7 @@ export function registerIpc(core: Core): void {
     writeFileSync(res.filePath, String(req.text ?? ''), 'utf8');
     return res.filePath;
   });
-  ipcMain.handle('appubot:pickFiles', async (e, opts: { multiple?: boolean; directories?: boolean; filters?: { name: string; extensions: string[] }[] } = {}) => {
+  ipcMain.handle('zuby:pickFiles', async (e, opts: { multiple?: boolean; directories?: boolean; filters?: { name: string; extensions: string[] }[] } = {}) => {
     const properties: OpenDialogOptions['properties'] = [opts.directories ? 'openDirectory' : 'openFile'];
     if (opts.multiple) properties.push('multiSelections');
     const dialogOpts: OpenDialogOptions = { properties, ...(opts.filters ? { filters: opts.filters } : {}) };
@@ -194,10 +194,10 @@ export function registerIpc(core: Core): void {
     return res.canceled ? [] : res.filePaths;
   });
   // a dropped picture the window can't decode (HEIC, TIFF…), as a JPEG for the agent
-  ipcMain.handle('appubot:imageToJpeg', (_e, p: string) => imageToJpeg(String(p)));
+  ipcMain.handle('zuby:imageToJpeg', (_e, p: string) => imageToJpeg(String(p)));
   // a file attached by path, as the system draws it (macOS Quick Look, Windows' shell): the composer's preview tile;
   // null where there is none (Linux, a file gone)
-  ipcMain.handle('appubot:fileThumbnail', async (_e, p: string) => {
+  ipcMain.handle('zuby:fileThumbnail', async (_e, p: string) => {
     const path = String(p);
     if (!path.startsWith('/') && !/^[A-Za-z]:[\\/]/.test(path)) return null;
     try {
@@ -205,20 +205,20 @@ export function registerIpc(core: Core): void {
       return img.isEmpty() ? null : img.toDataURL();
     } catch { return null; }
   });
-  ipcMain.handle('appubot:setTheme', (_e, t: 'system' | 'light' | 'dark') => {
+  ipcMain.handle('zuby:setTheme', (_e, t: 'system' | 'light' | 'dark') => {
     nativeTheme.themeSource = t === 'light' || t === 'dark' ? t : 'system';
     if (process.platform !== 'darwin') themeWindow(mainWindow());
     themeDashboardWindow();
   });
-  ipcMain.handle('appubot:getNativeTheme', () => nativeTheme.shouldUseDarkColors);
+  ipcMain.handle('zuby:getNativeTheme', () => nativeTheme.shouldUseDarkColors);
   nativeTheme.on('updated', () => {
     const w = mainWindow();
     if (process.platform !== 'darwin') themeWindow(w);
     themeDashboardWindow();
     // every window: the main one and the menu bar's call bar
-    for (const win of BrowserWindow.getAllWindows()) if (!win.isDestroyed()) win.webContents.send('appubot:nativeTheme', nativeTheme.shouldUseDarkColors);
+    for (const win of BrowserWindow.getAllWindows()) if (!win.isDestroyed()) win.webContents.send('zuby:nativeTheme', nativeTheme.shouldUseDarkColors);
   });
-  ipcMain.on('appubot:windowControl', (e, action: 'minimize' | 'maximize' | 'close') => {
+  ipcMain.on('zuby:windowControl', (e, action: 'minimize' | 'maximize' | 'close') => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (!win) return;
     if (action === 'minimize') win.minimize();
@@ -226,28 +226,28 @@ export function registerIpc(core: Core): void {
     else if (action === 'close') win.close();
   });
   // Settings › Appearance › Interface size: the window's own zoom, which Chromium keeps for the next launch
-  ipcMain.on('appubot:zoom', (e, factor: unknown) => {
+  ipcMain.on('zuby:zoom', (e, factor: unknown) => {
     const f = Number(factor);
     if (Number.isFinite(f)) e.sender.setZoomFactor(Math.min(2, Math.max(0.5, f)));
   });
   // macOS: the main window's and the Dashboard's page, on load and at each new zoom: its traffic lights back on the top
   // bar's centre line, and whether it is in full screen
-  ipcMain.on('appubot:windowChrome', (e) => {
+  ipcMain.on('zuby:windowChrome', (e) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (process.platform !== 'darwin' || !win || (win !== mainWindow() && win !== dashboardWindow())) return;
     win.setWindowButtonPosition(windowButtonsAt(e.sender.getZoomFactor()));
-    e.sender.send('appubot:fullScreen', win.isFullScreen());
+    e.sender.send('zuby:fullScreen', win.isFullScreen());
   });
   // Windows and Linux: the window buttons on the colour of the strip under them, as the page reports it
-  ipcMain.on('appubot:windowTint', (e, color: string, height: number) => {
+  ipcMain.on('zuby:windowTint', (e, color: string, height: number) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (process.platform === 'darwin' || !win || !/^#[0-9a-f]{6}$/i.test(String(color))) return;
     const tall = Number.isInteger(height) && height >= 24 && height <= 160 ? height : undefined;
     if (win === mainWindow()) tintWindowButtons(win, color, tall);
     else if (win === dashboardWindow()) tintDashboardButtons(color, tall);
   });
-  ipcMain.handle('appubot:openTerminal', (_e, command: string) => openInTerminal(String(command)));
-  ipcMain.handle('appubot:openSystemSettings', (_e, pane: keyof typeof SETTINGS_PANES) => {
+  ipcMain.handle('zuby:openTerminal', (_e, command: string) => openInTerminal(String(command)));
+  ipcMain.handle('zuby:openSystemSettings', (_e, pane: keyof typeof SETTINGS_PANES) => {
     // macOS's privacy panes (computer use's permissions, which only macOS has)
     if (process.platform !== 'darwin') throw new Error('System Settings panes are macOS only');
     const url = SETTINGS_PANES[pane];
@@ -255,7 +255,7 @@ export function registerIpc(core: Core): void {
     return shell.openExternal(url);
   });
   // whether it may, without asking (onboarding's Permissions step shows it): 'not-asked' until macOS has asked once
-  ipcMain.handle('appubot:microphoneAccess', () => {
+  ipcMain.handle('zuby:microphoneAccess', () => {
     if (process.platform !== 'darwin') return 'unknown';
     try {
       const status = systemPreferences.getMediaAccessStatus('microphone');
@@ -264,7 +264,7 @@ export function registerIpc(core: Core): void {
   });
   // the microphone, for voice mode and dictation: macOS asks the user once (Info.plist's NSMicrophoneUsageDescription
   // says why); Windows and Linux leave it to Chromium's own prompt
-  ipcMain.handle('appubot:requestMicrophone', async () => {
+  ipcMain.handle('zuby:requestMicrophone', async () => {
     if (process.platform !== 'darwin') return 'unknown';
     try {
       const status = systemPreferences.getMediaAccessStatus('microphone');
@@ -273,7 +273,7 @@ export function registerIpc(core: Core): void {
       return (await systemPreferences.askForMediaAccess('microphone')) ? 'granted' : 'denied';
     } catch { return 'unknown'; }
   });
-  ipcMain.on('appubot:relaunch', () => {
+  ipcMain.on('zuby:relaunch', () => {
     markQuitting();
     app.relaunch();
     app.quit();
@@ -294,7 +294,7 @@ function registerRemoteFilesIpc(dataDir: string, capMb: () => number | undefined
     swept.set(computer, Date.now());
     files.sweep(Date.now(), copyBytes(capMb()), undefined, computer);
   };
-  ipcMain.handle('appubot:remoteFile', async (_e, req: { op: string; ref?: RemoteFileRef; bytes?: Uint8Array; computer?: string; quiet?: boolean }) => {
+  ipcMain.handle('zuby:remoteFile', async (_e, req: { op: string; ref?: RemoteFileRef; bytes?: Uint8Array; computer?: string; quiet?: boolean }) => {
     const ref = req?.ref as RemoteFileRef;
     switch (req?.op) {
       case 'cached': return files.cached(ref);

@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Provider } from '@appubot/protocol';
+import type { Provider } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -46,7 +46,7 @@ describe('providers.install on a cloud computer', () => {
   const events: Provider[] = [];
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-cloud-install-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-cloud-install-'));
     core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => {

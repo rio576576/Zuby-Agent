@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { openQuestions } from './StepAsks';
 
 const q = (questionId: string, o: object = {}) => ({ type: 'question' as const, questionId, question: 'Include weekends?', options: ['Yes', 'No'], ...o });

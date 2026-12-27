@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { APPUBOT_AI_PROVIDER_ID, type ProviderOptionDescriptor } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, type ProviderOptionDescriptor } from '@zuby/protocol';
 import {
   ACP_EMPTY_OPTION_VALUE, ACP_SESSION_MODE_OPTION_ID, acpRegistryCurrentModelOptions, createAgentRuntime,
   type AgentRuntime, type ProviderSpec, type SessionInfo, type TurnOp,
@@ -27,7 +27,7 @@ describe('session options against the fake ACP agent', () => {
   let logs: string[];
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'appubot-options-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-options-'));
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   afterEach(async () => {
@@ -200,13 +200,13 @@ describe('session options against the fake ACP agent', () => {
 
   it('gives Zuby Agent AI no fast mode among its descriptors, and its models and fast mode keep their rules through setOption', async () => {
     runtime = makeRuntime({ FAKE_CLAUDE: '1' }, [
-      { id: APPUBOT_AI_PROVIDER_ID, name: 'Zuby Agent AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', FAKE_LOG_WRITES: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
+      { id: ZUBY_AI_PROVIDER_ID, name: 'Zuby Agent AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', FAKE_LOG_WRITES: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
     ]);
     const plain = await runtime.createSession({ providerId: 'fake', cwd: dir });
     expect(descriptor(plain, 'fast')).toEqual({ id: 'fast', label: 'Fast mode', type: 'select', options: [{ id: 'on', label: 'On' }, { id: 'off', label: 'Off' }], currentValue: 'off' });
     expect(plain.modelOptionIds).toEqual(['fast']);
 
-    const credit = await runtime.createSession({ providerId: APPUBOT_AI_PROVIDER_ID, cwd: dir });
+    const credit = await runtime.createSession({ providerId: ZUBY_AI_PROVIDER_ID, cwd: dir });
     expect(credit.fastAvailable).toBe(false);
     expect(descriptor(credit, 'fast')).toBeUndefined();
     expect(credit.modelOptionIds).toEqual([]);
@@ -296,7 +296,7 @@ describe('Kiro against the fake ACP agent', () => {
   let logs: string[];
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'appubot-kiro-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-kiro-'));
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   afterEach(async () => {

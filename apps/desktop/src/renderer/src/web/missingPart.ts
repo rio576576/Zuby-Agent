@@ -7,7 +7,7 @@ import { t } from '../lib/i18n';
 import { pushToast } from '../lib/store';
 
 /** recover-v2.js's, which first asks again for files the browser remembers as missing */
-const reload = (): void => { const w = window as { appubotReload?: () => void }; if (w.appubotReload) w.appubotReload(); else location.reload(); };
+const reload = (): void => { const w = window as { zubyReload?: () => void }; if (w.zubyReload) w.zubyReload(); else location.reload(); };
 
 export function watchMissingParts(): () => void {
   const on = (): void => {

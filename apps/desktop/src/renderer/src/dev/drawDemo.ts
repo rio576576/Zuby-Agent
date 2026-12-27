@@ -1,13 +1,13 @@
 /**
  * Dev-only: scenes for the draw layer (`?view=draw&drawdemo=<scene>`), played through the mock gateway's
- * `heyAppu.draw` events as a session would send them, so the page can be seen and rendered without a session.
+ * `heyZuby.draw` events as a session would send them, so the page can be seen and rendered without a session.
  * Scenes: `shapes`, `steps`, `answer`, `ink`, `refused` (only the drawings that pass show; the page logs the rest).
  */
-import type { HeyAppuDrawing } from '@appubot/protocol';
+import type { HeyZubyDrawing } from '@zuby/protocol';
 import { initGateway } from '../lib/gateway';
 import type { MockGateway } from './MockGateway';
 
-type Scene = HeyAppuDrawing[];
+type Scene = HeyZubyDrawing[];
 
 const wave = Array.from({ length: 12 }, (_, i) => ({ x: 980 + i * 24, y: 640 + Math.round(Math.sin(i / 1.6) * 26) }));
 
@@ -52,7 +52,7 @@ const SCENES: Record<string, Scene> = {
     { shape: 'label', at: { x: 320, y: 400 }, text: '\uF8FF Menu' },
     { shape: 'box', at: { x: 700, y: 160, w: 260, h: 80 }, options: { color: '#ff000020' } },
     { shape: 'card', at: { x: 700, y: 300 }, text: 'Saisissez votre mot de passe' },
-    { shape: 'card', at: { x: 700, y: 420 }, text: 'The guide is at https://appu.bot/docs/hey-appu' },
+    { shape: 'card', at: { x: 700, y: 420 }, text: 'The guide is at https://zuby.bot/docs/hey-zuby' },
     { shape: 'box', at: { el: 7 } },
   ],
 };
@@ -65,6 +65,6 @@ export function playDrawDemo(scene: string, displayId: number): void {
   if (!drawings) return;
   void initGateway().then((g) => {
     const mock = g as MockGateway;
-    drawings.forEach((drawing, i) => mock.emit('heyAppu.draw', { op: 'add', id: `demo_${scene}_${i}`, drawing, displayId, runId: `demo_${scene}` }, 150 + i * 140));
+    drawings.forEach((drawing, i) => mock.emit('heyZuby.draw', { op: 'add', id: `demo_${scene}_${i}`, drawing, displayId, runId: `demo_${scene}` }, 150 + i * 140));
   });
 }

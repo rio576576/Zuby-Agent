@@ -7,8 +7,8 @@
 //
 // The overlay is laid over the store whenever the computer's word lands there: every event (events.ts `applyEvent`),
 // the hello, and lists read by calls (`upsertThreads`).
-import type { EventName, Message, MethodName, MethodParams, MethodResult, Snapshot } from '@appubot/protocol';
-import { EntityOverlay, applyRestore, applySettled } from '@appubot/chat-core';
+import type { EventName, Message, MethodName, MethodParams, MethodResult, Snapshot } from '@zuby/protocol';
+import { EntityOverlay, applyRestore, applySettled } from '@zuby/chat-core';
 import { toastCallError } from './actions';
 import { onActiveComputer, rpc } from './gateway';
 import { getState, setAfterServerWrite, setState, ui, type AppState } from './store';

@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import type { Provider } from '@appubot/protocol';
+import type { Provider } from '@zuby/protocol';
 
 const wire = vi.hoisted(() => ({ on: undefined as ((event: string, payload: unknown) => void) | undefined, itself: false }));
 vi.mock('../../lib/gateway', async (orig) => ({

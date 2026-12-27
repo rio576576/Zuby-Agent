@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHARACTER_BODY_CHARS, CHARACTER_BODY_MAX, type Character } from '@appubot/protocol';
+import { CHARACTER_BODY_CHARS, CHARACTER_BODY_MAX, type Character } from '@zuby/protocol';
 import {
   CHARACTER_STORED_LIMITS, FACE_MIN, botFigure, characterBox, characterKey, characterPrompt, cleanCharacterName, cleanCharacterPrompt,
   findFace, importSvg, normalizeCharacter, parseCharacterReply, parsePathData, parseTransform, pathBounds,

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { CloudRepairKind } from '@appubot/protocol';
-import { fixOffer, fixText, ownCloudPaused, onBrain, repairOptions, serverOfSlot, unreachableFixes } from '@appubot/chat-core';
+import type { CloudRepairKind } from '@zuby/protocol';
+import { fixOffer, fixText, ownCloudPaused, onBrain, repairOptions, serverOfSlot, unreachableFixes } from '@zuby/chat-core';
 import { Cloud, CreditCard, Laptop, RefreshCw, RotateCw, Server, Settings, Wrench } from '../../components/ui/icons';
 import { Button, Icon } from '../../components/ui';
 import { machineParams, useT } from '../../lib/i18n';

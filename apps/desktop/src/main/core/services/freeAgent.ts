@@ -24,8 +24,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { FREE_AGENT_ID, isFreeAgent, type Provider } from '@appubot/protocol';
-import { providerLogin } from '@appubot/chat-core';
+import { FREE_AGENT_ID, isFreeAgent, type Provider } from '@zuby/protocol';
+import { providerLogin } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { relayReached } from '../mode';
 import { errMsg } from '../util';

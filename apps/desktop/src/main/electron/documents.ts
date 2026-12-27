@@ -8,7 +8,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const PARTITION = 'appubot-documents';
+const PARTITION = 'zuby-documents';
 let sealed = false;
 
 /** the windows' own session: only the page's file and what it carries inline (data:) */
@@ -30,7 +30,7 @@ function hiddenWindow(width: number, height: number): BrowserWindow {
 }
 
 export async function printPdf(html: string, o: { landscape: boolean }): Promise<Buffer> {
-  const dir = await mkdtemp(join(tmpdir(), 'appubot-print-'));
+  const dir = await mkdtemp(join(tmpdir(), 'zuby-print-'));
   const win = hiddenWindow(o.landscape ? 1123 : 794, o.landscape ? 794 : 1123);
   try {
     const file = join(dir, 'document.html');

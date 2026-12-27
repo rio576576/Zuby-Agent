@@ -18,14 +18,14 @@
  *          .ab-bot-look > each .ab-bot-eye and .ab-bot-smile                                  botSolid.ts (drawn facing you)
  *   #cur              the pointer's position (tip at 0,0), gliding on a curve; ripples       transform
  *    #tip             appear / hide around the tip; press and hold                            transform, opacity; scale
- *     #ha            Hey Appu's states around the tip (data-ha on #w): voice rings, thinking dots, the waiting ring,  transform, opacity
+ *     #ha            Hey Zuby's states around the tip (data-ha on #w): voice rings, thinking dots, the waiting ring,  transform, opacity
  *                    the paused badge, the error shake and the done burst
  *   #ghost           the preview flight's mark where a step will land while it is checked                   transform, opacity
  * Reduce motion: no loops, wobble, squash or tilt; the glide (it carries information), the ripples and fades stay.
- * Hey Appu's glides jump instead (its controller passes 0 ms), and its states hold still.
+ * Hey Zuby's glides jump instead (its controller passes 0 ms), and its states hold still.
  */
-import type { BotAccessory } from '@appubot/protocol';
-import { BOT_MOTION, botAvatarLook, botPointerInk, characterKey, type BotFigure } from '@appubot/chat-core';
+import type { BotAccessory } from '@zuby/protocol';
+import { BOT_MOTION, botAvatarLook, botPointerInk, characterKey, type BotFigure } from '@zuby/chat-core';
 import { BOT_MOTION_CSS, BOT_MOTION_VARS, botVariety } from '../../renderer/src/components/ui/botAvatarMotion';
 import { botSolidHtml } from '../../renderer/src/components/ui/botSolid';
 
@@ -61,8 +61,8 @@ export function cursorLook(o: { figure: BotFigure; color: string; seed: number; 
   };
 }
 
-/** How long a Hey Appu error or done shows before the cursor rests again (ms). */
-export const HEY_APPU_RESET_MS = 4_000;
+/** How long a Hey Zuby error or done shows before the cursor rests again (ms). */
+export const HEY_ZUBY_RESET_MS = 4_000;
 /** The voice rings follow the level up this fast and down this slow (ms). */
 const LEVEL = { attack: 40, release: 180 };
 
@@ -135,7 +135,7 @@ const M=${JSON.stringify(BOT_MOTION)},LAG=${LAG},EDGE=${EDGE},SIDE=${JSON.string
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const soft='cubic-bezier(.45,0,.55,1)',Z='0px 0px';
 let ox=0,oy=0,on=false,key='',flipX=false,gaze=null,ha='',lvAt=0,resetT=0;
-const ghost=$('ghost'),lv=$('lv'),lv2=$('lv2'),burst=$('burst'),RESET=${HEY_APPU_RESET_MS};
+const ghost=$('ghost'),lv=$('lv'),lv2=$('lv2'),burst=$('burst'),RESET=${HEY_ZUBY_RESET_MS};
 if(calm.matches)w.classList.add('calm');calm.addEventListener('change',()=>w.classList.toggle('calm',calm.matches));
 /* both eyes' .cb-gaze, moved as one: animate() returns something stop() can cancel; at() reads the first */
 const both=(els)=>({at:(p)=>now(els[0],p,Z),animate:(f,o)=>{const a=els.map((e)=>e.animate(f,o));return{cancel(){for(const x of a)x.cancel()}}}});
@@ -242,7 +242,7 @@ window.__cursor={
         gaze.animate(eased([{translate:'-4px 1px'},{translate:'4px 1px',offset:.8},{translate:'-4px 1px'}],soft),{duration:1100,delay:160,iterations:Infinity}));return}
     if(g0){gaze.animate([{translate:g0},{translate:Z}],{duration:200,easing:'ease-out'});nod()}},
   mood(m){bot.dataset.mood=m},
-  /* Hey Appu's state around the tip; error shakes once and done bursts once, then both rest again after RESET */
+  /* Hey Zuby's state around the tip; error shakes once and done bursts once, then both rest again after RESET */
   ha(s){clearTimeout(resetT);const was=ha;ha=s==='idle'?'':s;if(ha)w.dataset.ha=ha;else delete w.dataset.ha;
     if(s==='listening'&&was!=='listening')this.level(0);
     if(s==='error'){if(!calm.matches)tip.animate([0,-5,5,-4,4,-2,0].map((x)=>({translate:x+'px 0px'})),{duration:420,easing:'ease-in-out'});

@@ -3,12 +3,12 @@
  * options, and the row it runs by where it has a choice of context window) is kept on this computer, so the model has
  * it again the next time it is picked, in any chat or bot. A model nothing was picked for starts on its defaults.
  */
-import { pickSelections, reasoningSelect, type CatalogModel, type ProviderOptionSelection, type ServerProviderModel } from '@appubot/protocol';
+import { pickSelections, reasoningSelect, type CatalogModel, type ProviderOptionSelection, type ServerProviderModel } from '@zuby/protocol';
 
 /** What was picked for a model: its level ('' is none of its own), its speed, its other options, and the row it runs by. */
 export interface KeptPick { effort?: string; fast?: boolean; options?: ProviderOptionSelection[]; row?: string }
 
-const KEY = 'appubot.modelPicks';
+const KEY = 'zuby.modelPicks';
 const keyOf = (providerId: string, modelId: string) => `${providerId}::${modelId}`;
 
 function read(): Record<string, KeptPick> {

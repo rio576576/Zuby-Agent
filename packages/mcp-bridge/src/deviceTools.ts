@@ -5,7 +5,7 @@
  */
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import type { MethodParams, MethodResult } from '@appubot/protocol';
+import type { MethodParams, MethodResult } from '@zuby/protocol';
 
 export const deviceTools = {
   list_devices: {

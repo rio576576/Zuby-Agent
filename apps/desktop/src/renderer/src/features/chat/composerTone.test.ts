@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BOT_COLORS } from '@appubot/protocol';
-import { botFill, contrast } from '@appubot/theme';
+import { BOT_COLORS } from '@zuby/protocol';
+import { botFill, contrast } from '@zuby/theme';
 
 const composer = readFileSync(join(__dirname, 'Composer.tsx'), 'utf8');
 

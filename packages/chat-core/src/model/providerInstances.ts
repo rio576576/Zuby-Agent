@@ -2,7 +2,7 @@ import {
   type ModelSelection,
   type ProviderDriverKind,
   ProviderInstanceId,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import { DEFAULT_MODEL_BY_PROVIDER, defaultInstanceIdForDriver } from "./modelDefaults";
 import {
@@ -20,7 +20,7 @@ export { normalizeProviderAccentColor, shouldShowInstanceBadge };
 
 /** Placeholder for untargetable drafts. Never persist or dispatch it; disable send until replaced. */
 export const NO_PROVIDER_MODEL_SELECTION: ModelSelection = {
-  instanceId: ProviderInstanceId.make("appubot_no_provider"),
+  instanceId: ProviderInstanceId.make("zuby_no_provider"),
   model: "",
 };
 

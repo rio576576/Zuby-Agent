@@ -1,14 +1,14 @@
 import { heavyCopies, mockHeavy } from './mockStress';
 
 /**
- * The bot directory in the browser preview: an index in the shape appu.bot/directory/index.json has, and the bot
+ * The bot directory in the browser preview: an index in the shape zuby.bot/directory/index.json has, and the bot
  * files it points at.
  */
 const AUTHOR = { name: 'Zuby Agent', x: null, url: null, official: true };
 const at = '2026-12-06T14:00:00Z';
 const entry = (slug: string, name: string, description: string, category: string, shape: string, color: string, apps: string[], routines: { name: string; schedule: string }[], adds: number) => ({
   slug, name, description, category, tags: [], look: { shape, color }, author: AUTHOR, version: '1.0.0', routines, apps, approval: 'ask', adds,
-  publishedAt: at, updatedAt: at, page: 'https://appu.bot/directory/' + slug, file: 'https://appu.bot/directory/' + slug + '.appubot', sha256: '', cover: null,
+  publishedAt: at, updatedAt: at, page: 'https://zuby.bot/directory/' + slug, file: 'https://zuby.bot/directory/' + slug + '.zuby', sha256: '', cover: null,
 });
 
 export const MOCK_DIRECTORY_INDEX = {
@@ -35,7 +35,7 @@ export const MOCK_DIRECTORY_INDEX = {
 const file = (slug: string, extra: Record<string, unknown>) => {
   const e = MOCK_DIRECTORY_INDEX.bots.find((b) => b.slug === slug)!;
   return JSON.stringify({
-    format: 'appubot.bot/v1', version: e.version, name: e.name, look: { color: e.look.color, shape: e.look.shape }, description: e.description,
+    format: 'zuby.bot/v1', version: e.version, name: e.name, look: { color: e.look.color, shape: e.look.shape }, description: e.description,
     category: e.category, author: { name: e.author.name, x: e.author.x }, apps: e.apps.map((id) => ({ id })),
     routines: e.routines.map((r) => ({ ...r, prompt: 'Run ' + r.name.toLowerCase() + '.', deliverTo: 'notify' })),
     suggested: { agent: 'claude-code', model: 'claude-sonnet-4-5' }, ...extra,
@@ -55,7 +55,7 @@ const skill = (slug: string, name: string, line: string, category: string, color
   licence: { name: 'Apache License 2.0', spdx: 'Apache-2.0', file: path + '/LICENSE.txt' }, repo: 'anthropics/skills', commit: COMMIT, path, added: '2026-12-08',
 });
 
-/** the Marketplace's skills in the browser preview, in the shape appu.bot/skills/index.json has */
+/** the Marketplace's skills in the browser preview, in the shape zuby.bot/skills/index.json has */
 export const MOCK_SKILLS_INDEX = {
   version: 1,
   updatedAt: '2026-12-12T06:00:00Z',

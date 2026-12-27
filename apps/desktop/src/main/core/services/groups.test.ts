@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, GroupMessage } from '@appubot/protocol';
+import type { Bot, GroupMessage } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -25,7 +25,7 @@ const until = async (ok: () => boolean, ms = 15_000) => { const t0 = Date.now();
 const room = (id: string): GroupMessage[] => core.services.groups.history(id).messages;
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-groups-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-groups-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

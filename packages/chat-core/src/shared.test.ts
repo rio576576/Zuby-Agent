@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Bot, Message, PermissionRequest, Thread } from '@appubot/protocol';
+import type { Bot, Message, PermissionRequest, Thread } from '@zuby/protocol';
 import { hasPlaceholderName, newBotName, openQuestion } from './threads';
 import { appBots, connectedSlugs } from './apps';
 import { argumentRows, wantsTo } from './approval';
@@ -161,7 +161,7 @@ describe('new bot setup', () => {
   });
 
   it('names a new bot New Bot, then New Bot 2…', () => {
-    expect(newBotName(['Appu'])).toBe('New Bot');
+    expect(newBotName(['zuby'])).toBe('New Bot');
     expect(newBotName(['new bot', 'New Bot 2'])).toBe('New Bot 3');
     expect(hasPlaceholderName(' New Bot 2 ')).toBe(true);
     expect(hasPlaceholderName('Munshi')).toBe(false);

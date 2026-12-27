@@ -14,11 +14,11 @@
  * Everything else about it is changed afterwards in its side panel.
  *
  * Under the shapes, what it wears (none or an accessory, picked at random like the shape and colour). No title field
- * and no File or link tab here (owner, 18 Dec): a bot from appu.bot is added from its sheet in the Marketplace.
+ * and no File or link tab here (owner, 18 Dec): a bot from zuby.bot is added from its sheet in the Marketplace.
  */
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { BOT_COLORS, LEVEL_MODE_ID, botAccessoriesOf, botShapesOf, type BotAccessory } from '@appubot/protocol';
-import { hasTeam, randomBotName, type BotVisibility } from '@appubot/chat-core';
+import { BOT_COLORS, LEVEL_MODE_ID, botAccessoriesOf, botShapesOf, type BotAccessory } from '@zuby/protocol';
+import { hasTeam, randomBotName, type BotVisibility } from '@zuby/chat-core';
 import { Dice } from '../../components/ui/icons';
 import { PanelTabs } from '../../components/ui/PanelTabs';
 import { BotAvatar, Button, Dialog, Icon, SettingsSegmented, cn } from '../../components/ui';

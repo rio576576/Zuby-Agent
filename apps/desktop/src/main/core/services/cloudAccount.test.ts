@@ -1,5 +1,5 @@
 /**
- * The Mac's Zuby Agent Cloud account against the fake backend (`cloudFake.ts`, the same one `APPUBOT_CLOUD_FAKE` runs):
+ * The Mac's Zuby Agent Cloud account against the fake backend (`cloudFake.ts`, the same one `ZUBY_CLOUD_FAKE` runs):
  * the sign-in's PKCE and state, the session sealed on disk, the view (account, computer, catalog) and its events,
  * pairing this Mac as the owner of a real cloud-mode core over the end-to-end channel, notices raised while the window
  * is hidden, the backend's refusals by state, a refused session signing out, and the gateway's gating (owner only;
@@ -8,7 +8,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { PAIRED_DEVICES_MAX } from '@appubot/protocol';
+import { PAIRED_DEVICES_MAX } from '@zuby/protocol';
 import { join } from 'node:path';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
@@ -43,7 +43,7 @@ const base = (dir: string, extra: Partial<CoreDeps>): CoreDeps => ({
 });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-cloud-account-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cloud-account-'));
   // the cloud computer: a cloud-mode core whose public address is its own port (the fake backend hands out its pairings)
   cloud = createCore(base(join(root, 'cloud'), { hostName: 'Zuby Agent Cloud', cloud: { publicUrl: '', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 } }));
   await cloud.start();
@@ -84,7 +84,7 @@ describe('the cloud account', () => {
     const q = new URL(url).searchParams;
     expect(url.startsWith('https://cloud.test/sign-in?')).toBe(true);
     expect(q.get('challenge')).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    expect(q.get('redirect')).toBe('appubot://cloud/signed-in');
+    expect(q.get('redirect')).toBe('zuby://cloud/signed-in');
     expect(q.get('state')).toBe(state);
     expect((await acc.status()).signingIn).toBe(true);
     await expect(acc.finishSignIn({ code: 'c', state: 'not-it' })).rejects.toMatchObject({ code: 'sign_in_failed' });
@@ -262,6 +262,6 @@ describe('the cloud account', () => {
     await expect(onMac['cloud.export']({}, { role: 'owner', deviceId: 'desktop' })).rejects.toMatchObject({ code: 'unsupported' });
     const onCloud = buildHandlers(cloud.ctx);
     const r = await onCloud['cloud.export']({}, { role: 'owner', deviceId: 'dev_1' });
-    expect(r).toMatchObject({ fileId: expect.stringMatching(/^file/), name: expect.stringMatching(/^appubot-export-.*\.zip$/), size: expect.any(Number) });
+    expect(r).toMatchObject({ fileId: expect.stringMatching(/^file/), name: expect.stringMatching(/^zuby-export-.*\.zip$/), size: expect.any(Number) });
   });
 });

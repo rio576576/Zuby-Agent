@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@appubot/protocol";
+import type { ProviderOptionDescriptor } from "@zuby/protocol";
 
 type SelectDescriptor = Extract<ProviderOptionDescriptor, { type: "select" }>;
 

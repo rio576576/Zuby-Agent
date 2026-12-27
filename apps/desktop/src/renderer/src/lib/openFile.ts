@@ -1,4 +1,4 @@
-import type { FileAttachment } from '@appubot/protocol';
+import type { FileAttachment } from '@zuby/protocol';
 import { call } from './actions';
 import { t } from './i18n';
 import { openRemoteFile, remoteComputer } from '../features/cloud/remoteFiles';

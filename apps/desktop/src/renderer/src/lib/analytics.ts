@@ -4,7 +4,7 @@
  * the desktop app main sends them (`native().analytics`, this app's own whichever computer is on screen); in the web
  * build its own client does. Only catalog events and properties leave, never message text, names, files or paths.
  */
-import type { AnalyticsEvent, AnalyticsFeature, EventProps, ProfileTraits } from '@appubot/chat-core/analytics';
+import type { AnalyticsEvent, AnalyticsFeature, EventProps, ProfileTraits } from '@zuby/chat-core/analytics';
 import { native } from './native';
 
 /** the events the window sends; the computer counts the rest itself */

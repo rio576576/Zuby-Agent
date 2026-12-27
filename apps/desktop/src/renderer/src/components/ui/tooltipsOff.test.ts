@@ -52,7 +52,7 @@ describe('with tooltips off', () => {
   it('is the default', () => {
     localStorage.clear();
     expect(appearanceNow().tooltips).toBe(false);
-    expect(localStorage.getItem('appubot:tooltips')).toBeNull();
+    expect(localStorage.getItem('zuby:tooltips')).toBeNull();
     mount();
   });
 
@@ -149,7 +149,7 @@ describe('turning tooltips on and off', () => {
     mount();
     await act(async () => { appearance.setTooltips(true); });
     expect(appearanceNow().tooltips).toBe(true);
-    await act(async () => { window.dispatchEvent(new StorageEvent('storage', { key: 'appubot:tooltips', newValue: null })); });
+    await act(async () => { window.dispatchEvent(new StorageEvent('storage', { key: 'zuby:tooltips', newValue: null })); });
     expect(appearanceNow().tooltips).toBe(false);
     await hover(host.querySelector('[data-k="tip"]')!);
     expect(shown()).toEqual([]);

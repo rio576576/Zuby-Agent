@@ -45,7 +45,7 @@ export class PhotonOAuth {
   async register(redirectUri: string): Promise<string> {
     const res = await this.fetcher(`${this.origins.oauth}/oauth2/register`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ client_name: 'Zuby Agent', client_uri: 'https://appu.bot', redirect_uris: [redirectUri] }),
+      body: JSON.stringify({ client_name: 'Zuby Agent', client_uri: 'https://zuby.bot', redirect_uris: [redirectUri] }),
     });
     if (!res.ok) throw await problem(res);
     const out = await res.json() as { client_id?: string };
@@ -182,7 +182,7 @@ export class PhotonApi {
 
   /** a file as Photon takes it: a multipart/related body of its description (JSON) and then its bytes */
   async upload(projectId: string, file: { data: Uint8Array; type: string; name: string }): Promise<PhotonAttachment> {
-    const boundary = `appubot-${randomBytes(12).toString('hex')}`;
+    const boundary = `zuby-${randomBytes(12).toString('hex')}`;
     const head = Buffer.from(`--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ contentType: file.type, filename: file.name, sizeBytes: file.data.byteLength })}\r\n--${boundary}\r\nContent-Type: ${file.type}\r\n\r\n`);
     const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
     const data = new Uint8Array(Buffer.concat([head, file.data, tail]));

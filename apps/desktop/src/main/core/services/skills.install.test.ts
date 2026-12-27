@@ -1,5 +1,5 @@
 /**
- * A Marketplace skill comes in by its slug: the computer reads appu.bot's skills list, the repository's tree at the
+ * A Marketplace skill comes in by its slug: the computer reads zuby.bot's skills list, the repository's tree at the
  * pinned commit, then each file under the skill's folder, into the bot's .claude/skills/<folder> with the licence
  * beside it. A failure part way leaves what was there.
  */
@@ -46,12 +46,12 @@ const raw: Record<string, string> = {
 };
 const asked: string[] = [];
 let failRaw: string | null = null;
-/** appu.bot unreachable (offline, or the site without its list) */
+/** zuby.bot unreachable (offline, or the site without its list) */
 let siteDown = false;
 const fakeFetch = (async (input: string | URL | Request) => {
   const url = String(input);
   asked.push(url);
-  if (url.startsWith('https://appu.bot/')) {
+  if (url.startsWith('https://zuby.bot/')) {
     if (siteDown) throw new TypeError('fetch failed');
     return new Response(JSON.stringify(index));
   }
@@ -67,7 +67,7 @@ let core: Core;
 let root: string;
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-skill-install-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-skill-install-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -94,7 +94,7 @@ describe('adding a Marketplace skill', () => {
     expect(readFileSync(join(dir, 'LICENSE.txt'), 'utf8')).toBe('Apache\n');
     expect(existsSync(join(dir, 'link'))).toBe(false);
     expect(readdirSync(join(bot.workspace, '.claude', 'skills'))).toEqual(['pdf']);
-    expect(asked.every((u) => u.startsWith('https://appu.bot/') || u.startsWith('https://api.github.com/repos/anthropics/skills/') || u.startsWith(`https://raw.githubusercontent.com/anthropics/skills/${COMMIT}/`))).toBe(true);
+    expect(asked.every((u) => u.startsWith('https://zuby.bot/') || u.startsWith('https://api.github.com/repos/anthropics/skills/') || u.startsWith(`https://raw.githubusercontent.com/anthropics/skills/${COMMIT}/`))).toBe(true);
     expect(s.skills.list(bot.id).map((k) => k.name)).toEqual(['pdf']);
   });
 

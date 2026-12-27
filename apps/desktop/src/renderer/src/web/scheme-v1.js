@@ -9,9 +9,9 @@
   var html = document.documentElement;
   var picked = 'system', look = null, css = null;
   try {
-    picked = JSON.parse(localStorage.getItem('appubot:web:settings') || '{}').theme;
-    look = localStorage.getItem('appubot:app-theme');
-    css = localStorage.getItem('appubot:palette-css');
+    picked = JSON.parse(localStorage.getItem('zuby:web:settings') || '{}').theme;
+    look = localStorage.getItem('zuby:app-theme');
+    css = localStorage.getItem('zuby:palette-css');
   } catch (e) { /* storage off or spoilt: the system's */ }
   var dark = picked === 'dark' || (picked !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   html.dataset.scheme = dark ? 'dark' : 'light';

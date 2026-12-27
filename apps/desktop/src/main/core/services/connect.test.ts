@@ -29,7 +29,7 @@ import {
   jsonBytes,
   roomIdForPublicKey,
   textBytes,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { TestPhone } from '../testing/channelPhone';
@@ -39,7 +39,7 @@ import { silentLogger } from '../util';
 const cores: Core[] = [];
 const roots: string[] = [];
 const relays: FakeRelay[] = [];
-const newRoot = () => { const r = mkdtempSync(join(tmpdir(), 'appubot-connect-')); roots.push(r); return r; };
+const newRoot = () => { const r = mkdtempSync(join(tmpdir(), 'zuby-connect-')); roots.push(r); return r; };
 afterEach(async () => {
   vi.restoreAllMocks();
   for (const c of cores.splice(0)) await c.stop();
@@ -340,7 +340,7 @@ describe('Zuby Agent Connect', () => {
     phone.sendText(7, JSON.stringify({ type: 'connect', token, device: { id: deviceId, name: 'iPhone', platform: 'ios', appVersion: '1' } }));
     expect(await phone.nextText(7)).toContain('"hello"');
     let bot = core.services.bots.list()[0];
-    if (!bot) bot = await core.services.bots.create({ name: 'Appu' } as never);
+    if (!bot) bot = await core.services.bots.create({ name: 'zuby' } as never);
     // a memory bigger than three channel messages, there and back
     const memory = `# Memory\n${'remember this, नमस्ते. '.repeat(30_000)}`;
     expect(Buffer.byteLength(memory)).toBeGreaterThan(CHANNEL_CHUNK * 3);
@@ -446,7 +446,7 @@ describe('Zuby Agent Connect', () => {
     const relay = await newRelay();
     const core = makeCore(newRoot(), relay);
     await core.start();
-    const via = { 'x-appubot-connect': '198.51.100.4' };
+    const via = { 'x-zuby-connect': '198.51.100.4' };
     expect(await core.gateway.checkPeer('127.0.0.1', via)).toMatchObject({ ok: false, reason: expect.stringContaining('Zuby Agent Connect') });
     expect(await core.gateway.checkPeer('127.0.0.1', {})).toMatchObject({ ok: true, route: 'local' });
     expect(await core.gateway.checkPeer('192.168.1.30', via)).toMatchObject({ ok: true, route: 'lan' });
@@ -455,9 +455,9 @@ describe('Zuby Agent Connect', () => {
     await until(() => core.services.connect.info().state === 'up');
     expect(await core.gateway.checkPeer('127.0.0.1', via)).toEqual({ ok: true, route: 'connect', ip: '198.51.100.4', secure: true });
     // a loopback-looking address never passes for this computer; with no address, pairing tries count per stream
-    expect(await core.gateway.checkPeer('127.0.0.1', { 'x-appubot-connect': '127.0.0.1' })).toEqual({ ok: true, route: 'connect', ip: 'connect', secure: true, pairKey: 'connect' });
-    expect(await core.gateway.checkPeer('127.0.0.1', { 'x-appubot-connect': 'connect', 'x-appubot-stream': 'abc' })).toEqual({ ok: true, route: 'connect', ip: 'connect', secure: true, stream: 'abc', pairKey: 'connect/abc' });
-    expect(await core.gateway.checkPeer('127.0.0.1', { 'x-appubot-connect': '127.x.example.com' })).toMatchObject({ ip: 'connect', pairKey: 'connect' });
+    expect(await core.gateway.checkPeer('127.0.0.1', { 'x-zuby-connect': '127.0.0.1' })).toEqual({ ok: true, route: 'connect', ip: 'connect', secure: true, pairKey: 'connect' });
+    expect(await core.gateway.checkPeer('127.0.0.1', { 'x-zuby-connect': 'connect', 'x-zuby-stream': 'abc' })).toEqual({ ok: true, route: 'connect', ip: 'connect', secure: true, stream: 'abc', pairKey: 'connect/abc' });
+    expect(await core.gateway.checkPeer('127.0.0.1', { 'x-zuby-connect': '127.x.example.com' })).toMatchObject({ ip: 'connect', pairKey: 'connect' });
 
     // switched off: refused at once, and the room is given up
     await core.services.connect.set(false);
@@ -663,7 +663,7 @@ describe('Zuby Agent Connect', () => {
     core.services.settings.update({ gateway: { ...g, bind: 'loopback' } });
     await until(() => core.services.connect.info().state === 'off' && relay.hosts.size === 0 && phone.closed);
     expect(core.services.connect.wanted()).toBe(false);
-    expect((await core.gateway.checkPeer('127.0.0.1', { 'x-appubot-connect': '203.0.113.9' })).ok).toBe(false);
+    expect((await core.gateway.checkPeer('127.0.0.1', { 'x-zuby-connect': '203.0.113.9' })).ok).toBe(false);
     await until(() => core.services.devices.list()[0]?.online === false);
     // a pairing QR then carries the key, never the room
     const again = await core.services.devices.startPairing(120);
@@ -699,10 +699,10 @@ describe('Zuby Agent Connect', () => {
   });
 });
 
-/** The real relay on the internet (connect.appubot.com): run with APPUBOT_LIVE_CONNECT=1. */
-describe.runIf(process.env.APPUBOT_LIVE_CONNECT === '1')('Zuby Agent Connect, live relay', () => {
-  it('pairs a phone and opens the gateway through connect.appubot.com', async () => {
-    const live = process.env.APPUBOT_CONNECT_URL ?? 'wss://connect.appubot.com';
+/** The real relay on the internet (connect.zuby.com): run with ZUBY_LIVE_CONNECT=1. */
+describe.runIf(process.env.ZUBY_LIVE_CONNECT === '1')('Zuby Agent Connect, live relay', () => {
+  it('pairs a phone and opens the gateway through connect.zuby.com', async () => {
+    const live = process.env.ZUBY_CONNECT_URL ?? 'wss://connect.zuby.com';
     const relay = { url: live } as FakeRelay;
     const core = makeCore(newRoot(), relay);
     await core.start();

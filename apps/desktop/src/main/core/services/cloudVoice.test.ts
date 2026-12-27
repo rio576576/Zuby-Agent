@@ -52,7 +52,7 @@ async function boot() {
 const voiceSettings = (patch: Record<string, string>) => core.services.settings.update({ voice: { ...core.services.settings.get().voice, ...patch } });
 const key = (envName: string, value = 'secret-key') => core.services.vault.save({ kind: 'apiKey', name: envName, envName, secrets: { key: value } });
 
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'appubot-cloudvoice-')); });
+beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'zuby-cloudvoice-')); });
 afterEach(async () => { await core?.stop(); rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); });
 
 describe('cloud voices', () => {

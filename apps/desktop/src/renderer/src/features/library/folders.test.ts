@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LibraryFolder } from '@appubot/protocol';
+import type { LibraryFolder } from '@zuby/protocol';
 import { batches, canNest, childrenOf, depthOf, freeName, pathOf, subtreeOf, tilesFor, treeOf, type FolderInfo } from './folders';
 
 const f = (id: string, parentId: string | null, name: string, botId = 'bot_a', latest = 0): FolderInfo => ({ id, botId, parentId, name, createdAt: 0, count: 0, latest, peek: [] });

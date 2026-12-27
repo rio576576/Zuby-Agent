@@ -7,7 +7,7 @@
  * or moves to a newer version. Not for every agent on the computer: only ones that are on and that a bot (or new bots)
  * uses, so an old CLI nobody here runs never nags. Closing the notice puts that version off for a few days.
  */
-import { providerBase, type Bot, type Provider, type Settings } from '@appubot/protocol';
+import { providerBase, type Bot, type Provider, type Settings } from '@zuby/protocol';
 import { t } from './i18n';
 
 export interface AgentUpdateOffer {

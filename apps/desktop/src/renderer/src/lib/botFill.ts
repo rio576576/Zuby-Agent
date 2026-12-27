@@ -1,5 +1,5 @@
-import { sentBubble } from '@appubot/chat-core';
-import { botFill } from '@appubot/theme';
+import { sentBubble } from '@zuby/chat-core';
+import { botFill } from '@zuby/theme';
 import { useMessagesTheme } from './appearance';
 
 /** Your bubble and the round buttons in a bot's chat: the chat's one fill (theme `botFill`), or the Messages theme's softer one, with white on it. */

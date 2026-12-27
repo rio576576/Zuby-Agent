@@ -1,16 +1,16 @@
-// Renderer bench: the renderer built for production in mock mode (VITE_APPUBOT_MOCK=1: the in-memory gateway of
+// Renderer bench: the renderer built for production in mock mode (VITE_ZUBY_MOCK=1: the in-memory gateway of
 // src/renderer/src/dev, no Electron), served on 127.0.0.1 and driven in headless Chrome over the DevTools protocol.
 //
 //   node bench/renderer.mjs [--runs 5] [--json out.json] [--port 5299] [--no-build] [--only streaming|markdown] [--stream-tokens 1200]
 //
 // Scenarios (each on a fresh page; `?long=600` puts 600 messages with code blocks, tables and tool calls before
-// Appu's main chat, `?bench=1` adds window.__appubotBench, dev/mockBench.ts):
-//   bundle eval    navigation start → the bundle evaluated (appubot:bundle-evaluated)
+// zuby's main chat, `?bench=1` adds window.__zubyBench, dev/mockBench.ts):
+//   bundle eval    navigation start → the bundle evaluated (zuby:bundle-evaluated)
 //   load blocking  long tasks from the first script until the long chat has settled (its code blocks highlighted):
 //                  total blocking time (each task's time past 50ms) and the longest task
 //   open thread    switching to the long chat, its history already in memory → painted (the 80-row window)
 //   render all     all 600 messages drawn at once (⌘F's "every loaded message") → painted
-//   switch bots    Appu ⇄ Ledger, median of 10 switches → painted
+//   switch bots    zuby ⇄ Ledger, median of 10 switches → painted
 //   settings       Settings opened, first time and again → painted
 //   streaming      a 1200-token reply at 100 tokens/s into the long chat: frames, long animation frames, script time,
 //                  React commits and component renders (render counter: a non-minified build), and the latency of
@@ -50,7 +50,7 @@ async function buildMock(dir, minify) {
     root: ROOT, logLevel: 'error', configFile: false, base: './',
     plugins: [react(), tailwindcss(), pureProtocol(), mockPages(true)],
     resolve: { alias: { '@': join(ROOT, 'src') } },
-    define: { 'import.meta.env.VITE_APPUBOT_MOCK': JSON.stringify('1') },
+    define: { 'import.meta.env.VITE_ZUBY_MOCK': JSON.stringify('1') },
     build: { outDir: dir, emptyOutDir: true, minify, reportCompressedSize: false, chunkSizeWarningLimit: 1e9 },
   });
 }
@@ -77,7 +77,7 @@ async function openPage(query, { names = false } = {}) {
   // every long task from the first script on (the load's total blocking time)
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `window.__longTasks = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__longTasks.push(e.duration); }).observe({ type: 'longtask', buffered: true });` });
   await page.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/${names ? 'mock-names' : 'mock'}/index.html?theme=dark&bench=1&${query}` });
-  await waitFor(() => page.eval(`!!window.__appubotBench && document.querySelectorAll('[data-message-id]').length > 0`), { what: 'the chat', timeout: 30_000 });
+  await waitFor(() => page.eval(`!!window.__zubyBench && document.querySelectorAll('[data-message-id]').length > 0`), { what: 'the chat', timeout: 30_000 });
   await sleep(1200);
   page.closeTab = async () => { page.close(); await browser.send('Target.closeTarget', { targetId }); };
   return page;
@@ -85,7 +85,7 @@ async function openPage(query, { names = false } = {}) {
 
 /** Runs `action` (an expression) in the page and resolves with ms until the second frame after it. */
 const PAINTED = `new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))`;
-const timed = (page, action) => page.eval(`(async () => { const B = window.__appubotBench; const t0 = performance.now(); ${action}; await ${PAINTED}; return performance.now() - t0; })()`);
+const timed = (page, action) => page.eval(`(async () => { const B = window.__zubyBench; const t0 = performance.now(); ${action}; await ${PAINTED}; return performance.now() - t0; })()`);
 const r1 = (x) => Math.round(x * 10) / 10;
 
 const results = { loadTbtMs: [], loadLongestTaskMs: [], bundleEvalMs: [], openThreadMs: [], renderAllMs: [], switchBotMs: [], settingsFirstMs: [], settingsAgainMs: [], heapMB: [], domNodes: [] };
@@ -95,20 +95,20 @@ for (let run = 0; run < RUNS; run++) {
   // first-load, open the long chat, render all of it, heap
   if (!ONLY) {
     const page = await openPage(`long=${LONG}&bot=bot_ledger`);
-    results.bundleEvalMs.push(r1(await page.eval(`performance.getEntriesByName('appubot:bundle-evaluated')[0]?.startTime ?? -1`)));
-    // load Appu's long chat once (its history pages), then go back to Ledger: the measured open has it in memory
-    await page.eval(`(async () => { const B = window.__appubotBench; B.openBot('bot_appu'); await new Promise((r) => setTimeout(r, 1500)); })()`);
-    await page.eval(`(async () => { const B = window.__appubotBench; B.openBot('bot_ledger'); await new Promise((r) => setTimeout(r, 800)); })()`);
-    results.openThreadMs.push(r1(await timed(page, `B.openBot('bot_appu')`)));
+    results.bundleEvalMs.push(r1(await page.eval(`performance.getEntriesByName('zuby:bundle-evaluated')[0]?.startTime ?? -1`)));
+    // load zuby's long chat once (its history pages), then go back to Ledger: the measured open has it in memory
+    await page.eval(`(async () => { const B = window.__zubyBench; B.openBot('bot_zuby'); await new Promise((r) => setTimeout(r, 1500)); })()`);
+    await page.eval(`(async () => { const B = window.__zubyBench; B.openBot('bot_ledger'); await new Promise((r) => setTimeout(r, 800)); })()`);
+    results.openThreadMs.push(r1(await timed(page, `B.openBot('bot_zuby')`)));
     await sleep(800);
     // every message of the long chat in memory, then all of it drawn
     await page.eval(`(async () => {
-      const B = window.__appubotBench; const s = B.getState(); const id = s.selectedThreadId;
+      const B = window.__zubyBench; const s = B.getState(); const id = s.selectedThreadId;
       const page = await B.rpc('threads.history', { id, limit: 1000 });
       B.mergeConversation(id, page.messages, { hasMore: false });
       await new Promise((r) => setTimeout(r, 500));
     })()`);
-    results.renderAllMs.push(r1(await timed(page, `window.dispatchEvent(new CustomEvent('appubot:transcript-find', { detail: { threadId: B.getState().selectedThreadId, all: true } }))`)));
+    results.renderAllMs.push(r1(await timed(page, `window.dispatchEvent(new CustomEvent('zuby:transcript-find', { detail: { threadId: B.getState().selectedThreadId, all: true } }))`)));
     await sleep(1000);
     results.domNodes.push(await page.eval(`document.getElementsByTagName('*').length`));
     await page.send('HeapProfiler.collectGarbage');
@@ -124,13 +124,13 @@ for (let run = 0; run < RUNS; run++) {
     results.loadLongestTaskMs.push(Math.round(Math.max(0, ...tasks)));
     const sw = [];
     for (let i = 0; i < 10; i++) {
-      sw.push(await timed(page, `B.openBot('${i % 2 ? 'bot_appu' : 'bot_ledger'}')`));
+      sw.push(await timed(page, `B.openBot('${i % 2 ? 'bot_zuby' : 'bot_ledger'}')`));
       await sleep(400);
     }
     results.switchBotMs.push(r1(median(sw)));
     results.settingsFirstMs.push(r1(await timed(page, `B.ui.openSettings('general'); await new Promise((r) => { const f = () => document.querySelector('[role=dialog]') ? r() : requestAnimationFrame(f); f(); })`)));
     await sleep(500);
-    await page.eval(`window.__appubotBench.ui.closeSettings?.() ?? window.__appubotBench.setState({ settingsSection: null })`);
+    await page.eval(`window.__zubyBench.ui.closeSettings?.() ?? window.__zubyBench.setState({ settingsSection: null })`);
     await sleep(500);
     results.settingsAgainMs.push(r1(await timed(page, `B.ui.openSettings('general'); await new Promise((r) => { const f = () => document.querySelector('[role=dialog]') ? r() : requestAnimationFrame(f); f(); })`)));
     await page.closeTab();
@@ -159,7 +159,7 @@ for (let run = 0; run < RUNS; run++) {
     await page.eval(`window.__renderCounts.take(); window.__loaf.length = 0; window.__measure = true;`);
     const m0 = await metric();
     const t0 = Date.now();
-    const done = page.eval(`window.__appubotBench.${ONLY === 'markdown' ? 'markdown' : 'stream'}({ tokens: ${STREAM_TOKENS}, tps: 100 })`);
+    const done = page.eval(`window.__zubyBench.${ONLY === 'markdown' ? 'markdown' : 'stream'}({ tokens: ${STREAM_TOKENS}, tps: 100 })`);
     const keys = 'the quick brown fox jumps over the lazy dog '.repeat(Math.ceil(STREAM_MS / 3500));
     let k = 0;
     await sleep(500);

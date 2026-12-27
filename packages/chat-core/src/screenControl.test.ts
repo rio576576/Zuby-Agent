@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONTROL_IDLE_MS, CONTROL_WARN_MS, type ScreenControl } from '@appubot/protocol';
+import { CONTROL_IDLE_MS, CONTROL_WARN_MS, type ScreenControl } from '@zuby/protocol';
 import { controlDeadline, controlNote, controlPill, screenWaitText, threadScreen, threadScreenBot } from './screenControl';
 
 const ctl = (o: Partial<ScreenControl> = {}): ScreenControl => ({ id: 'ctl_1', name: 'Sam’s iPhone', via: 'live', since: 0, expiresAt: CONTROL_IDLE_MS, left: CONTROL_IDLE_MS, ...o });

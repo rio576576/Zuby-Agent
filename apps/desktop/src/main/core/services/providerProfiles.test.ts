@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BotSchema } from '@appubot/protocol';
+import { BotSchema } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { checkRole } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -40,7 +40,7 @@ function makeHome(dir: string): void {
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-profiles-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-profiles-'));
   home = join(root, 'home');
   data = join(root, 'data');
   mkdirSync(data, { recursive: true });
@@ -103,7 +103,7 @@ describe('profiles as agents', () => {
   it('makes a new folder for a fresh profile, and a unique id for a repeated name', async () => {
     const a = await core.services.providers.addProfile({ of: 'codex', name: 'Second' });
     expect(a.id).toBe('codex@second');
-    expect(a.profile).toMatchObject({ source: 'appubot', home: join(data, 'profiles', 'codex', 'second') });
+    expect(a.profile).toMatchObject({ source: 'zuby', home: join(data, 'profiles', 'codex', 'second') });
     expect(existsSync(a.profile!.home)).toBe(true);
     expect(a.env.CODEX_HOME).toBe(a.profile!.home);
     const b = await core.services.providers.addProfile({ of: 'codex', name: 'second' });

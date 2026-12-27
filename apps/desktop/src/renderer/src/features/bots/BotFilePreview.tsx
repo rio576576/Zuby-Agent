@@ -5,8 +5,8 @@
  * routines (paused until turned on) and skills.
  */
 import { useEffect, useState, type ReactNode } from 'react';
-import { offersFastMode, type AppToolkit } from '@appubot/protocol';
-import { cronToHuman, type BotFileAgent } from '@appubot/chat-core';
+import { offersFastMode, type AppToolkit } from '@zuby/protocol';
+import { cronToHuman, type BotFileAgent } from '@zuby/chat-core';
 import { AlertCircle } from '../../components/ui/icons';
 import { BotAvatar, Button, EmptyState, SettingsCard, StatusOrb, Switch } from '../../components/ui';
 import { rpc } from '../../lib/gateway';

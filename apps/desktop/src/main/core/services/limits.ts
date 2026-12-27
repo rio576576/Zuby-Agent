@@ -26,15 +26,15 @@
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { readdir, open, stat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PROFILE_HOME_ENV, USAGE_TEXT_MAX, providerBase, type LimitSample, type Provider, type ProviderLimits } from '@appubot/protocol';
-import { adapterCli, applyLoginHome, getPathString, mergeEnv, userEnv, withPath, type ClaudeRateLimitInfo, type ProviderSpec, type SessionInfo, type TurnOp } from '@appubot/agent-runtime';
-import { addLimitSamples, agentDisplayName, heldWindow, limitsForModel, applyClaudeRateLimit, applyCodexRateLimits, compareVersions, limitAlerts, resetText, runsOutText, limitsFromAntigravity, limitsFromClaudeUsage, limitsFromCodex, limitsFromCredit, limitsFromCursor, limitsFromGrok, limitsFromKimi, limitsFromOpenCodeGo } from '@appubot/chat-core';
+import { PROFILE_HOME_ENV, USAGE_TEXT_MAX, providerBase, type LimitSample, type Provider, type ProviderLimits } from '@zuby/protocol';
+import { adapterCli, applyLoginHome, getPathString, mergeEnv, userEnv, withPath, type ClaudeRateLimitInfo, type ProviderSpec, type SessionInfo, type TurnOp } from '@zuby/agent-runtime';
+import { addLimitSamples, agentDisplayName, heldWindow, limitsForModel, applyClaudeRateLimit, applyCodexRateLimits, compareVersions, limitAlerts, resetText, runsOutText, limitsFromAntigravity, limitsFromClaudeUsage, limitsFromCodex, limitsFromCredit, limitsFromCursor, limitsFromGrok, limitsFromKimi, limitsFromOpenCodeGo } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { relayReached } from '../mode';
 import { writeFileAtomic } from '../store';
 import { errMsg } from '../util';
 import { t } from '../i18n';
-import { isAppubotAi } from './credit';
+import { isZubyAi } from './credit';
 import type { LoginScope } from './logins';
 import { defaultLimitsFetch, userHome, type LimitsFetch } from './limits/probes';
 import { codexRateLimitsOf } from './usageLogs';
@@ -173,7 +173,7 @@ export class LimitsService {
    */
   readSignedIn(scope: LoginScope = ''): Promise<void> {
     if (this.onFirstUse) return Promise.resolve();
-    const signedIn = this.candidates(scope).filter((p) => isAppubotAi(p.id) || p.auth?.state === 'logged_in');
+    const signedIn = this.candidates(scope).filter((p) => isZubyAi(p.id) || p.auth?.state === 'logged_in');
     return Promise.allSettled(signedIn.map((p) => this.refreshOne(scope, p.id, false))).then(() => undefined);
   }
 
@@ -196,7 +196,7 @@ export class LimitsService {
       if (s === scope && ids.has(providerId)) out.push(e.limits);
     }
     // the credit's numbers are always current (they come with every heartbeat)
-    const list = out.map((l) => (isAppubotAi(l.providerId) ? this.creditLimits(l.providerId) ?? l : l));
+    const list = out.map((l) => (isZubyAi(l.providerId) ? this.creditLimits(l.providerId) ?? l : l));
     return held ? this.withHeld(scope, list) : list;
   }
 
@@ -256,7 +256,7 @@ export class LimitsService {
   noteRateLimit(providerId: string, scope: LoginScope, info: ClaudeRateLimitInfo, modelId?: string): void {
     this.used();
     this.load();
-    if (providerBase(providerId) !== 'claude-code' || isAppubotAi(providerId)) return;
+    if (providerBase(providerId) !== 'claude-code' || isZubyAi(providerId)) return;
     const key = keyOf(scope, providerId);
     const prev = this.entries.get(key);
     const next = applyClaudeRateLimit(prev?.limits.status === 'unavailable' ? undefined : prev?.limits, providerId, info, modelId);
@@ -271,7 +271,7 @@ export class LimitsService {
     this.load();
     this.lastTurnAt = Date.now();
     const provider = this.candidates(scope).find((p) => p.id === providerId);
-    if (!provider || isAppubotAi(providerId)) return;
+    if (!provider || isZubyAi(providerId)) return;
     const key = keyOf(scope, providerId);
     if (providerBase(providerId) === 'codex') void this.readCodexRollout(scope, providerId).catch((e) => this.ctx.log.warn('limits: codex rollout', errMsg(e)));
     const t = this.afterTurn.get(key);
@@ -303,7 +303,7 @@ export class LimitsService {
   private candidates(scope: LoginScope): Provider[] {
     let list: Provider[] = [];
     try { list = this.ctx.s.providers.list(scope); } catch (e) { this.ctx.log.warn('limits: providers', errMsg(e)); }
-    return list.filter((p) => (p.installed && p.enabled !== false && (AGENTS.has(kindOf(p)) || isAppubotAi(p.id) || !!p.usageCommand)));
+    return list.filter((p) => (p.installed && p.enabled !== false && (AGENTS.has(kindOf(p)) || isZubyAi(p.id) || !!p.usageCommand)));
   }
 
   /** the home the scope's agents read their files from (a member's own on a team's computer) */
@@ -358,7 +358,7 @@ export class LimitsService {
     if (poll) this.lastPollAt = now;
     for (const [key, e] of this.entries) {
       const { scope, providerId } = splitKey(key);
-      if (isAppubotAi(providerId)) continue;
+      if (isZubyAi(providerId)) continue;
       // a window reset while nobody looked: its numbers refilled, so read them soon after
       const reset = e.limits.windows.some((w) => w.resetsAt && w.resetsAt + AFTER_RESET_MS <= now && w.resetsAt + AFTER_RESET_MS + TICK_MS > now);
       const stale = now - e.limits.updatedAt > STALE_MS;
@@ -375,7 +375,7 @@ export class LimitsService {
     if (running) return running;
     const e = this.entries.get(key);
     const now = Date.now();
-    if (isAppubotAi(providerId)) {
+    if (isZubyAi(providerId)) {
       const l = this.creditLimits(providerId);
       if (l) this.put(key, { limits: l, fetchedAt: now });
       return Promise.resolve();
@@ -504,7 +504,7 @@ export class LimitsService {
   /** where an agent asked about its limits runs: a person run as their own OS user, in their home */
   private probeDir(scope: LoginScope): string {
     const home = this.ctx.s.logins.userOf(scope)?.home;
-    return home ? join(home, '.appubot', 'agent-probe') : join(this.ctx.paths.dataDir, 'agent-probe');
+    return home ? join(home, '.zuby', 'agent-probe') : join(this.ctx.paths.dataDir, 'agent-probe');
   }
 
   private async sidePrompt(providerId: string, scope: LoginScope, text: string, timeoutMs: number): Promise<string> {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Connector } from '@appubot/protocol';
+import type { Connector } from '@zuby/protocol';
 import { connectorSummary, joinArgs, splitArgs } from './connectorText';
 
 describe('a local server’s arguments on one line', () => {

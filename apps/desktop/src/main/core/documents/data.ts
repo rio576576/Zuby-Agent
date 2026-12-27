@@ -9,7 +9,7 @@ import { randomBytes } from 'node:crypto';
 import { rmSync, statSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir, totalmem } from 'node:os';
 import { extname, join } from 'node:path';
-import type { DataSources } from '@appubot/protocol';
+import type { DataSources } from '@zuby/protocol';
 import { RpcError } from '../util';
 import type { UserFiles } from '../userFiles';
 import { resultText, type QueryResult } from './result';
@@ -66,7 +66,7 @@ async function excelAsCsv(path: string, name: string, sheet: string | undefined)
     throw new RpcError('invalid_params', `Couldn't read ${name}${sheet ? ` (sheet ${sheet})` : ''}: ${(e as Error).message}`);
   }
   while (rows.length && rows[0]!.every((c) => c === null || c === '')) rows.shift();
-  const out = join(tmpdir(), `appubot-data-${randomBytes(6).toString('hex')}.csv`);
+  const out = join(tmpdir(), `zuby-data-${randomBytes(6).toString('hex')}.csv`);
   writeFileSync(out, rows.map((r) => r.map(csvCell).join(',')).join('\n'), 'utf8');
   return out;
 }

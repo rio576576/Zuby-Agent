@@ -1,9 +1,9 @@
 /**
- * The star prompt's main side (`appubot:githubStar`; core `services/githubStar.ts` holds the rules): gh and the Apps
+ * The star prompt's main side (`zuby:githubStar`; core `services/githubStar.ts` holds the rules): gh and the Apps
  * connection of this computer, whichever computer the window shows.
  */
 import { ipcMain } from 'electron';
-import { getPathString, resolveExecutable } from '@appubot/agent-runtime';
+import { getPathString, resolveExecutable } from '@zuby/agent-runtime';
 import type { Core } from '../core/app';
 import { runProgram } from '../core/services/github';
 import { GitHubStar } from '../core/services/githubStar';
@@ -28,7 +28,7 @@ export function registerGithubStarIpc(core: Core, openPage: (url: string) => Pro
     log: ctx.log,
   });
   star.launched();
-  ipcMain.handle('appubot:githubStar', async (_e, req: GithubStarRequest) => {
+  ipcMain.handle('zuby:githubStar', async (_e, req: GithubStarRequest) => {
     switch (req?.op) {
       case 'check': return star.check();
       case 'finished': star.finished(); return null;

@@ -10,9 +10,9 @@
  * (re-highlighting a growing code block) without ever dropping the final value.
  */
 import { useEffect, useRef, useState } from 'react';
-import { createSmoothRevealState, isAppendOnly, stepSmoothReveal, type SmoothRevealState } from '@appubot/chat-core';
+import { createSmoothRevealState, isAppendOnly, stepSmoothReveal, type SmoothRevealState } from '@zuby/chat-core';
 
-/* ---------- smooth reveal (the stepper lives in @appubot/chat-core, shared with the phone) ---------- */
+/* ---------- smooth reveal (the stepper lives in @zuby/chat-core, shared with the phone) ---------- */
 
 function usePrefersReducedMotion(): boolean {
   const query = '(prefers-reduced-motion: reduce)';

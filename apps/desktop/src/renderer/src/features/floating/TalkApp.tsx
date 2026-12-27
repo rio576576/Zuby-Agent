@@ -5,9 +5,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { MotionConfig } from 'motion/react';
-import { type BotMood } from '@appubot/chat-core';
-import { botAccentVars } from '@appubot/theme';
-import { VOICE_MAX_SECONDS, type Bot } from '@appubot/protocol';
+import { type BotMood } from '@zuby/chat-core';
+import { botAccentVars } from '@zuby/theme';
+import { VOICE_MAX_SECONDS, type Bot } from '@zuby/protocol';
 import { ArrowUp, Check, ChevronDown, ExternalLink, Mic, X, type IconComponent } from '../../components/ui/icons';
 import { BotAvatar, Button, Icon, Menu, ROW_HOVER, ROW_ON, ROW_PRESS, Spinner, Tooltip, cn } from '../../components/ui';
 import { AiStatus } from '../../components/rare/AiStatus';
@@ -34,7 +34,7 @@ import { talkReply, useFloatingWindow, type TalkReply } from './shared';
 import './talkDock.css';
 
 /** the bot talked to last, kept for the next time */
-const BOT_KEY = 'appubot:talkBot';
+const BOT_KEY = 'zuby:talkBot';
 /** a press shorter than this was a tap: it keeps listening until the shortcut comes again */
 const TAP_MS = 350;
 const BARS = 24;
@@ -46,7 +46,7 @@ type Phase = 'idle' | 'opening' | 'listening' | 'hearing';
 interface Live { stream: MediaStream; rec: Recording; meter: Meter | null; startedAt: number; held: boolean; timer: ReturnType<typeof setInterval> }
 
 /** the browser preview's states: `?talk=listening›, `?talk=reply›, `?talk=waiting›, `?talk=approval› or `?talk=failed› */
-const PREVIEW = import.meta.env.VITE_APPUBOT_MOCK === '1' ? new URLSearchParams(location.search).get('talk') : null;
+const PREVIEW = import.meta.env.VITE_ZUBY_MOCK === '1' ? new URLSearchParams(location.search).get('talk') : null;
 const PREVIEW_ASK = 'What’s on my calendar today?';
 const PREVIEW_REPLY = 'Two things: the **design review at 11:00** and lunch with Priya at 1:30. I moved the 4:00 call to tomorrow as you asked.';
 

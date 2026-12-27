@@ -4,7 +4,7 @@
  * (`pnpm -C apps/desktop apps-directory`, scripts/composio-directory.mts) and committed; users sign in to their own
  * account, which has no API to list the directory.
  */
-import type { AppAuthKind, AppCategory, AppToolkit } from '@appubot/protocol';
+import type { AppAuthKind, AppCategory, AppToolkit } from '@zuby/protocol';
 import { KEY_SCHEMES, OAUTH_SCHEMES, type ComposioApi, type ComposioToolkitInfo } from './composioApi';
 
 export interface AppsDirectory { generatedAt: string; categories: AppCategory[]; toolkits: AppToolkit[] }
@@ -14,7 +14,7 @@ export interface ListedDirectory {
   categories: AppCategory[];
   /** apps a person can connect, or use as they are */
   toolkits: AppToolkit[];
-  /** apps that can't be connected from AppuBot: never listed or searched, still named when connected elsewhere */
+  /** apps that can't be connected from Zuby Agent: never listed or searched, still named when connected elsewhere */
   unlisted: AppToolkit[];
   unavailable: Readonly<Record<string, UnavailableReason>>;
 }

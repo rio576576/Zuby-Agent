@@ -5,7 +5,7 @@
  * brain is on; a sign-in keeps going with the Add dialog closed.
  */
 import { create } from 'zustand';
-import { PLAN_SIGN_IN_ENDED, type PlanId, type PlanSignIn, type PlansView } from '@appubot/protocol';
+import { PLAN_SIGN_IN_ENDED, type PlanId, type PlanSignIn, type PlansView } from '@zuby/protocol';
 import { errorMessage } from '../../lib/gateway';
 import { pushToast, ui } from '../../lib/store';
 import { t } from '../../lib/i18n';

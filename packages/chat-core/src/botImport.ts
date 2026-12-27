@@ -11,9 +11,9 @@
 import { intlLocale, t } from './i18n';
 import { appendMemory, memoryTemplate } from './memory';
 
-export const IMPORT_FORMAT = 'appubot-import';
+export const IMPORT_FORMAT = 'zuby-import';
 export const IMPORT_VERSION = 1;
-export const IMPORT_FILE_NAME = 'appubot-import.json';
+export const IMPORT_FILE_NAME = 'zuby-import.json';
 
 export const IMPORT_BOTS_MAX = 20;
 export const IMPORT_NAME_MAX = 40;
@@ -56,7 +56,7 @@ export function importPrompt(sourceId: string): string {
   const src = importSource(sourceId);
   const from = src.name;
   return [
-    'I’m moving my setup to AppuBot. Write out everything of mine that you hold as one JSON document, so Zuby Agent can read it in.',
+    'I’m moving my setup to Zuby Agent. Write out everything of mine that you hold as one JSON document, so Zuby Agent can read it in.',
     '',
     src.hint,
     '',

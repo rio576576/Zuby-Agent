@@ -8,7 +8,7 @@
  * 1Password, Bitwarden (`login_uri,login_username,login_password`), LastPass (`url,username,password,totp,extra,name`)
  * and Dashlane. A row with no password (a secure note, a card) is left out; one-time-code secrets are never read.
  */
-import type { VaultItem } from '@appubot/protocol';
+import type { VaultItem } from '@zuby/protocol';
 import { intlLocale, t, tn } from './i18n';
 
 /** a login as the Vault takes it */

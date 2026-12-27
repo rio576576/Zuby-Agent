@@ -5,7 +5,7 @@
  */
 import { mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DashboardParams, DataQueryParams, DocumentParams, MethodResult } from '@appubot/protocol';
+import type { DashboardParams, DataQueryParams, DocumentParams, MethodResult } from '@zuby/protocol';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { RpcError } from '../util';

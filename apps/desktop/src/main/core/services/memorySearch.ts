@@ -7,7 +7,7 @@
  */
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { MemoryFact } from '@appubot/chat-core';
+import type { MemoryFact } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { MEMORY_MODEL_ID, MEMORY_MODEL_SPEC, MEMORY_MODEL_TAG, memoryModelStore, type MemoryModelId } from './memoryModel';
 import { WorkerEmbedder, type Embedder } from './memoryEmbedder';

@@ -3,9 +3,9 @@ import {
   SettingsAbout, SettingsAccount, SettingsAppearance, SettingsBots, SettingsComputerUse, SettingsConnections, SettingsData, SettingsDevices, SettingsGeneral, SettingsNotifications, SettingsVoice,
 } from './settingsIcons';
 import { SETTINGS_PAGE_IDS, SETTINGS_PART_PAGE, settingsBackups, settingsDataDownload, settingsPageOf, type SettingsPageId, type SettingsPartId, type SettingsSection } from '../../lib/store';
-import { heyAppuAvailable } from '@appubot/protocol';
+import { heyZubyAvailable } from '@zuby/protocol';
 import { COMPUTER_USE, IS_WEB, MAC_WINDOW } from '../../lib/platform';
-import { en, onLocaleChange } from '@appubot/chat-core';
+import { en, onLocaleChange } from '@zuby/chat-core';
 import { machineParams, t } from '../../lib/i18n';
 
 /*
@@ -48,7 +48,7 @@ const PAGE_HOLDS: Partial<Record<SettingsPageId, readonly SettingsPart['id'][]>>
   general: ['keyboard'],
   account: ['team'],
   bots: ['instructions', 'providers'],
-  voice: ['heyAppu'],
+  voice: ['heyZuby'],
   connections: ['apps', 'vault', 'channels', 'devices', 'api'],
   data: ['storage', 'backups', 'import', 'transfer'],
   about: ['whats-new'],
@@ -74,14 +74,14 @@ const part = (id: SettingsPart['id']): SettingsPart => ({
 });
 
 /**
- * every section with an id of its own, in the order of the pages (Hey Appu and Transfer only in the computer's own
- * window; Hey Appu only while it is in the product, so nothing lists or finds it while it is out)
+ * every section with an id of its own, in the order of the pages (Hey Zuby and Transfer only in the computer's own
+ * window; Hey Zuby only while it is in the product, so nothing lists or finds it while it is out)
  */
 export const SETTINGS_PARTS: SettingsPart[] = [
   part('keyboard'),
   part('team'),
   part('instructions'), part('providers'),
-  ...(IS_WEB || !heyAppuAvailable() ? [] : [part('heyAppu')]),
+  ...(IS_WEB || !heyZubyAvailable() ? [] : [part('heyZuby')]),
   part('apps'), part('vault'), part('channels'), part('devices'), part('api'),
   part('storage'), part('backups'), part('import'), ...(IS_WEB ? [] : [part('transfer')]),
   part('whats-new'),

@@ -1,5 +1,5 @@
 /** Computer use through Cua Driver (in-process): window snapshots with element tokens, input sent to a window in the background. */
-import type { ComputerAction, ComputerTarget } from '@appubot/protocol';
+import type { ComputerAction, ComputerTarget } from '@zuby/protocol';
 import { errMsg, sleep, truncate, type Logger } from '../util';
 import { AGENT_CURSOR_TITLE } from './agentCursor';
 import type { ActOptions, Borrow, ComputerBackend, Opened, Perms, Rect, ScreenInfo, Shot, UserPlace, WindowGeometry, WindowList, WindowSnapshot } from './computerBackend';
@@ -285,7 +285,7 @@ export class CuaBackend implements ComputerBackend {
      */
     streamFrame?: (windowId: number, maxDim: number, settled?: boolean) => Promise<{ data: string; width: number; height: number }>;
     /**
-     * macOS: one command of the native helper (native/appubot-helper/README.md), rejecting with the helper's error
+     * macOS: one command of the native helper (native/zuby-helper/README.md), rejecting with the helper's error
      * code. With it a bot's steps on a window take the helper's routes first (cuaMac.ts).
      */
     helper?: (cmd: string, params: Record<string, unknown>, timeoutMs?: number) => Promise<Record<string, unknown>>;
@@ -373,7 +373,7 @@ export class CuaBackend implements ComputerBackend {
     return r;
   }
 
-  /** One driver call for Hey Appu on Windows and Linux: its text and structured answer; rejects with Cua's error code. */
+  /** One driver call for Hey Zuby on Windows and Linux: its text and structured answer; rejects with Cua's error code. */
   async tool(name: string, args: Record<string, unknown>): Promise<{ text: string; structured?: Record<string, unknown> }> {
     const r = await (name === 'launch_app' && this.os === 'linux' ? this.launchOnLinux(args, typeof args.name === 'string' ? args.name : undefined) : this.call(name, args));
     const structured = this.structured<Record<string, unknown>>(r);

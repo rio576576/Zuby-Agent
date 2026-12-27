@@ -5,7 +5,7 @@
  * picked here; then this computer pairs and the cloud computer opens. Opened by `pairCloud` on `device_limit`.
  */
 import { useEffect, useRef, useState } from 'react';
-import type { CloudPairedDevices } from '@appubot/protocol';
+import type { CloudPairedDevices } from '@zuby/protocol';
 import { Button, Dialog, Icon, Spinner, cn } from '../../components/ui';
 import { SettingsCard, SETTINGS_ROW } from '../../components/ui/SettingsCard';
 import { Laptop, Smartphone } from '../../components/ui/icons';
@@ -16,7 +16,7 @@ import { cloudCall } from './cloudAccount';
 import { switchComputer } from './cloudClient';
 import { deviceRows, devicesFullLine } from './devicesFull';
 import { teamComputerLong, yourComputerCap } from './names';
-import { slotTarget, teamOfSlot } from '@appubot/chat-core';
+import { slotTarget, teamOfSlot } from '@zuby/chat-core';
 
 type DevicesModal = Extract<Modal, { kind: 'cloud-devices' }>;
 

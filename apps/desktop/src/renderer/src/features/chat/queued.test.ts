@@ -1,6 +1,6 @@
 // Edit on a message the bot hasn't read: its words and pictures go back into the composer, a picture the computer keeps as a file with them.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 
 const seen = vi.hoisted(() => ({ order: [] as string[], fail: false, toasts: 0 }));
 vi.mock('../../lib/actions', () => ({ call: async (m: string) => { seen.order.push(m); return { removed: true }; }, sendMessage: async () => true }));

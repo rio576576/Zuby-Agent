@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 
 const rpc = vi.fn(async () => ({}));
 vi.mock('../../lib/gateway', () => ({ rpc: (...a: unknown[]) => rpc(...(a as [])), localGateway: () => ({ call: vi.fn() }) }));

@@ -1,11 +1,11 @@
 appId: ai.zubyagent.desktop
 productName: Zuby Agent
-# appubot:// links (electron/deeplinks.ts) open Zuby Agent: the Mac app's Info.plist declares the scheme
-# (CFBundleURLTypes), so macOS knows Zuby Agent answers it, and Linux's .desktop entry lists x-scheme-handler/appubot.
+# zuby:// links (electron/deeplinks.ts) open Zuby Agent: the Mac app's Info.plist declares the scheme
+# (CFBundleURLTypes), so macOS knows Zuby Agent answers it, and Linux's .desktop entry lists x-scheme-handler/zuby.
 # Windows has no installer entry for it: the app makes itself the handler when it starts (setAsDefaultProtocolClient).
 protocols:
   - name: Zuby Agent
-    schemes: [appubot]
+    schemes: [zuby]
 directories:
   buildResources: resources
   output: release
@@ -36,7 +36,7 @@ extraResources:
     to: bridge/outside.mjs
   # the licenses of what the app is made with, as a plain file in the resources folder (written by every
   # `electron-vite build`: scripts/notices.mjs)
-  - from: node_modules/.cache/appubot-notices/THIRD_PARTY_NOTICES.txt
+  - from: node_modules/.cache/zuby-notices/THIRD_PARTY_NOTICES.txt
     to: THIRD_PARTY_NOTICES.txt
 # Updates: the source repo stays private, so builds go to the GitHub Releases of a public repo of their own
 # (that repo's own .github/workflows/release.yml checks this repo out, builds each OS and architecture with
@@ -45,7 +45,7 @@ extraResources:
 publish:
   provider: github
   owner:     rio576576
-  repo: appubot
+  repo: zuby
 asarUnpack:
   - "**/node_modules/@trycua/**"
   - "**/node_modules/@ubjs/**"
@@ -72,11 +72,11 @@ mac:
   category: public.app-category.productivity
   # the Swift helper (computer use, teach mode) is macOS only
   extraResources:
-    - from: ../../native/appubot-helper/.build/release/appubot-helper
-      to: bin/appubot-helper
+    - from: ../../native/zuby-helper/.build/release/zuby-helper
+      to: bin/zuby-helper
     # Liquid Glass behind the window's frame on macOS 26 (electron/windowGlass.ts), a Node-API module main loads
-    - from: ../../native/appubot-helper/.build/release/libappubot-glass.dylib
-      to: bin/appubot-glass.node
+    - from: ../../native/zuby-helper/.build/release/libzuby-glass.dylib
+      to: bin/zuby-glass.node
     # the Caramel-2 voice (native/caramel/build.sh): its module and the Metal kernels it loads from beside it. Built on
     # Apple silicon only, so an Intel build's folder is empty
     - from: ../../native/caramel/.build/out
@@ -86,20 +86,20 @@ mac:
     - from: resources/compiled-icon/Assets.car
       to: Assets.car
     # Chromium's licenses: Windows and Linux installs get them from electron-builder, the Mac app doesn't
-    - from: node_modules/.cache/appubot-notices/LICENSES.chromium.html
+    - from: node_modules/.cache/zuby-notices/LICENSES.chromium.html
       to: LICENSES.chromium.html
     # the Dock icon in dark mode on macOS before 26, which shows the bundle's light icon only (electron/appIcon.ts)
     - from: resources/dock-icon-dark.png
       to: dock-icon-dark.png
-  # beside the app's own executable, so macOS takes it for AppuBot: it reads and asks for the notification permission
-  # (Electron can't); its embedded Info.plist signs it as ai.appubot.desktop. extraFiles land in Contents/.
+  # beside the app's own executable, so macOS takes it for Zuby Agent: it reads and asks for the notification permission
+  # (Electron can't); its embedded Info.plist signs it as ai.zuby.desktop. extraFiles land in Contents/.
   extraFiles:
-    - from: ../../native/appubot-helper/.build/release/appubot-notify
-      to: MacOS/appubot-notify
+    - from: ../../native/zuby-helper/.build/release/zuby-notify
+      to: MacOS/zuby-notify
     # starts a bot without computer use apart from Zuby Agent's Screen Recording and Accessibility (agent-runtime `apart`)
-    - from: ../../native/appubot-helper/.build/release/appubot-spawn
-      to: MacOS/appubot-spawn
-  # The Icon Composer bundle (resources/AppuBot.icon: Default, Dark, Clear and Tinted on macOS 26) compiled by
+    - from: ../../native/zuby-helper/.build/release/zuby-spawn
+      to: MacOS/zuby-spawn
+  # The Icon Composer bundle (resources/Zuby Agent.icon: Default, Dark, Clear and Tinted on macOS 26) compiled by
   # scripts/make-icon.mjs into Assets.car (named Icon, CFBundleIconName below) and the icns older macOS shows. Compiled
   # here rather than by electron-builder: its actool needs Xcode 26 on a macOS 26 host, and the CI runners are macOS 15.
   icon: resources/compiled-icon/Icon.icns
@@ -107,7 +107,7 @@ mac:
   # with a Developer ID (and notarized) for macOS to open it and to accept an update
   target: [dmg, zip]
   # Download names carry the arch and no version, so github.com/…/releases/latest/download/<name> is always the newest
-  # (appu.bot/download/<build>; the version is in each release's tag). Apple silicon and Intel are separate builds,
+  # (zuby.bot/download/<build>; the version is in each release's tag). Apple silicon and Intel are separate builds,
   # listed in one latest-mac.yml, where the updater tells them apart by "arm64" in the name
   artifactName: ZubyAgent-${arch}.${ext}
   hardenedRuntime: true
@@ -171,7 +171,7 @@ nsis:
 linux:
   icon: resources/icon.png
   category: Utility
-  # the npm name (@appubot/desktop) isn't a file name: the binary and its .desktop entry are `zuby-agent`
+  # the npm name (@zuby/desktop) isn't a file name: the binary and its .desktop entry are `zuby-agent`
   executableName: zuby-agent
   # the .desktop file is package.json's desktopName, which Electron also uses as the window's WM_CLASS / app id, so
   # docks and taskbars link the running window to its launcher
@@ -194,7 +194,7 @@ appImage:
   # like the other downloads: the arch (electron-builder spells x64 "x86_64" for an AppImage), no version
   artifactName: ZubyAgent-${arch}.${ext}
 deb:
-  # a Debian package name is lowercase (without it, the npm name's "@appubot/desktop" ends up in the file name)
+  # a Debian package name is lowercase (without it, the npm name's "@zuby/desktop" ends up in the file name)
   packageName: zuby-agent
   # amd64 / arm64, no version (see mac.artifactName)
   artifactName: zuby-agent_${arch}.${ext}

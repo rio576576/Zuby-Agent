@@ -2,8 +2,8 @@
 // bot works toward on its own and where it stands ("Turn 3 of 20 · 4m", Done, Needs you, Paused), with Pause /
 // Resume / Stop while it runs or waits, and Dismiss to put a finished one away. A group's room shows its thread's goal
 // the same way (`unit: 'messages'`, its own actions).
-import type { Goal, Thread } from '@appubot/protocol';
-import { goalStatusLine, type GoalUnit } from '@appubot/chat-core';
+import type { Goal, Thread } from '@zuby/protocol';
+import { goalStatusLine, type GoalUnit } from '@zuby/chat-core';
 import { Target } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { call } from '../../lib/actions';

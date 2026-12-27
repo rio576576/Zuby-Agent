@@ -18,7 +18,7 @@ import { homedir } from 'node:os';
 import { basename, dirname, join, sep } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { open, readFile, readdir, realpath, stat } from 'node:fs/promises';
-import type { Provider, UsageRange, UsageScope, UsageSummary } from '@appubot/protocol';
+import type { Provider, UsageRange, UsageScope, UsageSummary } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { mayUse, seesChat, type Caller } from '../memberAccess';
 import { errMsg } from '../util';

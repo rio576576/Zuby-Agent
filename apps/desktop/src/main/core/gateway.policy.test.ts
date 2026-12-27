@@ -7,7 +7,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { MIN_PROTOCOL_VERSION, PROTOCOL_VERSION } from '@appubot/protocol';
+import { MIN_PROTOCOL_VERSION, PROTOCOL_VERSION } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
 import { silentLogger } from './util';
@@ -19,7 +19,7 @@ let root: string;
 let policy: unknown = { minVersion: '2026.1101.1', phone: { minVersion: '2026.1108.1', blocked: ['2026.1109.1'], message: 'Update the Zuby Agent app.' } };
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-gw-policy-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-gw-policy-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),

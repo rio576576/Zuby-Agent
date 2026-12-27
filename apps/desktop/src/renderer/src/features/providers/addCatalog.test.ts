@@ -1,7 +1,7 @@
 /** Settings › Agents › Add's one list (addCatalog.ts): every registry agent and every provider, each once, by brand. */
 import { describe, expect, it } from 'vitest';
-import { PROVIDER_PRESETS } from '@appubot/connections';
-import type { PlanOption, Provider } from '@appubot/protocol';
+import { PROVIDER_PRESETS } from '@zuby/connections';
+import type { PlanOption, Provider } from '@zuby/protocol';
 import { MOCK_REGISTRY, MOCK_UNAVAILABLE } from '../../dev/mockRegistry';
 import { buildAddCatalog, isAdded, isLocked, isUnavailable, planItem, searchAdd } from './addCatalog';
 

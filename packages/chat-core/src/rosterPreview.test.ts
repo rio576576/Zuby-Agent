@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { messagePreview, type Message } from '@appubot/protocol';
+import { messagePreview, type Message } from '@zuby/protocol';
 import { rosterPreview } from './roster';
 
 const msg = (parts: Message['parts']): Message => ({ id: 'm', threadId: 't', role: 'agent', parts, status: 'complete', createdAt: 1, updatedAt: 1 } as Message);

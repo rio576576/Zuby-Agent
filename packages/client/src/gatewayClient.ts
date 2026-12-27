@@ -8,8 +8,8 @@
  *   handled item by item, in order, as if each had come alone; calls made in the same tick go out as one batch to a
  *   server that reads them (one frame through Zuby Agent Connect's relay instead of several).
  */
-import type { MethodName, MethodParams, MethodResult, EventName, EventPayload, Snapshot, DeviceIdentity, FileAttachment, UpdateSide } from '@appubot/protocol';
-import { BATCH_FEATURE, BATCH_ITEMS_MAX, GATEWAY_FEATURES, MIN_PROTOCOL_VERSION, PROTOCOL_VERSION, protocolMatch, connectIdOfUrl, connectUrl, isConnectUrl, safeGatewayPath } from '@appubot/protocol';
+import type { MethodName, MethodParams, MethodResult, EventName, EventPayload, Snapshot, DeviceIdentity, FileAttachment, UpdateSide } from '@zuby/protocol';
+import { BATCH_FEATURE, BATCH_ITEMS_MAX, GATEWAY_FEATURES, MIN_PROTOCOL_VERSION, PROTOCOL_VERSION, protocolMatch, connectIdOfUrl, connectUrl, isConnectUrl, safeGatewayPath } from '@zuby/protocol';
 import { GatewayError } from './errors';
 import type { WebSocketLike } from './connect';
 
@@ -274,7 +274,7 @@ export class GatewayClient {
       this.rejectAll(new GatewayError('disconnected', 'Disconnected from Zuby Agent'));
       if (this.closedByUser) return;
       if (this.state === 'unauthorized' || this.state === 'incompatible') return;
-      // the end-to-end channel refused: the two sides' AppuBots differ (connect.ts `RelaySocket._fail`)
+      // the end-to-end channel refused: the two sides' Zuby Agents differ (connect.ts `RelaySocket._fail`)
       const err = (ev as { error?: unknown }).error;
       if (err instanceof GatewayError && err.code === 'incompatible') {
         this.updateNeeded = (err.data as { update?: UpdateSide } | undefined)?.update ?? null;

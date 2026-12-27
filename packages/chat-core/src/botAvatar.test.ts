@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BotAccessory, BotShape } from '@appubot/protocol';
+import { BotAccessory, BotShape } from '@zuby/protocol';
 import { BOT_BODY, BOT_PARTS, botAvatarLook, botAvatarSvg, botFilterDefs, botFinish, botPointerInk, mixHex, orbTones } from './botAvatar';
 import { characterBox } from './characters';
 import { botMood, motionSeed } from './botMotion';

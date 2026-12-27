@@ -2,7 +2,7 @@
  * How many backend requests the Mac's cloud account makes (every one a billed Worker request): the core's own timer
  * plus what the window asks for, played on a fake clock against the fake backend with the window's triggers as
  * `features/cloud` makes them (a Settings account page opening, the window's focus, the cloud computer's socket
- * coming up and dropping). `APPUBOT_CLOUD_REQUESTS=1` prints the table.
+ * coming up and dropping). `ZUBY_CLOUD_REQUESTS=1` prints the table.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -51,7 +51,7 @@ const rows: [string, number][] = [];
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
-  root = mkdtempSync(join(tmpdir(), 'appubot-cloud-requests-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cloud-requests-'));
   hidden = false;
 });
 afterEach(() => {
@@ -160,6 +160,6 @@ describe('backend requests made by the Mac’s cloud account', () => {
     const n = requests() - start;
     rows.push(['backend down, focus every 30 s for 10 min', n]);
     expect(n).toBeLessThanOrEqual(6);
-    if (process.env.APPUBOT_CLOUD_REQUESTS) console.log(rows.map(([k, v]) => `${k.padEnd(48)} ${v}`).join('\n'));
+    if (process.env.ZUBY_CLOUD_REQUESTS) console.log(rows.map(([k, v]) => `${k.padEnd(48)} ${v}`).join('\n'));
   });
 });

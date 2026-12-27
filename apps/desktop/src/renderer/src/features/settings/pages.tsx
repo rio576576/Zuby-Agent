@@ -18,7 +18,7 @@ import { DataDownloadSection } from './sections/DataDownload';
 import { DevicesSection } from './sections/Devices';
 import { GeneralSection } from './sections/General';
 import { GlobalSection } from './sections/Global';
-import { HeyAppuSection } from './sections/HeyAppu';
+import { HeyZubySection } from './sections/HeyZuby';
 import { ImportSection } from './sections/Import';
 import { InstructionsSection } from './sections/Instructions';
 import { KeyboardSection } from './sections/Keyboard';
@@ -68,14 +68,14 @@ export function BotsPage() {
   );
 }
 
-/** Voice: calls and speech, then Hey Appu where it runs. */
+/** Voice: calls and speech, then Hey Zuby where it runs. */
 export function VoicePage() {
   const t = useT();
   const shown = useSettingsShown();
   return (
     <SettingsParts>
       <SettingsPart><VoiceSection /></SettingsPart>
-      {shown('heyAppu') ? <SettingsPart id="heyAppu" title={t('settings.page.heyAppu')}><HeyAppuSection /></SettingsPart> : null}
+      {shown('heyZuby') ? <SettingsPart id="heyZuby" title={t('settings.page.heyZuby')}><HeyZubySection /></SettingsPart> : null}
     </SettingsParts>
   );
 }

@@ -5,8 +5,8 @@
  * `?characters=fail` makes Generate fail like an agent that isn't signed in, `?characters=worn` dresses Ledger in one,
  * `?characters=many` fills the library (the picker's rows scroll).
  */
-import { CharacterSchema, newId, type Character, type CharacterDraft } from '@appubot/protocol';
-import { CHARACTER_PHOTO_FIGURE, cleanCharacterName, normalizeCharacter } from '@appubot/chat-core';
+import { CharacterSchema, newId, type Character, type CharacterDraft } from '@zuby/protocol';
+import { CHARACTER_PHOTO_FIGURE, cleanCharacterName, normalizeCharacter } from '@zuby/chat-core';
 import { GatewayError } from '../lib/gateway';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';

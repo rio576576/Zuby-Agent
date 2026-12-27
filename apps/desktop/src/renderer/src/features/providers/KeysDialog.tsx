@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { AuthMethod, Provider } from '@appubot/protocol';
+import type { AuthMethod, Provider } from '@zuby/protocol';
 import { Button, Dialog, Field, Input } from '../../components/ui';
 import { call } from '../../lib/actions';
 import { native } from '../../lib/native';

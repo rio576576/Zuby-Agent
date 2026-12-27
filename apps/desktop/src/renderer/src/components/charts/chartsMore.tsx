@@ -2,7 +2,7 @@
 // and a gantt of tasks over days, weeks or months, dragged through time. They share charts.tsx's colours,
 // tooltip, key stepping and number formats.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
-import type { DashboardChartSchema } from '@appubot/protocol';
+import type { DashboardChartSchema } from '@zuby/protocol';
 import type { z } from 'zod';
 import { Icon, cn } from '../ui';
 import { ChevronLeft, ChevronRight } from '../ui/icons';

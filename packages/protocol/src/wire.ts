@@ -21,7 +21,7 @@ import { SandboxEvents } from './sandbox';
 import { SandboxAccountMethods } from './sandboxAccount';
 import { CreditsEvents, CreditsMethods } from './credits';
 import { WorkDeviceEvents, WorkDeviceMethods } from './workDevices';
-import { HeyAppuEvents, HeyAppuMethods } from './heyAppu';
+import { HeyZubyEvents, HeyZubyMethods } from './heyZuby';
 import { BackupEvents, BackupMethods } from './backup';
 import { DashboardEvents, DashboardMethods } from './dashboard';
 import { LibraryMethods } from './library';
@@ -836,7 +836,7 @@ export const Methods = {
   'skills.save': { params: z.object({ botId: Id, name: z.string(), description: z.string().default(''), body: z.string() }), result: SkillSchema },
   'skills.delete': { params: z.object({ botId: Id, name: z.string() }), result: z.object({ ok: z.literal(true) }) },
   /**
-   * A Marketplace skill (protocol \`marketplace.ts\`), by its slug at appu.bot: the computer reads the skills' list there,
+   * A Marketplace skill (protocol \`marketplace.ts\`), by its slug at zuby.bot: the computer reads the skills' list there,
    * then the skill's folder at its pinned commit from GitHub, into the bot's \`.claude/skills/<folder>\` (replacing one of
    * that name), its licence beside it.
    */
@@ -1403,8 +1403,8 @@ export const Methods = {
   ...WorkDeviceMethods,
   ...BrowserMethods,
 
-  /* Hey Appu, the notch's voice and screen mode: this computer's own windows only (heyAppu.ts) */
-  ...HeyAppuMethods,
+  /* Hey Zuby, the notch's voice and screen mode: this computer's own windows only (heyZuby.ts) */
+  ...HeyZubyMethods,
 
   /* backups of everything on this computer (backup.ts) */
   ...BackupMethods,
@@ -1523,8 +1523,8 @@ export const Events = {
   ...CloudGatewayEvents,
   ...BrainGatewayEvents,
   ...BrowserEvents,
-  /* Hey Appu (heyAppu.ts) */
-  ...HeyAppuEvents,
+  /* Hey Zuby (heyZuby.ts) */
+  ...HeyZubyEvents,
   /* backups (backup.ts) */
   ...BackupEvents,
   /* the Dashboard (dashboard.ts) */
@@ -1574,7 +1574,7 @@ export const PairResponseSchema = z.object({ token: z.string(), deviceId: Id, ro
 export type PairRequest = z.infer<typeof PairRequestSchema>;
 export type PairResponse = z.infer<typeof PairResponseSchema>;
 
-export const PAIR_URL_SCHEME = 'appubot://pair';
+export const PAIR_URL_SCHEME = 'zuby://pair';
 export interface PairUrlInfo {
   hosts: string[];
   port: number;
@@ -1588,7 +1588,7 @@ export interface PairUrlInfo {
   /** Zuby Agent Connect room (`r`), only while Connect is on, and only with the key */
   connectId?: string;
 }
-/** Build the QR payload: appubot://pair?h=<host1,host2>&p=<port>&c=<code>&n=<hostName>[&r=<room>][&k=<key>] */
+/** Build the QR payload: zuby://pair?h=<host1,host2>&p=<port>&c=<code>&n=<hostName>[&r=<room>][&k=<key>] */
 export function buildPairUrl(info: PairUrlInfo): string {
   const q = new URLSearchParams({ h: info.hosts.join(','), p: String(info.port), c: info.code, n: info.hostName });
   if (info.connectId && info.connectKey) q.set('r', info.connectId);
@@ -1597,7 +1597,7 @@ export function buildPairUrl(info: PairUrlInfo): string {
 }
 export function parsePairUrl(url: string): PairUrlInfo | null {
   if (!url.startsWith(PAIR_URL_SCHEME)) return null;
-  const q = new URL(url.replace('appubot://', 'https://x/')).searchParams;
+  const q = new URL(url.replace('zuby://', 'https://x/')).searchParams;
   const hosts = (q.get('h') ?? '').split(',').filter(Boolean);
   const port = Number(q.get('p'));
   const code = q.get('c') ?? '';

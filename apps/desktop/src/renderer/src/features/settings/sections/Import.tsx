@@ -8,8 +8,8 @@ import { useMemo, useRef, useState } from 'react';
 import {
   IMPORT_SOURCES, IMPORT_TEXT_MAX, ImportError, importMemoryText, importName, importPrompt, importSource, importSummary, parseImport,
   type ImportBot, type ImportFile,
-} from '@appubot/chat-core';
-import { BOT_COLORS, BOT_SHAPES_V1, LEVEL_MODE_ID, type Bot } from '@appubot/protocol';
+} from '@zuby/chat-core';
+import { BOT_COLORS, BOT_SHAPES_V1, LEVEL_MODE_ID, type Bot } from '@zuby/protocol';
 import { BotAvatar, Button, Checkbox, Icon, Spinner, cn } from '../../../components/ui';
 import { AlertTriangle, ClipboardPaste, RotateCw, Upload } from '../../../components/ui/icons';
 import { CodeFrame } from '../../../components/rare/CodeBlock';

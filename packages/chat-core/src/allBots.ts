@@ -6,7 +6,7 @@
  */
 import { buildRoster, type RosterRow } from './roster';
 import { byPlace } from './botOrder';
-import type { Bot, Group, Thread } from '@appubot/protocol';
+import type { Bot, Group, Thread } from '@zuby/protocol';
 
 /** one computer's lists: `here` it is on screen (the store's), `live` they follow it as it changes */
 export interface ComputerLists {

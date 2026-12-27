@@ -7,7 +7,7 @@
  * words the bot named gets, and what the chat's own bot is told of what it wasn't part of. The computer runs it
  * (`HandoffService`), the same way it runs a group's turns; the apps draw it.
  */
-import { HANDOFF_HOPS_MAX, type Message } from '@appubot/protocol';
+import { HANDOFF_HOPS_MAX, type Message } from '@zuby/protocol';
 import { mentionedBots, type GroupBot } from './groups';
 
 export { HANDOFF_HOPS_MAX };

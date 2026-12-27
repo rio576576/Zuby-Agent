@@ -32,7 +32,7 @@ const base = (dir: string, extra: Partial<CoreDeps>): CoreDeps => ({
 });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-cloud-teams-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cloud-teams-'));
   cloud = createCore(base(join(root, 'cloud'), { hostName: 'Acme', cloud: { publicUrl: '', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 } }));
   await cloud.start();
   cloud.ctx.deps.cloud!.publicUrl = `http://127.0.0.1:${cloud.gateway.port}`;

@@ -1,7 +1,7 @@
 /** Dev-only: the ACP registry as it ships with the app, for the mock gateway's Settings › Agents › Add, read as on an Intel Mac (two agents have no build for one). */
-import type { FoundProfile, ProviderAuth, RegistryAgent, RegistryUnavailableAgent } from '@appubot/protocol';
-import { registryAvailability, registryPlatforms } from '@appubot/agent-runtime/registry/catalog';
-import { REGISTRY_SNAPSHOT } from '@appubot/agent-runtime/registry/snapshot';
+import type { FoundProfile, ProviderAuth, RegistryAgent, RegistryUnavailableAgent } from '@zuby/protocol';
+import { registryAvailability, registryPlatforms } from '@zuby/agent-runtime/registry/catalog';
+import { REGISTRY_SNAPSHOT } from '@zuby/agent-runtime/registry/snapshot';
 
 const TARGET = 'darwin-x86_64';
 

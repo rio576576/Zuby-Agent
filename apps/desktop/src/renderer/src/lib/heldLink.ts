@@ -1,6 +1,6 @@
 /**
  * A link that came while the app couldn't follow it yet (first-run setup on screen): the last one is held and followed
- * as soon as setup is done, so an Add at appu.bot clicked mid-setup still opens its item afterwards.
+ * as soon as setup is done, so an Add at zuby.bot clicked mid-setup still opens its item afterwards.
  */
 let held: (() => void) | null = null;
 

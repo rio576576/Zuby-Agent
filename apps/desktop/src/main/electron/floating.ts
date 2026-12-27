@@ -1,9 +1,9 @@
 /**
  * The small windows Zuby Agent puts over other apps (push to talk, the bots at the top of the screen, the dock):
  * frameless, see-through, on every Space (and over full-screen apps, unless asked not to), never in the Dock or ⌘Tab. Each shows one view of
- * the renderer (`?view=<name>`), which reports its content's size (`appubot:floatSize`); the window fits it around an
+ * the renderer (`?view=<name>`), which reports its content's size (`zuby:floatSize`); the window fits it around an
  * anchor that stays put (the bottom centre, the top centre, or the middle of its left or right edge). Around the
- * content clicks go through to what is behind (`appubot:floatIgnore`; not on Linux, which has no forwarded mouse moves
+ * content clicks go through to what is behind (`zuby:floatIgnore`; not on Linux, which has no forwarded mouse moves
  * to switch back with, so there the window is just the content's size). A page that fails to load or crashes closes
  * its window, so no invisible window is left taking clicks.
  */
@@ -108,7 +108,7 @@ export function floatingFrom(e: Electron.IpcMainEvent | Electron.IpcMainInvokeEv
 }
 
 export function registerFloatingIpc(): void {
-  ipcMain.on('appubot:floatSize', (e, size: { width: number; height: number }) => {
+  ipcMain.on('zuby:floatSize', (e, size: { width: number; height: number }) => {
     const f = open.get(e.sender.id);
     if (!f || f.win.isDestroyed() || !size) return;
     const w = f.win;
@@ -121,13 +121,13 @@ export function registerFloatingIpc(): void {
     w.setBounds(anchored(f.anchor, anchorPoint(f.anchor, b), width, height));
   });
   // the page has something to show, or nothing: a window shows (never taking the keyboard) only once its page says so
-  ipcMain.on('appubot:floatShow', (e, show: boolean) => {
+  ipcMain.on('zuby:floatShow', (e, show: boolean) => {
     const w = floatingFrom(e);
     if (!w) return;
     if (show && !w.isVisible()) w.showInactive();
     else if (!show && w.isVisible()) w.hide();
   });
-  ipcMain.on('appubot:floatIgnore', (e, ignore: boolean) => {
+  ipcMain.on('zuby:floatIgnore', (e, ignore: boolean) => {
     const w = floatingFrom(e);
     // Linux has no `forward`: a click-through window would never hear the pointer come back
     if (!w || process.platform === 'linux') return;

@@ -16,12 +16,12 @@ import { homedir } from 'node:os';
 import { basename, extname, isAbsolute, join } from 'node:path';
 import { z } from 'zod';
 import { getDefaultEnvironment } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { getPathString } from '@appubot/agent-runtime';
+import { getPathString } from '@zuby/agent-runtime';
 import {
   DASHBOARD_BACKOFF_MAX_S, DASHBOARD_CARDS_MAX, DASHBOARD_COLUMNS, DASHBOARD_DATA, DASHBOARD_REQUEST_MAX, DASHBOARD_ROWS_MAX, DashboardCardKind, DASHBOARD_REFRESH_MAX_S, DASHBOARD_REFRESH_MIN_S, DashboardCardSchema,
   DASHBOARD_ORIGINS_MAX, chartFromText, dashboardNetworkKey, dashboardSourceKey, defaultSize, moveInOrder, nearestSize, newId, sizeFits,
   type Dashboard, type DashboardCard, type DashboardSetParams, type GridSize, type DashboardSource, type MethodResult,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { callerOfBot, resting, seesCard } from '../memberAccess';
@@ -324,7 +324,7 @@ export class DashboardService {
     const body = c.kind === 'image'
       ? `<img src="${attr(d.url)}" alt="${attr(d.alt ?? '')}" style="object-fit:${d.fit === 'contain' ? 'contain' : 'cover'}">`
       : d.type === 'audio' ? `<audio controls preload="metadata" src="${attr(d.url)}"></audio>` : `<video controls playsinline preload="metadata" src="${attr(d.url)}" style="object-fit:contain;background:#000"></video>`;
-    return { html: `<!doctype html><html><head>${fill}</head><body data-appubot-keep>${body}</body></html>`, origins, app: false };
+    return { html: `<!doctype html><html><head>${fill}</head><body data-zuby-keep>${body}</body></html>`, origins, app: false };
   }
 
   get(): Dashboard {

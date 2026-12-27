@@ -41,7 +41,7 @@ function findRanges(root: HTMLElement, q: string): Range[] {
 }
 
 const request = (detail: FindRequest) => window.dispatchEvent(new CustomEvent(FIND_EVENT, { detail }));
-const OPEN_EVENT = 'appubot:open-find';
+const OPEN_EVENT = 'zuby:open-find';
 /** Open find in the chat on screen (the command palette's "Find in chat"). */
 export const openFind = () => window.dispatchEvent(new Event(OPEN_EVENT));
 

@@ -499,7 +499,7 @@ export const en = {
   'cloud.view.ending.line': 'Your plan ends. Your bots and files are kept for {days} after that, then deleted. Keep your plan in Manage billing.',
   'cloud.view.planEnded': 'Plan ended',
   'cloud.view.suspended': 'Suspended',
-  'cloud.view.suspended.line': 'Your Zuby Agent computer was stopped for a review. Write to sarthak@appubot.com and we’ll sort it out.',
+  'cloud.view.suspended.line': 'Your Zuby Agent computer was stopped for a review. Write to sarthak@zuby.com and we’ll sort it out.',
   'cloud.view.slow': 'Setting up is taking longer',
   'cloud.view.slow.line': 'Setting up is taking longer than usual. We’re on it and will email you when it’s ready.',
   'cloud.view.deleted': 'Deleted',
@@ -711,7 +711,7 @@ export const en = {
   'onboarding.offer.from': 'From {price}/mo',
   // {trial} is like “3 days for $1”, {from} like “then from $19/mo”
   'onboarding.offer.trial': '{trial}, {from}',
-  // following on X; {handle} is the account, like @appudotbot
+  // following on X; {handle} is the account, like @zubydotbot
   'onboarding.follow.title': 'Follow {handle}',
   'onboarding.follow.body': 'New features and tips, as soon as they ship.',
   'onboarding.follow.button': 'Follow on X',
@@ -765,7 +765,7 @@ export const en = {
   'onboarding.done.sayHi': 'Say hi to {name}',
   'onboarding.done.start': 'Start',
   'onboarding.quoted': '“{text}”',
-  // the demo bot, Appu (its words are ours, written in advance; {machine} is Mac, PC or computer)
+  // the demo bot, zuby (its words are ours, written in advance; {machine} is Mac, PC or computer)
   'onboarding.demo.hi': 'Hi, I’m Zuby, a demo bot. Nothing you do here leaves this {machine}.',
   'onboarding.demo.pick': 'Pick a job below and watch me do it on my computer.',
   'onboarding.demo.research.ask': 'Find the 3 best standing desks under $400 and send me a summary',
@@ -1001,7 +1001,7 @@ export const en = {
   'update.noneYet': 'No newer version is out yet. Check again in a little while.',
   'update.checkAgain': 'Check again',
   'update.now': 'Update now',
-  'update.fromSite': 'Or download it from appu.bot',
+  'update.fromSite': 'Or download it from zuby.bot',
   'update.required': 'Update required',
   // What’s new: the frame around the release notes (the notes themselves stay English); {title} is a release note’s title
   'whatsNew.cardAria': 'What’s new: {title}',
@@ -1133,7 +1133,7 @@ export const en = {
   'cloud.itself.pastDue.detail': 'Your bots keep working for now. Update your card to keep it that way.',
   'cloud.itself.pastDue.by': 'The last payment didn’t go through. Update the card by {date} to keep your bots running.',
   'cloud.itself.pastDue': 'The last payment didn’t go through. Update the card to keep your bots running.',
-  'cloud.itself.suspended': 'Zuby Agent Cloud was stopped for a review. Write to sarthak@appubot.com and we’ll sort it out.',
+  'cloud.itself.suspended': 'Zuby Agent Cloud was stopped for a review. Write to sarthak@zuby.com and we’ll sort it out.',
   'cloud.itself.onHold.until': 'Zuby Agent Cloud is paused: the payment didn’t go through. Your bots and files are kept until {date}, then deleted.',
   'cloud.itself.onHold.for': 'Zuby Agent Cloud is paused: the payment didn’t go through. Your bots and files are kept for {days}, then deleted.',
 } as const;

@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { AgentCatalog, Provider, SessionModel } from '@appubot/protocol';
-import type { SessionInfo } from '@appubot/agent-runtime';
+import type { AgentCatalog, Provider, SessionModel } from '@zuby/protocol';
+import type { SessionInfo } from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { ModelCatalog } from './modelCatalog';
 
@@ -16,7 +16,7 @@ const LEVELS: Record<string, SessionModel[]> = { big: lv('low', 'medium', 'high'
 const MODELS = [{ id: 'big', name: 'Big' }, { id: 'small', name: 'Small' }, { id: 'mid', name: 'Mid' }];
 
 function setup(opts: { version?: string; failStart?: boolean; profiles?: string[]; failing?: string[]; threads?: unknown[]; noModels?: boolean; silent?: boolean; listed?: boolean; agentId?: string; hang?: boolean; switchMs?: number } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'appubot-catalog-'));
+  const dir = mkdtempSync(join(tmpdir(), 'zuby-catalog-'));
   const provider = { id: opts.agentId ?? 'agent', name: 'Agent', installed: true, enabled: true, version: opts.version ?? '1.0.0', authStatus: 'authenticated' } as Provider;
   const providers = [provider, ...(opts.profiles ?? []).map((id) => ({ ...provider, id }))];
   const sessions = new Map<string, SessionInfo>();
@@ -199,7 +199,7 @@ describe('model catalog', () => {
     dirs.push(t.dir);
     await t.catalog.read('agent');
     const style = { id: 'style', label: 'Style', type: 'select' as const, options: [{ id: 'brief', label: 'Brief' }, { id: 'full', label: 'Full' }], currentValue: 'brief' };
-    const mode = { id: '_appubot/session-mode', label: 'Mode', type: 'select' as const, role: 'mode' as const, options: [{ id: 'ask', label: 'Ask' }], currentValue: 'ask' };
+    const mode = { id: '_zuby/session-mode', label: 'Mode', type: 'select' as const, role: 'mode' as const, options: [{ id: 'ask', label: 'Ask' }], currentValue: 'ask' };
     const thought = { id: 'thought_level', label: 'Thinking', type: 'select' as const, role: 'reasoning' as const, options: [{ id: 'low', label: 'Low' }, { id: 'high', label: 'High' }], currentValue: 'low' };
     const options = (c: ModelCatalog, id: string) => c.get(['agent'])[0]!.models.find((m) => m.id === id)?.capabilities?.optionDescriptors?.map((d) => d.id);
     t.catalog.learn({ providerId: 'agent', currentModelId: 'mid', effortsModelId: 'mid', efforts: lv('low', 'high'), optionDescriptors: [mode, thought, style], modelOptionIds: ['thought_level', 'style'] });

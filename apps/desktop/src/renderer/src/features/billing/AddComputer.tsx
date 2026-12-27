@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cloudText, serverPlaces } from '@appubot/chat-core';
+import { cloudText, serverPlaces } from '@zuby/chat-core';
 import { Dialog } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 import { ui } from '../../lib/store';

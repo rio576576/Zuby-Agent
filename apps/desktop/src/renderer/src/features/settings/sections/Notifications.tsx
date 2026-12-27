@@ -1,8 +1,8 @@
 // Settings › Notifications: where Zuby Agent tells you things (this Mac's desktop, paired phones, the morning digest, plan
 // limits), which bots' notices this Mac shows, the levels past which the computer's processor, memory or disk raise
 // one (core `MachineAlertsService`), and whether the system lets this Mac show them.
-import { intlLocale } from '@appubot/chat-core';
-import { type MachineAlerts, type NotifyAbout, type Settings } from '@appubot/protocol';
+import { intlLocale } from '@zuby/chat-core';
+import { type MachineAlerts, type NotifyAbout, type Settings } from '@zuby/protocol';
 import { Select, Switch } from '../../../components/ui';
 import { getState, macSettingsOf, useStore } from '../../../lib/store';
 import { updateMacSettings } from '../../../lib/thisMac';

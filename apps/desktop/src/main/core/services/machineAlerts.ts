@@ -3,7 +3,7 @@
  * against the levels in Settings › Storage (`settings.storage.alerts`, percent, 0: off). One past its level for long
  * enough raises one notification, which opens Storage; it can raise another only after falling back under the level.
  */
-import { MACHINE_ALERTS, type MachineAlerts, type SystemLoad } from '@appubot/protocol';
+import { MACHINE_ALERTS, type MachineAlerts, type SystemLoad } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { t } from '../i18n';
 

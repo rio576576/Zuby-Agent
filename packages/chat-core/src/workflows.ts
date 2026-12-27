@@ -4,8 +4,8 @@
  * dry run that walks the board without asking anyone. One place for the computer and the apps, so the board refuses
  * just what the computer would, and a dry run shows the very text a real run sends.
  */
-import type { WorkflowBranch, WorkflowEdge, WorkflowGroup, WorkflowNode, WorkflowPortType, WorkflowStepRun } from '@appubot/protocol';
-import { WORKFLOW_ASSET_TYPES, WORKFLOW_INPUT_MAX, WORKFLOW_NODE_BOUNDS, WORKFLOW_PORTS } from '@appubot/protocol';
+import type { WorkflowBranch, WorkflowEdge, WorkflowGroup, WorkflowNode, WorkflowPortType, WorkflowStepRun } from '@zuby/protocol';
+import { WORKFLOW_ASSET_TYPES, WORKFLOW_INPUT_MAX, WORKFLOW_NODE_BOUNDS, WORKFLOW_PORTS } from '@zuby/protocol';
 import { t } from './i18n';
 import { answersMessage, isMessageTrigger, originProblem, sendProblem } from './workflowSend';
 import { checkPasses, fieldTexts, fieldsOf, fieldsPrompt, inputProblems, parseCheck, valueLines, valueProblemsText, valuesInto, type FieldValues } from './workflowFields';

@@ -17,7 +17,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, isAbsolute, join, resolve } from 'node:path';
-import type { FoundProfile } from '@appubot/protocol';
+import type { FoundProfile } from '@zuby/protocol';
 
 const isDir = (p: string): boolean => {
   try { return statSync(p).isDirectory(); } catch { return false; }

@@ -1,7 +1,7 @@
 // Settings › Agents › Switch accounts at a limit (`Settings.accountPools`): for each agent with two or more plan
 // accounts, a switch and the order a turn tries them in when the account it runs on is at its usage limit.
-import { PROFILE_HOME_ENV, type Provider, type Settings } from '@appubot/protocol';
-import { agentDisplayName, poolAccounts, poolOn } from '@appubot/chat-core';
+import { PROFILE_HOME_ENV, type Provider, type Settings } from '@zuby/protocol';
+import { agentDisplayName, poolAccounts, poolOn } from '@zuby/chat-core';
 import { ArrowDown, ArrowUp } from '../../components/ui/icons';
 import { Button, Switch, cn } from '../../components/ui';
 import { useT } from '../../lib/i18n';

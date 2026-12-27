@@ -3,7 +3,7 @@
 // it has), the language they write in and their backup models (a bot's own list replaces them). About you and the
 // instructions every bot gets follow it on the page (Instructions.tsx).
 import { useState } from 'react';
-import { offersFastMode, type Settings } from '@appubot/protocol';
+import { offersFastMode, type Settings } from '@zuby/protocol';
 import { Button, Select } from '../../../components/ui';
 import { ChevronLeft, ChevronRight } from '../../../components/ui/icons';
 import { useStore } from '../../../lib/store';

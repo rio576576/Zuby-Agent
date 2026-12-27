@@ -1,4 +1,4 @@
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { truncate } from './format';
 import { t as tr } from './i18n';
 

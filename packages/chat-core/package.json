@@ -1,5 +1,5 @@
 {
-  "name": "@appubot/chat-core",
+  "name": "@zuby/chat-core",
   "version": "0.1.0",
   "private": true,
   "sideEffects": false,
@@ -9,6 +9,6 @@
   "types": "./src/index.ts",
   "exports": { ".": "./src/index.ts", "./analytics": "./src/analytics/index.ts", "./translations": "./src/i18n/translations.ts", "./locale": "./src/i18n/locale.ts", "./i18n/areas/*": "./src/i18n/areas/*/index.ts" },
   "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json", "test": "vitest run --passWithNoTests" },
-  "dependencies": { "@appubot/protocol": "workspace:*" },
+  "dependencies": { "@zuby/protocol": "workspace:*" },
   "devDependencies": { "typescript": "^5.9.0" }
 }

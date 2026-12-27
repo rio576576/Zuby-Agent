@@ -32,7 +32,7 @@ export function kindOf(p, root) {
   if (a.includes('--type=renderer')) return 'renderer';
   if (a.includes('--type=gpu-process')) return 'gpu';
   if (a.includes('--type=utility')) return 'utility';
-  if (a.includes('appubot-helper')) return 'helper';
+  if (a.includes('zuby-helper')) return 'helper';
   if (a.includes('Electron Helper') || a.includes('--type=')) return 'other-electron';
   return a.split(' ')[0].split('/').pop();
 }

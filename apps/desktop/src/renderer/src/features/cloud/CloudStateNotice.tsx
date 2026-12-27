@@ -1,4 +1,4 @@
-import { onBrain, planPaused, serverOf, serverOfSlot, serverState } from '@appubot/chat-core';
+import { onBrain, planPaused, serverOf, serverOfSlot, serverState } from '@zuby/chat-core';
 import { CreditCard, Server } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { NoticeCard } from '../chat/NoticeCard';

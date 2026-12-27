@@ -6,7 +6,7 @@
 // cut-in's words. The hearing itself is passed in (`voice.transcribe` in the app, a fake in tests). A segment far
 // fainter than your voice isn't heard, and silence-hallucinated words are dropped (`gate`, `endpoint.ts`); `whole`
 // (Whisper, which hears short pieces worse) hears the whole turn once at its end, the segments only for the captions.
-import { VOICE_PCM_RATE } from '@appubot/protocol';
+import { VOICE_PCM_RATE } from '@zuby/protocol';
 import { pcmPeakDb } from './endpoint';
 import { Segmenter, joinSegments } from './segmenter';
 

@@ -4,7 +4,7 @@
  * profile lists what its agent does.
  */
 import { mockLocked } from './mockBrain';
-import { agentModels, knownModels, type AgentCatalog, type Provider, type SessionModel } from '@appubot/protocol';
+import { agentModels, knownModels, type AgentCatalog, type Provider, type SessionModel } from '@zuby/protocol';
 import { MODES } from './mockIds';
 
 const lv = (...ids: string[]): SessionModel[] => ids.map((id) => ({ id, name: id === 'xhigh' ? 'Extra High' : id[0]!.toUpperCase() + id.slice(1) }));

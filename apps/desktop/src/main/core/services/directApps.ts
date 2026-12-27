@@ -11,7 +11,7 @@
 import { randomBytes } from 'node:crypto';
 import { mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIRECT_APP_SUFFIX, type AppConnection, type AppToolkit, type MethodParams } from '@appubot/protocol';
+import { DIRECT_APP_SUFFIX, type AppConnection, type AppToolkit, type MethodParams } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { JsonFile, StoredApps, StoredDirectApp } from '../store';
 import { errMsg, RpcError } from '../util';

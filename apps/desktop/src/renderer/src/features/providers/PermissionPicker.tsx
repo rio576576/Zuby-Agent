@@ -6,8 +6,8 @@
  * end the menu with "Default": the level Settings › Global has, which the bot follows again once it is picked.
  */
 import { useRef, useState, type KeyboardEvent } from 'react';
-import type { ApprovalLevel, SessionMode } from '@appubot/protocol';
-import { genericModeId, modeText, permissionModeKind, shownMode } from '@appubot/chat-core';
+import type { ApprovalLevel, SessionMode } from '@zuby/protocol';
+import { genericModeId, modeText, permissionModeKind, shownMode } from '@zuby/chat-core';
 import { Check, ChevronDown, Pencil, RotateCcw, ShieldQuestion, Sparkles, Zap, type IconComponent } from '../../components/ui/icons';
 import { Icon, MENU_ICON_SIZE, MENU_ICON_STROKE, MENU_ITEM_IDLE, MENU_ITEM_TALL, MENU_SEPARATOR, Popover, cn } from '../../components/ui';
 import { CHROME_TRIGGER, FIELD_TRIGGER } from './ModelPicker';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SettingsSchema } from '@appubot/protocol';
+import { SettingsSchema } from '@zuby/protocol';
 import { peerPolicy } from './gateway';
 
 const defaults = SettingsSchema.parse({}).gateway;

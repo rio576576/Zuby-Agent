@@ -6,8 +6,8 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import type { Bot, Channel, Dashboard, Group, LibraryFolder, Messenger, Routine, Thread, Workflow, WorkflowFolders, WorkflowPlace, WorkflowRun } from '@appubot/protocol';
-import { ABOUT_FILE } from '@appubot/chat-core';
+import type { Bot, Channel, Dashboard, Group, LibraryFolder, Messenger, Routine, Thread, Workflow, WorkflowFolders, WorkflowPlace, WorkflowRun } from '@zuby/protocol';
+import { ABOUT_FILE } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { mayUse, seesCard, seesChat, seesFile, seesGroup, seesRun, seesWorkflow, workflowFoldersFor, type Caller } from '../memberAccess';
 import type { FileRecord } from '../store';

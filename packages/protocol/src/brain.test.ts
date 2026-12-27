@@ -15,7 +15,7 @@ describe('brain frames', () => {
   });
 
   it('reads every frame the brain sends', () => {
-    const bot = { id: 'b1', slug: 'appu', name: 'Appu', providerId: 'appubot-ai', workspace: '/home/user/AppuBot/appu', createdAt: 1, updatedAt: 1 };
+    const bot = { id: 'b1', slug: 'zuby', name: 'zuby', providerId: 'zuby-ai', workspace: '/home/user/Zuby Agent/zuby', createdAt: 1, updatedAt: 1 };
     const entry = { seq: 3, id: 'e3', chatId: 'c', turnId: 't', at: 1, kind: 'tool', tool: { callId: 'call_1', name: 'shell', status: 'running', taskId: 'k' } };
     const frames = [
       { t: 'ready', v: 1, seq: 3, bots: [bot], chats: [{ id: 'c', title: 'Hi', createdAt: 1, updatedAt: 2, lastSeq: 3, botId: 'b1' }], tasks: [] },
@@ -75,8 +75,8 @@ describe('brain frames', () => {
   it('an import of a computer\'s routines, channels and home', () => {
     const imp = {
       importId: 'imp_1',
-      routines: [{ sourceId: 'r1', botName: 'Appu', title: 'News', prompt: 'Top news', cron: '0 0 8 * * *', timeZone: 'Asia/Kolkata', enabled: true, deliverTo: null }],
-      channels: [{ kind: 'telegram', sourceId: 'tg', botName: 'Appu', secretIds: ['s1'], allowedUsers: ['123'], handle: '@appu_bot' }],
+      routines: [{ sourceId: 'r1', botName: 'zuby', title: 'News', prompt: 'Top news', cron: '0 0 8 * * *', timeZone: 'Asia/Kolkata', enabled: true, deliverTo: null }],
+      channels: [{ kind: 'telegram', sourceId: 'tg', botName: 'zuby', secretIds: ['s1'], allowedUsers: ['123'], handle: '@zuby_bot' }],
       home: { version: 1, savedAt: 5, bytes: 1024 },
     };
     expect(BrainImportSchema.parse(imp).routines[0]!.cron).toBe('0 0 8 * * *');

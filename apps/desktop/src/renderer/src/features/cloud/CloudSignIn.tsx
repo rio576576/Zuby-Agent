@@ -9,8 +9,8 @@ import { signInToCloud, useCloud } from './cloudAccount';
 const ANCHOR = settingAnchorId(ACCOUNT_YOU_TITLE);
 
 /**
- * Signing in to Zuby Agent (plan §6.5): the browser opens appu.bot/app/sign-in (Google, Apple, or an email and
- * a password) and comes back to Zuby Agent by itself (`appubot://cloud/signed-in`). Meanwhile the row says it is waiting;
+ * Signing in to Zuby Agent (plan §6.5): the browser opens zuby.bot/app/sign-in (Google, Apple, or an email and
+ * a password) and comes back to Zuby Agent by itself (`zuby://cloud/signed-in`). Meanwhile the row says it is waiting;
  * the free product never needs this. Settings › Account shows it in place of the person, and Billing under the plan.
  */
 export function CloudSignIn({ className, description }: { className?: string; description?: string }) {

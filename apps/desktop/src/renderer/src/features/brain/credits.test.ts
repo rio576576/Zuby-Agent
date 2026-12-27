@@ -3,7 +3,7 @@
  * another account, and kept through a read that fails.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView, Credits } from '@appubot/protocol';
+import type { CloudAccountView, Credits } from '@zuby/protocol';
 
 const g = globalThis as { window?: unknown; location?: unknown; document?: unknown };
 g.window ??= { addEventListener() {}, removeEventListener() {}, location: { search: '', hash: '', pathname: '/' } };

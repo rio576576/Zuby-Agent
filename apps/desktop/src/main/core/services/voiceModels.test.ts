@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { VOICE_MODELS } from '@appubot/protocol';
+import { VOICE_MODELS } from '@zuby/protocol';
 import { VOICE_MODEL_SPECS, VoiceModelsStore, fileUrl, specBytes, type VoiceModelSpec } from './voiceModels';
 
 const body = (n: number, seed: number) => Buffer.from(Array.from({ length: n }, (_, i) => (i * 7 + seed) & 0xff));
@@ -37,7 +37,7 @@ function fakeFetch(o: { hold?: boolean; calls?: string[] } = {}): typeof fetch {
 }
 
 let root: string;
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'appubot-vm-')); });
+beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'zuby-vm-')); });
 afterEach(() => rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 describe('voice model specs', () => {

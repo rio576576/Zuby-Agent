@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { VAULT_SECRETS, cardBrand, type MethodParams, type VaultContact, type VaultItem, type VaultKind, type VaultSecretField } from '@appubot/protocol';
+import { VAULT_SECRETS, cardBrand, type MethodParams, type VaultContact, type VaultItem, type VaultKind, type VaultSecretField } from '@zuby/protocol';
 import { ChevronDown, Contact, CreditCard, Eye, EyeOff, KeyRound, LockKeyhole, Unlock, type LucideIcon } from '../../../components/ui/icons';
 import { Button, Dialog, Field, Icon, Input, Menu, Textarea, cn } from '../../../components/ui';
 import { SEGMENT, SEGMENT_SIZE, SEGMENT_TRACK, SegmentChip } from '../../../components/ui/Tabs';

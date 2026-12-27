@@ -3,7 +3,7 @@
 // under the pointer. A click opens it; its ⋯ (under the pointer, in place of its bot's picture) stars, nests, renames
 // or deletes it, and its name is typed in place.
 import type { CSSProperties } from 'react';
-import type { LibraryItem } from '@appubot/protocol';
+import type { LibraryItem } from '@zuby/protocol';
 import { tn, useT } from '../../lib/i18n';
 import { useStore } from '../../lib/store';
 import { FolderPlus, MoreHorizontal, Pencil, Star, Trash2 } from '../../components/ui/icons';

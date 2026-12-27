@@ -1,5 +1,5 @@
 /** Builds the stdio MCP server spec the ACP agent launches: the Zuby Agent MCP bridge (bridge.mjs). */
-import type { McpServerStdio } from '@appubot/agent-runtime';
+import type { McpServerStdio } from '@zuby/agent-runtime';
 
 export interface BridgeOptions {
   bridgePath: string;
@@ -11,11 +11,11 @@ export interface BridgeOptions {
   computerUse: boolean;
   /** the bot may use connected apps (Composio): the bridge offers its apps tools */
   apps?: boolean;
-  /** the bot may use some custom connector's tools: the bridge offers them (`APPUBOT_CONNECTORS=1`) */
+  /** the bot may use some custom connector's tools: the bridge offers them (`ZUBY_CONNECTORS=1`) */
   connectors?: boolean;
-  /** one of the user's own computers lends this one its files: the bridge offers the `mac_files_*` tools (`APPUBOT_MAC_FILES`: its name) */
+  /** one of the user's own computers lends this one its files: the bridge offers the `mac_files_*` tools (`ZUBY_MAC_FILES`: its name) */
   macFiles?: string;
-  /** an Zuby Agent Cloud computer: the computer tools name the apps its image has (`APPUBOT_CLOUD=1`) */
+  /** an Zuby Agent Cloud computer: the computer tools name the apps its image has (`ZUBY_CLOUD=1`) */
   cloud?: boolean;
   launcher?: { command: string; env: Record<string, string> };
 }
@@ -37,21 +37,21 @@ export function floorHookCommand(launcher: { command: string; env: Record<string
 export function buildBridgeServer(o: BridgeOptions): McpServerStdio {
   const launcher = o.launcher ?? defaultBridgeLauncher();
   return {
-    name: 'appubot',
+    name: 'zuby',
     command: launcher.command,
     args: [o.bridgePath],
     env: {
       ...launcher.env,
-      APPUBOT_GATEWAY_URL: `http://127.0.0.1:${o.port}`,
-      APPUBOT_TOKEN: o.token,
-      APPUBOT_THREAD_ID: o.threadId,
-      APPUBOT_BOT_ID: o.botId,
-      APPUBOT_BOT_NAME: o.botName,
-      APPUBOT_COMPUTER_USE: o.computerUse ? '1' : '0',
-      APPUBOT_APPS: o.apps ? '1' : '0',
-      ...(o.connectors ? { APPUBOT_CONNECTORS: '1' } : {}),
-      ...(o.cloud ? { APPUBOT_CLOUD: '1' } : {}),
-      ...(o.macFiles ? { APPUBOT_MAC_FILES: o.macFiles } : {}),
+      ZUBY_GATEWAY_URL: `http://127.0.0.1:${o.port}`,
+      ZUBY_TOKEN: o.token,
+      ZUBY_THREAD_ID: o.threadId,
+      ZUBY_BOT_ID: o.botId,
+      ZUBY_BOT_NAME: o.botName,
+      ZUBY_COMPUTER_USE: o.computerUse ? '1' : '0',
+      ZUBY_APPS: o.apps ? '1' : '0',
+      ...(o.connectors ? { ZUBY_CONNECTORS: '1' } : {}),
+      ...(o.cloud ? { ZUBY_CLOUD: '1' } : {}),
+      ...(o.macFiles ? { ZUBY_MAC_FILES: o.macFiles } : {}),
     },
   };
 }

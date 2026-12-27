@@ -39,7 +39,7 @@ describe('pairing grant: what it is', () => {
     expect(PAIR_GRANT_MAX).toBe(1024);
     expect(PAIR_GRANT_TTL_MS).toBe(5 * 60_000);
     expect(PAIR_GRANT_SKEW_MS).toBe(2 * 60_000);
-    expect(PAIR_GRANT_CONTEXT).toBe('appubot-pair-grant-v1\n');
+    expect(PAIR_GRANT_CONTEXT).toBe('zuby-pair-grant-v1\n');
   });
 
   it('carries { c, a, r, d, o, n, i, e } and nothing else', () => {
@@ -183,7 +183,7 @@ describe('pairing grant: its signature', () => {
     expect(verifyPairGrant(`${v}.${p}.${toBase64Url(sig)}`, [pub], expect1)).toEqual({ ok: false, reason: 'signature' });
   });
   it('the right payload signed for another purpose', () => {
-    expect(verifyPairGrant(signedWith(payload, secret, 'appubot-connect-ticket-v1\n'), [pub], expect1)).toEqual({ ok: false, reason: 'signature' });
+    expect(verifyPairGrant(signedWith(payload, secret, 'zuby-connect-ticket-v1\n'), [pub], expect1)).toEqual({ ok: false, reason: 'signature' });
     expect(verifyPairGrant(signedWith(payload, secret, ''), [pub], expect1)).toEqual({ ok: false, reason: 'signature' });
     expect(verifyPairGrant(signedWith(payload), [pub], expect1).ok).toBe(true);
   });

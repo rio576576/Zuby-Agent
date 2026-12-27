@@ -4,7 +4,7 @@
 // "YYYY-MM-DD"), '' while a part is still missing. A 12-hour clock (the Appearance setting, else the language's own
 // habit) gets hours 1 to 12 and an AM / PM segment that flips; a date's parts sit in the language's order.
 import { useMemo, useState } from 'react';
-import { clockHours, intlLocale } from '@appubot/chat-core';
+import { clockHours, intlLocale } from '@zuby/chat-core';
 import { SegmentPicker, type PickerSegment, type PickerSize, type PickerValues } from '../rare/DurationPicker';
 import { dateOrder, formatDate, formatTime, is12Hour, parseDate, parseTime, to12, to24, type DatePart } from '../../lib/timeDate';
 import { useLocale, useT } from '../../lib/i18n';

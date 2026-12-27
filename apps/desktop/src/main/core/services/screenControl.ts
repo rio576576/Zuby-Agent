@@ -7,7 +7,7 @@
  * A holder is known by a `key` of the caller's (a gateway connection `conn:<n>`, a noVNC socket `vnc:<n>`); the
  * protocol's `ScreenControl` carries an `id` of its own per hold, never the key.
  */
-import { CONTROL_IDLE_MS, newId, type ScreenControl } from '@appubot/protocol';
+import { CONTROL_IDLE_MS, newId, type ScreenControl } from '@zuby/protocol';
 import { RpcError } from '../util';
 import { t } from '../i18n';
 

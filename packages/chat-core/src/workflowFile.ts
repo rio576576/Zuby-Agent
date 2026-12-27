@@ -1,5 +1,5 @@
 /**
- * A workflow as one portable file (`<name>.appubot-workflow.json`): its board, with each bot an agent step uses
+ * A workflow as one portable file (`<name>.zuby-workflow.json`): its board, with each bot an agent step uses
  * written by name (`bots`) instead of this computer's id, and the files its file steps hold (`assets`, by key, in
  * base64). Exporting refuses a board with something in it that looks like a secret, naming each step and field, a
  * file step whose file couldn't be read or is too large to carry, and a board too large as a whole. Reading a file says why it can't be used: not a workflow file, damaged, or made by a newer app
@@ -7,12 +7,12 @@
  * for the person to choose, and the files are uploaded to this computer for the new copy's file steps (a step whose
  * file isn't in the file, or couldn't be uploaded, waits for one); the copy starts paused.
  */
-import { WORKFLOW_ANNOTATIONS_MAX, type FileAttachment, WORKFLOW_NODE_KINDS, WORKFLOW_NAME_MAX, WORKFLOW_NODES_MAX, WORKFLOW_STROKES_MAX, WorkflowAnnotationSchema, WorkflowEdgeSchema, WorkflowGroupSchema, WorkflowNodeSchema, WorkflowStrokeSchema, type Workflow, type WorkflowNode } from '@appubot/protocol';
+import { WORKFLOW_ANNOTATIONS_MAX, type FileAttachment, WORKFLOW_NODE_KINDS, WORKFLOW_NAME_MAX, WORKFLOW_NODES_MAX, WORKFLOW_STROKES_MAX, WorkflowAnnotationSchema, WorkflowEdgeSchema, WorkflowGroupSchema, WorkflowNodeSchema, WorkflowStrokeSchema, type Workflow, type WorkflowNode } from '@zuby/protocol';
 import { compareVersions } from './whatsNew';
 
-export const WORKFLOW_FILE_FORMAT = 'appubot.workflow';
+export const WORKFLOW_FILE_FORMAT = 'zuby.workflow';
 export const WORKFLOW_FILE_VERSION = 1;
-export const WORKFLOW_FILE_EXTENSION = 'appubot-workflow.json';
+export const WORKFLOW_FILE_EXTENSION = 'zuby-workflow.json';
 /** a file larger than this isn't read or written */
 export const WORKFLOW_FILE_MAX_BYTES = 96 * 1024 * 1024;
 /** a file step's file larger than this isn't carried */

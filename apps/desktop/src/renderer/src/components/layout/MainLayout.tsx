@@ -198,7 +198,7 @@ export function MainLayout() {
   // an update ready shows on the sidebar's card; with the sidebar off screen, as a toast
   const sidebarFolded = useSidebarFold((s) => s.folded);
   useUpdateToast(!isRailPage(mainPage) && !sidebarFolded);
-  useEffect(() => markOnce('appubot:main-painted', true), []);
+  useEffect(() => markOnce('zuby:main-painted', true), []);
   // what launch left out (KaTeX and the dialogs: chunks of their own) in a quiet moment, so a reply with
   // maths or a dialog opened later draws in its first frame
   useEffect(() => {

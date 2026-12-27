@@ -37,7 +37,7 @@ import { cors } from 'hono/cors';
 import { bodyLimit } from 'hono/body-limit';
 import { getRequestListener, type HttpBindings } from '@hono/node-server';
 import { WebSocketServer, WebSocket, type RawData } from 'ws';
-import { BATCH_FEATURE, BATCH_ITEMS_MAX, ConnectFrameSchema, GATEWAY_FEATURES, DUPLICATE_FEATURE, DELETE_MESSAGE_FEATURE, IMESSAGE_FEATURE, IMESSAGE_SIGNED_IN_PATH, MIN_PROTOCOL_VERSION, Methods, PRESENCE_TTL_MS, PROTOCOL_VERSION, ReqFrameSchema, protocolMatch, SnapshotSchema, UNSEND_FEATURE, WATCH_BOT_FIELDS, WATCH_CALLS_FEATURE, WATCH_EVENTS, WATCH_FEATURE, WATCH_METHODS, leanThread, type ConnectFrame, type EventPayload, type MethodName, type Thread } from '@appubot/protocol';
+import { BATCH_FEATURE, BATCH_ITEMS_MAX, ConnectFrameSchema, GATEWAY_FEATURES, DUPLICATE_FEATURE, DELETE_MESSAGE_FEATURE, IMESSAGE_FEATURE, IMESSAGE_SIGNED_IN_PATH, MIN_PROTOCOL_VERSION, Methods, PRESENCE_TTL_MS, PROTOCOL_VERSION, ReqFrameSchema, protocolMatch, SnapshotSchema, UNSEND_FEATURE, WATCH_BOT_FIELDS, WATCH_CALLS_FEATURE, WATCH_EVENTS, WATCH_FEATURE, WATCH_METHODS, leanThread, type ConnectFrame, type EventPayload, type MethodName, type Thread } from '@zuby/protocol';
 import type { CoreCtx } from './context';
 import { headless, publicDoor, relayReached } from './mode';
 import type { AgentContext, Role } from './auth';
@@ -46,9 +46,9 @@ import { buildHandlers, buildSnapshot, checkHiddenTurn, checkRole, checkWorking,
 import { callerOfDevice, checkAgentCall, checkMemberCall, checked, filterResult, filterSnapshot, eventFor, hasTeam, mayFetch, personFor, seesEvent, seesThread, type Caller } from './memberAccess';
 import type { BusEvent } from './events';
 import { errMsg, RpcError } from './util';
-import { getLocale, isRtl } from '@appubot/chat-core';
+import { getLocale, isRtl } from '@zuby/chat-core';
 import { t } from './i18n';
-import { CHANNEL_FRAME_MAX, UPLOAD_MAX, CONNECT_PEER_HEADER, LINK_FILE_PATH, LINK_FIND_PATH, LINK_LIST_PATH, LINK_PUT_PATH, LINK_ROOTS_PATH, LINK_CONTROL_PATH, LinkControlRequestSchema, type LinkControlRequest, SECURE_PATH, SECURE_PEER_HEADER, addressKey, isPrivateLanAddress, type NetRoute, type Settings } from '@appubot/protocol';
+import { CHANNEL_FRAME_MAX, UPLOAD_MAX, CONNECT_PEER_HEADER, LINK_FILE_PATH, LINK_FIND_PATH, LINK_LIST_PATH, LINK_PUT_PATH, LINK_ROOTS_PATH, LINK_CONTROL_PATH, LinkControlRequestSchema, type LinkControlRequest, SECURE_PATH, SECURE_PEER_HEADER, addressKey, isPrivateLanAddress, type NetRoute, type Settings } from '@zuby/protocol';
 import { isLoopback, isTailscaleIp, normalizeIp } from './services/tailscale';
 import { FRAME_TIERS, addRtt, newLink, nextTier, type LinkState } from './liveFrames';
 import { controlKey, liveModeFor, type Watcher } from './services/liveView';
@@ -57,7 +57,7 @@ import { IMESSAGE_HOOK_PATH } from './services/messengers';
 import { PAGE_HEADERS, pageDocument, pagePolicy } from './pageDocument';
 import { UploadError, readUploadForm, type UploadedForm } from './uploadForm';
 import { outsideRoutes } from './outsideRoutes';
-import { API_PATH } from '@appubot/protocol';
+import { API_PATH } from '@zuby/protocol';
 
 interface Conn {
   ws: WebSocket;
@@ -655,7 +655,7 @@ export class Gateway {
       try {
         const f = await this.ctx.s.macLink.fileAt(c.req.query('path') ?? '');
         const stream = Readable.toWeb(createReadStream(f.path)) as unknown as ReadableStream;
-        return new Response(stream, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(f.size), 'x-appubot-name': encodeURIComponent(f.name), 'cache-control': 'no-store' } });
+        return new Response(stream, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(f.size), 'x-zuby-name': encodeURIComponent(f.name), 'cache-control': 'no-store' } });
       } catch (e) { return linkError(c, e); }
     });
     // a bot there saving a file here: the token before any byte of the body is read
@@ -989,7 +989,7 @@ export class Gateway {
       checkRole(m, p.data.params, cx);
       checkHiddenTurn(m, cx, (threadId) => this.ctx.s.chat.isHiddenTurn(threadId));
       checkWorking(m, this.ctx.s.appUpdate.stopped);
-      // someone is using AppuBot: a downloaded update holds its restart for a while
+      // someone is using Zuby Agent: a downloaded update holds its restart for a while
       if (cx.role !== 'agent' && ACTIVITY_METHODS.has(m)) this.ctx.s.appUpdate.noteActivity();
       const parsed = Methods[m].params.safeParse(p.data.params ?? {});
       if (!parsed.success) return fail('invalid_params', parsed.error.issues.map((i) => `${i.path.join('.') || 'params'}: ${i.message}`).join('; '), parsed.error.issues);

@@ -1,9 +1,9 @@
 /**
- * A bot as a file and back (protocol `botFile.ts`): Export in a bot's menu saves its `.appubot` file, and a bot's
+ * A bot as a file and back (protocol `botFile.ts`): Export in a bot's menu saves its `.zuby` file, and a bot's
  * sheet in the Marketplace adds one (chat-core `addBotFile`: the person's own agent and model, Ask, routines paused).
  */
-import { BOT_FILE_EXTENSION, botFileName, botShapesOf, botFileText, type Bot, type BotFile } from '@appubot/protocol';
-import { addBotFile, exportBotFile, type BotFileAgent, type BotFileRpc } from '@appubot/chat-core';
+import { BOT_FILE_EXTENSION, botFileName, botShapesOf, botFileText, type Bot, type BotFile } from '@zuby/protocol';
+import { addBotFile, exportBotFile, type BotFileAgent, type BotFileRpc } from '@zuby/chat-core';
 import { openBot } from '../../lib/actions';
 import { countDirectoryAdd } from '../../lib/directory';
 import { activeComputer, errorMessage, rpc } from '../../lib/gateway';

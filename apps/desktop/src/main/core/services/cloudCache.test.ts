@@ -34,7 +34,7 @@ describe('CloudCache on its own', () => {
   let owner: { id?: string; email?: string } | null;
   let cache: CloudCache;
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'appubot-cloud-cache-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-cloud-cache-'));
     owner = { email: 'sam@example.com' };
     const ctx = { paths: { dataDir: dir }, deps: { secretBox }, log: silentLogger } as unknown as CoreCtx;
     cache = new CloudCache(ctx, () => owner);
@@ -80,7 +80,7 @@ describe('copies follow the account', () => {
   let offline = false;
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-cloud-cache-acc-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-cloud-cache-acc-'));
     cloud = createCore(base(join(root, 'cloud'), { hostName: 'Acme', cloud: { publicUrl: '', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 } }));
     await cloud.start();
     fake = new CloudFakeBackend({

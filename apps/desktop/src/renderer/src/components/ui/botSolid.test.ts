@@ -4,7 +4,7 @@
  * it wears behind and in front, the smile for Zuby Agent itself, a picture drawn round with no face.
  */
 import { describe, expect, it } from 'vitest';
-import { BOT_FACE_REST, botAvatarLook, botBoxPath, botFace, botFaceGeo } from '@appubot/chat-core';
+import { BOT_FACE_REST, botAvatarLook, botBoxPath, botFace, botFaceGeo } from '@zuby/chat-core';
 import { botSolidHtml, faceNodes } from './botSolid';
 
 describe('the avatar markup', () => {

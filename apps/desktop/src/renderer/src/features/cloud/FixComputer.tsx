@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { CloudBackup, CloudComputer, CloudRepair, CloudRepairKind } from '@appubot/protocol';
+import type { CloudBackup, CloudComputer, CloudRepair, CloudRepairKind } from '@zuby/protocol';
 import {
   REPAIR_KINDS, RESET_CONFIRM_WORD, fixText, repairOptions, backupLabel, defaultResetBackup, resetWarning, upToDateText,
   fixOffer, repairCard, updateLine,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { AlertTriangle, Check, CheckCircle2, RefreshCw, RotateCcw, Wrench, XCircle, type IconComponent } from '../../components/ui/icons';
 import { Button, Dialog, Field, Icon, Input, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, Spinner, cn } from '../../components/ui';
 import { useNow } from '../../lib/hooks';

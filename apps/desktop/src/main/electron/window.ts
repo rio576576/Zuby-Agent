@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BrowserWindow, app, nativeTheme, screen, shell, type TitleBarOverlayOptions } from 'electron';
-import { dark, light } from '@appubot/theme';
+import { dark, light } from '@zuby/theme';
 import { attachEditMenu } from './editMenu';
 import { frameMayNavigate } from './frameGuard';
 import { MIN_WINDOW_SIZE, openingBounds, parseWindowState, type WindowState } from './windowBounds';
@@ -18,8 +18,8 @@ export function markQuitting(): void { quitting = true; }
 /** An update's install that didn't quit Zuby Agent after all (appUpdater.ts): closing the window hides it again, quitting asks. */
 export function unmarkQuitting(): void { quitting = false; }
 export function isQuitting(): boolean { return quitting; }
-/** Dev harness (APPUBOT_DEV_CAPTURE): the window stays invisible and click-through. */
-export const isHeadless = (): boolean => !app.isPackaged && !!process.env.APPUBOT_DEV_CAPTURE;
+/** Dev harness (ZUBY_DEV_CAPTURE): the window stays invisible and click-through. */
+export const isHeadless = (): boolean => !app.isPackaged && !!process.env.ZUBY_DEV_CAPTURE;
 export function mainWindow(): BrowserWindow | null { return win && !win.isDestroyed() ? win : null; }
 export const themeBackground = (): string => (nativeTheme.shouldUseDarkColors ? dark.bg : light.bg);
 /**
@@ -71,7 +71,7 @@ export function windowButtonsAt(zoom = 1): { x: number; y: number } {
 /** macOS: a window with traffic lights tells its page when it goes in or out of full screen, where they are hidden. */
 export function tellFullScreen(w: BrowserWindow): void {
   if (process.platform !== 'darwin') return;
-  const tell = (full: boolean): void => { if (!w.isDestroyed()) w.webContents.send('appubot:fullScreen', full); };
+  const tell = (full: boolean): void => { if (!w.isDestroyed()) w.webContents.send('zuby:fullScreen', full); };
   w.on('enter-full-screen', () => tell(true));
   w.on('leave-full-screen', () => tell(false));
 }
@@ -160,7 +160,7 @@ export function createMainWindow(opts: { hidden?: boolean } = {}): BrowserWindow
       plugins: true,
     },
   });
-  // Dev harness (APPUBOT_DEV_CAPTURE): keep test instances invisible and click-through so nobody types into them
+  // Dev harness (ZUBY_DEV_CAPTURE): keep test instances invisible and click-through so nobody types into them
   // by mistake; capturePage still renders the page.
   const headless = isHeadless();
   win.once('ready-to-show', () => {
@@ -216,21 +216,21 @@ export interface ChatPlace { computer: string; threadId?: string; groupId?: stri
 /** Brings the main window forward on a chat (a clicked notification's), once its page has loaded. */
 export function showChat(to: ChatPlace): void {
   const w = showMainWindow();
-  const send = (): void => { if (!w.isDestroyed()) w.webContents.send('appubot:navigate', { to: 'chat', computer: to.computer, ...(to.threadId ? { id: to.threadId } : {}), ...(to.groupId ? { groupId: to.groupId } : {}) }); };
+  const send = (): void => { if (!w.isDestroyed()) w.webContents.send('zuby:navigate', { to: 'chat', computer: to.computer, ...(to.threadId ? { id: to.threadId } : {}), ...(to.groupId ? { groupId: to.groupId } : {}) }); };
   if (w.webContents.isLoading()) w.webContents.once('did-finish-load', send); else send();
 }
 
 /** Brings the main window forward on a Settings section (a clicked notification's), once its page has loaded. */
 export function showSettings(section: string): void {
   const w = showMainWindow();
-  const send = (): void => { if (!w.isDestroyed()) w.webContents.send('appubot:navigate', { to: 'settings', id: section }); };
+  const send = (): void => { if (!w.isDestroyed()) w.webContents.send('zuby:navigate', { to: 'settings', id: section }); };
   if (w.webContents.isLoading()) w.webContents.once('did-finish-load', send); else send();
 }
 
 /** Brings the main window forward on a workflow (a clicked notification's), once its page has loaded. */
 export function showWorkflow(id: string, step?: string): void {
   const w = showMainWindow();
-  const send = (): void => { if (!w.isDestroyed()) w.webContents.send('appubot:navigate', { to: 'workflow', id, ...(step ? { step } : {}) }); };
+  const send = (): void => { if (!w.isDestroyed()) w.webContents.send('zuby:navigate', { to: 'workflow', id, ...(step ? { step } : {}) }); };
   if (w.webContents.isLoading()) w.webContents.once('did-finish-load', send); else send();
 }
 

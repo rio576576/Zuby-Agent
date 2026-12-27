@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 let reduced = false;
 let tell: ((on: boolean) => void) | null = null;
 let tellActive: ((on: boolean) => void) | null = null;
-localStorage.setItem('appubot:glass-off', '0');
+localStorage.setItem('zuby:glass-off', '0');
 vi.mock('./native', () => ({
   native: () => ({
     platform: 'darwin',
@@ -37,16 +37,16 @@ describe('translucent sidebar', () => {
     await act(async () => { root.render(createElement(Boot)); });
     expect(appearanceNow().translucentSidebar).toBe(true);
     expect(html.dataset.glass).toBe('on');
-    expect(localStorage.getItem('appubot:glass-off')).toBeNull();
+    expect(localStorage.getItem('zuby:glass-off')).toBeNull();
   });
 
   it('turned off, the sidebar is solid, and stays so', () => {
     act(() => appearance.setTranslucentSidebar(false));
     expect(html.dataset.glass).toBe('off');
-    expect(localStorage.getItem('appubot:translucent-sidebar')).toBe('0');
+    expect(localStorage.getItem('zuby:translucent-sidebar')).toBe('0');
     act(() => appearance.setTranslucentSidebar(true));
     expect(html.dataset.glass).toBe('on');
-    expect(localStorage.getItem('appubot:translucent-sidebar')).toBeNull();
+    expect(localStorage.getItem('zuby:translucent-sidebar')).toBeNull();
   });
 
   it('the system’s Reduce transparency makes it solid, and lifting it brings the glass back', () => {

@@ -5,7 +5,7 @@ import {
   type ModelCapabilities,
   type ProviderInstanceId,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import type {
   AcpRegistryAvailableCommands,

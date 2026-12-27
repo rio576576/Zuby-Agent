@@ -3,7 +3,7 @@
  * performance benches (apps/desktop/bench). The mock gateway seeds it with `?long=<n>`, and bench/startup.mjs writes
  * it into a test data folder (Node runs this file with its type stripping, so it imports types only).
  */
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 
 const CODE_TS = `export async function makeInvoice(client: Client, items: LineItem[]): Promise<Invoice> {
   const subtotal = items.reduce((sum, it) => sum + it.qty * it.rate, 0);

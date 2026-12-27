@@ -1,4 +1,4 @@
-# appubot-helper
+# zuby-helper
 
 Native macOS helper that gives the Zuby Agent agent computer-use abilities on the user's own Mac:
 screenshots, mouse and keyboard input, app and window management, the accessibility (AX) tree,
@@ -7,12 +7,12 @@ the clipboard, and an input watcher for "teach mode".
 It is a SwiftPM executable with no external dependencies. It needs macOS 13 or later, and macOS 14
 or later for the ScreenCaptureKit fallback.
 
-The same package builds `libappubot-glass.dylib` (Sources/appubot-glass), which is not part of the helper: a
+The same package builds `libzuby-glass.dylib` (Sources/zuby-glass), which is not part of the helper: a
 Node-API module the desktop app loads into its own main process to put macOS 26's Liquid Glass behind its sidebar
-(apps/desktop/src/main/electron/windowGlass.ts). It ships as `Resources/bin/appubot-glass.node`.
+(apps/desktop/src/main/electron/windowGlass.ts). It ships as `Resources/bin/zuby-glass.node`.
 
 ```bash
-swift build -c release            # -> .build/release/appubot-helper
+swift build -c release            # -> .build/release/zuby-helper
 scripts/smoke.sh                  # build + read-only smoke test
 ```
 
@@ -48,14 +48,14 @@ else is ever written to stdout. Logs go to stderr.
 
 Bad input never crashes the process.
 
-**Debug mode:** `appubot-helper <cmd> '<params json>'` runs one command, prints one response line,
+**Debug mode:** `zuby-helper <cmd> '<params json>'` runs one command, prints one response line,
 and exits. The exit code is 0 if the command succeeded, 1 if it failed, and 2 if the params JSON
-is invalid. `appubot-helper watch_start '{}'` keeps running and prints events until you press
-Ctrl-C. `appubot-helper --help` lists the commands.
+is invalid. `zuby-helper watch_start '{}'` keeps running and prints events until you press
+Ctrl-C. `zuby-helper --help` lists the commands.
 
 ```bash
-.build/release/appubot-helper screenshot '{"max_width": 800, "format": "jpeg"}'
-echo '{"id":1,"cmd":"ping"}' | .build/release/appubot-helper
+.build/release/zuby-helper screenshot '{"max_width": 800, "format": "jpeg"}'
+echo '{"id":1,"cmd":"ping"}' | .build/release/zuby-helper
 ```
 
 ### Coordinates
@@ -87,7 +87,7 @@ Grant these in **System Settings → Privacy & Security**:
 **TCC attribution:** macOS attributes these permissions to the *responsible process*. That is the
 app bundle that launched the helper, not the helper binary.
 
-* In production, the permission belongs to **AppuBot.app**, the Electron parent that spawns this
+* In production, the permission belongs to **Zuby Agent.app**, the Electron parent that spawns this
   helper.
 * In development, it belongs to whatever launched it: Terminal or iTerm, VS Code or Cursor,
   `Electron.app` from `node_modules`, and so on.
@@ -431,18 +431,18 @@ events like these:
 * Password fields use secure input, so macOS does not deliver those keystrokes to the watcher.
 * To change the `mouse`/`keyboard` options, call `watch_stop` and then `watch_start` again.
 
-### Hey Appu
+### Hey Zuby
 
-The notch's voice and screen mode (off until `settings.heyAppu.enabled`). The rules with no system calls in them
-are the `HeyAppuCore` library (Sources/HeyAppuCore), unit tested on any machine with `swift test`; the commands are
-in Sources/appubot-helper (InputTap, SessionStream, SecureFields, ElementTable, HeyAppuSend). The desktop's side is
-apps/desktop/src/main/core/services/heyAppu/helper.ts. Times in events are ms since 1970.
+The notch's voice and screen mode (off until `settings.heyZuby.enabled`). The rules with no system calls in them
+are the `HeyZubyCore` library (Sources/HeyZubyCore), unit tested on any machine with `swift test`; the commands are
+in Sources/zuby-helper (InputTap, SessionStream, SecureFields, ElementTable, HeyZubySend). The desktop's side is
+apps/desktop/src/main/core/services/heyZuby/helper.ts. Times in events are ms since 1970.
 
 ```jsonc
 ha_tap_start {"tolerance":"standard"}      → {"on":true}       // needs Input Monitoring
 ha_tap_busy {"busy":true}                  → {"busy":true}     // a run is sending: takeovers count
 ha_tap_stop {}                             → {"on":false}
-ha_stream_start {"display_id"?:1, "private"?:{"pid":42,"started_at":1700000000123}, "see_appu"?:false, "exclude_pids"?:[]}
+ha_stream_start {"display_id"?:1, "private"?:{"pid":42,"started_at":1700000000123}, "see_zuby"?:false, "exclude_pids"?:[]}
                                            → {"display_id":1, "bounds":{...}, "scale":2, "private"?:{...}, "already"?:true}
                                            // the same start again while the stream runs leaves it running
 ha_stream_stop {}                          → {"stopped":true}
@@ -454,7 +454,7 @@ ha_send {"id":"c1", "gen":4, "mode":"background"|"drive", "line":{"verb":"click"
 ha_release {"gen":5}                       → {"released":2}    // read as it arrives: lines made before gen 5 are never sent
 ```
 
-Events, `{"event":"heyappu","kind":…}`:
+Events, `{"event":"heyZuby","kind":…}`:
 
 * `escape` `{count: 1|2, at}`: one Esc, or a second within a second (while busy, Esc twice also stops what is sending
   at once and lets go of what is held).

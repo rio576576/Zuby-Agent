@@ -8,13 +8,13 @@ import { createDashboardHandlers } from './mockDashboard';
 import { createWorkflowHandlers } from './mockWorkflows';
 import { createWorkflowChatHandlers } from './mockWorkflowChat';
 import { createLibraryHandlers } from './mockLibrary';
-import { messageRawText, appendMemory, cleanFormValues, forgetInMemory, formAnswerText, formProblems, handoffNext, historyPage, keywordRecall, aboutTemplate, memoryTemplate, replaceInMemory, vaultAnswerText, withoutSecrets } from '@appubot/chat-core';
+import { messageRawText, appendMemory, cleanFormValues, forgetInMemory, formAnswerText, formProblems, handoffNext, historyPage, keywordRecall, aboutTemplate, memoryTemplate, replaceInMemory, vaultAnswerText, withoutSecrets } from '@zuby/chat-core';
 import {
   BotSchema, ProviderSchema, RoutineSchema, SettingsSchema, buildPairUrl, currentChat, messagePreview, newId, slugify, stripMarkdown,
   type Bot, type Channel, type Messenger, type ComputerStatus, type Device, type FileAttachment, type Group, type GroupMessage, type Message, type MethodName, type MethodParams,
   type ConnectStatus, type MethodResult, type NotificationAccess, type PairingInfo, type Part, type Provider, type Routine, type RoutineRun, type Skill, type TeachSession, type Thread,
-} from '@appubot/protocol';
-import { APPUBOT_AI_PROVIDER_ID, VaultContactSchema, withModelOption, currentGroupChat, groupChats, cardBrand, type GitSetup, type MacControlStatus, type MacFilesStatus, type MacLinkStatus, type ModelEndpoint, type PasswordManagerId, type PasswordManagerState, type VaultItem } from '@appubot/protocol';
+} from '@zuby/protocol';
+import { ZUBY_AI_PROVIDER_ID, VaultContactSchema, withModelOption, currentGroupChat, groupChats, cardBrand, type GitSetup, type MacControlStatus, type MacFilesStatus, type MacLinkStatus, type ModelEndpoint, type PasswordManagerId, type PasswordManagerState, type VaultItem } from '@zuby/protocol';
 import { GatewayError } from '../lib/gateway';
 import { messageMatcher } from '../components/layout/paletteSearch';
 import type { MockGateway } from './MockGateway';
@@ -26,8 +26,8 @@ import { createConnectorHandlers } from './mockConnectors';
 import { createVoiceHandlers } from './mockVoice';
 import { createStorageHandlers } from './mockStorage';
 import { createBrowserHandlers } from './mockBrowser';
-import { createHeyAppuHandlers } from './mockHeyAppu';
-import { createHeyAppuRecordHandlers } from './mockHeyAppuRecords';
+import { createHeyZubyHandlers } from './mockHeyZuby';
+import { createHeyZubyRecordHandlers } from './mockHeyZubyRecords';
 import { createLiveCallHandlers } from './mockLiveCall';
 import { createCharacterHandlers } from './mockCharacters';
 import { createCloudHandlers, createDeviceLoginHandlers, mockHostOf } from './mockCloud';
@@ -51,7 +51,7 @@ const MOCK_PRESET_MODELS: Record<string, string[]> = {
 const mockApiParam = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('api') : null;
 const mockApiOn = mockApiParam === '1';
 let mockApi: { keys: { botId: string; hint: string; createdAt: number }[]; mcp: boolean; tailscale: boolean } = { keys: [], mcp: mockApiOn, tailscale: false };
-const MOCK_MCP_CONFIG = JSON.stringify({ mcpServers: { appubot: { command: '/Applications/AppuBot.app/Contents/MacOS/Zuby Agent', args: ['/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs'], env: { ELECTRON_RUN_AS_NODE: '1', APPUBOT_MCP_ACCESS: '~/Library/Application Support/AppuBot/mcp-access.json' } } } }, null, 2);
+const MOCK_MCP_CONFIG = JSON.stringify({ mcpServers: { zuby: { command: '/Applications/Zuby Agent.app/Contents/MacOS/Zuby Agent', args: ['/Applications/Zuby Agent.app/Contents/Resources/bridge/outside.mjs'], env: { ELECTRON_RUN_AS_NODE: '1', ZUBY_MCP_ACCESS: '~/Library/Application Support/Zuby Agent/mcp-access.json' } } } }, null, 2);
 const mockKey = (): string => `abk_${Array.from({ length: 43 }, () => 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 56)]).join('')}`;
 
 /** Zuby Agent Connect in the mock: up, with an address of its own. */
@@ -181,9 +181,9 @@ export function createHandlers(g: MockGateway): Handlers {
     }, 900);
   };
   const today = (): string => new Date().toISOString().slice(0, 10);
-  /** the agent-only memory tools act as Appu */
-  const memPath = (): string => `${bot(IDS.appu).workspace}/MEMORY.md`;
-  const appuMemory = (): string => g.memory[IDS.appu] ?? memoryTemplate(bot(IDS.appu).name);
+  /** the agent-only memory tools act as zuby */
+  const memPath = (): string => `${bot(IDS.zuby).workspace}/MEMORY.md`;
+  const zubyMemory = (): string => g.memory[IDS.zuby] ?? memoryTemplate(bot(IDS.zuby).name);
   const startRun = (threadId: string, text: string, via: Message['via'], images: { mimeType: string; data: string }[] = [], extra: Part[] = []): { userMessage: Message; agentMessageId: string } => {
     g.thread(threadId);
     const um = userMessage(threadId, text, images, via, extra);
@@ -242,7 +242,7 @@ export function createHandlers(g: MockGateway): Handlers {
       const now = Date.now();
       const slug = slugify(p.name);
       const { greet: hello, ...fields } = p;
-      const b = BotSchema.parse({ ...fields, fast: p.fast ?? g.db.settings.defaultFast, id: newId('bot'), slug, workspace: `/Users/sarthak/AppuBot/${slug}`, createdAt: now, updatedAt: now });
+      const b = BotSchema.parse({ ...fields, fast: p.fast ?? g.db.settings.defaultFast, id: newId('bot'), slug, workspace: `/Users/sarthak/Zuby Agent/${slug}`, createdAt: now, updatedAt: now });
       g.memory[b.id] = memoryTemplate(b.name);
       const made = putBot(b);
       chatFor(b.id);
@@ -289,7 +289,7 @@ export function createHandlers(g: MockGateway): Handlers {
       const name = `${src.name} copy`;
       const slug = slugify(name);
       const { pinned: _pinned, chief: _chief, mainThreadId: _main, marketplace: _market, order: _order, ...fields } = src;
-      const b = BotSchema.parse({ ...fields, name, id: newId('bot'), slug, workspace: `/Users/sarthak/AppuBot/${slug}`, createdAt: now, updatedAt: now });
+      const b = BotSchema.parse({ ...fields, name, id: newId('bot'), slug, workspace: `/Users/sarthak/Zuby Agent/${slug}`, createdAt: now, updatedAt: now });
       g.memory[b.id] = memoryTemplate(b.name);
       const made = putBot(b);
       chatFor(b.id);
@@ -298,7 +298,7 @@ export function createHandlers(g: MockGateway): Handlers {
       return made;
     },
     'bots.memory.get': (p) => ({ memory: g.memory[p.id] ?? '', path: `${bot(p.id).workspace}/MEMORY.md` }),
-    'user.about.get': () => ({ about: g.about ?? `${aboutTemplate()}- [2026-11-02] Name is Sarthak; lives in Bengaluru with his wife Ananya\n- [2026-11-12] Prefers short replies, in English\n`, path: '/Users/sarthak/AppuBot/ABOUT-YOU.md' }),
+    'user.about.get': () => ({ about: g.about ?? `${aboutTemplate()}- [2026-11-02] Name is Sarthak; lives in Bengaluru with his wife Ananya\n- [2026-11-12] Prefers short replies, in English\n`, path: '/Users/sarthak/Zuby Agent/ABOUT-YOU.md' }),
     'user.about.set': (p) => { g.about = p.about; return OK; },
     'bots.memory.set': (p) => { const b = bot(p.id); g.memory[p.id] = p.memory.trim() ? p.memory : memoryTemplate(b.name); return OK; },
     'bots.history': (p) => {
@@ -567,12 +567,12 @@ export function createHandlers(g: MockGateway): Handlers {
       const base = g.db.providers.find((x) => x.id === p.of);
       if (!base) throw notFound('Provider');
       const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'profile';
-      const home = p.home ?? `/Users/sarthak/Library/Application Support/AppuBot/profiles/${p.of}/${slug}`;
+      const home = p.home ?? `/Users/sarthak/Library/Application Support/Zuby Agent/profiles/${p.of}/${slug}`;
       const found = MOCK_FOUND_PROFILES.find((f) => f.home === home);
       if (found) removedProfiles.delete(found.home);
       return putProvider(ProviderSchema.parse({
         ...base, id: `${p.of}@${slug}`, name: `${base.name} · ${p.name.trim()}`, builtin: false, enabled: true,
-        profile: { of: p.of, name: p.name.trim(), home, source: found?.source ?? 'appubot' },
+        profile: { of: p.of, name: p.name.trim(), home, source: found?.source ?? 'zuby' },
         ...(found
           ? { authStatus: 'authenticated', auth: { state: 'logged_in', account: 's***@appgrowthkit.com', plan: 'Team', checkedAt: Date.now() } }
           : { authStatus: 'needs_auth', auth: { state: 'logged_out', checkedAt: Date.now() } }),
@@ -595,7 +595,7 @@ export function createHandlers(g: MockGateway): Handlers {
       registry = registry.map((x) => (x.id === a.id ? { ...x, providerId: a.id, installedVersion: a.version } : x));
       return putProvider(ProviderSchema.parse({
         ...prev, id: a.id, name: a.name, description: a.description, enabled: prev?.enabled ?? true, installed: true, authStatus: prev?.authStatus ?? 'needs_auth',
-        command: a.install === 'binary' ? `~/Library/Application Support/AppuBot/agents/${a.id}/${a.version}/${a.id}` : a.install, args: [], env: {},
+        command: a.install === 'binary' ? `~/Library/Application Support/Zuby Agent/agents/${a.id}/${a.version}/${a.id}` : a.install, args: [], env: {},
         authMethods: [{ id: 'oauth', name: 'Sign in', kind: 'agent' }], registry: { id: a.id, version: a.version }, iconSvg: a.iconSvg, version: a.version,
       }));
     },
@@ -625,7 +625,7 @@ export function createHandlers(g: MockGateway): Handlers {
     'providers.logout': (p) => {
       const prev = g.db.providers.find((x) => x.id === p.id);
       if (!prev) throw notFound('Provider');
-      if (!prev.canLogOut) return { ok: false, message: `${prev.name} can't be logged out from AppuBot.` };
+      if (!prev.canLogOut) return { ok: false, message: `${prev.name} can't be logged out from Zuby Agent.` };
       g.later(() => putProvider({ ...prev, authStatus: 'needs_auth', auth: { state: 'logged_out', checkedAt: Date.now() } }), 500);
       return { ok: true };
     },
@@ -714,7 +714,7 @@ export function createHandlers(g: MockGateway): Handlers {
       if (!bot) throw notFound('Bot');
       return {
         // something the window can really fetch (its own page: the CSP allows nothing else here), so a mock transfer runs to its end
-        file: { id: `file_export_${bot.id}`, name: `${bot.slug}.appubot-bot.zip`, mimeType: 'application/zip', size: 123_456, url: typeof location !== 'undefined' ? new URL('index.html', location.href).href : `/files/file_export_${bot.id}` },
+        file: { id: `file_export_${bot.id}`, name: `${bot.slug}.zuby-bot.zip`, mimeType: 'application/zip', size: 123_456, url: typeof location !== 'undefined' ? new URL('index.html', location.href).href : `/files/file_export_${bot.id}` },
         manifest: { version: 1 as const, exportedAt: Date.now(), from: { hostName: 'Mock', platform: 'darwin', cloud: false }, bot: { name: bot.name, job: bot.job, color: bot.color, shape: bot.shape, providerId: bot.providerId, effort: bot.effort, computerUse: bot.computerUse }, counts: { threads: 3, messages: 42, routines: 1, skills: 2, files: 4, workspaceFiles: 9, bytes: 123_456 }, apps: [] },
         included: { memory: p.include?.memory !== false, skills: p.include?.skills !== false, files: p.include?.files !== false, routines: p.include?.routines !== false, chats: p.include?.chats !== false, sharedSkills: p.sharedSkills ?? [] },
       };
@@ -888,7 +888,7 @@ export function createHandlers(g: MockGateway): Handlers {
       const enabled = p.enabled ?? prev.enabled;
       const next: Channel = {
         ...prev, enabled, botId: p.botId ?? prev.botId, allowedUsers: p.allowedUsers ?? prev.allowedUsers,
-        status: enabled ? 'running' : 'stopped', botUsername: p.token ? 'appu_desk_bot' : prev.botUsername,
+        status: enabled ? 'running' : 'stopped', botUsername: p.token ? 'zuby_desk_bot' : prev.botUsername,
         pairingCode: prev.pairingCode ?? String(100_000 + Math.floor(Math.random() * 900_000)), error: undefined,
       };
       g.db.channels = g.db.channels.some((c) => c.id === p.id) ? g.db.channels.map((c) => (c.id === p.id ? next : c)) : [...g.db.channels, next];
@@ -935,7 +935,7 @@ export function createHandlers(g: MockGateway): Handlers {
         // a WhatsApp sign-in waits on the phone: a QR code to scan, or a code to type there
         const signing: Messenger = {
           ...prev, enabled: true, mode: p.mode ?? prev.mode, status: 'connecting', error: undefined,
-          qr: p.signIn.phone ? undefined : `2@mock${Date.now().toString(36)},AppuBotMockQR`, pairingCode: p.signIn.phone ? 'K7PX2MQA' : undefined,
+          qr: p.signIn.phone ? undefined : `2@mock${Date.now().toString(36)},ZubyAgentMockQR`, pairingCode: p.signIn.phone ? 'K7PX2MQA' : undefined,
         };
         g.db.messengers = (g.db.messengers ?? []).map((m) => (m.id === p.id ? signing : m));
         g.emit('messenger.updated', signing);
@@ -947,7 +947,7 @@ export function createHandlers(g: MockGateway): Handlers {
         ...prev, signedIn, enabled, allowed: p.allowed ?? prev.allowed, error: undefined, ...(p.mode ? { mode: p.mode } : {}),
         ...(p.contactCard !== undefined && prev.kind === 'imessage' ? { contactCard: p.contactCard } : {}),
         status: !signedIn ? 'needs-sign-in' : enabled ? 'connected' : 'stopped',
-        ...(p.tokens && prev.kind === 'slack' ? { handle: 'appu', place: 'Sarthak Labs' } : p.tokens ? { handle: 'ledger', link: 'https://discord.com/oauth2/authorize?client_id=1&scope=bot' } : {}),
+        ...(p.tokens && prev.kind === 'slack' ? { handle: 'zuby', place: 'Sarthak Labs' } : p.tokens ? { handle: 'ledger', link: 'https://discord.com/oauth2/authorize?client_id=1&scope=bot' } : {}),
       };
       g.db.messengers = (g.db.messengers ?? []).map((m) => (m.id === p.id ? next : m));
       g.emit('messenger.updated', next);
@@ -984,8 +984,8 @@ export function createHandlers(g: MockGateway): Handlers {
     ...createConnectorHandlers(g),
     ...createVoiceHandlers(g),
     ...createBrowserHandlers(g),
-    ...createHeyAppuHandlers(g),
-    ...createHeyAppuRecordHandlers(g),
+    ...createHeyZubyHandlers(g),
+    ...createHeyZubyRecordHandlers(g),
     ...createLiveCallHandlers(g),
     ...createCharacterHandlers(g),
     ...createCloudHandlers(g),
@@ -1080,7 +1080,7 @@ export function createHandlers(g: MockGateway): Handlers {
     'agent.sendFile': (p) => addFile(p.path, p.caption),
     'agent.showPage': (p) => ({ ok: true as const, bytes: p.html.length }),
     'agent.setTheme': (p) => {
-      const theme = p.theme ?? g.db.settings.palette ?? 'appubot';
+      const theme = p.theme ?? g.db.settings.palette ?? 'zuby';
       g.db.settings = { ...g.db.settings, palette: theme, ...(p.mode ? { theme: p.mode } : {}) };
       g.emit('settings.updated', g.db.settings);
       return { ok: true as const, theme, name: theme, mode: g.db.settings.theme };
@@ -1089,47 +1089,47 @@ export function createHandlers(g: MockGateway): Handlers {
     'agent.queryData': () => ({ text: '' }),
     'agent.showDashboard': () => ({ ok: true as const, bytes: 0 }),
     'agent.remember': (p) => {
-      const res = appendMemory(appuMemory(), p.text, today());
-      g.memory[IDS.appu] = res.memory;
+      const res = appendMemory(zubyMemory(), p.text, today());
+      g.memory[IDS.zuby] = res.memory;
       return { ok: true, path: memPath(), added: res.added, chars: res.memory.length };
     },
-    'agent.memory.read': () => { const memory = appuMemory(); return { memory, path: memPath(), chars: memory.length }; },
+    'agent.memory.read': () => { const memory = zubyMemory(); return { memory, path: memPath(), chars: memory.length }; },
     'agent.memory.update': (p) => {
-      const res = replaceInMemory(appuMemory(), p.find, p.text, today());
+      const res = replaceInMemory(zubyMemory(), p.find, p.text, today());
       if (!res.ok) throw new GatewayError('invalid_params', res.reason === 'many' ? `${res.matches.length} lines match “${p.find}”: be more precise.` : `No line matches “${p.find}”.`);
-      g.memory[IDS.appu] = res.memory;
+      g.memory[IDS.zuby] = res.memory;
       return { ok: true, path: memPath(), removed: res.removed[0] ?? '', ...(res.added ? { added: res.added } : {}), chars: res.memory.length };
     },
-    'agent.memory.recall': (p) => ({ how: 'words' as const, results: keywordRecall(appuMemory(), p.query, p.limit).map((f) => ({ text: f.text, day: f.day, pinned: f.pinned })) }),
+    'agent.memory.recall': (p) => ({ how: 'words' as const, results: keywordRecall(zubyMemory(), p.query, p.limit).map((f) => ({ text: f.text, day: f.day, pinned: f.pinned })) }),
     'agent.memory.forget': (p) => {
-      const res = forgetInMemory(appuMemory(), p.text);
-      g.memory[IDS.appu] = res.memory;
+      const res = forgetInMemory(zubyMemory(), p.text);
+      g.memory[IDS.zuby] = res.memory;
       return { ok: true, path: memPath(), removed: res.removed, chars: res.memory.length };
     },
-    'agent.saveSkill': (p) => saveSkill(IDS.appu, p.name, p.description ?? '', p.body),
+    'agent.saveSkill': (p) => saveSkill(IDS.zuby, p.name, p.description ?? '', p.body),
     'agent.skills.open': (p) => {
-      const k = g.db.skills.find((x) => x.botId === IDS.appu && x.name === p.name);
+      const k = g.db.skills.find((x) => x.botId === IDS.zuby && x.name === p.name);
       if (!k) throw notFound('Skill');
       return { name: k.name, path: k.path, steps: k.body ?? '' };
     },
     'agent.context': () => {
-      const b = bot(IDS.appu);
+      const b = bot(IDS.zuby);
       return { botId: b.id, threadId: IDS.main, botName: b.name, workspace: b.workspace, computerUse: b.computerUse };
     },
     // the agent-only bot tools are never called by the UI; enough to type-check and poke at
     'agent.bots.message': (p) => { const b = g.db.bots.find((x) => x.id === p.bot || x.name === p.bot) ?? bot(IDS.ledger); return { bot: { id: b.id, name: b.name }, threadId: IDS.main, reply: 'Sure.', timedOut: false }; },
-    'agent.bots.broadcast': (p) => ({ replies: g.db.bots.filter((b) => b.id !== IDS.appu).map((b) => ({ bot: { id: b.id, name: b.name }, reply: `Heard: ${p.text}`, timedOut: false })) }),
+    'agent.bots.broadcast': (p) => ({ replies: g.db.bots.filter((b) => b.id !== IDS.zuby).map((b) => ({ bot: { id: b.id, name: b.name }, reply: `Heard: ${p.text}`, timedOut: false })) }),
     'agent.groups.list': () => (g.db.groups ?? []).map((grp) => ({ ...grp, members: grp.botIds.map((id) => g.db.bots.find((b) => b.id === id)).filter((b): b is Bot => !!b).map((b) => ({ id: b.id, name: b.name, chief: b.chief })) })),
-    'agent.groups.post': (p) => { const grp = (g.db.groups ?? []).find((x) => x.id === p.group || x.name === p.group); if (!grp) throw notFound('Group'); const msg: GroupMessage = { id: newId('gm'), groupId: grp.id, from: { kind: 'bot', botId: IDS.appu, name: 'Zuby' }, text: p.text, mentions: [], hop: 1, createdAt: Date.now() }; groupMessages[grp.id] = [...(groupMessages[grp.id] ?? []), msg]; g.emit('group.message', msg); return msg; },
+    'agent.groups.post': (p) => { const grp = (g.db.groups ?? []).find((x) => x.id === p.group || x.name === p.group); if (!grp) throw notFound('Group'); const msg: GroupMessage = { id: newId('gm'), groupId: grp.id, from: { kind: 'bot', botId: IDS.zuby, name: 'Zuby' }, text: p.text, mentions: [], hop: 1, createdAt: Date.now() }; groupMessages[grp.id] = [...(groupMessages[grp.id] ?? []), msg]; g.emit('group.message', msg); return msg; },
     'agent.goal.start': (p) => { const now = Date.now(); return { goal: { objective: p.objective, status: 'active' as const, turns: 0, maxTurns: p.maxTurns ?? 20, startedAt: now, updatedAt: now } }; },
     'agent.goal.finish': (p) => { const now = Date.now(); return { goal: { objective: 'Mock goal', status: p.status, turns: 3, maxTurns: 20, note: p.note, startedAt: now - 300_000, updatedAt: now } }; },
     'agent.groups.create': (p) => { const now = Date.now(); return putGroup({ id: newId('grp'), name: p.name, botIds: p.botIds, ...(p.leadId ? { leadId: p.leadId } : {}), lastMessagePreview: '', working: [], workingIn: {}, chats: [], createdAt: now, updatedAt: now }); },
-    'agent.bots.list': () => g.db.bots.map((b) => ({ id: b.id, name: b.name, job: b.job, providerId: b.providerId, agent: b.providerId, isYou: b.id === IDS.appu, status: 'idle' as const, chief: b.chief })),
-    'agent.bots.get': (p) => { const { autoApprove: _a, emoji: _e, ...b } = bot(p.id ?? IDS.appu); return { bot: b, isYou: b.id === IDS.appu, agent: b.providerId, models: [], efforts: [], fastAvailable: false, modes: [], agents: [], apps: [], characters: [] }; },
+    'agent.bots.list': () => g.db.bots.map((b) => ({ id: b.id, name: b.name, job: b.job, providerId: b.providerId, agent: b.providerId, isYou: b.id === IDS.zuby, status: 'idle' as const, chief: b.chief })),
+    'agent.bots.get': (p) => { const { autoApprove: _a, emoji: _e, ...b } = bot(p.id ?? IDS.zuby); return { bot: b, isYou: b.id === IDS.zuby, agent: b.providerId, models: [], efforts: [], fastAvailable: false, modes: [], agents: [], apps: [], characters: [] }; },
     'agent.bots.update': (p) => {
-      const { autoApprove: _a, emoji: _e, ...b } = bot(p.id ?? IDS.appu);
+      const { autoApprove: _a, emoji: _e, ...b } = bot(p.id ?? IDS.zuby);
       const { appsTurnOn: _on, appsTurnOff: _off, ...patch } = p.patch;
-      return { bot: { ...b, ...patch }, isYou: b.id === IDS.appu, agent: b.providerId, models: [], efforts: [], fastAvailable: false, modes: [], agents: [], apps: [], characters: [] };
+      return { bot: { ...b, ...patch }, isYou: b.id === IDS.zuby, agent: b.providerId, models: [], efforts: [], fastAvailable: false, modes: [], agents: [], apps: [], characters: [] };
     },
     'agent.routines.list': () => { throw new GatewayError('forbidden', 'Not in the mock'); },
     'agent.routines.create': () => { throw new GatewayError('forbidden', 'Not in the mock'); },
@@ -1280,7 +1280,7 @@ export function createHandlers(g: MockGateway): Handlers {
     'promo.use': (p) => {
       const was = bot(p.botId);
       // on: the gift's agent; off: plain Claude Code (the mock keeps no record of what it used)
-      return putBot(BotSchema.parse({ ...was, providerId: p.on ? APPUBOT_AI_PROVIDER_ID : 'claude-code', modelId: p.on ? 'claude-haiku-5-5' : undefined, updatedAt: Date.now() }));
+      return putBot(BotSchema.parse({ ...was, providerId: p.on ? ZUBY_AI_PROVIDER_ID : 'claude-code', modelId: p.on ? 'claude-haiku-5-5' : undefined, updatedAt: Date.now() }));
     },
     'promo.dismiss': () => {
       const { promo: _gone, ...rest } = g.db.system;
@@ -1361,10 +1361,10 @@ let mockLink: MacLinkStatus = {
   writable: ['/Users/ada/Documents/MARKETING'],
   links: [{ id: 'lnk_mock', name: 'Ada’s Cloud Computer', createdAt: Date.now() - 3 * 86_400_000, lastUsedAt: Date.now() - 40 * 60_000, lastSavedAt: Date.now() - 38 * 60_000, lastSavedName: 'launch-article.md' }],
 };
-/** bots of the cloud computer using this one: Appu asks first, Ledger has full use and is running a command now */
+/** bots of the cloud computer using this one: zuby asks first, Ledger has full use and is running a command now */
 let mockControl: MacControlStatus = {
   bots: [
-    { linkId: 'lnk_mock', botId: IDS.appu, name: 'Zuby', level: 'ask', lastAt: Date.now() - 20 * 60_000 },
+    { linkId: 'lnk_mock', botId: IDS.zuby, name: 'Zuby', level: 'ask', lastAt: Date.now() - 20 * 60_000 },
     { linkId: 'lnk_mock', botId: IDS.ledger, name: 'Ledger', level: 'full', lastAt: Date.now() - 5_000 },
   ],
   paused: false,

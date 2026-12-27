@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { LiveCallEvent } from '@appubot/protocol';
+import type { LiveCallEvent } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { RpcError, silentLogger, type Logger } from '../util';
@@ -99,7 +99,7 @@ const until = async (fn: () => boolean, ms = 15_000) => {
   while (!fn()) { if (Date.now() > end) throw new Error('timed out'); await new Promise((r) => setTimeout(r, 10)); }
 };
 
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'appubot-live-')); events.length = 0; warned.length = 0; });
+beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'zuby-live-')); events.length = 0; warned.length = 0; });
 afterEach(async () => { await core?.stop(); rmSync(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); });
 
 describe('LiveCallService', () => {

@@ -1,7 +1,7 @@
 // The workflow's runs as they happen, read out by screen readers: a log of each run starting and ending and each of
 // its steps moving (runTone.ts `runEvents`). Runs already over when the page opened are not read out.
 import { useEffect, useRef, useState } from 'react';
-import { isLiveRun, type WorkflowRun } from '@appubot/protocol';
+import { isLiveRun, type WorkflowRun } from '@zuby/protocol';
 import { useT } from '../../lib/i18n';
 import { runEvents, type RunEvent } from './runTone';
 

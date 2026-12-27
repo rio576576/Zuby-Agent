@@ -10,8 +10,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import { WATCH_CALLS_FEATURE, WATCH_FEATURE, type EventName } from '@appubot/protocol';
+import { GatewayClient } from '@zuby/client';
+import { WATCH_CALLS_FEATURE, WATCH_FEATURE, type EventName } from '@zuby/protocol';
 import { watchMayCall } from './gateway';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -24,7 +24,7 @@ let base: string;
 const clients: GatewayClient[] = [];
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-gw-watch-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-gw-watch-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),

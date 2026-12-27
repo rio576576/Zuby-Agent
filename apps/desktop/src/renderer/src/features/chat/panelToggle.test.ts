@@ -6,7 +6,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { BotSchema } from '@appubot/protocol';
+import { BotSchema } from '@zuby/protocol';
 
 vi.mock('../../lib/store', async (orig) => {
   const real = await orig<typeof import('../../lib/store')>();

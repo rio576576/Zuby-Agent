@@ -3,8 +3,8 @@
  * row only while the bot is at work on it. A computer that is always there (an Zuby Agent computer from before those, a
  * team's) keeps its row, as this is where a person opens its screen to look or to sign in to a site by hand.
  */
-import type { Bot, SandboxComputer, SandboxStatus } from '@appubot/protocol';
-import { computerState, numberedName } from '@appubot/chat-core';
+import type { Bot, SandboxComputer, SandboxStatus } from '@zuby/protocol';
+import { computerState, numberedName } from '@zuby/chat-core';
 import { Maximize2, Monitor } from '../../components/ui/icons';
 import { PanelRow } from '../../components/layout/PanelRows';
 import { t, useT } from '../../lib/i18n';

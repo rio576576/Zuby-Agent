@@ -21,7 +21,7 @@ afterAll(async () => {
 const CLOUD: CoreDeps['cloud'] = { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 };
 
 function makeCore(o: { signedIn?: boolean; cloud?: boolean } = {}): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-pair-account-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-pair-account-'));
   roots.push(root);
   const dataDir = join(root, 'data');
   if (o.signedIn) {

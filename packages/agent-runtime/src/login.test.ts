@@ -145,7 +145,7 @@ describe('grok auth.json', () => {
 describe('a Grok login its agent refused', () => {
   const login = (refresh: string) => JSON.stringify({ 'https://auth.x.ai::openid': { key: 'token', email: 'user@x.ai', expires_at: '2026-01-01T00:00:00Z', refresh_token: refresh } });
   const state = async (env: NodeJS.ProcessEnv) => (await checkLogin('grok', undefined, env))?.state;
-  const home = () => mkdtempSync(join(tmpdir(), 'appubot-grok-'));
+  const home = () => mkdtempSync(join(tmpdir(), 'zuby-grok-'));
 
   it('reads logged out, though the file still looks signed in, until the login changes', async () => {
     const dir = home();

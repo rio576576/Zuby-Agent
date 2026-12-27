@@ -2,7 +2,7 @@
 // the workflow chat's panel, or on the card of the agent step that asked. The thread itself is in none of the bot's
 // lists, so this is the one place it is answered.
 import { useEffect, useMemo } from 'react';
-import type { Bot, Message, Part, PermissionRequest } from '@appubot/protocol';
+import type { Bot, Message, Part, PermissionRequest } from '@zuby/protocol';
 import { loadConversation } from '../../../lib/actions';
 import { useStore } from '../../../lib/store';
 import { useT } from '../../../lib/i18n';

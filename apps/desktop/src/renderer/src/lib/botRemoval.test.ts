@@ -3,7 +3,7 @@
  * in its order), else the one above; nothing of it stays in the window.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 
 vi.mock('./native', () => ({ native: () => ({ version: '1' }) }));
 vi.mock('./platform', () => ({ MACHINE: 'Mac' }));

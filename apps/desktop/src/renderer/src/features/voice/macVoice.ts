@@ -4,7 +4,7 @@
 // screen both are the one gateway, as before.
 import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
-import type { Settings, VoiceStatus } from '@appubot/protocol';
+import type { Settings, VoiceStatus } from '@zuby/protocol';
 import { activeComputer, gateway, localGateway, type GatewayLike } from '../../lib/gateway';
 import { getState, useStore } from '../../lib/store';
 import { useCloudLink } from '../cloud/cloudClient';

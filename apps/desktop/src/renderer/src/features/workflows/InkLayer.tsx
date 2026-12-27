@@ -1,6 +1,6 @@
 // The ink over the board: every line drawn with the pen or the marker (see-through), the one being drawn, and the lines
 // an eraser is sweeping, faded until it lets go. Drawn above the steps and never in the pointer's way.
-import type { WorkflowStroke } from '@appubot/protocol';
+import type { WorkflowStroke } from '@zuby/protocol';
 import { strokePath } from './annotations';
 import { inkColor } from './tones';
 import type { Camera } from './geometry';

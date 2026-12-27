@@ -5,8 +5,8 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { compareVersions } from '@appubot/chat-core';
-import type { MethodName } from '@appubot/protocol';
+import { compareVersions } from '@zuby/chat-core';
+import type { MethodName } from '@zuby/protocol';
 
 /** how often a downloaded update looks for a moment to restart */
 export const RESTART_CHECK_MS = 30_000;

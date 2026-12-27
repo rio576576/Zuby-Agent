@@ -4,8 +4,8 @@
  * stops it.
  */
 import { useState } from 'react';
-import { computerState, computerText } from '@appubot/chat-core';
-import type { SandboxComputer } from '@appubot/protocol';
+import { computerState, computerText } from '@zuby/chat-core';
+import type { SandboxComputer } from '@zuby/protocol';
 import { Cloud, Stop } from '../../components/ui/icons';
 import { BotAvatar, Button, Icon, ROW_HOVER, Tooltip, cn } from '../../components/ui';
 import { toastCallError } from '../../lib/actions';

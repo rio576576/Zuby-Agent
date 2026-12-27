@@ -1,6 +1,6 @@
 /**
  * The Dock's icon follows the system: the orange tile when it is light, the near-black one when it is dark. On macOS 26+
- * the packaged app's own icon (resources/AppuBot.icon in Assets.car) does that by itself in every icon style (Default,
+ * the packaged app's own icon (resources/Zuby Agent.icon in Assets.car) does that by itself in every icon style (Default,
  * Dark, Clear, Tinted), so it is left alone there. Older macOS shows one icon only, so the Dock gets the dark picture
  * while the system is in dark mode; and a dev run, which is Electron's own app, gets ours, following the icon style on
  * macOS 26+ and dark mode before it. Windows and Linux keep the light icon: their app icons don't follow the theme.

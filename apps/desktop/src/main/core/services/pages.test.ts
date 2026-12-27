@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { pageDocument, pagePolicy } from '../pageDocument';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -20,7 +20,7 @@ let base: string;
 
 beforeAll(async () => {
   // under the home folder: pages build in images from there or the temp folder only
-  root = mkdtempSync(join(homedir(), '.appubot-pages-test-'));
+  root = mkdtempSync(join(homedir(), '.zuby-pages-test-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -56,7 +56,7 @@ describe('pageDocument', () => {
     expect(doc).toContain('--surface-2:');
     expect(doc).toContain('--radius:12px');
     // the step that takes a card the page draws round itself away (the chat's own card is the only one)
-    expect(doc).toContain('data-appubot-flat');
+    expect(doc).toContain('data-zuby-flat');
     // no face of the app's own unless one is given: the system's
     expect(doc).not.toContain('@font-face');
     expect(doc).toContain('--font:-apple-system');

@@ -1,4 +1,4 @@
-import type { Connector } from '@appubot/protocol';
+import type { Connector } from '@zuby/protocol';
 import { t as tr, tn } from '../../lib/i18n';
 
 /** Arguments as typed on one line: split at spaces, a quoted one kept whole (`--dir "My Files"`). */

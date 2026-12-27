@@ -10,7 +10,7 @@
  * Entries outside a turn (a task's step after its turn ended, a note) join the reply of the turn they name, else make
  * a reply of their own.
  */
-import type { BrainChat, BrainEntry, BrainTask, BrainTaskState, BrainTurnState, Message, Part, Thread } from '@appubot/protocol';
+import type { BrainChat, BrainEntry, BrainTask, BrainTaskState, BrainTurnState, Message, Part, Thread } from '@zuby/protocol';
 
 /** the provider id a cloud bot's chats carry (they run on the brain, not on an agent of a computer) */
 export const BRAIN_PROVIDER_ID = 'brain';

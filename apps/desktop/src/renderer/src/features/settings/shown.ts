@@ -5,21 +5,21 @@ import { useCloudLink } from '../cloud/cloudClient';
 import { useDevicesPage, useNoBackups } from '../devices/devicesPage';
 import { useCloudLacks } from '../cloud/useCloudLacks';
 import { SHOW_COMPUTER_SETTINGS } from './nav';
-import { useHeyAppuShown } from './sections/HeyAppu';
+import { useHeyZubyShown } from './sections/HeyZuby';
 
 /**
  * Whether a page, or a section of one, shows here: Voice on a cloud computer only once it reads aloud, no Account or
  * Billing without the account service, Team only on a team, Transfer only with an Zuby Agent computer on screen and the
  * API only without, Backups not on a cloud whose bots have no computer of their own, Shortcuts only with a keyboard,
- * Hey Appu on this computer's own screen. A section shows only where its page does.
+ * Hey Zuby on this computer's own screen. A section shows only where its page does.
  */
 export function useSettingsShown(): (id: SettingsSection) => boolean {
   // the cloud computer hears nothing, but one that reads aloud (`VoiceStatus.speaks`) has its voice to pick
   const lacks = useCloudLacks();
   const speaks = useStore((s) => !!s.voice?.speaks);
   const onCloud = useCloudLink((s) => s.computer === 'cloud');
-  // Hey Appu works on this Mac's own screen
-  const heyAppu = useHeyAppuShown() && !onCloud && !IS_WEB;
+  // Hey Zuby works on this Mac's own screen
+  const heyZuby = useHeyZubyShown() && !onCloud && !IS_WEB;
   // a cloud whose bots have no computer of their own: Devices is a page, where one is added for them
   const devicesPage = useDevicesPage();
   const noBackups = useNoBackups();
@@ -37,7 +37,7 @@ export function useSettingsShown(): (id: SettingsSection) => boolean {
     if (id === 'transfer') return false;
     if (id === 'api') return !onCloud;
     if (id === 'backups') return !noBackups;
-    if (id === 'heyAppu') return heyAppu;
+    if (id === 'heyZuby') return heyZuby;
     return true;
   };
 }

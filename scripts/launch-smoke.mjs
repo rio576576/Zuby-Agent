@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
-import { GatewayClient, checkHealth } from '@appubot/client';
+import { GatewayClient, checkHealth } from '@zuby/client';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const desktop = join(root, 'apps', 'desktop');
@@ -25,14 +25,14 @@ const timeoutMs = Number(args.timeout ?? 120) * 1000;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const fail = (msg) => { throw new Error(msg); };
 
-const tmp = mkdtempSync(join(tmpdir(), 'appubot-smoke-'));
+const tmp = mkdtempSync(join(tmpdir(), 'zuby-smoke-'));
 const devInfo = join(tmp, 'devinfo.json');
 const botsRoot = join(tmp, 'bots');
 // `require('electron')` from the desktop app is the path of its Electron binary
 const electron = createRequire(join(desktop, 'package.json'))('electron');
 const app = spawn(electron, ['.', ...(process.platform === 'linux' ? ['--no-sandbox'] : [])], {
   cwd: desktop,
-  env: { ...process.env, APPUBOT_DATA_DIR: join(tmp, 'data'), APPUBOT_BOTS_ROOT: botsRoot, APPUBOT_PORT: '7999', APPUBOT_DEV_INFO: devInfo, ELECTRON_ENABLE_LOGGING: '1' },
+  env: { ...process.env, ZUBY_DATA_DIR: join(tmp, 'data'), ZUBY_BOTS_ROOT: botsRoot, ZUBY_PORT: '7999', ZUBY_DEV_INFO: devInfo, ELECTRON_ENABLE_LOGGING: '1' },
   stdio: ['ignore', 'inherit', 'inherit'],
   detached: process.platform !== 'win32',
 });

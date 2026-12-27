@@ -2,7 +2,7 @@
 // model it runs on, the steps each message was about, the reply going), kept up to date by the computer's events
 // (lib/events.ts), and the board's edits the chat's bot makes, passed on to whoever follows them (the open board).
 import { create } from 'zustand';
-import { WorkflowChatSchema, type EventPayload, type MethodParams, type WorkflowChat, type WorkflowChatPick, type WorkflowEdge, type WorkflowNode } from '@appubot/protocol';
+import { WorkflowChatSchema, type EventPayload, type MethodParams, type WorkflowChat, type WorkflowChatPick, type WorkflowEdge, type WorkflowNode } from '@zuby/protocol';
 import type { Board } from './useBoard';
 import { activeComputer, rpc } from '../../lib/gateway';
 import { call } from '../../lib/actions';

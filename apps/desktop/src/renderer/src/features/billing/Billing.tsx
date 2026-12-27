@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import type { CloudAccountView, CloudPlanChangePreview, CloudPlanId, CloudTeamView, CloudWorkspaceView } from '@appubot/protocol';
-import { CLOUD_ENDED_KEEP_DAYS, CLOUD_KEEP_DAYS, cloudText, computerSlot, ownServers, planAlone, planGivesText, serverPlaces, keepDaysText, intervalLabel, peopleText, priceText, shortDate, computerDisplayName, trialPriceOf } from '@appubot/chat-core';
+import type { CloudAccountView, CloudPlanChangePreview, CloudPlanId, CloudTeamView, CloudWorkspaceView } from '@zuby/protocol';
+import { CLOUD_ENDED_KEEP_DAYS, CLOUD_KEEP_DAYS, cloudText, computerSlot, ownServers, planAlone, planGivesText, serverPlaces, keepDaysText, intervalLabel, peopleText, priceText, shortDate, computerDisplayName, trialPriceOf } from '@zuby/chat-core';
 import { ChevronRight, CreditCard, ExternalLink, FileText, MoreHorizontal, Plus, Trash2, Users } from '../../components/ui/icons';
 import { Badge, Button, Dialog, Icon, Menu, SettingsCard, type MenuItem } from '../../components/ui';
 import { useNow } from '../../lib/hooks';

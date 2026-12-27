@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { waitingWith, withWaiting } from './botOrder';
 
 const bot = (id: string, order?: number): Bot => ({ id, name: id, createdAt: 1, ...(order === undefined ? {} : { order }) } as Bot);

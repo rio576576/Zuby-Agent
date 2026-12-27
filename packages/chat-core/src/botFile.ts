@@ -8,7 +8,7 @@ import {
   BOT_FILE_APP, BOT_SLUG, BotFileError, LEVEL_MODE_ID, botFileFrom, marketplaceLink,
   type AgentCatalog, type AppToolkit, type Bot, type BotFile, type BotFileSource, type Character, type DirectoryBot, type DirectoryIndex,
   type MethodName, type MethodParams, type MethodResult, type Provider, type Routine,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { t } from './i18n';
 import { importName } from './botImport';
 
@@ -109,17 +109,17 @@ export function botFileProblem(e: unknown): string {
 }
 
 /**
- * The directory slug in something pasted: `appubot://marketplace/add?bot=…` (or `appubot://directory/add?slug=…`), `https://appu.bot/directory/<slug>` (its
- * `.appubot` file too) or a bare slug; null for anything else, another host included.
+ * The directory slug in something pasted: `zuby://marketplace/add?bot=…` (or `zuby://directory/add?slug=…`), `https://zuby.bot/directory/<slug>` (its
+ * `.zuby` file too) or a bare slug; null for anything else, another host included.
  */
 export function botFileLinkSlug(text: string): string | null {
   const s = text.trim();
   if (BOT_SLUG.test(s)) return s;
   let u: URL;
   try { u = new URL(s); } catch { return null; }
-  if (u.protocol === 'appubot:') { const item = marketplaceLink(s); return item?.kind === 'bot' ? item.slug : null; }
-  if (u.protocol !== 'https:' || (u.hostname !== 'appu.bot' && u.hostname !== 'www.appu.bot') || u.port) return null;
-  const m = /^\/directory\/([^/]+?)(?:\.appubot)?\/?$/.exec(u.pathname);
+  if (u.protocol === 'zuby:') { const item = marketplaceLink(s); return item?.kind === 'bot' ? item.slug : null; }
+  if (u.protocol !== 'https:' || (u.hostname !== 'zuby.bot' && u.hostname !== 'www.zuby.bot') || u.port) return null;
+  const m = /^\/directory\/([^/]+?)(?:\.zuby)?\/?$/.exec(u.pathname);
   return m && BOT_SLUG.test(m[1]!) ? m[1]! : null;
 }
 

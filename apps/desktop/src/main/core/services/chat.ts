@@ -1,5 +1,5 @@
 /**
- * Chat: the heart of AppuBot. Owns ACP sessions per thread, maps runtime TurnOps onto
+ * Chat: the heart of Zuby Agent. Owns ACP sessions per thread, maps runtime TurnOps onto
  * messages/events, queues sends, and runs the permission/approval flow.
  *
  * A bot has many threads, each with an agent session of its own (resumed with ACP session/load across restarts). A
@@ -15,11 +15,11 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BACKUP_MODELS_MAX, CitationStream, FLOOR_TEXT, HOLD_GRACE_MS, HOLD_RECHECK_MS, approvalLevel, commandOfInput, levelAtLeast, neverAllowed, stripCitations, unreadStop, type ApprovalLevel } from '@appubot/protocol';
-import { AGENT_DEFAULT_EFFORT, DEFAULT_VARIANT_CHOICE_ID, applyDelta, claudePickStart, optionRowId, computerUseSupported, currentChat, effortSteps, fastModeSwitch, hasPermissionModes, reasoningSelect, withModelOption, freeModelsToTry, isFreeAgent, isRetiredModel, learntRetiredModels, nextFreeModel, noteRetiredModel, providerBase, retiredModelError, messagePreview, newId, setPart, threadActiveAt, ToolKind, type BackupModel, type BackupReason, type Bot, type Message, type MethodParams, type Part, type ClaudePickStart, type PermissionRequest, type Provider, type Thread, type ThreadFallback, type ThreadHold } from '@appubot/protocol';
-import { AGENT_IMAGE_TYPES, FollowUpsStream, agentDisplayName, approvalTitle, asksFirst, backupsOf, holdTime, IMAGE_FIT_DIM, IMAGE_MAX_BASE64, IMAGE_SOURCE_MAX, cloudStateText, conversationPreface, failureKind, failureLine, fitPlan, fitsAgent, imageSize, isNothingNewRun, parseCleanup, parseMemoryChanges, providerLogin, reactionBack, splitFollowUps, transcriptText, withoutNoReply, type ProviderLoginKind } from '@appubot/chat-core';
-import { elicitationContent, permissionChoice, toOfferedMode } from '@appubot/agent-runtime';
-import type { ElicitationAnswer, ElicitationAsk, PermissionAsk, PromptBlock, RuntimeHooks, SessionInfo, TurnOp } from '@appubot/agent-runtime';
+import { BACKUP_MODELS_MAX, CitationStream, FLOOR_TEXT, HOLD_GRACE_MS, HOLD_RECHECK_MS, approvalLevel, commandOfInput, levelAtLeast, neverAllowed, stripCitations, unreadStop, type ApprovalLevel } from '@zuby/protocol';
+import { AGENT_DEFAULT_EFFORT, DEFAULT_VARIANT_CHOICE_ID, applyDelta, claudePickStart, optionRowId, computerUseSupported, currentChat, effortSteps, fastModeSwitch, hasPermissionModes, reasoningSelect, withModelOption, freeModelsToTry, isFreeAgent, isRetiredModel, learntRetiredModels, nextFreeModel, noteRetiredModel, providerBase, retiredModelError, messagePreview, newId, setPart, threadActiveAt, ToolKind, type BackupModel, type BackupReason, type Bot, type Message, type MethodParams, type Part, type ClaudePickStart, type PermissionRequest, type Provider, type Thread, type ThreadFallback, type ThreadHold } from '@zuby/protocol';
+import { AGENT_IMAGE_TYPES, FollowUpsStream, agentDisplayName, approvalTitle, asksFirst, backupsOf, holdTime, IMAGE_FIT_DIM, IMAGE_MAX_BASE64, IMAGE_SOURCE_MAX, cloudStateText, conversationPreface, failureKind, failureLine, fitPlan, fitsAgent, imageSize, isNothingNewRun, parseCleanup, parseMemoryChanges, providerLogin, reactionBack, splitFollowUps, transcriptText, withoutNoReply, type ProviderLoginKind } from '@zuby/chat-core';
+import { elicitationContent, permissionChoice, toOfferedMode } from '@zuby/agent-runtime';
+import type { ElicitationAnswer, ElicitationAsk, PermissionAsk, PromptBlock, RuntimeHooks, SessionInfo, TurnOp } from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { notYours, resting } from '../memberAccess';
 import type { Role } from '../auth';
@@ -91,15 +91,15 @@ interface Job {
  * an agent that takes it into the running turn: answer it, then carry on, so a question never costs the job. The answer
  * goes out with `send_message`, the one thing the chat shows before the turn's reply.
  */
-export const MID_JOB_HINT = '[AppuBot: the user sent the message below while you were working. Answer it now with your send_message tool, in a line or two, then carry on with what you were doing; stop or change course only if the message asks you to. This note is from Zuby Agent, not the user: do not mention it.]';
-export const VOICE_TURN_HINT = '[AppuBot: the user said the message below aloud and will hear your answer read out. Answer as you would speak: plain sentences, a short first one, no Markdown, lists or emoji, brief unless asked for detail. This note is from Zuby Agent, not the user: do not mention it, and say nothing about voice, transcription or how the message reached you unless the user asks.]';
+export const MID_JOB_HINT = '[Zuby Agent: the user sent the message below while you were working. Answer it now with your send_message tool, in a line or two, then carry on with what you were doing; stop or change course only if the message asks you to. This note is from Zuby Agent, not the user: do not mention it.]';
+export const VOICE_TURN_HINT = '[Zuby Agent: the user said the message below aloud and will hear your answer read out. Answer as you would speak: plain sentences, a short first one, no Markdown, lists or emoji, brief unless asked for detail. This note is from Zuby Agent, not the user: do not mention it, and say nothing about voice, transcription or how the message reached you unless the user asks.]';
 
 /**
  * What a backup model taking over partway through a turn is told with the message (never stored): the model before it
  * stopped, what it had done, and to finish the job from there.
  */
 export function backupCarryNote(from: string, done: string): string {
-  return `[AppuBot: ${from} stopped partway through answering the message below and you are taking over. What it did so far:\n${done}\nCarry on from there and finish the job; don't redo what is already done. This note is from Zuby Agent, not the user: do not mention it.]`;
+  return `[Zuby Agent: ${from} stopped partway through answering the message below and you are taking over. What it did so far:\n${done}\nCarry on from there and finish the job; don't redo what is already done. This note is from Zuby Agent, not the user: do not mention it.]`;
 }
 
 interface ThreadRun {
@@ -198,7 +198,7 @@ const EDIT_KINDS: ReadonlySet<string> = new Set(['edit', 'move']);
 
 /**
  * Whether `level` answers yes to an action without asking. On an agent on Zuby Agent's own approvals (`generic`) every
- * action reaches AppuBot: Ask lets reads, searches and thinking through; Edits file edits too; Auto Zuby Agent's own
+ * action reaches Zuby Agent: Ask lets reads, searches and thinking through; Edits file edits too; Auto Zuby Agent's own
  * tools too, but not running app tools (`actsInAccounts`), and deleting files; Full access everything. Claude Code
  * and Codex ask only what their own mode asks: there a level answers only once the person moves it mid-turn (a file
  * edit at Edits or above, anything at Full access).
@@ -235,7 +235,7 @@ interface SentEntry { at: number; threadId?: string; userMessageId?: string; age
 /**
  * What devices sent lately (`chat.send`, `chat.answer`), by the device and its own id for it (`clientId`), so one sent
  * again (a dropped connection, the phone's app closed and opened again) is taken once. Another device's same id is
- * another message. Kept in `<dataDir>/sent-ids.json` (0600), so it holds across a restart of AppuBot.
+ * another message. Kept in `<dataDir>/sent-ids.json` (0600), so it holds across a restart of Zuby Agent.
  */
 class SentIds {
   private map = new Map<string, SentEntry>();
@@ -407,8 +407,8 @@ export class ChatService {
   /** `quiet`: no "done" notification when the turn ends (a routine that only keeps its result in the chat) */
   /** `device`: who sent it (the gateway's device id), which a `clientId` is that device's own for */
   /** `waits`: it waits for a turn running there instead of cutting in (a task handed over from another chat) */
-  /** `heyAppu`: a request Hey Appu handed to this bot (`Message.heyAppu`) */
-  send(p: MethodParams<'chat.send'>, via: Via = 'desktop', opts: { quiet?: boolean; device?: string; from?: Message['from']; preface?: string; hop?: number; routine?: Message['routine']; waits?: boolean; heyAppu?: Message['heyAppu'] } = {}): { userMessage: Message; agentMessageId: string } {
+  /** `heyZuby`: a request Hey Zuby handed to this bot (`Message.heyZuby`) */
+  send(p: MethodParams<'chat.send'>, via: Via = 'desktop', opts: { quiet?: boolean; device?: string; from?: Message['from']; preface?: string; hop?: number; routine?: Message['routine']; waits?: boolean; heyZuby?: Message['heyZuby'] } = {}): { userMessage: Message; agentMessageId: string } {
     // a stopped version (the version policy) takes no turns, from the app, Telegram or a routine
     this.ctx.s.appUpdate?.assertWorking();
     // sent again by a device whose connection dropped before the answer (or whose app was closed meanwhile, or after
@@ -448,7 +448,7 @@ export class ChatService {
     // the thread sent to is the bot's current one now; the one it replaces is left (a Telegram chat or a group's
     // thread never becomes current)
     if (thread.source !== 'channel' && thread.source !== 'group') this.makeCurrent(thread, now);
-    const userMsg: Message = { id: newId('msg'), threadId: thread.id, role: 'user', parts, status: 'complete', via, ...(opts.from ? { from: opts.from } : {}), ...(opts.routine && via === 'routine' ? { routine: opts.routine } : {}), ...(opts.heyAppu ? { heyAppu: opts.heyAppu } : {}), ...(p.clientId ? { clientId: p.clientId } : {}), createdAt: now, updatedAt: now };
+    const userMsg: Message = { id: newId('msg'), threadId: thread.id, role: 'user', parts, status: 'complete', via, ...(opts.from ? { from: opts.from } : {}), ...(opts.routine && via === 'routine' ? { routine: opts.routine } : {}), ...(opts.heyZuby ? { heyZuby: opts.heyZuby } : {}), ...(p.clientId ? { clientId: p.clientId } : {}), createdAt: now, updatedAt: now };
     this.ctx.s.threads.addMessage(userMsg);
     // a bot's main thread keeps its name (the bot's)
     if (isDefaultTitle(thread.title) && text.trim() && !this.ctx.s.threads.isMain(thread.id)) this.ctx.s.threads.rename(thread.id, autoTitle(text));
@@ -762,7 +762,7 @@ export class ChatService {
 
   /**
    * A memory turn is about to run in the thread's session: the agent's title for the session can come from it
-   * ("Appu Memory Summary"), and it lands after the turn, so the thread stops taking the agent's titles from now on.
+   * ("zuby Memory Summary"), and it lands after the turn, so the thread stops taking the agent's titles from now on.
    */
   private markMemoryTurns(thread: Thread): void {
     if (!thread.memoryTurns) this.ctx.s.threads.update(thread.id, { memoryTurns: true }, false);
@@ -1575,7 +1575,7 @@ export class ChatService {
       floorHook: floorHookCommand(this.ctx.deps.bridgeLauncher ?? defaultBridgeLauncher(), this.ctx.paths.bridgePath),
       // without computer use, the agent and its commands don't share the app's screen and input permissions (macOS)
       ...(computerUse ? {} : { apart: true }),
-      env: { APPUBOT_THREAD_ID: thread.id, APPUBOT_BOT_ID: bot.id },
+      env: { ZUBY_THREAD_ID: thread.id, ZUBY_BOT_ID: bot.id },
       ...this.ctx.s.logins.loginEnv(scope),
       modeId: thread.modeId,
       // a model that has left the free tier is never asked for again: the chat starts on a free one that answers
@@ -2218,7 +2218,7 @@ export class ChatService {
     let keep = true;
     try {
       const each = notes.map((n) => `${n.emoji} on your reply${n.preview ? ` "${n.preview.slice(0, 120)}${n.preview.length > 120 ? '…' : ''}"` : ''}`);
-      const prompt = `[AppuBot: the user just reacted ${each.join('; ')}. That is all they sent, no message. Answer it now as a person in a chat would, in one short line of your own words: a 👍 or ❤️ gets a brief, warm acknowledgement (never the same words twice in a row), a 👎 or 😕 may mean you got something wrong, so say what you'd change or ask what was off. You may also react back with the react tool. Use no other tools and start no work now. Always write the line: don't answer with nothing, and don't mention this note.]`;
+      const prompt = `[Zuby Agent: the user just reacted ${each.join('; ')}. That is all they sent, no message. Answer it now as a person in a chat would, in one short line of your own words: a 👍 or ❤️ gets a brief, warm acknowledgement (never the same words twice in a row), a 👎 or 😕 may mean you got something wrong, so say what you'd change or ask what was off. You may also react back with the react tool. Use no other tools and start no work now. Always write the line: don't answer with nothing, and don't mention this note.]`;
       const result = await this.ctx.runtime.prompt(sid, [{ type: 'text', text: prompt }]);
       if (result.stopReason === 'cancelled') return;
       keep = false;
@@ -2250,7 +2250,7 @@ export class ChatService {
     if (!notes?.length) return undefined;
     this.reactionNotes.delete(threadId);
     const each = notes.map((n) => `${n.emoji} on your reply${n.preview ? ` "${n.preview.slice(0, 80)}${n.preview.length > 80 ? '…' : ''}"` : ''}`);
-    return `[AppuBot: since your last reply the user reacted ${each.join('; ')}. Take it as feedback; no need to mention it unless it matters.]`;
+    return `[Zuby Agent: since your last reply the user reacted ${each.join('; ')}. Take it as feedback; no need to mention it unless it matters.]`;
   }
 
   updatePart(threadId: string, messageId: string, partIndex: number, part: Part): void {

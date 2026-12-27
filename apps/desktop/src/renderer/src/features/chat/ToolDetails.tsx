@@ -3,7 +3,7 @@
 // Adapted from Synara (MIT; see THIRD_PARTY_NOTICES.md).
 import { memo, useMemo } from 'react';
 import { FileText } from '../../components/ui/icons';
-import type { ToolContent } from '@appubot/protocol';
+import type { ToolContent } from '@zuby/protocol';
 import { Icon, cn } from '../../components/ui';
 import { linkTarget } from '../../lib/gateway';
 import { native } from '../../lib/native';
@@ -13,7 +13,7 @@ import { useCloudFiles } from '../cloud/cloudClient';
 import { useFileSrc } from '../cloud/remoteFiles';
 import { ChatMarkdown, CopyButton } from './Markdown';
 import { tn, useT } from '../../lib/i18n';
-import { basename, collapse, diffLines, diffStats, rawCommand, toolOutput, type ToolCallPart } from '@appubot/chat-core';
+import { basename, collapse, diffLines, diffStats, rawCommand, toolOutput, type ToolCallPart } from '@zuby/chat-core';
 
 export function DiffStat({ added, removed, className }: { added: number; removed: number; className?: string }) {
   if (!added && !removed) return null;

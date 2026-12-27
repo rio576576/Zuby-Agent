@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
-import { LAPTOP_BOTS, type MacControlStatus, type MacLinkStatus, type WorkDeviceAsks } from '@appubot/protocol';
+import { LAPTOP_BOTS, type MacControlStatus, type MacLinkStatus, type WorkDeviceAsks } from '@zuby/protocol';
 import { RotateCw } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { toastCallError } from '../../lib/actions';

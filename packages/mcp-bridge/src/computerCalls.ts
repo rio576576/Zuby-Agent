@@ -3,7 +3,7 @@
  * its own computer's gateway; whoever offers these tools for a computer elsewhere sends the same there.
  */
 import type { z } from 'zod';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import type { BatchStep, computerTools } from './tools';
 
 type Tools = typeof computerTools;

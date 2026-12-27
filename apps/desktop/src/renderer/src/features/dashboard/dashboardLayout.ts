@@ -1,6 +1,6 @@
 // The Dashboard's grid on screen: DASHBOARD_COLUMNS equal columns of 136px rows, the cards packed densely in the
 // board's order (CSS grid does it), and the person's moves and resizes as steps in that order and snapped sizes.
-import { DASHBOARD_COLUMNS, DASHBOARD_ROWS_MAX, nearestSize, type DashboardCard, type GridSize } from '@appubot/protocol';
+import { DASHBOARD_COLUMNS, DASHBOARD_ROWS_MAX, nearestSize, type DashboardCard, type GridSize } from '@zuby/protocol';
 
 export const ROW_PX = 136;
 export const GAP_PX = 8;

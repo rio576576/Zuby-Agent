@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ComputerAction, EventPayload } from '@appubot/protocol';
+import type { ComputerAction, EventPayload } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { EventBus } from '../events';
 import { AgentCursorController, glideMs, THINK_MS, type AgentCursorHost } from './agentCursor';
@@ -16,7 +16,7 @@ function setup(o: { enabled?: boolean } = {}) {
     dispose: () => undefined,
   };
   const bots: Record<string, { id: string; name: string; shape: string; color: string }> = {
-    b1: { id: 'b1', name: 'Appu', shape: 'circle', color: '#FF7A1F' },
+    b1: { id: 'b1', name: 'zuby', shape: 'circle', color: '#FF7A1F' },
     b2: { id: 'b2', name: 'Tiny', shape: 'hex', color: '#3B82F6' },
   };
   const bus = new EventBus();

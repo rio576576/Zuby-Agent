@@ -1,5 +1,5 @@
 /**
- * macOS routes for the Cua backend: a bot's steps on a window through the native helper (native/appubot-helper), where
+ * macOS routes for the Cua backend: a bot's steps on a window through the native helper (native/zuby-helper), where
  * that is quicker and lands better than Cua's own delivery.
  *
  * Cua sends a step in the background and waits to read back an effect, half a second to a second per call, and a web
@@ -22,7 +22,7 @@
  * When the helper answers that it has no route (`unsupported`, or a key or place it doesn't know) nothing was sent and
  * the step is left to Cua's ladder. Any other failure is the step's own: it is never sent a second way.
  */
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { errMsg, sleep, type Logger } from '../util';
 import type { ActOptions } from './computerBackend';
 import { parseDetail } from './computerHelpers';

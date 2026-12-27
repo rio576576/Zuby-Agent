@@ -2,7 +2,7 @@
 // and who leads it: a chief member (the user's messages go to the lead, who hands work out with @Name), or nobody
 // (every member answers the user). Settings' cards: the name, a switch per bot, the lead as a row with its menu.
 import { useEffect, useState, type FormEvent } from 'react';
-import { CHIEF_BADGE } from '@appubot/chat-core';
+import { CHIEF_BADGE } from '@zuby/chat-core';
 import { ChevronDown, Star } from '../../components/ui/icons';
 import { BotAvatar, Button, CardRow, CardSection, Dialog, FIELD_HINT, Icon, Menu, SettingsCard, Switch, cn } from '../../components/ui';
 import { useStore } from '../../lib/store';

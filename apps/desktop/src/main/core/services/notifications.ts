@@ -1,4 +1,4 @@
-import { newId, WORKFLOW_CHAT_RUN, type NotificationAccess, type NotifyAbout, type PushKind } from '@appubot/protocol';
+import { newId, WORKFLOW_CHAT_RUN, type NotificationAccess, type NotifyAbout, type PushKind } from '@zuby/protocol';
 import type { CoreCtx, NotifyResult } from '../context';
 import { noticeOwners } from '../memberAccess';
 import { RpcError } from '../util';
@@ -138,7 +138,7 @@ export class NotificationsService {
   /**
    * Whether the user is at this computer: Zuby Agent's window in front, or the keyboard or mouse used in the last
    * `AT_COMPUTER_MS` with the screen unlocked. Where neither can be read (Linux without X11), they're taken as away.
-   * The window asks (`appubot:atComputer`) to tell an Zuby Agent computer it shows (`devices.presence {desk}`); pushes no
+   * The window asks (`zuby:atComputer`) to tell an Zuby Agent computer it shows (`devices.presence {desk}`); pushes no
    * longer depend on it (a phone hears of every notice).
    */
   atComputer(): boolean {

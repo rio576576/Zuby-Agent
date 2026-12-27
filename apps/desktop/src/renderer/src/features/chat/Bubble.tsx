@@ -2,7 +2,7 @@
 // tail on its sender's side and the time inside at the bottom right, your own with its ticks. Used by the chat
 // (UserMessage, AgentTurn's reply bubbles) and a group's room. The classic theme keeps its own bubbles.
 import type { CSSProperties, ReactNode } from 'react';
-import { clockTime } from '@appubot/chat-core';
+import { clockTime } from '@zuby/chat-core';
 import { Icon, cn } from '../../components/ui';
 import { CheckCheck, Clock } from '../../components/ui/icons';
 

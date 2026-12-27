@@ -11,7 +11,7 @@
  * BOT_FINISH.fuzz px where a place asks for it (the desktop and the site: the soft edge broken into fine fuzz, a nap
  * over the body). The phone stays plain or soft. Bump Telegram's `photoKey` when the drawing changes.
  */
-import type { BotAccessory, BotShape } from '@appubot/protocol';
+import type { BotAccessory, BotShape } from '@zuby/protocol';
 import { BOT_SHAPES, type BotPart } from './botShapes';
 import { bodyEdge, bodySpan, characterBox, movePath, type CharacterFigure } from './characters';
 import { CHIEF_BADGE, chiefBadgeSvg } from './chiefBadge';

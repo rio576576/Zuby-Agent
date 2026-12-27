@@ -8,7 +8,7 @@
  *   pnpm -C apps/desktop apps-unavailable            apps that sign in or need nothing (OAuth, other, none)
  *   pnpm -C apps/desktop apps-unavailable --all      API-key apps too (about 1,300 more, slower)
  * It uses this Mac's own Zuby Agent sign-in to Composio (Apps, signed in; quit Zuby Agent first: it renews the sign-in and
- * saves it the way the app does). APPUBOT_DATA_DIR points it at another data folder.
+ * saves it the way the app does). ZUBY_DATA_DIR points it at another data folder.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -25,7 +25,7 @@ const all = process.argv.includes('--all');
 const BATCH = 10;
 
 function dataDir(): string {
-  if (process.env.APPUBOT_DATA_DIR) return process.env.APPUBOT_DATA_DIR;
+  if (process.env.ZUBY_DATA_DIR) return process.env.ZUBY_DATA_DIR;
   if (process.platform === 'darwin') return join(homedir(), 'Library/Application Support/Zuby Agent');
   if (process.platform === 'win32') return join(process.env.APPDATA ?? join(homedir(), 'AppData/Roaming'), 'Zuby Agent');
   return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'Zuby Agent');

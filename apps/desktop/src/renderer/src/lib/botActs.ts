@@ -4,7 +4,7 @@
  * (components/ui/BotAvatar.tsx). An avatar that mounts just after its bot's act (a new bot's first one) still plays it.
  */
 import { create } from 'zustand';
-import type { BotAct } from '@appubot/chat-core';
+import type { BotAct } from '@zuby/chat-core';
 
 export interface BotActCue { act: BotAct; key: number; at: number }
 

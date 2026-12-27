@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SettingsSchema, type Settings } from '@appubot/protocol';
+import { SettingsSchema, type Settings } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { silentLogger } from '../util';
 import { SettingsService } from './settings';

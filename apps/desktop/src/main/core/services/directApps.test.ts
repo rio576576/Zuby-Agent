@@ -5,9 +5,9 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient, GatewayError } from '@appubot/client';
-import { isDirectApp } from '@appubot/protocol';
-import type { CreateSessionOptions, McpServerStdio } from '@appubot/agent-runtime';
+import { GatewayClient, GatewayError } from '@zuby/client';
+import { isDirectApp } from '@zuby/protocol';
+import type { CreateSessionOptions, McpServerStdio } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -148,17 +148,17 @@ async function comeBack(query: Record<string, string>): Promise<string> {
   return res.text();
 }
 
-const bridgeApps = (o: CreateSessionOptions | undefined): string | undefined => (o?.mcpServers?.find((s) => s.name === 'appubot') as McpServerStdio | undefined)?.env?.APPUBOT_APPS;
+const bridgeApps = (o: CreateSessionOptions | undefined): string | undefined => (o?.mcpServers?.find((s) => s.name === 'zuby') as McpServerStdio | undefined)?.env?.ZUBY_APPS;
 
 async function agentFor(): Promise<{ agent: GatewayClient; botId: string; threadId: string }> {
-  const [appu] = await owner.call('bots.list');
-  const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id) ?? await owner.call('threads.start', { botId: appu!.id });
-  return { agent: await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id })), botId: appu!.id, threadId: t.id };
+  const [zuby] = await owner.call('bots.list');
+  const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id) ?? await owner.call('threads.start', { botId: zuby!.id });
+  return { agent: await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id })), botId: zuby!.id, threadId: t.id };
 }
 
 beforeAll(async () => {
   await vendor.start();
-  root = mkdtempSync(join(tmpdir(), 'appubot-direct-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-direct-'));
   // the apps' real addresses lead to the stand-in; nothing else leaves the machine
   const mapped = ((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
     let u = String(input);
@@ -271,7 +271,7 @@ describe('apps on their own servers', () => {
       const done = new Promise<void>((resolve) => { const off = owner.on('message.completed', (p) => { if (p.threadId === threadId) { off(); resolve(); } }); });
       await owner.call('chat.send', { threadId, text: 'fail fast' });
       await done;
-      expect(bridgeApps(runtime.created.filter((o) => o.env?.APPUBOT_THREAD_ID === threadId).at(-1))).toBe('1');
+      expect(bridgeApps(runtime.created.filter((o) => o.env?.ZUBY_THREAD_ID === threadId).at(-1))).toBe('1');
 
       const found = await agent.call('agent.apps.search', { queries: [{ use_case: 'send an invoice to a customer' }, { use_case: 'search the documentation for azure functions' }] });
       expect(found.text).toMatch(/^Your apps: Microsoft Learn \(microsoftlearn_direct\), PayPal \(paypal_direct\)\./);

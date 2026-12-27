@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BotSchema } from '@appubot/protocol';
+import { BotSchema } from '@zuby/protocol';
 import { ORDER_STEP, byPlace, moveTo, placeBetween, placeOf, type Placed } from './botOrder';
 
 const list = (...places: number[]): Placed[] => places.map((place, i) => ({ id: String.fromCharCode(97 + i), place }));

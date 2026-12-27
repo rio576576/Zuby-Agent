@@ -6,7 +6,7 @@
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BotSchema, RoutineSchema, SkillSchema } from '@appubot/protocol';
+import { BotSchema, RoutineSchema, SkillSchema } from '@zuby/protocol';
 
 const asked: [string, unknown][] = [];
 vi.mock('../../features/bots/BotHero', () => ({ BotHero: () => null }));

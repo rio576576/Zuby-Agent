@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type RefObject } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { ControlPill } from '@appubot/chat-core';
+import type { ControlPill } from '@zuby/chat-core';
 import { Eye, Hand, X } from '../../components/ui/icons';
 import { Icon, Tooltip, useModalPresence } from '../../components/ui';
 import { cn } from '../../components/ui/cn';

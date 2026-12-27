@@ -3,8 +3,8 @@
  * paired devices only, and a computer it refuses as one too many can't reach its Settings › Devices, so the account
  * lists them here and removes one. Pure, so it is tested without a window.
  */
-import type { CloudPairedDevice } from '@appubot/protocol';
-import { getLocale, timeAgo } from '@appubot/chat-core';
+import type { CloudPairedDevice } from '@zuby/protocol';
+import { getLocale, timeAgo } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 
 export interface DeviceRow {

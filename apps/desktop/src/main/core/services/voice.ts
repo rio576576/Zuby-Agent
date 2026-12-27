@@ -16,12 +16,12 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { CloudReader, CloudVoice, FileAttachment, SpeechLanguage, SpeechVoice, VoiceModelId, VoiceSttModelId, VoiceStatus, VoiceTtsModelId } from '@appubot/protocol';
+import type { CloudReader, CloudVoice, FileAttachment, SpeechLanguage, SpeechVoice, VoiceModelId, VoiceSttModelId, VoiceStatus, VoiceTtsModelId } from '@zuby/protocol';
 import {
   DEFAULT_VOICE_TTS_MODEL, VOICE_MAX_SECONDS, VOICE_MODELS, VOICE_PCM_RATE, VOICE_SPEAK_MAX_CHARS, VOICE_STT_MODEL_IDS, VOICE_TTS_MODEL_IDS, VOICE_WARM_MS,
   isCloudHearer, isCloudReader, sttLanguageFor, voiceFor, voiceModelInfo,
-} from '@appubot/protocol';
-import { speechChunks, speechLanguage, speechText } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { speechChunks, speechLanguage, speechText } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { relayReached } from '../mode';
 import { RpcError, errMsg } from '../util';

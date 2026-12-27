@@ -2,7 +2,7 @@
  * The cloud brain's plan caps and usage as meters (the apps' Usage page and Settings), and which prompt to choose a
  * plan, if any, a person sees now. Numbers only: each app words them.
  */
-import type { BrainNotice, BrainStatus } from '@appubot/protocol';
+import type { BrainNotice, BrainStatus } from '@zuby/protocol';
 import { limitTone, type LimitTone } from './limits';
 
 const DAY = 86_400_000;

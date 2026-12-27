@@ -5,7 +5,7 @@
  */
 import { randomBytes } from 'node:crypto';
 import { WebSocket, type RawData } from 'ws';
-import { CHANNEL_ACK_EVERY, CHANNEL_CHUNK, CHANNEL_MESSAGE_MAX, CHANNEL_VERSION, CHANNEL_WINDOW, CONNECT_PEER_HEADER, Msg, SECURE_PEER_HEADER, acceptHello, ackPayload, addressKey, jsonBytes, parseAck, parseJsonBytes, versionReply, type ChannelMessage, type HttpRequestHead, type MsgKind, type SecureChannel, type WsOpenHead } from '@appubot/protocol';
+import { CHANNEL_ACK_EVERY, CHANNEL_CHUNK, CHANNEL_MESSAGE_MAX, CHANNEL_VERSION, CHANNEL_WINDOW, CONNECT_PEER_HEADER, Msg, SECURE_PEER_HEADER, acceptHello, ackPayload, addressKey, jsonBytes, parseAck, parseJsonBytes, versionReply, type ChannelMessage, type HttpRequestHead, type MsgKind, type SecureChannel, type WsOpenHead } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg } from '../util';
 import type { ConnectService } from './connect';
@@ -36,7 +36,7 @@ const METHODS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIO
  * the gateway can vouch for it (`ConnectService.vouch`) once it signs in. Only read from loopback peers that also carry a
  * channel header; a local process setting it could only keep a stream it can't read open.
  */
-export const STREAM_TAG_HEADER = 'x-appubot-stream';
+export const STREAM_TAG_HEADER = 'x-zuby-stream';
 const HOP = new Set(['connection', 'keep-alive', 'transfer-encoding', 'upgrade', 'host', 'content-length', 'te', 'trailer', 'proxy-authorization', 'proxy-authenticate', CONNECT_PEER_HEADER, SECURE_PEER_HEADER, STREAM_TAG_HEADER]);
 const EMPTY = new Uint8Array(0);
 

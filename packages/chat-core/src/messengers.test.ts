@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { discordChunks, discordInviteUrl, imessageChunks, plainInline, slackChunks, slackCreateAppUrl, slackInline, slackManifest, whatsappChunks, whatsappInline } from './messengers';
+import { discordChunks, discordInviteUrl, imessageChunks, plainInline, slackChunks, slackCreatezubyrl, slackInline, slackManifest, whatsappChunks, whatsappInline } from './messengers';
 
 const F = '```';
 
@@ -71,7 +71,7 @@ describe('setup links', () => {
     expect(m.features.bot_user.display_name).toBe('ledger-pro');
     expect(m.settings.socket_mode_enabled).toBe(true);
     expect(m.settings.event_subscriptions.bot_events).toEqual(['app_mention', 'message.im']);
-    const url = new URL(slackCreateAppUrl({ name: 'Ledger' }));
+    const url = new URL(slackCreatezubyrl({ name: 'Ledger' }));
     expect(url.origin + url.pathname).toBe('https://api.slack.com/apps');
     expect(JSON.parse(url.searchParams.get('manifest_json')!).display_information.name).toBe('Ledger');
   });

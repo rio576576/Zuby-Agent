@@ -3,10 +3,10 @@
  * and this computer's bots never show first; it is over once the cloud computer is on screen.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Snapshot } from '@appubot/protocol';
+import type { Snapshot } from '@zuby/protocol';
 
 const storage = vi.hoisted(() => {
-  const kept = new Map<string, string>([['appubot:lastComputer', 'cloud']]);
+  const kept = new Map<string, string>([['zuby:lastComputer', 'cloud']]);
   (globalThis as { localStorage?: unknown }).localStorage = {
     getItem: (k: string) => kept.get(k) ?? null,
     setItem: (k: string, v: string) => { kept.set(k, v); },
@@ -67,6 +67,6 @@ describe('a launch by someone who works on their cloud computer', () => {
     expect(useCloudLink.getState()).toMatchObject({ computer: 'cloud', placing: false });
     // this computer's bots went with it: none of them is in what the window shows now
     expect(getState().bots).toEqual([]);
-    expect(storage.get('appubot:launchedOnCloud')).toBe('1');
+    expect(storage.get('zuby:launchedOnCloud')).toBe('1');
   });
 });

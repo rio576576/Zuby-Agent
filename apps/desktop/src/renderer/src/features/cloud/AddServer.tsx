@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CloudServerClaim, CloudServerClaimStatus } from '@appubot/protocol';
-import { serverSlot, serverSpecsText } from '@appubot/chat-core';
+import type { CloudServerClaim, CloudServerClaimStatus } from '@zuby/protocol';
+import { serverSlot, serverSpecsText } from '@zuby/chat-core';
 import { Check, Copy } from '../../components/ui/icons';
 import { Button, Field, Input, Spinner } from '../../components/ui';
 import { useT } from '../../lib/i18n';

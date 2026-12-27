@@ -8,7 +8,7 @@
  *    is used up (anyone with the QR, over Zuby Agent Connect too, could otherwise end the owner's pairing with five).
  */
 import { randomInt } from 'node:crypto';
-import type { NetRoute } from '@appubot/protocol';
+import type { NetRoute } from '@zuby/protocol';
 import type { Store, StoredDevice } from './store';
 import { randomToken, sha256 } from './util';
 

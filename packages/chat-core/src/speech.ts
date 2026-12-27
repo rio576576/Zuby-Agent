@@ -4,7 +4,7 @@
  * reads one after the other (the first short, so the voice starts soon); `speechLanguage` guesses which of the
  * voice's languages a text is in.
  */
-import { stripCitations, type SpeechLanguage } from '@appubot/protocol';
+import { stripCitations, type SpeechLanguage } from '@zuby/protocol';
 
 /** The first part is short, so the first words play soon; later parts may grow, each at most `PART_MAX`. */
 export const SPEECH_FIRST_PART_MIN = 40;

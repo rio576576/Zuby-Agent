@@ -32,7 +32,7 @@ import { arch, cpus, release, tmpdir, totalmem } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { createCore } from '../../src/main/core/app';
 import { FakeRuntime } from '../../src/main/core/testing/fakeRuntime';
 import { createHelperTransport, type HelperTransport } from '../../src/main/core/services/nativeHelper';
@@ -369,8 +369,8 @@ const stats = (values: number[]): { median: number; p95: number } => {
 const share = (n: number, of: number): string => (of ? `${Math.round((100 * n) / of)}%` : '-');
 
 async function main(): Promise<void> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-computer-bench-'));
-  const helperPath = resolve(desktop, '../../native/appubot-helper/.build/release/appubot-helper');
+  const root = mkdtempSync(join(tmpdir(), 'zuby-computer-bench-'));
+  const helperPath = resolve(desktop, '../../native/zuby-helper/.build/release/zuby-helper');
   const helper = os === 'darwin' ? countedHelper(helperPath) : null;
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

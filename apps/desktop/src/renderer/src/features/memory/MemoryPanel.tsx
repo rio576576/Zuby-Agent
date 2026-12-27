@@ -12,7 +12,7 @@ import { isLocalId } from '../../lib/outbox';
 import { activeComputer } from '../../lib/gateway';
 import { remember } from '../../lib/remembered';
 import { featureUsed } from '../../lib/analytics';
-import { MEMORY_CAP_LABEL, memoryStats } from '@appubot/chat-core';
+import { MEMORY_CAP_LABEL, memoryStats } from '@zuby/chat-core';
 import { MarkdownEditor } from '../../components/ui/MarkdownEditor';
 import { tn, useT } from '../../lib/i18n';
 

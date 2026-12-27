@@ -9,7 +9,7 @@ const noop = () => {};
 
 describe('a link’s right-click', () => {
   it('opens a web or mail link and copies it; any other only copies', () => {
-    expect(labels(linkMenuItems('https://appu.bot', { open: noop, copy: noop }))).toEqual(['Open link', 'Copy link']);
+    expect(labels(linkMenuItems('https://zuby.bot', { open: noop, copy: noop }))).toEqual(['Open link', 'Copy link']);
     expect(labels(linkMenuItems('mailto:a@b.co', { open: noop, copy: noop }))).toEqual(['Open link', 'Copy link']);
     expect(labels(linkMenuItems('file:///etc', { open: noop, copy: noop }))).toEqual(['Copy link']);
   });

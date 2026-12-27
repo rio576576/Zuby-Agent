@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@appubot/protocol";
+import type { ProviderInstanceId } from "@zuby/protocol";
 
 const MODEL_KEY_PREFIX = "model:";
 const LEGACY_SECTION_KEY_PREFIX = "legacy-models:";

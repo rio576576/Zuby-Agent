@@ -1,8 +1,8 @@
 /**
  * A fake Zuby Agent Cloud backend in the Mac's own process, for development of the apps' cloud screens without the real
- * backend (`APPUBOT_CLOUD_FAKE=1`, dev only): it answers the backend's `/v1/...` API in the shapes
+ * backend (`ZUBY_CLOUD_FAKE=1`, dev only): it answers the backend's `/v1/...` API in the shapes
  * of protocol `cloud.ts` for one account, in whichever state is asked for (signed out, no plan, provisioning, running,
- * asleep, waking, on hold, cancelling, a downgrade scheduled, export-only…). The state comes from `APPUBOT_CLOUD_FAKE`'s
+ * asleep, waking, on hold, cancelling, a downgrade scheduled, export-only…). The state comes from `ZUBY_CLOUD_FAKE`'s
  * value, and changes at run time from `<dataDir>/cloud-fake.json` (`{ "state": "asleep" }`, watched). A checkout
  * provisions a computer after a moment, a start wakes one, a plan change applies at once (up) or is scheduled (down);
  * pairing hands out a pairing of this very Mac's gateway (the cloud computer stands in for itself: its "cloud" bots
@@ -17,8 +17,8 @@
  */
 import { existsSync, readFileSync, unwatchFile, watchFile } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import type { CloudAccount, CloudBackup, CloudRepair, CloudRepairKind, CloudRepairState, CloudAwake, CloudCatalog, CloudComputer, CloudComputerState, CloudInterval, CloudInviteForMe, CloudNotice, CloudPairResponse, CloudPlanChangePreview, CloudPlanId, CloudPrice, CloudShape, CloudTeam, CloudTeamMember, CloudTeamRole, CloudTeamSummary, CloudWorkPlanId } from '@appubot/protocol';
-import { CLOUD_API_PREFIX, CLOUD_TEAM_MEMBERS, cloudPaidSeats, isWorkPlan } from '@appubot/protocol';
+import type { CloudAccount, CloudBackup, CloudRepair, CloudRepairKind, CloudRepairState, CloudAwake, CloudCatalog, CloudComputer, CloudComputerState, CloudInterval, CloudInviteForMe, CloudNotice, CloudPairResponse, CloudPlanChangePreview, CloudPlanId, CloudPrice, CloudShape, CloudTeam, CloudTeamMember, CloudTeamRole, CloudTeamSummary, CloudWorkPlanId } from '@zuby/protocol';
+import { CLOUD_API_PREFIX, CLOUD_TEAM_MEMBERS, cloudPaidSeats, isWorkPlan } from '@zuby/protocol';
 
 export const FAKE_CLOUD_STATES = [
   'signed-out', 'no-plan', 'sold-out', 'provisioning', 'running', 'asleep', 'waking', 'stopped', 'past-due', 'on-hold',
@@ -80,7 +80,7 @@ const PLANS: Record<CloudPlanId, { name: string; blurb: string; shape: CloudShap
 };
 const PLAN_ORDER: CloudPlanId[] = ['starter', 'pro', 'max', 'ultra'];
 /** the backend's answer to a Work checkout (apps/cloud `workNotSold`) */
-const WORK_NOT_SOLD = 'Work plans aren’t sold any more. Pro takes 2 people and Ultra 5; for more, write to sarthak@appubot.com.';
+const WORK_NOT_SOLD = 'Work plans aren’t sold any more. Pro takes 2 people and Ultra 5; for more, write to sarthak@zuby.com.';
 const WORK_ORDER: CloudWorkPlanId[] = ['team', 'business', 'scale'];
 /** what each member after the first adds a month (the base includes the first) */
 const MEMBER_USD = 20;
@@ -340,7 +340,7 @@ export class CloudFakeBackend {
     if (state === 'on-hold') out.resetsAt = now + 25 * DAY;
     if (this.state === 'export-only' || this.state === 'on-hold') out.exportUntil = now + DAY;
     if (state === 'provisioning') { out.progress = 'Creating your computer'; }
-    if (state === 'failed') out.message = 'Setting up didn’t finish. We’re on it; write to sarthak@appubot.com if it takes more than a day.';
+    if (state === 'failed') out.message = 'Setting up didn’t finish. We’re on it; write to sarthak@zuby.com if it takes more than a day.';
     if (!['none', 'provisioning', 'failed', 'deleted'].includes(state)) {
       out.computer = {
         id: 'cmp_fake', region: 'us', version: 3, shape: this.currentShape(), publicUrl: this.o.publicUrl?.() ?? 'https://ab12cd34ef.agent37.app', hostName: 'Zuby Agent Cloud',
@@ -463,7 +463,7 @@ export class CloudFakeBackend {
       const b = body as { role?: 'owner' | 'full' } | undefined;
       const out: CloudPairResponse = {
         code: p.code, hosts: p.hosts, port: p.port, hostName: p.hostName, key: p.key, role: b?.role === 'owner' ? 'owner' : 'full', expiresAt: p.expiresAt,
-        url: `appubot://pair?h=${encodeURIComponent(p.hosts.join(','))}&p=${p.port}&c=${p.code}&n=${encodeURIComponent(p.hostName)}&k=${encodeURIComponent(p.key)}`,
+        url: `zuby://pair?h=${encodeURIComponent(p.hosts.join(','))}&p=${p.port}&c=${p.code}&n=${encodeURIComponent(p.hostName)}&k=${encodeURIComponent(p.key)}`,
       };
       return this.json(200, out);
     }
@@ -748,7 +748,7 @@ export class CloudFakeBackend {
     const role = this.myRole(t) === 'admin' ? 'owner' : 'full';
     const out: CloudPairResponse = {
       code: p.code, hosts: p.hosts, port: p.port, hostName: t.name, key: p.key, role, expiresAt: p.expiresAt,
-      url: `appubot://pair?h=${encodeURIComponent(p.hosts.join(','))}&p=${p.port}&c=${p.code}&n=${encodeURIComponent(t.name)}&k=${encodeURIComponent(p.key)}`,
+      url: `zuby://pair?h=${encodeURIComponent(p.hosts.join(','))}&p=${p.port}&c=${p.code}&n=${encodeURIComponent(t.name)}&k=${encodeURIComponent(p.key)}`,
     };
     return this.json(200, out);
   }
@@ -763,7 +763,7 @@ export class CloudFakeBackend {
       case 'failed': return this.error(409, 'not_ready', 'Setting up didn’t finish; support is on it.');
       case 'on-hold': return this.error(409, 'on_hold', 'Your payment is on hold; update your card from Manage billing.');
       case 'export-only': return this.error(409, 'export_only', 'This plan has ended, so your Zuby Agent computer is stopped. Subscribe again from Settings › Billing to bring it back.');
-      case 'suspended': return this.error(409, 'suspended', 'This computer is paused; write to sarthak@appubot.com.');
+      case 'suspended': return this.error(409, 'suspended', 'This computer is paused; write to sarthak@zuby.com.');
       default: return null;
     }
   }

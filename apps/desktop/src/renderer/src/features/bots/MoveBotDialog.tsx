@@ -9,9 +9,9 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
-import { GatewayClient, uploadFile } from '@appubot/client';
-import { transferLimit, type Bot, type BotImportResult, type CloudAccountView } from '@appubot/protocol';
-import { bytes, computerOfSlot, computerSlot, ownServers, serverOfSlot, serverSlot, serverState } from '@appubot/chat-core';
+import { GatewayClient, uploadFile } from '@zuby/client';
+import { transferLimit, type Bot, type BotImportResult, type CloudAccountView } from '@zuby/protocol';
+import { bytes, computerOfSlot, computerSlot, ownServers, serverOfSlot, serverSlot, serverState } from '@zuby/chat-core';
 import { sizeRefusalText } from '../transfer/transferPlan';
 import { AlertTriangle, ArrowRight, CircleCheck, Laptop, Monitor } from '../../components/ui/icons';
 import { Button, Dialog, Icon, ROW_HOVER, ROW_PRESS, Spinner, Switch, cn } from '../../components/ui';

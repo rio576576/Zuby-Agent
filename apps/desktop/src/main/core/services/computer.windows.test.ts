@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { silentLogger } from '../util';
 import { CuaBackend, type Borrow } from './computer';
 import { WindowsWindow, coveredInBackground, staleToken, watchSettle } from './cuaWindows';

@@ -5,7 +5,7 @@
  * one, earlier) last reported for the same agent and model stand in, so the picker keeps its slider instead of
  * "No effort levels". A model that has never reported any (Haiku has none) still shows none.
  */
-import { catalogEffortSteps, effortSteps, type EffortSteps, type Thread } from '@appubot/protocol';
+import { catalogEffortSteps, effortSteps, type EffortSteps, type Thread } from '@zuby/protocol';
 import { en, t, type MessageKey } from './i18n';
 
 type EffortList = Thread['efforts'];

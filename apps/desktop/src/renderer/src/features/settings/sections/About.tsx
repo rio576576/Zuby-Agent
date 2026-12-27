@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { timeAgo } from '@appubot/chat-core';
+import { timeAgo } from '@zuby/chat-core';
 import { t, useT } from '../../../lib/i18n';
-import { SITE_URL, type AppUpdateStatus } from '@appubot/protocol';
+import { SITE_URL, type AppUpdateStatus } from '@zuby/protocol';
 import { Check, Copy, ExternalLink, MessageCircle, RefreshCw } from '../../../components/ui/icons';
 import { Button, Logo, Tooltip, cn } from '../../../components/ui';
 import { macCall, refreshMacSystem, useAppUpdate, useMacSystem } from '../../../lib/thisMac';
@@ -16,9 +16,9 @@ import { SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingRow,
 
 /** Where Zuby Agent lives outside the app (the same as the website's); a row may carry more than one link. */
 const links = (): { title: string; links: { label: string; url: string }[] }[] => [
-  { title: t('prefs.about.website'), links: [{ label: 'appu.bot', url: SITE_URL }] },
+  { title: t('prefs.about.website'), links: [{ label: 'zuby.bot', url: SITE_URL }] },
   ...(TELEGRAM_GROUP_URL ? [{ title: t('prefs.about.telegram'), links: [{ label: TELEGRAM_GROUP_HANDLE, url: TELEGRAM_GROUP_URL }] }] : []),
-  { title: t('prefs.about.email'), links: [{ label: 'sarthak@appubot.com', url: 'mailto:sarthak@appubot.com' }] },
+  { title: t('prefs.about.email'), links: [{ label: 'sarthak@zuby.com', url: 'mailto:sarthak@zuby.com' }] },
 ];
 
 /** the line under the version: where Zuby Agent's own update stands */

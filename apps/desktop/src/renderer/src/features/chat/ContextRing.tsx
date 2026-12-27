@@ -1,6 +1,6 @@
 import { memo, useRef, useState } from 'react';
-import type { Bot, Thread } from '@appubot/protocol';
-import { formatTokens } from '@appubot/chat-core';
+import type { Bot, Thread } from '@zuby/protocol';
+import { formatTokens } from '@zuby/chat-core';
 import { Button, Popover, cn } from '../../components/ui';
 import { call } from '../../lib/actions';
 import { wantCommands } from './threadCommands';

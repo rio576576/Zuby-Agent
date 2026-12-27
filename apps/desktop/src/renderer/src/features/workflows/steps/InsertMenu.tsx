@@ -1,7 +1,7 @@
 // The {} button under a step's text: puts a placeholder at the caret, the run's own (the input, what came before, the
 // date, the time) and the fields that reach the step from the steps before it.
 import type { RefObject } from 'react';
-import type { WorkflowEdge, WorkflowNode } from '@appubot/protocol';
+import type { WorkflowEdge, WorkflowNode } from '@zuby/protocol';
 import { Braces } from '../../../components/ui/icons';
 import { Icon, Menu, Tooltip } from '../../../components/ui';
 import { useT } from '../../../lib/i18n';

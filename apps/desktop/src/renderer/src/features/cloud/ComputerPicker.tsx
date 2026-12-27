@@ -2,7 +2,7 @@ import { useT } from '../../lib/i18n';
 import { ChevronDown, ChevronsUpDown } from '../../components/ui/icons';
 import { FIELD_CLASS, Icon, Menu, Spinner, cn } from '../../components/ui';
 import { ComputerIcon, useComputers } from './ComputerMenu';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { IS_WEB } from '../../lib/platform';
 import { brainComputerView } from '../brain/brainSandbox';
 import { useCloud } from './cloudAccount';

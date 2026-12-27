@@ -5,7 +5,7 @@
  * from Settings › Agents. It reads what the cloud computer itself says (`SystemInfo.cloud.credit`, fresh every
  * heartbeat), never the token.
  */
-import { creditNotice, isAppubotAi } from '@appubot/chat-core';
+import { creditNotice, isZubyAi } from '@zuby/chat-core';
 import { Sparkles } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { NoticeCard } from '../chat/NoticeCard';
@@ -16,7 +16,7 @@ import { ui, useStore } from '../../lib/store';
 /** the credit as the connected computer reports it, when the chat's agent spends it */
 export function useCredit(providerId: string | undefined) {
   const credit = useStore((s) => s.system?.cloud?.credit);
-  return isAppubotAi(providerId) && credit ? credit : undefined;
+  return isZubyAi(providerId) && credit ? credit : undefined;
 }
 
 /** the chat shows this (ThreadView) while its agent is Zuby Agent AI and the credit can't be spent (used up, or the bonus ended) */

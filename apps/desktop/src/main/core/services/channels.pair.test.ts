@@ -40,7 +40,7 @@ afterAll(async () => {
 
 /** A cloud computer with one Telegram bot on a webhook, and a way to deliver what someone writes to it. */
 async function setup() {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-pair-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-pair-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

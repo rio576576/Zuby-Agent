@@ -33,7 +33,7 @@
  * Joy, act, body and tilt scale round the avatar's middle, so it stays centred in its place whatever it does.
  * Squash and stretch keep the volume: `squash(k)` is (1/(1-k), 1-k).
  */
-import type { BotShape, Part } from '@appubot/protocol';
+import type { BotShape, Part } from '@zuby/protocol';
 import type { BotBeats } from './botRig';
 import { BOT_SHAPES } from './botShapes';
 import { bridgeTool, toolIconKey } from './toolText';

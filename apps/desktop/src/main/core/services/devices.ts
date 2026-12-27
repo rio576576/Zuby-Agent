@@ -3,7 +3,7 @@
  * server a device pairs with a grant its account signed instead of a code (`pairByGrant`).
  */
 import { join } from 'node:path';
-import { addressKey, buildPairUrl, fromBase64Url, newId, PAIRED_DEVICES_MAX, PairGrantRequestSchema, PairRequestSchema, roomIdForPublicKey, verifyPairGrant, type ControlDevicesSnapshot, type Device, type DeviceIdentity, type NetRoute, type PairGrantRefusal, type PairingInfo, type PairResponse, type PushRegistration } from '@appubot/protocol';
+import { addressKey, buildPairUrl, fromBase64Url, newId, PAIRED_DEVICES_MAX, PairGrantRequestSchema, PairRequestSchema, roomIdForPublicKey, verifyPairGrant, type ControlDevicesSnapshot, type Device, type DeviceIdentity, type NetRoute, type PairGrantRefusal, type PairingInfo, type PairResponse, type PushRegistration } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
 import { publicDoor, relayReached, serverClaim } from '../mode';

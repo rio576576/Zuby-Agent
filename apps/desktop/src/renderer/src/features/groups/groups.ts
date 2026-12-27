@@ -1,7 +1,7 @@
 // Groups of bots (protocol groups.ts): reading a room, posting to it (shown at once as a copy until the computer's
 // message arrives: lib/events.ts swaps it by clientId), making and changing groups. The computer tells who is working
 // (`Group.working`) and what the bots say (`group.message`).
-import { currentGroupChat, groupChats, type Group, type GroupMessage, type MethodParams } from '@appubot/protocol';
+import { currentGroupChat, groupChats, type Group, type GroupMessage, type MethodParams } from '@zuby/protocol';
 import { rpc } from '../../lib/gateway';
 import { toastCallError } from '../../lib/actions';
 import { featureUsed } from '../../lib/analytics';

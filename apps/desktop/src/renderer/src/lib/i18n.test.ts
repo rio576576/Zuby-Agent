@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { getLocale, hasTranslations } from '@appubot/chat-core';
+import { getLocale, hasTranslations } from '@zuby/chat-core';
 import { setLanguage, t } from './i18n';
 
 const inLanguage = (code: string) => vi.waitFor(() => expect(getLocale()).toBe(code));

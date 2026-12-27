@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CloudCatalog } from '@appubot/protocol';
+import type { CloudCatalog } from '@zuby/protocol';
 import { FALLBACK_FROM, cheapestMonthly, cloudPriceLine, promiseLine } from './offer';
 
 const price = (dollars: number) => ({ amount: dollars * 100, currency: 'USD', display: `$${dollars}`, interval: 'month', taxInclusive: false });

@@ -9,7 +9,7 @@ export type RememberedMap = Record<string, Remembered>;
 export const MAX_KEYS = 40;
 export const MAX_CHARS = 1_500_000;
 /** this Mac's in localStorage (sizes, model names and counts: never a message or a secret) */
-export const MAC_KEY = 'appubot.remembered.mac';
+export const MAC_KEY = 'zuby.remembered.mac';
 
 /** The map with one answer added, its oldest beyond the caps dropped. */
 export function withAnswer(m: RememberedMap, key: string, value: unknown, now = Date.now()): RememberedMap {

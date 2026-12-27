@@ -18,7 +18,7 @@
 import {
   CONNECT_TICKET_HEADER, PUSH_LIMITS, RelayAddresses, pushUrl, signPush,
   type PushKind, type PushMessage, type PushRefusal, type PushResponse, type PushResult,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { callerOfDevice, seesNotice } from '../memberAccess';
 import type { StoredDevice } from '../store';
@@ -311,7 +311,7 @@ export class PushService {
 
   /** the relay's addresses (protocol `CONNECT_RELAY_URLS`), or the one override */
   private get relays(): RelayAddresses {
-    return (this.relayAddresses ??= new RelayAddresses(this.ctx.deps.connect?.relayUrl ?? process.env.APPUBOT_CONNECT_URL, this.ctx.deps.connect?.relayUrls));
+    return (this.relayAddresses ??= new RelayAddresses(this.ctx.deps.connect?.relayUrl ?? process.env.ZUBY_CONNECT_URL, this.ctx.deps.connect?.relayUrls));
   }
 }
 

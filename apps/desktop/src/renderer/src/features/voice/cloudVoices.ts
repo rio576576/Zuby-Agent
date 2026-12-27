@@ -1,7 +1,7 @@
 // Cloud voices for the window: which speech services have the person's key in this computer's Vault, a service's
 // voices (asked for once a window, again after a key is saved), and saving a key from Settings › Voice.
 import { useEffect, useState } from 'react';
-import { CLOUD_VOICE_KEY_ENV, CLOUD_VOICE_NAMES, type CloudReader, type CloudVoice, type CloudVoiceProvider } from '@appubot/protocol';
+import { CLOUD_VOICE_KEY_ENV, CLOUD_VOICE_NAMES, type CloudReader, type CloudVoice, type CloudVoiceProvider } from '@zuby/protocol';
 import { errorMessage, rpc } from '../../lib/gateway';
 
 let keys: CloudVoiceProvider[] | null = null;

@@ -1,7 +1,7 @@
 /** In-memory AgentRuntime used by tests: streams a scripted turn incl. a permission request. */
-import { APPROVAL_MODES, mergeBuiltin, profileSpec } from '@appubot/agent-runtime';
-import { hasPermissionModes } from '@appubot/protocol';
-import type { AgentRuntime, CreateSessionOptions, PromptBlock, PromptResult, ProviderSpec, ProviderStatus, RuntimeHooks, SessionInfo } from '@appubot/agent-runtime';
+import { APPROVAL_MODES, mergeBuiltin, profileSpec } from '@zuby/agent-runtime';
+import { hasPermissionModes } from '@zuby/protocol';
+import type { AgentRuntime, CreateSessionOptions, PromptBlock, PromptResult, ProviderSpec, ProviderStatus, RuntimeHooks, SessionInfo } from '@zuby/agent-runtime';
 
 export const FAKE_PROVIDERS: ProviderSpec[] = [
   { id: 'claude-code', name: 'Claude Code (fake)', command: 'fake-claude', args: [], env: {}, builtin: true, enabled: true },

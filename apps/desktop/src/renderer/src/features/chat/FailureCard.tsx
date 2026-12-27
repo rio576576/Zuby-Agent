@@ -6,8 +6,8 @@
 // only while its message is the chat's latest (once the chat moves on it leaves), and never for a session the app
 // closed itself ("Session closed").
 import { useState } from 'react';
-import type { Message, Provider, Thread } from '@appubot/protocol';
-import { agentDisplayName, turnFailure, type FailureFix, type TurnFailure } from '@appubot/chat-core';
+import type { Message, Provider, Thread } from '@zuby/protocol';
+import { agentDisplayName, turnFailure, type FailureFix, type TurnFailure } from '@zuby/chat-core';
 import { AlertTriangle, LogIn, RefreshCw } from '../../components/ui/icons';
 import { Button, Icon, contextMenu } from '../../components/ui';
 import { failureMenuItems } from './chatMenus';

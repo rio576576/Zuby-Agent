@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { WorkDevice } from '@appubot/protocol';
+import type { WorkDevice } from '@zuby/protocol';
 import { deleteNote, deviceNote, devicePrice, deviceSize, diskChoices, newDeviceName, sortedDevices } from './workDevices';
 
 const device = (d: Partial<WorkDevice>): WorkDevice => ({ id: 'd', kind: 'stays', name: 'Box', state: 'on', since: 0, asks: 'full', using: [], createdAt: 0, ...d });

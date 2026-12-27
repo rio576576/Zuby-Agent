@@ -10,8 +10,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import { CONNECT_TICKET_HEADER, PRESENCE_TTL_MS, PUSH_HEADER, fromBase64Url, pushSignedBytes, toBase64Url, type PushMessage, type PushResult } from '@appubot/protocol';
+import { GatewayClient } from '@zuby/client';
+import { CONNECT_TICKET_HEADER, PRESENCE_TTL_MS, PUSH_HEADER, fromBase64Url, pushSignedBytes, toBase64Url, type PushMessage, type PushResult } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import type { StoredDevice } from '../store';
@@ -66,7 +66,7 @@ function json(status: number, body: unknown, headers: Record<string, string> = {
 const roots: string[] = [];
 const cores: Core[] = [];
 function makeCore(extra: Partial<CoreDeps> = {}): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-push-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-push-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
@@ -94,7 +94,7 @@ function phone(core: Core, id: string, extra: Partial<StoredDevice> = {}): { tok
   return { token };
 }
 
-const notice = (o: Partial<PushNotice> = {}): PushNotice => ({ nid: 'ntf_1', kind: 'done', botName: 'Appu', botId: 'bot_1', threadId: 'thr_1', title: 'Appu', text: 'All done: 3 invoices sent.', ...o });
+const notice = (o: Partial<PushNotice> = {}): PushNotice => ({ nid: 'ntf_1', kind: 'done', botName: 'zuby', botId: 'bot_1', threadId: 'thr_1', title: 'zuby', text: 'All done: 3 invoices sent.', ...o });
 
 afterEach(async () => {
   vi.useRealTimers();
@@ -126,15 +126,15 @@ describe('who hears of a notice', () => {
   it('names the pairing and the chat, one banner per chat', () => {
     const [t] = pushTargets(notice(), [dev('a')], away);
     expect(t!.message).toEqual({
-      token: 't-a', platform: 'android', title: 'Appu', body: 'All done: 3 invoices sent.', collapse: 'thr_1',
+      token: 't-a', platform: 'android', title: 'zuby', body: 'All done: 3 invoices sent.', collapse: 'thr_1',
       data: { nid: 'ntf_1', kind: 'done', deviceId: 'a', threadId: 'thr_1', botId: 'bot_1' },
     });
   });
 
   it('with previews off says only who and what', () => {
-    expect(pushText(notice(), false)).toEqual({ body: 'Appu finished' });
-    expect(pushText(notice({ kind: 'needs-you', text: 'Approval needed: rm -rf build' }), false)).toEqual({ body: 'Appu needs you' });
-    expect(pushText(notice({ kind: 'failed', text: 'Error: the agent crashed' }), false)).toEqual({ body: 'Appu couldn’t finish' });
+    expect(pushText(notice(), false)).toEqual({ body: 'zuby finished' });
+    expect(pushText(notice({ kind: 'needs-you', text: 'Approval needed: rm -rf build' }), false)).toEqual({ body: 'zuby needs you' });
+    expect(pushText(notice({ kind: 'failed', text: 'Error: the agent crashed' }), false)).toEqual({ body: 'zuby couldn’t finish' });
     const [t] = pushTargets(notice(), [dev('a', { push: { token: 't', platform: 'ios', previews: false, kinds: ['done'], at: 1 } })], away);
     expect(t!.message.title).toBeUndefined();
     expect(JSON.stringify(t!.message)).not.toContain('invoices');
@@ -221,7 +221,7 @@ describe('the queue', () => {
     expect(relay.gets).toBe(1);
     expect(relay.posts).toHaveLength(1);
     expect(relay.posts[0]!.ok).toBe(true);
-    expect(relay.sent.map((m) => [m.token, m.body])).toEqual([['fcm-p1', 'All done: 3 invoices sent.'], ['fcm-p2', 'Appu finished']]);
+    expect(relay.sent.map((m) => [m.token, m.body])).toEqual([['fcm-p1', 'All done: 3 invoices sent.'], ['fcm-p2', 'zuby finished']]);
     core.services.push.notice(notice({ nid: 'ntf_2', threadId: 'thr_2' }));
     await settle();
     expect(relay.gets).toBe(1);
@@ -233,7 +233,7 @@ describe('the queue', () => {
     vi.useFakeTimers();
     const core = (current = makeCore(viaRelay()));
     phone(core, 'p1');
-    core.services.notifications.notify({ title: 'Appu', body: 'Done', threadId: 'thr_1', push: { kind: 'done', botId: 'b', botName: 'Appu', text: 'Done' } });
+    core.services.notifications.notify({ title: 'zuby', body: 'Done', threadId: 'thr_1', push: { kind: 'done', botId: 'b', botName: 'zuby', text: 'Done' } });
     core.services.notifications.notify({ title: 'Device paired', body: 'x' });
     await settle();
     expect(relay.sent).toHaveLength(1);
@@ -250,7 +250,7 @@ describe('the queue', () => {
     vi.useFakeTimers();
     const core = (current = makeCore({ ...viaRelay(), ...deps }));
     phone(core, 'p1');
-    core.services.notifications.notify({ title: 'Appu', body: 'Done', threadId: 'thr_1', push: { kind: 'done', botId: 'b', botName: 'Appu', text: 'Done' } });
+    core.services.notifications.notify({ title: 'zuby', body: 'Done', threadId: 'thr_1', push: { kind: 'done', botId: 'b', botName: 'zuby', text: 'Done' } });
     await settle();
     expect(relay.sent).toHaveLength(1);
   });

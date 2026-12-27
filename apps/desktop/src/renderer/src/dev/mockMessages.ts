@@ -1,12 +1,12 @@
 /**
- * Dev-only: seed conversations for the mock gateway. Appu's is weeks long (separators, paging older messages in as
+ * Dev-only: seed conversations for the mock gateway. zuby's is weeks long (separators, paging older messages in as
  * you scroll up) and ends on the rich invoice turn that exercises every part type; Ledger has a short one and a
  * Telegram chat of its own.
  */
-import type { ComputerAction, Message, Part } from '@appubot/protocol';
-import { suggestionCount } from '@appubot/chat-core';
+import type { ComputerAction, Message, Part } from '@zuby/protocol';
+import { suggestionCount } from '@zuby/chat-core';
 import type { MockOptions } from './mockData';
-import { APPU_WS, DAY, FILM_IDS, FILM_PIXEL_CHAT, HOUR, IDS, MIN, ago } from './mockIds';
+import { zuby_WS, DAY, FILM_IDS, FILM_PIXEL_CHAT, HOUR, IDS, MIN, ago } from './mockIds';
 import { frameImage } from './mockFrame';
 import { MOCK_DOCS } from './mockDocuments';
 
@@ -101,13 +101,13 @@ function mainThread(opts: MockOptions): Message[] {
   const t0 = AGENT_START;
   const read: ToolCallPart = {
     type: 'tool_call', toolCallId: 'tc_read', title: 'Read clients/acme.json', kind: 'read', status: 'completed',
-    content: [{ type: 'text', text: ACME_JSON }], locations: [{ path: `${APPU_WS}/clients/acme.json` }],
-    rawInput: { file_path: `${APPU_WS}/clients/acme.json` }, startedAt: t0 + 1_000, endedAt: t0 + 2_200,
+    content: [{ type: 'text', text: ACME_JSON }], locations: [{ path: `${zuby_WS}/clients/acme.json` }],
+    rawInput: { file_path: `${zuby_WS}/clients/acme.json` }, startedAt: t0 + 1_000, endedAt: t0 + 2_200,
   };
   const edit: ToolCallPart = {
     type: 'tool_call', toolCallId: 'tc_edit', title: 'Edit invoice_config.py', kind: 'edit', status: 'completed',
-    content: [{ type: 'diff', path: `${APPU_WS}/invoice_config.py`, oldText: OLD_CONFIG, newText: NEW_CONFIG }],
-    locations: [{ path: `${APPU_WS}/invoice_config.py`, line: 2 }], startedAt: t0 + 3_000, endedAt: t0 + 4_100,
+    content: [{ type: 'diff', path: `${zuby_WS}/invoice_config.py`, oldText: OLD_CONFIG, newText: NEW_CONFIG }],
+    locations: [{ path: `${zuby_WS}/invoice_config.py`, line: 2 }], startedAt: t0 + 3_000, endedAt: t0 + 4_100,
   };
   const exec: ToolCallPart = {
     type: 'tool_call', toolCallId: 'tc_exec', title: 'python3 make_invoice.py --client "Acme Corp"', kind: 'execute', status: 'completed',
@@ -157,7 +157,7 @@ function mainThread(opts: MockOptions): Message[] {
       { type: 'thought', text: 'The user wants an invoice PDF for Acme Corp. I should read the client profile, bump the invoice number and due date in the config, run the generator script, and then eyeball the row in Numbers before sharing the file.' },
       read, edit, exec, computer,
       text(ANSWER_MD),
-      { type: 'file', file: { id: 'f_1', name: 'Invoice-Acme-0042.pdf', mimeType: 'application/pdf', size: 48213, url: '/files/f_1', path: `${APPU_WS}/Invoice-Acme-0042.pdf` } },
+      { type: 'file', file: { id: 'f_1', name: 'Invoice-Acme-0042.pdf', mimeType: 'application/pdf', size: 48213, url: '/files/f_1', path: `${zuby_WS}/Invoice-Acme-0042.pdf` } },
       {
         type: 'plan', entries: [
           { content: 'Generate the Acme Corp invoice PDF', priority: 'high', status: 'completed' },
@@ -320,17 +320,17 @@ function reviewTurn(th: string): Message[] {
       run('tc_rv_ls', 'ls apps/desktop/src/renderer/src/dev', 4_000, 300),
       {
         type: 'tool_call', toolCallId: 'tc_rv_read', title: 'Read lib/gateway.ts', kind: 'read', status: 'completed',
-        content: [], locations: [{ path: `${APPU_WS}/lib/gateway.ts` }], rawInput: { file_path: `${APPU_WS}/lib/gateway.ts` },
+        content: [], locations: [{ path: `${zuby_WS}/lib/gateway.ts` }], rawInput: { file_path: `${zuby_WS}/lib/gateway.ts` },
         startedAt: t0 + 5_000, endedAt: t0 + 5_200,
       },
       run('tc_rv_check', 'pnpm -C apps/desktop typecheck', 6_000, 400),
       run('tc_rv_build', 'pnpm exec electron-vite build', 7_000, 2_100, true),
       run('tc_rv_build2', 'npx electron-vite build --outDir /tmp/chat-check/build', 10_000, 3_200),
-      { type: 'thought', text: 'I\'ll use the renderer\'s mock mode (VITE_APPUBOT_MOCK=1) with seeded chats to screenshot our chat offscreen, then measure the bubbles and fix what is off, re-checking with screenshots each round.' },
+      { type: 'thought', text: 'I\'ll use the renderer\'s mock mode (VITE_ZUBY_MOCK=1) with seeded chats to screenshot our chat offscreen, then measure the bubbles and fix what is off, re-checking with screenshots each round.' },
       text('Found a pre-existing bug: the user bubble\'s markdown keeps its paragraph margins (specificity tie), making the bubble ~7px taller top and bottom. Let me check the user footer metrics too.'),
       {
         type: 'tool_call', toolCallId: 'tc_rv_read2', title: 'Read chat/UserMessage.tsx', kind: 'read', status: 'completed',
-        content: [], locations: [{ path: `${APPU_WS}/chat/UserMessage.tsx` }], rawInput: { file_path: `${APPU_WS}/chat/UserMessage.tsx` },
+        content: [], locations: [{ path: `${zuby_WS}/chat/UserMessage.tsx` }], rawInput: { file_path: `${zuby_WS}/chat/UserMessage.tsx` },
         startedAt: t0 + 30_000, endedAt: t0 + 30_200,
       },
       run('tc_rv_py', `python3 - <<'EOF' p='AgentTurn.tsx'; s=open(p).read() old=\"\"\"<div className="space-y-px">\"\"\" EOF`, 40_000, 300),
@@ -347,12 +347,12 @@ const tool = (id: string, title: string, kind: ToolCallPart['kind'], rawInput: u
 const EVERYDAY: ((id: string) => Exchange)[] = [
   () => ['What’s on my calendar tomorrow?', [text('Tomorrow you have **3 things**:\n\n- 10:00 - standup with the Acme team\n- 13:30 - lunch with Rahul at Toit\n- 17:00 - GST call with Priya')]],
   (id) => ['Rename the receipts in ~/Downloads/receipts by date', [tool(`${id}_mv`, 'Rename 14 receipts', 'move', { from: '~/Downloads/receipts' }), text('Renamed **14 receipts** to `YYYY-MM-DD-vendor.pdf`.')]],
-  (id) => ['Summarise the Razorpay settlement report', [tool(`${id}_rd`, `Read ${APPU_WS}/inbox/settlement-report.pdf`, 'read', { file_path: `${APPU_WS}/inbox/settlement-report.pdf` }), text('Net settlement **₹2,84,310** across 41 payments; 2 refunds (₹6,200). Fees came to 1.9%.')]],
+  (id) => ['Summarise the Razorpay settlement report', [tool(`${id}_rd`, `Read ${zuby_WS}/inbox/settlement-report.pdf`, 'read', { file_path: `${zuby_WS}/inbox/settlement-report.pdf` }), text('Net settlement **₹2,84,310** across 41 payments; 2 refunds (₹6,200). Fees came to 1.9%.')]],
   () => ['Draft a reply to Rahul saying Thursday works', [text('Here’s a draft:\n\n> Hey Rahul, Thursday works - 1pm at Toit? See you there.\n\nWant me to send it from Mail?')]],
   (id) => ['How much did we spend on AWS last month?', [tool(`${id}_aws`, 'aws ce get-cost-and-usage --granularity MONTHLY', 'execute', { command: 'aws ce get-cost-and-usage --granularity MONTHLY' }), text('AWS came to **$412.18** last month, up 6% (mostly CloudFront).')]],
-  (id) => ['Convert the Q3 deck to PDF and send it to my phone', [tool(`${id}_pdf`, 'soffice --convert-to pdf Q3-review.key', 'execute', { command: 'soffice --convert-to pdf Q3-review.key' }), tool(`${id}_send`, 'Send file to your phone', 'other', { path: `${APPU_WS}/outbox/Q3-review.pdf` }), text('Sent **Q3-review.pdf** to your phone.')]],
+  (id) => ['Convert the Q3 deck to PDF and send it to my phone', [tool(`${id}_pdf`, 'soffice --convert-to pdf Q3-review.key', 'execute', { command: 'soffice --convert-to pdf Q3-review.key' }), tool(`${id}_send`, 'Send file to your phone', 'other', { path: `${zuby_WS}/outbox/Q3-review.pdf` }), text('Sent **Q3-review.pdf** to your phone.')]],
   (id) => ['Is the staging site up?', [tool(`${id}_curl`, 'curl -sI https://staging.appgrowthkit.com', 'execute', { command: 'curl -sI https://staging.appgrowthkit.com' }), text('Yes: staging answers **200 OK** in 180 ms.')]],
-  (id) => ['Add “renew the domain” to my todo list', [tool(`${id}_todo`, 'Edit todo.md', 'edit', {}, { content: [{ type: 'diff', path: `${APPU_WS}/todo.md`, oldText: '- [ ] file GST\n', newText: '- [ ] file GST\n- [ ] renew the domain\n' }], locations: [{ path: `${APPU_WS}/todo.md` }] }), text('Added it to `todo.md`.')]],
+  (id) => ['Add “renew the domain” to my todo list', [tool(`${id}_todo`, 'Edit todo.md', 'edit', {}, { content: [{ type: 'diff', path: `${zuby_WS}/todo.md`, oldText: '- [ ] file GST\n', newText: '- [ ] file GST\n- [ ] renew the domain\n' }], locations: [{ path: `${zuby_WS}/todo.md` }] }), text('Added it to `todo.md`.')]],
   (id) => ['What’s the weather in Bengaluru this weekend?', [tool(`${id}_wx`, 'Fetch wttr.in/Bengaluru', 'fetch', { url: 'https://wttr.in/Bengaluru?format=3' }), text('Saturday 27° and cloudy, Sunday light rain in the afternoon. Take an umbrella.')]],
   (id) => ['Find the contract we signed with Acme', [tool(`${id}_find`, 'Search contracts', 'search', { pattern: 'Acme*.pdf' }), text('It’s `contracts/2026/Acme-MSA-signed.pdf` (signed 12 Mar).')]],
   (id) => ['Zip the invoices folder for Priya', [tool(`${id}_zip`, 'zip -r invoices-2026.zip invoices/2026', 'execute', { command: 'zip -r invoices-2026.zip invoices/2026' }), text('Made `outbox/invoices-2026.zip` (2.1 MB, 38 files).')]],
@@ -407,8 +407,8 @@ function everydayHistory(threadId: string, fromDay: number, toDay: number): Mess
 function mediaThread(id: string): Message[] {
   const t = ago(5 * DAY);
   const shot = frameImage(1);
-  const file = (fid: string, name: string, mimeType: string, size: number) => ({ id: fid, name, mimeType, size, url: `/files/${fid}`, path: `${APPU_WS}/inbox/${name}` });
-  const LONG_URL = 'https://docs.example.com/receipts/2026/october/a-very-long-link-without-any-spaces-that-has-to-wrap-somewhere-inside-the-bubble?ref=appubot&utm=none';
+  const file = (fid: string, name: string, mimeType: string, size: number) => ({ id: fid, name, mimeType, size, url: `/files/${fid}`, path: `${zuby_WS}/inbox/${name}` });
+  const LONG_URL = 'https://docs.example.com/receipts/2026/october/a-very-long-link-without-any-spaces-that-has-to-wrap-somewhere-inside-the-bubble?ref=zuby&utm=none';
   return [
     msg('m_med_1', id, 'user', t, [
       text(`Here are this month's receipts and a photo of the bill. Can you chart where the money went? ${LONG_URL}`),
@@ -518,8 +518,8 @@ Categorised 38 transactions with rules/categories.yaml
 Wrote reports/expenses-2026-10.pdf (61.4 KB)`;
 
 /**
- * `?thread=handoff`: the user hands Ledger a check with @Ledger in a chat with Appu, and Ledger's answer comes back in
- * its own name; Appu carries on from it, hands Ledger a follow-up itself, and picks that answer up too.
+ * `?thread=handoff`: the user hands Ledger a check with @Ledger in a chat with zuby, and Ledger's answer comes back in
+ * its own name; zuby carries on from it, hands Ledger a follow-up itself, and picks that answer up too.
  */
 function handoffThread(id: string): Message[] {
   const ledger = { via: 'bot' as const, from: { botId: IDS.ledger, name: 'Ledger' } };
@@ -540,7 +540,7 @@ function handoffThread(id: string): Message[] {
 
 /** `?thread=report`: a job done and its PDF, then a clean-up whose command waits for your OK */
 function reportThread(id: string): Message[] {
-  const path = `${APPU_WS}/reports/expenses-2026-10.pdf`;
+  const path = `${zuby_WS}/reports/expenses-2026-10.pdf`;
   return [
     msg('m_rep_1', id, 'user', ago(16 * MIN), [text('Make the October expense report from the receipts in Downloads.')]),
     msg('m_rep_2', id, 'agent', ago(12 * MIN), [
@@ -566,11 +566,11 @@ function workThread(id: string): Message[] {
     // a run that is a thought and a page fetched: the trail's web group (its globe) with a rail of two steps
     call('Fetch api.frankfurter.app/latest?from=USD&to=INR', 'fetch', t0 + 1_500, 1_200, { rawInput: { url: 'https://api.frankfurter.app/latest?from=USD&to=INR' }, content: [{ type: 'text', text: '{"amount":1.0,"base":"USD","rates":{"INR":88.41}}' }] }),
     text('Let me look at the statement and the category rules first.'),
-    call('Read inbox/card-statement-october.csv', 'read', t0 + 4_000, 900, { locations: [{ path: `${APPU_WS}/inbox/card-statement-october.csv` }], content: [{ type: 'text', text: STATEMENT_CSV }] }),
+    call('Read inbox/card-statement-october.csv', 'read', t0 + 4_000, 900, { locations: [{ path: `${zuby_WS}/inbox/card-statement-october.csv` }], content: [{ type: 'text', text: STATEMENT_CSV }] }),
     call('grep', 'search', t0 + 6_000, 700, { rawInput: { pattern: 'Other' }, content: [{ type: 'text', text: 'inbox/card-statement-october.csv:5\ninbox/card-statement-october.csv:6' }] }),
-    call('Read rules/categories.yaml', 'read', t0 + 7_500, 600, { locations: [{ path: `${APPU_WS}/rules/categories.yaml` }], content: [{ type: 'text', text: OLD_RULES }] }),
+    call('Read rules/categories.yaml', 'read', t0 + 7_500, 600, { locations: [{ path: `${zuby_WS}/rules/categories.yaml` }], content: [{ type: 'text', text: OLD_RULES }] }),
     text('Notion and one Uber ride are filed under Other. Fixing the rules, then rebuilding the PDF.'),
-    call('Edit rules/categories.yaml', 'edit', t0 + 12_000, 1_100, { locations: [{ path: `${APPU_WS}/rules/categories.yaml` }], content: [{ type: 'diff', path: `${APPU_WS}/rules/categories.yaml`, oldText: OLD_RULES, newText: NEW_RULES }] }),
+    call('Edit rules/categories.yaml', 'edit', t0 + 12_000, 1_100, { locations: [{ path: `${zuby_WS}/rules/categories.yaml` }], content: [{ type: 'diff', path: `${zuby_WS}/rules/categories.yaml`, oldText: OLD_RULES, newText: NEW_RULES }] }),
     cmd('python3 build_report.py --month 2026-10', t0 + 15_000, 2_400, BUILD_FAIL, { status: 'failed' }),
     cmd('pip install --user reportlab', t0 + 19_000, 9_000, 'Successfully installed reportlab-4.2.5'),
     cmd('python3 build_report.py --month 2026-10', t0 + 30_000, 4_200, BUILD_OK),
@@ -578,9 +578,9 @@ function workThread(id: string): Message[] {
     call('Open app', 'computer', t0 + 38_000, 1_400, { computer: { action: { type: 'open_app', app: 'Numbers' }, frameId: 'frame_a1' } }),
     call('Click', 'computer', t0 + 41_000, 900, { computer: { action: { type: 'click', x: 412, y: 88, app: 'Numbers', pid: 501 }, frameId: IDS.computerFrame } }),
     call('Look at the screen', 'computer', t0 + 44_000, 700, { computer: { action: { type: 'screenshot' }, frameId: 'frame_a4' } }),
-    call('Send file to you', 'other', t0 + 50_000, 500, { rawInput: { path: `${APPU_WS}/reports/expenses-2026-10.pdf` } }),
+    call('Send file to you', 'other', t0 + 50_000, 500, { rawInput: { path: `${zuby_WS}/reports/expenses-2026-10.pdf` } }),
     text('Your **October expense report** is ready: ₹70,550 in all, Software the biggest at ₹42,310.\n\nI moved Notion to Software and the Uber ride to Travel, so nothing is left under Other except ₹3,100 of small items. The totals match what Numbers shows.'),
-    { type: 'file', file: { id: 'f_work_pdf', name: 'expenses-2026-10.pdf', mimeType: 'application/pdf', size: 62_874, url: '/files/f_work_pdf', path: `${APPU_WS}/reports/expenses-2026-10.pdf` } },
+    { type: 'file', file: { id: 'f_work_pdf', name: 'expenses-2026-10.pdf', mimeType: 'application/pdf', size: 62_874, url: '/files/f_work_pdf', path: `${zuby_WS}/reports/expenses-2026-10.pdf` } },
   ];
   const t1 = ago(50_000);
   const running: Part[] = [
@@ -592,11 +592,11 @@ function workThread(id: string): Message[] {
         { content: 'Compare the totals with Numbers', priority: 'medium', status: 'pending' },
       ],
     },
-    call('Read inbox/card-statement-september.csv', 'read', t1 + 3_000, 800, { locations: [{ path: `${APPU_WS}/inbox/card-statement-september.csv` }], content: [{ type: 'text', text: STATEMENT_CSV }] }),
+    call('Read inbox/card-statement-september.csv', 'read', t1 + 3_000, 800, { locations: [{ path: `${zuby_WS}/inbox/card-statement-september.csv` }], content: [{ type: 'text', text: STATEMENT_CSV }] }),
     call('grep', 'search', t1 + 5_000, 600, { rawInput: { pattern: 'Other' }, content: [{ type: 'text', text: 'inbox/card-statement-september.csv:9' }] }),
     text('The rules already cover September’s merchants. Building the PDF now.'),
     { type: 'thought', text: 'September had the Goa deposit; it should land under Travel.' },
-    call('Read rules/categories.yaml', 'read', t1 + 14_000, 500, { locations: [{ path: `${APPU_WS}/rules/categories.yaml` }], content: [{ type: 'text', text: NEW_RULES }] }),
+    call('Read rules/categories.yaml', 'read', t1 + 14_000, 500, { locations: [{ path: `${zuby_WS}/rules/categories.yaml` }], content: [{ type: 'text', text: NEW_RULES }] }),
     { ...cmd('python3 build_report.py --month 2026-09', ago(9_000), 0, ''), status: 'in_progress', endedAt: undefined, content: [] },
   ];
   return [
@@ -618,11 +618,11 @@ function midJobThread(id: string, kind: 'note' | 'question' | 'waits'): Message[
   const building = (at: number): ToolCallPart => ({ ...call('python3 build_report.py --month 2026-10', 'execute', at, 0, { rawInput: { command: 'python3 build_report.py --month 2026-10' } }), status: 'in_progress', endedAt: undefined });
   const ask = msg('m_mid_1', id, 'user', t0 - 2_000, [text('Pull together the October expense report: check the card statement, fix any wrong categories, rebuild the PDF and send it to me.')]);
   const looked: Part[] = [
-    call('Read inbox/card-statement-october.csv', 'read', t0 + 6_000, 900, { locations: [{ path: `${APPU_WS}/inbox/card-statement-october.csv` }] }),
+    call('Read inbox/card-statement-october.csv', 'read', t0 + 6_000, 900, { locations: [{ path: `${zuby_WS}/inbox/card-statement-october.csv` }] }),
     call('grep', 'search', t0 + 9_000, 700, { rawInput: { pattern: 'Other' } }),
-    call('Read rules/categories.yaml', 'read', t0 + 12_000, 600, { locations: [{ path: `${APPU_WS}/rules/categories.yaml` }] }),
+    call('Read rules/categories.yaml', 'read', t0 + 12_000, 600, { locations: [{ path: `${zuby_WS}/rules/categories.yaml` }] }),
   ];
-  const fixed = call('Edit rules/categories.yaml', 'edit', t0 + 70_000, 1_100, { locations: [{ path: `${APPU_WS}/rules/categories.yaml` }] });
+  const fixed = call('Edit rules/categories.yaml', 'edit', t0 + 70_000, 1_100, { locations: [{ path: `${zuby_WS}/rules/categories.yaml` }] });
   if (kind === 'waits') {
     // an agent that can't take a message into its turn: no notes of Zuby Agent's making, and the second message waits
     return [
@@ -647,12 +647,12 @@ function midJobThread(id: string, kind: 'note' | 'question' | 'waits'): Message[
 /* ---------- `?thread=docs`: a dashboard from a sales file, then the report, the deck and the workbook ---------- */
 function docsThread(id: string): Message[] {
   const t = ago(9 * MIN);
-  const out = `${APPU_WS}/outbox`;
+  const out = `${zuby_WS}/outbox`;
   const doc = (fid: string, name: string, mimeType: string, size: number, preview: string) => ({ id: fid, name, mimeType, size, url: `/files/${fid}`, path: `${out}/${name}`, preview });
   return [
     msg('m_docs_1', id, 'user', t, [
       text('Here are the Q3 orders. Show me how the quarter went.'),
-      { type: 'file', file: { id: 'f_docs_csv', name: 'orders-q3.csv', mimeType: 'text/csv', size: 214_380, url: '/files/f_docs_csv', path: `${APPU_WS}/inbox/orders-q3.csv` } },
+      { type: 'file', file: { id: 'f_docs_csv', name: 'orders-q3.csv', mimeType: 'text/csv', size: 214_380, url: '/files/f_docs_csv', path: `${zuby_WS}/inbox/orders-q3.csv` } },
     ]),
     msg('m_docs_2', id, 'agent', t + 35_000, [
       { type: 'page', title: 'Q3 sales', file: { id: MOCK_DOCS.dashboard, name: 'q3-sales.html', mimeType: 'text/html', size: 9_800, url: `/files/${MOCK_DOCS.dashboard}` } },
@@ -676,45 +676,45 @@ function withPills(list: Message[], opts: MockOptions): Message[] {
   const last = list[list.length - 1];
   if (!last || last.role !== 'agent' || last.status !== 'complete' || (opts.pills === undefined && !opts.followUps)) return list;
   let id = last.id;
-  if (opts.pills !== undefined) for (let i = 0; i < 500 && suggestionCount(`${IDS.appu}:${id}`) !== opts.pills; i++) id = `${last.id}_${i}`;
+  if (opts.pills !== undefined) for (let i = 0; i < 500 && suggestionCount(`${IDS.zuby}:${id}`) !== opts.pills; i++) id = `${last.id}_${i}`;
   return [...list.slice(0, -1), { ...last, id, ...(opts.followUps ? { followUps: MOCK_FOLLOW_UPS.slice(0, opts.followUps) } : {}) }];
 }
 
 /* ---------- the conversations ---------- */
 export function buildMessages(opts: MockOptions): Record<string, Message[]> {
-  const appu = IDS.main;
-  const daily = IDS.appuDaily;
-  const goa = IDS.appuGoa;
-  const screens = IDS.appuScreens;
+  const zuby = IDS.main;
+  const daily = IDS.zubyDaily;
+  const goa = IDS.zubyGoa;
+  const screens = IDS.zubyScreens;
   const ledger = IDS.ledgerChat;
   return {
     [daily]: [...everydayHistory(daily, 40, 5), ...reviewTurn(daily)],
-    [IDS.appuMedia]: mediaThread(IDS.appuMedia),
-    [IDS.appuRoutines]: routinesThread(IDS.appuRoutines),
-    ...(opts.thread === 'work' ? { [IDS.appuWork]: workThread(IDS.appuWork) } : {}),
-    ...(opts.thread === 'report' ? { [IDS.appuReport]: reportThread(IDS.appuReport) } : {}),
-    ...(opts.thread === 'docs' ? { [IDS.appuDocs]: docsThread(IDS.appuDocs) } : {}),
-    ...(opts.thread === 'handoff' ? { [IDS.appuHandoff]: handoffThread(IDS.appuHandoff) } : {}),
-    ...(opts.thread === 'note' || opts.thread === 'question' || opts.thread === 'waits' ? { [IDS.appuMidJob]: midJobThread(IDS.appuMidJob, opts.thread) } : {}),
+    [IDS.zubyMedia]: mediaThread(IDS.zubyMedia),
+    [IDS.zubyRoutines]: routinesThread(IDS.zubyRoutines),
+    ...(opts.thread === 'work' ? { [IDS.zubyWork]: workThread(IDS.zubyWork) } : {}),
+    ...(opts.thread === 'report' ? { [IDS.zubyReport]: reportThread(IDS.zubyReport) } : {}),
+    ...(opts.thread === 'docs' ? { [IDS.zubyDocs]: docsThread(IDS.zubyDocs) } : {}),
+    ...(opts.thread === 'handoff' ? { [IDS.zubyHandoff]: handoffThread(IDS.zubyHandoff) } : {}),
+    ...(opts.thread === 'note' || opts.thread === 'question' || opts.thread === 'waits' ? { [IDS.zubyMidJob]: midJobThread(IDS.zubyMidJob, opts.thread) } : {}),
     ...(opts.thread === 'backup' ? {
-      [IDS.appuBackup]: [
-        msg('m_backup_1', IDS.appuBackup, 'user', ago(3 * HOUR), [text('Pull the Q3 numbers from the sales sheet and write a short summary for the board.')]),
-        msg('m_backup_2', IDS.appuBackup, 'agent', ago(3 * HOUR) + 2_000, [
+      [IDS.zubyBackup]: [
+        msg('m_backup_1', IDS.zubyBackup, 'user', ago(3 * HOUR), [text('Pull the Q3 numbers from the sales sheet and write a short summary for the board.')]),
+        msg('m_backup_2', IDS.zubyBackup, 'agent', ago(3 * HOUR) + 2_000, [
           { type: 'system', level: 'info', text: 'Answered by GPT-6.2', model: { providerId: 'copilot', modelId: 'gpt-6.2', reason: 'limit' } },
           { type: 'tool_call', toolCallId: 'tc_backup', title: 'Read Sales 2026.xlsx', kind: 'read', status: 'completed', content: [], locations: [], startedAt: ago(3 * HOUR) + 4_000, endedAt: ago(3 * HOUR) + 9_000 },
           text('**Q3 at a glance**\n\n- Revenue ₹1.84 Cr, up 22% on Q2\n- 41 new customers, 3 lost\n- Gross margin 68%, flat\n\nThe summary is in `board/q3-summary.md`.'),
         ], { updatedAt: ago(3 * HOUR) + 40_000 }),
-        msg('m_backup_3', IDS.appuBackup, 'user', ago(2 * MIN), [text('Thanks. Now draft the email to the board with it.')]),
-        msg('m_backup_4', IDS.appuBackup, 'agent', ago(2 * MIN) + 2_000, [
+        msg('m_backup_3', IDS.zubyBackup, 'user', ago(2 * MIN), [text('Thanks. Now draft the email to the board with it.')]),
+        msg('m_backup_4', IDS.zubyBackup, 'agent', ago(2 * MIN) + 2_000, [
           { type: 'system', level: 'info', text: 'Back on Sonnet 5.5', model: { providerId: 'claude-code', modelId: 'sonnet', reason: 'back' } },
           text('Here is a draft:\n\n> **Subject:** Q3 update\n>\n> Hi all, Q3 closed at ₹1.84 Cr, 22% up on Q2, with 41 new customers. The one-page summary is attached. Happy to take questions on Thursday.\n\nShall I send it from your Mail?'),
         ], { updatedAt: ago(2 * MIN) + 30_000 }),
       ],
     } : {}),
     ...(opts.thread === 'failed' ? {
-      [IDS.appuFailed]: [
-        msg('m_failed_1', IDS.appuFailed, 'user', ago(2 * MIN), [text('Plan a two-day offsite for 40 people near Goa in early December.')]),
-        msg('m_failed_2', IDS.appuFailed, 'agent', ago(2 * MIN) + 1_000, [{ type: 'system', text: 'The requested model is not supported', level: 'error' }], { status: 'error', error: 'The requested model is not supported', updatedAt: ago(2 * MIN) + 4_000 }),
+      [IDS.zubyFailed]: [
+        msg('m_failed_1', IDS.zubyFailed, 'user', ago(2 * MIN), [text('Plan a two-day offsite for 40 people near Goa in early December.')]),
+        msg('m_failed_2', IDS.zubyFailed, 'agent', ago(2 * MIN) + 1_000, [{ type: 'system', text: 'The requested model is not supported', level: 'error' }], { status: 'error', error: 'The requested model is not supported', updatedAt: ago(2 * MIN) + 4_000 }),
       ],
     } : {}),
     [goa]: [
@@ -730,9 +730,9 @@ export function buildMessages(opts: MockOptions): Record<string, Message[]> {
         text('Done - moved **63 screenshots** into `~/Pictures/Screenshots/` (July → October). Your Desktop is clear.'),
       ]),
     ],
-    [appu]: opts.mainThread === 'on' ? withPills(laptopsMain(appu), opts) : withPills([
-      msg('m_inbox_1', appu, 'user', ago(3 * HOUR), [text('Check my Mail inbox for anything unread since yesterday. Summarise what needs a reply today and draft short answers for the easy ones.')], { via: 'routine', routine: { id: IDS.routineInbox, name: 'Morning inbox digest' } }),
-      msg('m_inbox_2', appu, 'agent', ago(3 * HOUR) + 40_000, [
+    [zuby]: opts.mainThread === 'on' ? withPills(laptopsMain(zuby), opts) : withPills([
+      msg('m_inbox_1', zuby, 'user', ago(3 * HOUR), [text('Check my Mail inbox for anything unread since yesterday. Summarise what needs a reply today and draft short answers for the easy ones.')], { via: 'routine', routine: { id: IDS.routineInbox, name: 'Morning inbox digest' } }),
+      msg('m_inbox_2', zuby, 'agent', ago(3 * HOUR) + 40_000, [
         text('**4 emails need you today:**\n\n1. **Priya (Ledgerworks)** - needs the September bank statement by Wednesday.\n2. **Acme Corp** - asking for the retainer invoice.\n3. **Razorpay** - settlement report for Oct 9 is ready.\n4. **Rahul** - lunch Thursday? I drafted a “yes, 1pm works”.\n\nThe other 11 are newsletters; I left them unread.'),
       ], { via: 'routine' }),
       ...mainThread(opts),
@@ -761,7 +761,7 @@ export function buildMessages(opts: MockOptions): Record<string, Message[]> {
   };
 }
 
-/** `?main=1`: Appu's main thread: three laptops compared, then Croma's offers */
+/** `?main=1`: zuby's main thread: three laptops compared, then Croma's offers */
 function laptopsMain(id: string): Message[] {
   return [
     msg('m_main_1', id, 'user', ago(12 * MIN) - 20_000, [text('Research 3 laptops under ₹1 lakh for video editing and compare them.')]),

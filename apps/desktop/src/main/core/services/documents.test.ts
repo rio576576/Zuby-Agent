@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { strFromU8, unzipSync } from 'fflate';
 import readXlsxFile from 'read-excel-file/node';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -30,7 +30,7 @@ const unzip = (path: string): Record<string, string> => {
 
 beforeAll(async () => {
   // under the home folder: documents read pictures and data from there or the temp folder only
-  root = mkdtempSync(join(homedir(), '.appubot-documents-test-'));
+  root = mkdtempSync(join(homedir(), '.zuby-documents-test-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -95,7 +95,7 @@ describe('documents', () => {
     expect(listed.map((f) => f.id)).not.toContain(r.file.preview);
     // the preview is a page the chat can frame: paper the page's frame keeps as it is
     const preview = readFileSync(core.services.files.record(r.file.preview!)!.storedPath, 'utf8');
-    expect(preview).toContain('data-appubot-keep');
+    expect(preview).toContain('data-zuby-keep');
     expect(preview).toContain('class="sheet"');
     expect(core.services.files.pageView(r.file.preview!).path).toMatch(/^\/pages\//);
   });

@@ -12,7 +12,7 @@
  */
 import type { IncomingMessage } from 'node:http';
 import { WebSocket } from 'ws';
-import { BrainPushSchema, type BrainPush } from '@appubot/protocol';
+import { BrainPushSchema, type BrainPush } from '@zuby/protocol';
 
 export const PUSH_PATH = '/v1/presence';
 export const PING_MS = 50_000;

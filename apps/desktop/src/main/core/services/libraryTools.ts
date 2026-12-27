@@ -4,7 +4,7 @@
  * reaches its own folders and files; another bot's stay out of sight. Changes go through the folders service, so the
  * page shows them at once. Each answer is in words for the bot.
  */
-import { ANY_BOT, LIBRARY_FOLDER_DEPTH, LIBRARY_MOVE_MAX, newId, type LibraryFolder, type LibraryFolderChange, type LibraryItem, type MethodParams, type MethodResult } from '@appubot/protocol';
+import { ANY_BOT, LIBRARY_FOLDER_DEPTH, LIBRARY_MOVE_MAX, newId, type LibraryFolder, type LibraryFolderChange, type LibraryItem, type MethodParams, type MethodResult } from '@zuby/protocol';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { RpcError } from '../util';

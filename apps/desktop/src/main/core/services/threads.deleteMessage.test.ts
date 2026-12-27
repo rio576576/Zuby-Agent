@@ -7,13 +7,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Message } from '@appubot/protocol';
+import type { Bot, Message } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { ThreadStore } from '../store';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
 
-const root = mkdtempSync(join(tmpdir(), 'appubot-delete-message-'));
+const root = mkdtempSync(join(tmpdir(), 'zuby-delete-message-'));
 let core: Core;
 let runtime: FakeRuntime;
 let bot: Bot;
@@ -97,7 +97,7 @@ describe('deleting a message from a bot’s chat', () => {
 
 describe('deleting a message kept in an archived part of a long chat', () => {
   it('writes that part again without it, and drops a part left empty', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-delete-archive-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-delete-archive-'));
     try {
       const store = new ThreadStore(dir, silentLogger, { debounceMs: 0, hotMax: 4, hotKeep: 2 });
       const t = { id: 'th_long', botId: 'bot_x', title: 'Long', providerId: 'claude-code', cwd: dir, status: 'idle', modes: [], models: [], efforts: [], fastAvailable: false, fast: false, commands: [], source: 'desktop', createdAt: 1, updatedAt: 1, lastActiveAt: 1 } as unknown as Parameters<ThreadStore['put']>[0];

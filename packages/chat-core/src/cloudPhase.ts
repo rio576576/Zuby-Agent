@@ -3,7 +3,7 @@
  * work on, read the same way by the Mac's core and its window; the desktop's `features/cloud/cloudView.ts` re-exports
  * it.
  */
-import type { CloudAccountView, CloudComputerState, CloudServerSpecs, CloudSubscription, CloudTeamView, CloudWorkspaceView } from '@appubot/protocol';
+import type { CloudAccountView, CloudComputerState, CloudServerSpecs, CloudSubscription, CloudTeamView, CloudWorkspaceView } from '@zuby/protocol';
 import { computerOfSlot, computerSlot, serverOfSlot, serverSlot } from './cloudCache';
 import { computerDisplayName } from './cloud';
 import { t } from './i18n';
@@ -101,7 +101,7 @@ export function teamAsView(v: CloudAccountView, t: CloudTeamView): CloudAccountV
   return {
     signedIn: true, paired: t.paired,
     account: {
-      id: team.id, email: v.account?.email ?? 'team@appubot.com', createdAt: 0, signupsOpen: true,
+      id: team.id, email: v.account?.email ?? 'team@zuby.com', createdAt: 0, signupsOpen: true,
       ...(team.status ? { status: team.status } : {}), ...(team.plan ? { plan: team.plan } : {}), ...(team.interval ? { interval: team.interval } : {}),
       ...(team.subscription ? { subscription: team.subscription } : {}),
     },
@@ -197,7 +197,7 @@ export function computerAsView(v: CloudAccountView, c: CloudWorkspaceView): Clou
   return {
     signedIn: true, paired: c.paired,
     account: {
-      id: c.id, email: v.account?.email ?? 'computer@appubot.com', createdAt: 0, signupsOpen: true,
+      id: c.id, email: v.account?.email ?? 'computer@zuby.com', createdAt: 0, signupsOpen: true,
       ...(c.status ? { status: c.status } : {}), ...(c.plan ? { plan: c.plan } : {}), ...(c.interval ? { interval: c.interval } : {}),
       ...(c.subscription ? { subscription: c.subscription } : {}),
     },
@@ -264,7 +264,7 @@ export function workingClouds(v: CloudAccountView | null | undefined): CloudSpot
   return out;
 }
 
-/** The computer kept as the one used last (`local`, `cloud`, `cloud:<team>`, `server:<id>`, desktop `appubot:lastComputer`): a cloud one or a server (its slot), else null. */
+/** The computer kept as the one used last (`local`, `cloud`, `cloud:<team>`, `server:<id>`, desktop `zuby:lastComputer`): a cloud one or a server (its slot), else null. */
 export function savedCloudComputer(saved: string | null | undefined): CloudSpot | null {
   if (saved === 'cloud') return {};
   if (saved?.startsWith('server:') && saved.length > 7) return { team: serverSlot(saved.slice(7)) };

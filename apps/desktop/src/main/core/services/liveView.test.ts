@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { LiveFrame } from '@appubot/protocol';
+import type { LiveFrame } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { BYTES_AHEAD, LiveViewService, QUICK_RUN, SLOW_MS, TIERS, WINDOWS, cursorOn, stepTier, toPoint } from './liveView';
 
@@ -220,10 +220,10 @@ function fakeScreen() {
 }
 
 function sourceService(src: ReturnType<typeof fakeScreen>) {
-  const acts: import('@appubot/protocol').ComputerAction[] = [];
+  const acts: import('@zuby/protocol').ComputerAction[] = [];
   const ctx = {
     deps: { liveScreen: () => src },
-    s: { computer: { helper: () => null, ...inControl(), userAct: vi.fn(async (a: import('@appubot/protocol').ComputerAction) => { acts.push(a); return a.type === 'clipboard' && !a.text ? { text: 'from the cloud' } : {}; }) } },
+    s: { computer: { helper: () => null, ...inControl(), userAct: vi.fn(async (a: import('@zuby/protocol').ComputerAction) => { acts.push(a); return a.type === 'clipboard' && !a.text ? { text: 'from the cloud' } : {}; }) } },
     log: { warn: () => undefined, info: () => undefined, debug: () => undefined, error: () => undefined },
   } as unknown as CoreCtx;
   return { live: new LiveViewService(ctx), acts };

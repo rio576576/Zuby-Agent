@@ -4,7 +4,7 @@
  * through its watch: `watchList.ts` `watchCall`); anything else puts that computer on screen first, as opening the row
  * does (a sleeping cloud computer wakes), then runs there as it would have.
  */
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { setPinned } from '../../lib/actions';
 import { localGateway } from '../../lib/gateway';
 import { dismissToast, pushToast } from '../../lib/store';

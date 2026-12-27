@@ -3,8 +3,8 @@
  * and nothing of it stays in the window (its chats and the drafts in them, messages still waiting to go, its
  * skills, routines and files).
  */
-import type { Bot } from '@appubot/protocol';
-import { byPlace } from '@appubot/chat-core';
+import type { Bot } from '@zuby/protocol';
+import { byPlace } from '@zuby/chat-core';
 import { drafts } from '../features/chat/attachments';
 import { discardSend, useOutbox } from './outbox';
 import { dropThreads, getState, setState, ui } from './store';

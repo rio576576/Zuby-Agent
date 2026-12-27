@@ -7,7 +7,7 @@ import { addConnectorTools, objectSchema } from './connectorTools';
 
 describe('connector tools in the bridge', () => {
   it('lists them with the server’s own schema beside the bridge’s tools, and runs them through the gateway', async () => {
-    const server = new McpServer({ name: 'appubot', version: '0' });
+    const server = new McpServer({ name: 'zuby', version: '0' });
     server.registerTool('send_message', { description: 'Own tool', inputSchema: { text: z.string() } }, async () => ({ content: [{ type: 'text', text: 'sent' }] }));
     const calls: { name: string; args: unknown }[] = [];
     const schema = { type: 'object', properties: { city: { type: 'string', description: 'Which city' }, days: { type: 'integer', minimum: 1 } }, required: ['city'] };
@@ -32,7 +32,7 @@ describe('connector tools in the bridge', () => {
   });
 
   it('adds nothing when the bot may use none', () => {
-    const server = new McpServer({ name: 'appubot', version: '0' });
+    const server = new McpServer({ name: 'zuby', version: '0' });
     addConnectorTools(server, [], async () => { throw new Error('never'); });
     expect(objectSchema({ properties: {} })).toEqual({ properties: {}, type: 'object' });
   });

@@ -35,7 +35,7 @@ A key in the address (`?token=`) is refused, so it never ends up in a log or a s
 
 ```sh
 curl -s http://127.0.0.1:7890/api/v1/messages \
-  -H "Authorization: Bearer $APPUBOT_KEY" \
+  -H "Authorization: Bearer $ZUBY_KEY" \
   -H "Content-Type: application/json" \
   -d '{"text": "Summarise my unread email"}'
 ```
@@ -99,7 +99,7 @@ import json, os, requests
 
 with requests.post(
     "http://127.0.0.1:7890/api/v1/messages",
-    headers={"Authorization": f"Bearer {os.environ['APPUBOT_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['ZUBY_KEY']}"},
     json={"text": "Draft a reply to the last email from Priya", "stream": True},
     stream=True,
 ) as r:
@@ -132,12 +132,12 @@ Turn on **MCP server** in Settings › API, then press **Copy** next to **Config
 ```json
 {
   "mcpServers": {
-    "appubot": {
-      "command": "/Applications/AppuBot.app/Contents/MacOS/Zuby Agent",
-      "args": ["/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs"],
+    "zuby": {
+      "command": "/Applications/Zuby Agent.app/Contents/MacOS/Zuby Agent",
+      "args": ["/Applications/Zuby Agent.app/Contents/Resources/bridge/outside.mjs"],
       "env": {
         "ELECTRON_RUN_AS_NODE": "1",
-        "APPUBOT_MCP_ACCESS": "/Users/you/Library/Application Support/AppuBot/mcp-access.json"
+        "ZUBY_MCP_ACCESS": "/Users/you/Library/Application Support/Zuby Agent/mcp-access.json"
       }
     }
   }
@@ -151,10 +151,10 @@ It runs Zuby Agent's own binary as a small stdio MCP server, so there's nothing 
 - **Codex:** add it to `~/.codex/config.toml`:
 
   ```toml
-  [mcp_servers.appubot]
-  command = "/Applications/AppuBot.app/Contents/MacOS/Zuby Agent"
-  args = ["/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs"]
-  env = { ELECTRON_RUN_AS_NODE = "1", APPUBOT_MCP_ACCESS = "/Users/you/Library/Application Support/AppuBot/mcp-access.json" }
+  [mcp_servers.zuby]
+  command = "/Applications/Zuby Agent.app/Contents/MacOS/Zuby Agent"
+  args = ["/Applications/Zuby Agent.app/Contents/Resources/bridge/outside.mjs"]
+  env = { ELECTRON_RUN_AS_NODE = "1", ZUBY_MCP_ACCESS = "/Users/you/Library/Application Support/Zuby Agent/mcp-access.json" }
   ```
 
 ### Tools

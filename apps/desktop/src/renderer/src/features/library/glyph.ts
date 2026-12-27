@@ -1,7 +1,7 @@
 // A file's type as a glyph, for a file shown without a picture: a PDF, a sound (a voice note too), a clip, a picture, a
 // sheet, slides, Markdown, plain text, code or a page, another document, an archive, else a plain file.
-import type { LibraryKind } from '@appubot/protocol';
-import { fileExtLabel, libraryType } from '@appubot/chat-core';
+import type { LibraryKind } from '@zuby/protocol';
+import { fileExtLabel, libraryType } from '@zuby/chat-core';
 import { File, FileArchive, FileCode, FileImage, FileLines, FileMarkdown, FileMusic, FilePdf, FileSlides, FileSpreadsheet, FileText, FileVideo, type IconComponent } from '../../components/ui/icons';
 
 const AUDIO_ENDINGS = new Set(['aac', 'flac', 'm4a', 'mp3', 'oga', 'ogg', 'opus', 'wav']);

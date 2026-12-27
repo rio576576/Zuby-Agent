@@ -17,7 +17,7 @@ import { mockPages } from './scripts/mockPages.mjs';
 // the memory search worker runs onnxruntime-web's wasm build (the renderer's voice detection runs the same file): main
 // carries its own copy beside the worker, read from a real file (electron-builder.yml asarUnpack)
 const ortWasm = (): Plugin => ({
-  name: 'appubot-ort-wasm',
+  name: 'zuby-ort-wasm',
   generateBundle() {
     this.emitFile({ type: 'asset', fileName: 'ort-wasm-simd-threaded.wasm', source: readFileSync(resolve('node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm')) });
   },
@@ -26,7 +26,7 @@ const ortWasm = (): Plugin => ({
 // the agents' MCP bridge (packages/mcp-bridge/dist, which main starts for every agent) is built with main, `dev` too:
 // one left from an older build offers only the tools it had then
 const mcpBridge = (): Plugin => ({
-  name: 'appubot-mcp-bridge',
+  name: 'zuby-mcp-bridge',
   buildStart() {
     execFileSync(process.execPath, ['build.mjs'], { cwd: resolve('../../packages/mcp-bridge'), stdio: 'inherit' });
   },
@@ -50,7 +50,7 @@ export default defineConfig({
     build: { rollupOptions: { input: { index: resolve('src/preload/index.ts'), supportChat: resolve('src/preload/supportChat.ts') } }, minify: true },
   },
   renderer: {
-    plugins: [react(), tailwindcss(), pureProtocol(), mockPages(process.env.VITE_APPUBOT_MOCK === '1'), noticesPlugin('renderer', { write: true })],
+    plugins: [react(), tailwindcss(), pureProtocol(), mockPages(process.env.VITE_ZUBY_MOCK === '1'), noticesPlugin('renderer', { write: true })],
     resolve: { alias: { '@': resolve('src/renderer/src') } },
     build: { rollupOptions: { input: { index: resolve('src/renderer/index.html') } }, minify: true },
   },

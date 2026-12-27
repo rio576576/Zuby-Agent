@@ -5,7 +5,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { SettingsSchema, type Bot, type ComputerStatus, type Thread } from '@appubot/protocol';
+import { SettingsSchema, type Bot, type ComputerStatus, type Thread } from '@zuby/protocol';
 
 // the speech models' download is a store of its own, read with useSyncExternalStore (none here)
 vi.mock('../voice/DownloadNotice', () => ({ useVoiceDownload: () => null, VoiceDownloadNotice: () => null }));

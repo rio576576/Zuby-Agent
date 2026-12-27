@@ -20,10 +20,10 @@ import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
-import { getPathString, resolveExecutable } from '@appubot/agent-runtime';
+import { getPathString, resolveExecutable } from '@zuby/agent-runtime';
 import {
   newId, type Connector, type ConnectorBots, type ConnectorStatus, type MethodParams, type MethodResult,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { JsonFile } from '../store';
 import { errMsg, notFound, RpcError } from '../util';
@@ -43,7 +43,7 @@ const SIGN_IN_TIMEOUT_MS = 10 * 60_000;
 const REFRESH_EARLY_MS = 60_000;
 /** the most of a local server's own complaints kept, for the reason it stopped */
 const STDERR_KEPT = 2_000;
-/** a tool's whole name as an agent sees it stays within what model APIs take (64), with `mcp__appubot__` before it */
+/** a tool's whole name as an agent sees it stays within what model APIs take (64), with `mcp__zuby__` before it */
 const AGENT_NAME_MAX = 50;
 const DESCRIPTION_MAX = 1_000;
 const ANSWER_MAX_CHARS = 200_000;

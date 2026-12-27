@@ -16,7 +16,7 @@
  *   sign-in page handed here instead of opened in this computer's browser.
  *
  * Every page a login opens is caught, never shown on this computer: a CLI's `BROWSER` is a script that writes the link
- * to a file of the run's (`APPUBOT_LOGIN_URLS`), an ACP agent's goes through the runtime's `onAuthUrl`. A link that
+ * to a file of the run's (`ZUBY_LOGIN_URLS`), an ACP agent's goes through the runtime's `onAuthUrl`. A link that
  * returns to a loopback port here (`authReturn.ts` `loopbackReturn`) becomes `DeviceLogin.relay`: the desktop app
  * catches that return on the same port of its own computer, a phone pastes the address its browser ended on, and
  * `providers.deviceLogin.finish` checks it and replays it into the agent's own listener, which finishes the sign-in.
@@ -29,9 +29,9 @@ import type { ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DeviceLogin } from '@appubot/protocol';
-import { providerBase } from '@appubot/protocol';
-import { spawnCommand, userEnv } from '@appubot/agent-runtime';
+import type { DeviceLogin } from '@zuby/protocol';
+import { providerBase } from '@zuby/protocol';
+import { spawnCommand, userEnv } from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { errMsg, RpcError } from '../util';
 import { checkReturn, deliverReturn, loopbackReturn, type LoopbackReturn } from './authReturn';
@@ -137,8 +137,8 @@ export function withPty(cmd: DeviceLoginCommand, platform = process.platform): D
 
 /** The `BROWSER` a CLI login runs with: a script that writes the link it was given to the run's file, opening nothing. */
 const BROWSER_SCRIPT = `#!/bin/sh
-# AppuBot: a sign-in link an agent opened while signing in for another device. It goes there, not to this screen.
-[ -n "$APPUBOT_LOGIN_URLS" ] && printf '%s\\n' "$1" >> "$APPUBOT_LOGIN_URLS"
+# Zuby Agent: a sign-in link an agent opened while signing in for another device. It goes there, not to this screen.
+[ -n "$ZUBY_LOGIN_URLS" ] && printf '%s\\n' "$1" >> "$ZUBY_LOGIN_URLS"
 exit 0
 `;
 
@@ -273,7 +273,7 @@ export class DeviceLoginService {
     try {
       // a person run as their own OS user: in their home, which they and this process share by its group
       const own = this.ctx.s.logins.loginEnv(scope).runAs;
-      const dir = own ? join(this.ctx.s.logins.homeOf(scope)!, '.appubot', 'login-links') : join(this.ctx.paths.dataDir, 'login-links');
+      const dir = own ? join(this.ctx.s.logins.homeOf(scope)!, '.zuby', 'login-links') : join(this.ctx.paths.dataDir, 'login-links');
       const [dirMode, exeMode, fileMode] = own ? [0o2770, 0o750, 0o660] : [0o700, 0o700, 0o600];
       mkdirSync(dir, { recursive: true, mode: dirMode });
       const script = join(dir, 'browser.sh');
@@ -284,7 +284,7 @@ export class DeviceLoginService {
       chmodSync(run.urlsFile, fileMode);
       run.urlsTimer = setInterval(() => this.readLinks(run), URLS_POLL_MS);
       run.urlsTimer.unref?.();
-      return { BROWSER: script, APPUBOT_LOGIN_URLS: run.urlsFile };
+      return { BROWSER: script, ZUBY_LOGIN_URLS: run.urlsFile };
     } catch (e) {
       this.ctx.log.warn('device login: no link catcher', errMsg(e));
       return { BROWSER: '/bin/true' };

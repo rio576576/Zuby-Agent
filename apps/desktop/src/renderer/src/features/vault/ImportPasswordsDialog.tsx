@@ -8,8 +8,8 @@ import { useMemo, useRef, useState } from 'react';
 import {
   PasswordFileError, passwordExportSteps, loginsCount, passwordFileSummary, planLoginImport, readPasswordFile,
   type LoginPlanRow, type PasswordFile,
-} from '@appubot/chat-core';
-import type { VaultItem } from '@appubot/protocol';
+} from '@zuby/chat-core';
+import type { VaultItem } from '@zuby/protocol';
 import { AlertTriangle, LockKeyhole, Upload } from '../../components/ui/icons';
 import { Button, Checkbox, Dialog, Icon, Input, Spinner, Switch, cn } from '../../components/ui';
 import { pushToast } from '../../lib/store';

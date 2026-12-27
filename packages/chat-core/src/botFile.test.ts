@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { BotFileError, BotSchema, RoutineSchema, parseBotFile, type MethodName } from '@appubot/protocol';
+import { BotFileError, BotSchema, RoutineSchema, parseBotFile, type MethodName } from '@zuby/protocol';
 import { addBotFile, botFileAgent, botFileApps, botFileLinkSlug, botFileProblem, botFileUsesSuggested, filterDirectory, type BotFileRpc } from './botFile';
 
 const file = parseBotFile(JSON.stringify({
-  format: 'appubot.bot/v1', name: 'News Brief', look: { color: '#1FBFAE', shape: 'hex', character: { name: 'Fox', body: 'M10 10 L90 10 L50 90 Z', face: { x: 50, y: 40, s: 1 } } },
+  format: 'zuby.bot/v1', name: 'News Brief', look: { color: '#1FBFAE', shape: 'hex', character: { name: 'Fox', body: 'M10 10 L90 10 L50 90 Z', face: { x: 50, y: 40, s: 1 } } },
   description: 'A morning brief', instructions: 'Write the brief.', skills: [{ name: 'Style', body: 'Short.' }],
   routines: [{ name: 'Morning', prompt: 'Brief me', schedule: '0 8 * * *' }], suggested: { agent: 'codex', model: 'gpt-5' },
   apps: [{ id: 'gmail' }], computerUse: true, approval: 'full',
@@ -71,14 +71,14 @@ describe('addBotFile', () => {
 
 describe('botFileLinkSlug', () => {
   it('reads a directory link, a page, its file and a bare slug', () => {
-    expect(botFileLinkSlug('appubot://directory/add?slug=news-brief')).toBe('news-brief');
-    expect(botFileLinkSlug('appubot://marketplace/add?bot=job-scout')).toBe('job-scout');
-    expect(botFileLinkSlug('https://appu.bot/directory/news-brief')).toBe('news-brief');
-    expect(botFileLinkSlug(' https://appu.bot/directory/news-brief.appubot ')).toBe('news-brief');
+    expect(botFileLinkSlug('zuby://directory/add?slug=news-brief')).toBe('news-brief');
+    expect(botFileLinkSlug('zuby://marketplace/add?bot=job-scout')).toBe('job-scout');
+    expect(botFileLinkSlug('https://zuby.bot/directory/news-brief')).toBe('news-brief');
+    expect(botFileLinkSlug(' https://zuby.bot/directory/news-brief.zuby ')).toBe('news-brief');
     expect(botFileLinkSlug('news-brief')).toBe('news-brief');
   });
   it('refuses another host, path or slug', () => {
-    for (const bad of ['https://evil.example/directory/news-brief', 'http://appu.bot/directory/news-brief', 'https://appu.bot.evil.example/directory/x1', 'https://appu.bot/bots/news-brief', 'https://appu.bot:8443/directory/news-brief', 'appubot://cloud/invite', 'appubot://directory/add?slug=../x', 'appubot://marketplace/add?skill=pdf', 'Not a link at all']) {
+    for (const bad of ['https://evil.example/directory/news-brief', 'http://zuby.bot/directory/news-brief', 'https://zuby.bot.evil.example/directory/x1', 'https://zuby.bot/bots/news-brief', 'https://zuby.bot:8443/directory/news-brief', 'zuby://cloud/invite', 'zuby://directory/add?slug=../x', 'zuby://marketplace/add?skill=pdf', 'Not a link at all']) {
       expect(botFileLinkSlug(bad), bad).toBeNull();
     }
   });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Bot, Snapshot, Thread } from '@appubot/protocol';
+import type { Bot, Snapshot, Thread } from '@zuby/protocol';
 import { dropRosters, keepRoster, macAway, macRoster, useRosters } from './rosters';
 
 const bot = (id: string, name = id): Bot => ({ id, name } as Bot);
@@ -10,8 +10,8 @@ describe('this Mac\'s list while another computer is on screen', () => {
     let r = macRoster(undefined, 'hello', { bots: [bot('a')], threads: [thread('t1', 'a')], groups: [] } as unknown as Snapshot);
     expect(r).toMatchObject({ live: true, bots: [{ id: 'a' }] });
     r = macRoster(r, 'bot.updated', bot('b'));
-    r = macRoster(r, 'bot.updated', bot('a', 'Appu'));
-    expect(r!.bots.map((b) => b.name)).toEqual(['Appu', 'b']);
+    r = macRoster(r, 'bot.updated', bot('a', 'zuby'));
+    expect(r!.bots.map((b) => b.name)).toEqual(['zuby', 'b']);
     // a chat's update without its commands keeps the ones it had
     r = macRoster(r, 'thread.updated', { ...thread('t1', 'a', { lastMessagePreview: 'new' }), commands: undefined } as unknown as Thread);
     expect(r!.threads[0]).toMatchObject({ lastMessagePreview: 'new', commands: [] });

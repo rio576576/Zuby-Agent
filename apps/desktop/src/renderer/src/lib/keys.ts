@@ -131,7 +131,7 @@ export function chordLabel(c: Chord | string, mac = IS_MAC): string {
   return [k.mod && 'Ctrl', k.alt && 'Alt', k.shift && 'Shift', name].filter(Boolean).join('+');
 }
 
-const STORE = 'appubot:keys';
+const STORE = 'zuby:keys';
 type Bindings = Partial<Record<KeyCommand, string>>;
 let saved: Bindings | null = null;
 const listeners = new Set<() => void>();

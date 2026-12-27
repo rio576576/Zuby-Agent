@@ -3,7 +3,7 @@
  * message names (@Name), who answers it, the words a bot gets with a message from another bot or a group, and how
  * a bot's reply is read back. The computer (`GroupsService`, `AgentBridgeService`) and both apps use these.
  */
-import { GROUP_HOPS_MAX, type Group, type GroupAuthor, type GroupMessage, type Message } from '@appubot/protocol';
+import { GROUP_HOPS_MAX, type Group, type GroupAuthor, type GroupMessage, type Message } from '@zuby/protocol';
 import { t } from './i18n';
 
 export { GROUP_HOPS_MAX };
@@ -63,7 +63,7 @@ export function mentionedBots<B extends GroupBot>(text: string, members: readonl
 }
 
 /** the link a mention becomes in a room message's Markdown (a fragment, so Markdown keeps it); `everyone` for @everyone */
-export const MENTION_HREF = '#appubot-mention:';
+export const MENTION_HREF = '#zuby-mention:';
 
 /**
  * A room message's @Name mentions of its members (and @everyone / @all) as Markdown links to `MENTION_HREF` + the

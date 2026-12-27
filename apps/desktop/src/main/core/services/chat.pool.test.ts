@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -22,7 +22,7 @@ const until = async (test: () => boolean, ms = 15_000) => {
 };
 
 async function start(): Promise<Core> {
-  root = mkdtempSync(join(tmpdir(), 'appubot-pool-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-pool-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

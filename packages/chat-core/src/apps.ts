@@ -2,7 +2,7 @@
  * Apps per bot, as both clients word it: apps are connected once for the whole Mac and each bot can have any of them
  * turned off (`Bot.appsOff`, see `appOn` in the protocol). The Apps page and the bot editors show who has what.
  */
-import { appOn, type Bot } from '@appubot/protocol';
+import { appOn, type Bot } from '@zuby/protocol';
 import { t } from './i18n';
 
 export interface AppBotsSummary<B extends Pick<Bot, 'id' | 'name' | 'appsOff'>> {

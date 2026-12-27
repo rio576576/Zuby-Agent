@@ -15,10 +15,10 @@ import { join } from 'node:path';
 import {
   CHARACTER_PHOTO_BYTES, CHARACTERS_MAX, CharacterSchema, freeModelsToTry, newId, providerBase,
   type Character, type MethodParams, type MethodResult, type Provider,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import {
   CHARACTER_CANDIDATES, CHARACTER_PHOTO_FIGURE, CHARACTER_STORED_LIMITS, characterPrompt, characterRetryPrompt, cleanCharacterName, imageSize, normalizeCharacter, parseCharacterReply,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { errMsg, notFound, RpcError } from '../util';
 import { t } from '../i18n';

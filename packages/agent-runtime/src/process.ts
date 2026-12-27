@@ -50,7 +50,7 @@ import {
 import { TurnAssembler, bridgeToolFromInput, bridgeToolName, extractConfig, initModelEfforts, initModels, listedModels } from './normalize';
 import type { ExtractedConfig, ModelEfforts } from './normalize';
 import { APPROVAL_MODES, agentModeFor, providerModes, providerSessionMeta, resendsModel } from './providers';
-import { APPUBOT_AI_PROVIDER_ID, CREDIT_MODELS_TEXT, creditModelAllowed, hasPermissionModes, type ProviderOptionDescriptor, type SessionMode, type SessionModel } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, CREDIT_MODELS_TEXT, creditModelAllowed, hasPermissionModes, type ProviderOptionDescriptor, type SessionMode, type SessionModel } from '@zuby/protocol';
 import { KIRO_DEFAULT_MODEL, KIRO_MODEL_ADVERT_BOUND_MS, acpModelFlavor, kiroAdvertisesModel, kiroEffortWrite, kiroModelWrite, type AcpModelFlavor } from './agentModels';
 import { acpRegistryProbeResult, discoverAcpRegistryModelOptions, normalizeAcpRegistryLiveConfiguration, type AcpRegistryModelDiscovery } from './acpProbe';
 import {
@@ -362,7 +362,7 @@ export class AgentSession {
           // forms the agent asks the user to fill in (OpenCode's own `question` tool dismisses itself without this)
           ...(this.hooks.requestInput ? { elicitation: { form: {} } } : {}),
         },
-        clientInfo: { name: 'appubot', title: 'Zuby Agent', version: CLIENT_VERSION },
+        clientInfo: { name: 'zuby', title: 'Zuby Agent', version: CLIENT_VERSION },
       }),
       INIT_TIMEOUT_MS,
       'initialize',
@@ -735,7 +735,7 @@ export class AgentSession {
   }
 
   /** Zuby Agent AI (the launch bonus): it pays for Sonnet and Haiku at the standard speed only, so nothing else is offered or set */
-  private get creditOnly(): boolean { return this.spec.id === APPUBOT_AI_PROVIDER_ID; }
+  private get creditOnly(): boolean { return this.spec.id === ZUBY_AI_PROVIDER_ID; }
   private offeredModels(models: SessionModel[]): SessionModel[] {
     // one model under a name of the agent's own (`ProviderSpec.oneModel`): the only row, and the current one
     const one = this.spec.oneModel;

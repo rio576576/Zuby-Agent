@@ -7,8 +7,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DEFAULT_VARIANT_CHOICE_ID, ProviderDriverKind, ProviderInstanceId, agentModels, catalogProviderModels, pickSelections, rowSelections, type ServerProviderModel } from '@appubot/protocol';
-import type { TraitsSelectionInput } from '@appubot/chat-core';
+import { DEFAULT_VARIANT_CHOICE_ID, ProviderDriverKind, ProviderInstanceId, agentModels, catalogProviderModels, pickSelections, rowSelections, type ServerProviderModel } from '@zuby/protocol';
+import type { TraitsSelectionInput } from '@zuby/chat-core';
 
 const CLAUDE_CATALOG = agentModels({ providerId: 'claude-code', rows: [] });
 const CLAUDE = catalogProviderModels('claude-code', CLAUDE_CATALOG);
@@ -275,7 +275,7 @@ describe("the list's highlight under the keys", async () => {
 
 describe('a model the account’s plan doesn’t have', async () => {
   const { lockedModel } = await import('./ModelPicker');
-  const catalog = { providerId: 'appubot-ai', models: [{ id: 'claude-opus-4-8', name: 'Opus 4.8', locked: true as const }, { id: 'glm-5', name: 'GLM 5' }], modes: [], checkedAt: 1, refreshing: false };
+  const catalog = { providerId: 'zuby-ai', models: [{ id: 'claude-opus-4-8', name: 'Opus 4.8', locked: true as const }, { id: 'glm-5', name: 'GLM 5' }], modes: [], checkedAt: 1, refreshing: false };
   it('is locked by itself or with its whole agent', () => {
     expect(lockedModel({}, catalog, 'claude-opus-4-8')).toBe(true);
     expect(lockedModel({}, catalog, 'glm-5')).toBe(false);

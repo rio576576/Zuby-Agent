@@ -7,7 +7,7 @@
  * leaving saves, Esc puts it back.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { BOT_TITLE_MAX, type Bot } from '@appubot/protocol';
+import { BOT_TITLE_MAX, type Bot } from '@zuby/protocol';
 import { BotAvatar, Popover, TitleTag, cn } from '../../components/ui';
 import { updateBot } from '../../lib/actions';
 import { CharacterPicker, type Look } from './CharacterPicker';

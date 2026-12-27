@@ -1,6 +1,6 @@
 // Pictures dropped or pasted onto the board become asset steps: in rows of 4 from where they landed, a new step's
 // size plus two grid squares apart; several at once are grouped under one name.
-import { WORKFLOW_GRID, WORKFLOW_NODE_SIZE, WorkflowNodeSchema, newId, type FileAttachment, type WorkflowNode } from '@appubot/protocol';
+import { WORKFLOW_GRID, WORKFLOW_NODE_SIZE, WorkflowNodeSchema, newId, type FileAttachment, type WorkflowNode } from '@zuby/protocol';
 import type { BoardDoc } from '../boardOps';
 import type { Point } from '../geometry';
 

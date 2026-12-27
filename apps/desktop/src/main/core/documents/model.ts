@@ -8,7 +8,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { gfmFromMarkdown } from 'mdast-util-gfm';
 import { gfm } from 'micromark-extension-gfm';
 import type { PhrasingContent, RootContent } from 'mdast';
-import { ChartSpecSchema, type ChartSpec } from '@appubot/protocol';
+import { ChartSpecSchema, type ChartSpec } from '@zuby/protocol';
 
 export interface Run { text: string; bold?: boolean; italic?: boolean; code?: boolean; strike?: boolean; link?: string }
 export interface ListItem { runs: Run[]; checked?: boolean; children: Block[] }

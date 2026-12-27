@@ -5,7 +5,7 @@
 import {
   WORKFLOW_ANNOTATIONS_MAX, WORKFLOW_NOTE_SIDE, WORKFLOW_STROKES_MAX, WORKFLOW_STROKE_POINTS_MAX, WORKFLOW_TEXT_PX, WorkflowNoteSchema, WorkflowShapeSchema, WorkflowTextSchema, newId,
   type WorkflowAnnotation, type WorkflowInk, type WorkflowNote, type WorkflowShape, type WorkflowShapeKind, type WorkflowStroke, type WorkflowText, type WorkflowTone,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { snap, type Box, type Point } from './geometry';
 import type { BoardDoc } from './boardOps';
 

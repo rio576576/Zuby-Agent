@@ -5,7 +5,7 @@
  * switcher and the chat's notice all say the same thing. Prices, plan names and shapes come from the backend's
  * catalog: nothing here names one, and nothing here is a limit (plans have none).
  */
-import type { CloudAccountView, CloudCredit, CloudInterval, CloudPlanId, CloudPrice, CloudTeam, CloudTeamMember, CloudTeamView, CloudWorkCatalogPlan, SystemInfo } from '@appubot/protocol';
+import type { CloudAccountView, CloudCredit, CloudInterval, CloudPlanId, CloudPrice, CloudTeam, CloudTeamMember, CloudTeamView, CloudWorkCatalogPlan, SystemInfo } from '@zuby/protocol';
 import {
   CLOUD_ENDED_KEEP_DAYS, keepDaysText, inviteStatusText, moneyText, planTitle, priceText, scheduledChangeText,
   scheduledSeatsText, seatsText, shapeText, planShapeText, catalogStorageQuota, shortDate, computerDisplayName, teamRoleText, workPrice,
@@ -13,13 +13,13 @@ import {
   type PaywallCard, type PaywallKind, trialBadge,
   cloudPhase, hasComputer, planAlone, planGivesText, planPaused, teamAsView, type CloudPhase,
   computerAsView, computerOfSlot, computerSlot, extraComputers, firstComputerName, serverOfSlot,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import type { BadgeTone } from '../../components/ui';
 import { t, tn } from '../../lib/i18n';
 import { exportOnlyText, onHoldText, soldOutText } from './names';
 
 /** The account's phase, read the same way by the Mac's core (chat-core `cloudPhase.ts`). */
-export { cloudPhase, hasComputer, canWork, teamAsView, computerAsView, extraComputers, viewOfSlot, mayAddComputer, type CloudPhase } from '@appubot/chat-core';
+export { cloudPhase, hasComputer, canWork, teamAsView, computerAsView, extraComputers, viewOfSlot, mayAddComputer, type CloudPhase } from '@zuby/chat-core';
 
 /** The account's own cloud is its brain, reached as a gateway, with no computer of its own. */
 export const brainOwnView = (v: CloudAccountView | null | undefined): boolean => v?.brain === true && v.brainWire === true && !hasComputer(v);
@@ -153,8 +153,8 @@ export function serverLacks(o: { system?: Pick<SystemInfo, 'cloud'> | null; team
 // The paywall (Personal | Work, Monthly | Yearly, the website's cards): every price from the backend's catalog.
 
 /** The paywall's cards come from chat-core (`paywall.ts`, the landing page's PlanCards); these read the Mac's view. */
-export type { PaywallKind, PlanRow, PaywallCard, PlanMove } from '@appubot/chat-core';
-export { paywallBadge, planMove, planMoveLabel } from '@appubot/chat-core';
+export type { PaywallKind, PlanRow, PaywallCard, PlanMove } from '@zuby/chat-core';
+export { paywallBadge, planMove, planMoveLabel } from '@zuby/chat-core';
 
 /** The personal plans the catalog sells at an interval, as the website's cards (Pro is the popular one). */
 export const personalPaywall = (v: CloudAccountView | null | undefined, interval: CloudInterval): PaywallCard[] => cardsPersonal(v?.catalog, interval);
@@ -307,7 +307,7 @@ export function targetName(v: CloudAccountView | null | undefined, team: string 
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Billing and Settings › Team as plan cards (the 2026-11-05 revamp, /tmp/appubot-billing-revamp direction A): each
+// Billing and Settings › Team as plan cards (the 2026-11-05 revamp, /tmp/zuby-billing-revamp direction A): each
 // computer's plan is a card with its tile, a status badge, one action and a strip of facts with meters.
 
 /** The status badge on a plan card ("Active", "Payment failed", "Ending"…). */

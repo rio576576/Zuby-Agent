@@ -2,8 +2,8 @@
 // in one model picker. They sat in a row under the composer (28px chrome buttons) until 2026-11-17 and are fields of the
 // side panel's Details tab now (features/bots/BotPanel.tsx), each the value at the end of its row.
 import { memo, type ComponentProps } from 'react';
-import { APPUBOT_AI_PROVIDER_ID, offeredModels, type Thread } from '@appubot/protocol';
-import { effortsFor } from '@appubot/chat-core';
+import { ZUBY_AI_PROVIDER_ID, offeredModels, type Thread } from '@zuby/protocol';
+import { effortsFor } from '@zuby/chat-core';
 import { confirm } from '../../lib/actions';
 import { setThreadEffort, setThreadFast, setThreadMode, setThreadModel, setThreadOption, switchThreadAgent, useThreadChoices } from '../../lib/choices';
 import { getState, useStore } from '../../lib/store';
@@ -100,7 +100,7 @@ export const ThreadModelPicker = memo(function ThreadModelPicker({ thread: repor
       // a model switch empties the list until the agent re-reports it: the levels this model reported before stand in
       efforts={own ? effortsFor(thread, threads) : undefined}
       fast={thread.fast}
-      fastAvailable={thread.fastAvailable && thread.providerId !== APPUBOT_AI_PROVIDER_ID}
+      fastAvailable={thread.fastAvailable && thread.providerId !== ZUBY_AI_PROVIDER_ID}
       modelOptions={thread.modelOptions ?? []}
       contextSize={thread.context?.size}
       onChange={onChange}

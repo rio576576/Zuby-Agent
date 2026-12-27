@@ -6,7 +6,7 @@
 import {
   CLOUD_API_URL, PLAN_SIGN_IN_ENDED, PLANS_API_PREFIX, PlanSignInSchema, PlanSignInStartedSchema, PlansViewSchema,
   type PlanId, type PlanSignIn, type PlanSignInStarted, type PlansView,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { z } from 'zod';
 
 export class PlansApiError extends Error {

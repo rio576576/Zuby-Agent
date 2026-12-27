@@ -47,7 +47,7 @@ if (!args.includes('--no-build')) {
     root: ROOT, logLevel: 'error', configFile: false, base: './',
     plugins: [react(), tailwindcss(), pureProtocol(), mockPages(true)],
     resolve: { alias: { '@': join(ROOT, 'src') } },
-    define: { 'import.meta.env.VITE_APPUBOT_MOCK': JSON.stringify('1') },
+    define: { 'import.meta.env.VITE_ZUBY_MOCK': JSON.stringify('1') },
     build: { outDir: join(OUT, BUILD), emptyOutDir: true, minify: true, reportCompressedSize: false, chunkSizeWarningLimit: 1e9 },
   });
 }
@@ -103,7 +103,7 @@ async function openPage() {
   await page.send('Page.enable');
   await page.send('Runtime.enable');
   await page.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('appubot:language', 'en'); } catch {}" });
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('zuby:language', 'en'); } catch {}" });
   await page.send('Page.addScriptToEvaluateOnNewDocument', { source: INSTRUMENT });
   await page.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/${BUILD}/index.html?${QUERY}` });
   await waitFor(() => page.eval("document.querySelectorAll('[data-message-id]').length > 0"), { what: 'the chat', timeout: 30_000 });

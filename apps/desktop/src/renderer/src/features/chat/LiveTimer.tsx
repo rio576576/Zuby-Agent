@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { formatClockDuration } from '@appubot/chat-core';
+import { formatClockDuration } from '@zuby/chat-core';
 import { startVisibleInterval } from '../../lib/visibleInterval';
 
 /**

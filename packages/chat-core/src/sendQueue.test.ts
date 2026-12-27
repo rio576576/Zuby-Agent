@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { SENDING_QUIET_MS, absorbLocals, copyOfReply, dropReply, localMessages, localTime, replyIdOf, sendLook, settleLocal, unreadSends, waitingSends } from './sendQueue';
-import { unreadStop } from '@appubot/protocol';
+import { unreadStop } from '@zuby/protocol';
 
 const real = (id: string, role: 'user' | 'agent', text = '', extra: Partial<Message> = {}): Message =>
   ({ id, threadId: 't1', role, parts: text ? [{ type: 'text', text }] : [], status: role === 'agent' ? 'streaming' : 'complete', via: 'desktop', createdAt: 200, updatedAt: 200, ...extra }) as Message;

@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { DASHBOARD_BACKOFF_MAX_S, DASHBOARD_CARDS_MAX, DASHBOARD_REFRESH_MIN_S } from '@appubot/protocol';
+import { DASHBOARD_BACKOFF_MAX_S, DASHBOARD_CARDS_MAX, DASHBOARD_REFRESH_MIN_S } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -36,7 +36,7 @@ function make(): Core {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-dashboard-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-dashboard-'));
   core = make();
 });
 afterEach(() => {
@@ -488,17 +488,17 @@ describe('a refresh answer', () => {
 
 describe('a refresh command', () => {
   it('runs with a bare environment: none of Zuby Agent\'s own variables', async () => {
-    process.env.APPUBOT_DASHBOARD_TEST_SECRET = 'sk-test-123';
+    process.env.ZUBY_DASHBOARD_TEST_SECRET = 'sk-test-123';
     try {
       const env = await commandEnv();
-      expect(env.APPUBOT_DASHBOARD_TEST_SECRET).toBeUndefined();
+      expect(env.ZUBY_DASHBOARD_TEST_SECRET).toBeUndefined();
       expect(env.PATH).toBeTruthy();
       const out = await runCommand(`"${process.execPath}" -e "process.stdout.write(Object.keys(process.env).join(','))"`, root, env);
       const keys = out.split(',');
-      expect(keys).not.toContain('APPUBOT_DASHBOARD_TEST_SECRET');
+      expect(keys).not.toContain('ZUBY_DASHBOARD_TEST_SECRET');
       expect(keys.length).toBeLessThan(20);
     } finally {
-      delete process.env.APPUBOT_DASHBOARD_TEST_SECRET;
+      delete process.env.ZUBY_DASHBOARD_TEST_SECRET;
     }
   }, 30_000);
 

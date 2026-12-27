@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { PALETTES } from '@appubot/theme';
+import { PALETTES } from '@zuby/theme';
 
 const read = (f: string) => readFileSync(join(import.meta.dirname, f), 'utf8');
 const SCRIPT = read('scheme-v1.js');
@@ -17,17 +17,17 @@ afterEach(() => { html.className = ''; delete html.dataset.scheme; delete html.d
 describe('the page before the app', () => {
   it('starts in the theme picked in Settings, else in the system\'s', () => {
     for (const [picked, system, dark] of [['dark', false, true], ['light', true, false], ['system', true, true], ['system', false, false]] as const) {
-      start({ 'appubot:web:settings': JSON.stringify({ theme: picked }) }, system);
+      start({ 'zuby:web:settings': JSON.stringify({ theme: picked }) }, system);
       expect([html.classList.contains('dark'), html.dataset.scheme], `${picked} ${system}`).toEqual([dark, dark ? 'dark' : 'light']);
     }
     for (const spoilt of [undefined, '{', 'null']) {
-      start(spoilt === undefined ? {} : { 'appubot:web:settings': spoilt }, true);
+      start(spoilt === undefined ? {} : { 'zuby:web:settings': spoilt }, true);
       expect(html.dataset.scheme).toBe('dark');
     }
   });
 
   it('takes the Messages theme and the picked theme\'s colours along', () => {
-    start({ 'appubot:app-theme': 'messages', 'appubot:palette-css': ':root:root{--ab-tone-page:#fafcff}' }, false);
+    start({ 'zuby:app-theme': 'messages', 'zuby:palette-css': ':root:root{--ab-tone-page:#fafcff}' }, false);
     expect(html.dataset.theme).toBe('messages');
     expect(document.getElementById('ab-palette')?.textContent).toContain('#fafcff');
   });

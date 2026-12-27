@@ -8,7 +8,7 @@
  * whether or not this Mac is on screen) into the store's `macSettings` / `macSystem`; `useMacSetting` / `useMacSystem`
  * read them; `updateMacSettings` and `macCall` write and call there.
  */
-import type { MethodName, MethodParams, MethodResult, Settings, Snapshot, SystemInfo } from '@appubot/protocol';
+import type { MethodName, MethodParams, MethodResult, Settings, Snapshot, SystemInfo } from '@zuby/protocol';
 import { toastCallError } from './actions';
 import { updateSettings } from './choices';
 import { activeComputer, localGateway, onActiveComputer, type GatewayLike } from './gateway';

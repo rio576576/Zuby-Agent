@@ -28,7 +28,7 @@ describe('the Marketplace', () => {
   });
 
   it('knows which bots were added from a Marketplace bot, the first added first', () => {
-    const b = (id: string, createdAt: number, marketplace?: string) => ({ id, name: id, createdAt, ...(marketplace ? { marketplace } : {}) }) as unknown as import('@appubot/protocol').Bot;
+    const b = (id: string, createdAt: number, marketplace?: string) => ({ id, name: id, createdAt, ...(marketplace ? { marketplace } : {}) }) as unknown as import('@zuby/protocol').Bot;
     const list = [b('late', 3, 'news-brief'), b('mine', 1), b('early', 2, 'news-brief'), b('other', 4, 'job-scout')];
     expect(botsFromMarket(list, 'news-brief').map((x) => x.id)).toEqual(['early', 'late']);
     expect(botsFromMarket(list, 'pdf')).toEqual([]);

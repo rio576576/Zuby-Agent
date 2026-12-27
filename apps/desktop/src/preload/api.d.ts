@@ -1,4 +1,4 @@
-import type { BotFile, DirectoryIndex, SkillsIndex } from '@appubot/protocol';
+import type { BotFile, DirectoryIndex, SkillsIndex } from '@zuby/protocol';
 
 /** A file of another computer: which one (`own`, `team-<id>`), its id there, its name and size. */
 export interface RemoteFileRef { computer: string; id: string; name: string; size?: number }
@@ -9,7 +9,7 @@ export interface RemoteFileRef { computer: string; id: string; name: string; siz
  */
 export interface GlanceShape { notchWidth: number; notchHeight: number; band: number; virtual: boolean }
 
-/** The window's side of usage analytics (`AppuBotDesktopApi.analytics`). */
+/** The window's side of usage analytics (`ZubyAgentDesktopApi.analytics`). */
 export interface AnalyticsBridge {
   track(event: string, props?: Record<string, unknown>): void;
   /** a feature used (`feature_used`, once a day) */
@@ -22,8 +22,8 @@ export interface AnalyticsBridge {
   account?(a: { id: string; group: string } | null): void;
 }
 
-/** Shape of `window.appubot` exposed by the preload script. Renderer talks to the gateway over WebSocket like any other client. */
-export interface AppuBotDesktopApi {
+/** Shape of `window.zuby` exposed by the preload script. Renderer talks to the gateway over WebSocket like any other client. */
+export interface ZubyAgentDesktopApi {
   /** Local gateway endpoint for this desktop (loopback) + the owner token. */
   getGateway(): Promise<{ url: string; token: string; deviceId: string }>;
   platform: 'darwin' | 'win32' | 'linux';
@@ -81,10 +81,10 @@ export interface AppuBotDesktopApi {
     | { error: { code: string; message: string } }>;
   chatPicture?(req: { op: 'pick' | 'load' } | { op: 'save'; bytes: Uint8Array } | { op: 'clear' }): Promise<Uint8Array | boolean | null>;
   pickFiles(opts?: { multiple?: boolean; directories?: boolean; filters?: { name: string; extensions: string[] }[] }): Promise<string[]>;
-  /** Saves text the window made (a bot's .appubot file) where the person picks, Downloads to start; its path, or null when cancelled. */
+  /** Saves text the window made (a bot's .zuby file) where the person picks, Downloads to start; its path, or null when cancelled. */
   saveFile?(req: { name: string; text: string; filter?: { name: string; extensions: string[] } }): Promise<string | null>;
   /**
-   * The Marketplace at appu.bot, fetched by main (electron/directory.ts): its bots, its skills, one bot's file by its
+   * The Marketplace at zuby.bot, fetched by main (electron/directory.ts): its bots, its skills, one bot's file by its
    * slug (each checked against the protocol's schemas), or counting an add. Absent from a main process older than the
    * window.
    */
@@ -193,10 +193,10 @@ export interface AppuBotDesktopApi {
   /** Settings: the push-to-talk shortcut in use (null: off), whether the system gave it to Zuby Agent, and the ones to pick from. */
   talkStatus(): Promise<{ shortcut: string | null; registered: boolean; choices: string[] }>;
   /**
-   * Settings › Hey Appu: its talk and open shortcuts as they apply (null: none free), the ones to pick from, push to
+   * Settings › Hey Zuby: its talk and open shortcuts as they apply (null: none free), the ones to pick from, push to
    * talk's (null: off), and whether the system gave Zuby Agent the open one. Null before the settings were first read.
    */
-  heyAppuKeys(): Promise<{ talk: string | null; open: string | null; choices: string[]; pushToTalk: string | null; openRegistered: boolean; talkRegistered?: boolean } | null>;
+  heyZubyKeys(): Promise<{ talk: string | null; open: string | null; choices: string[]; pushToTalk: string | null; openRegistered: boolean; talkRegistered?: boolean } | null>;
   /** The bots at the top of the screen moved to another screen: around its notch, or a pill. */
   onGlanceShape(cb: (shape: GlanceShape) => void): () => void;
   /** The pointer is on the island (it takes clicks) or not (clicks go through to what's behind). */
@@ -205,17 +205,17 @@ export interface AppuBotDesktopApi {
   glanceActive(active: boolean): void;
   /** Linux, which forwards no pointer moves to a click-through window: where the pointer is, in the window's px. */
   onGlancePointer(cb: (p: { x: number; y: number }) => void): () => void;
-  /** Hey Appu's open shortcut: open the island's panel with the caret in its ask box */
-  onHeyAppuOpen(cb: () => void): () => void;
-  /** Hey Appu's talk key went down: this island listens (held: until the keys come up; tapped: until the speech ends). */
-  onHeyAppuTalk(cb: () => void): () => void;
+  /** Hey Zuby's open shortcut: open the island's panel with the caret in its ask box */
+  onHeyZubyOpen(cb: () => void): () => void;
+  /** Hey Zuby's talk key went down: this island listens (held: until the keys come up; tapped: until the speech ends). */
+  onHeyZubyTalk(cb: () => void): () => void;
   /** This island listens (its mic button) or stopped listening (it gives the keyboard back). */
-  heyAppuTalking(on: boolean): void;
+  heyZubyTalking(on: boolean): void;
   /** Where the pointer is now, in screen points (for "click" when the talk key comes up). */
-  heyAppuPointer(): Promise<{ x: number; y: number }>;
-  /** Whether this island is Hey Appu's voice (the last one talked to): it reads answers aloud. Asked at once. */
-  onHeyAppuVoice(cb: (here: boolean) => void): () => void;
-  /** Hey Appu's drawings: the pointer is on a drawing's line or words (it takes clicks) or not (clicks go through). */
+  heyZubyPointer(): Promise<{ x: number; y: number }>;
+  /** Whether this island is Hey Zuby's voice (the last one talked to): it reads answers aloud. Asked at once. */
+  onHeyZubyVoice(cb: (here: boolean) => void): () => void;
+  /** Hey Zuby's drawings: the pointer is on a drawing's line or words (it takes clicks) or not (clicks go through). */
   drawHit(hit: boolean): void;
   /** Linux, which forwards no pointer moves to a click-through window: where the pointer is, in the drawing window's px. */
   onDrawPointer(cb: (p: { x: number; y: number }) => void): () => void;
@@ -224,23 +224,23 @@ export interface AppuBotDesktopApi {
   /**
    * The menu bar menu opens a place in the window: Settings, the support chat or a bot. A clicked notification opens
    * its chat (`chat`: `id` the thread, or `groupId` a group's room) on the computer it is on (`computer`: `local`,
-   * `cloud`, `cloud:<team>`), which the window switches to first. An `appubot://apps/open` link opens Connect apps
+   * `cloud`, `cloud:<team>`), which the window switches to first. An `zuby://apps/open` link opens Connect apps
    * on one app (`apps`: `id` its slug). The bots at the top of the screen open a bot or a group's room (`group`:
    * `groupId`, and `id` which of its threads) on the computer on screen.
    */
   onNavigate(cb: (to: { to: 'settings' | 'bot' | 'group' | 'newBot' | 'chat' | 'apps' | 'workflow' | 'marketplace'; id?: string; computer?: string; groupId?: string; step?: string }) => void): () => void;
   /**
-   * A Composio sign-in the window started for the cloud computer came back to `appubot://apps/signed-in` (main checked
+   * A Composio sign-in the window started for the cloud computer came back to `zuby://apps/signed-in` (main checked
    * the link): hand it to the cloud with `apps.finishSignIn`.
    */
   onAppsSignedIn(cb: (back: { code?: string; state?: string; error?: string }) => void): () => void;
   /**
-   * Photon's sign-in for a bot's iMessage, started for the cloud computer, came back to `appubot://imessage/signed-in`
+   * Photon's sign-in for a bot's iMessage, started for the cloud computer, came back to `zuby://imessage/signed-in`
    * (main checked the link): hand it to the cloud with `messengers.finishSignIn`.
    */
   onImessageSignedIn(cb: (back: { code?: string; state?: string; error?: string }) => void): () => void;
   /** The main window's voice mode started: an open menu bar call hangs up through its own end path. */
   endVoiceBar(): void;
 }
-declare global { interface Window { appubot: AppuBotDesktopApi } }
+declare global { interface Window { zuby: ZubyAgentDesktopApi } }
 export {};

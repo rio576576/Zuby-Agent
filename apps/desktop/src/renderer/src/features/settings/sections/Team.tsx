@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { computerDisplayName } from '@appubot/chat-core';
-import type { CloudAccountView, CloudTeamView } from '@appubot/protocol';
+import { computerDisplayName } from '@zuby/chat-core';
+import type { CloudAccountView, CloudTeamView } from '@zuby/protocol';
 import { SettingsSegmented } from '../../../components/ui';
 import { loadTeam, useCloud } from '../../cloud/cloudAccount';
 import { DangerGroup, InviteDialog, LoginsGroup, PeopleGroup, SeatsDialog, TeamHeader } from '../../cloud/CloudTeams';

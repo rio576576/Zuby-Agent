@@ -1,8 +1,8 @@
 import { t as tr, useT } from '../../lib/i18n';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Transition } from 'motion/react';
-import { threadActiveAt, type Bot, type Thread, type ThreadHold } from '@appubot/protocol';
-import { holdTime, isGoing, listedThreads, threadTitle, timeAgo, type ListedThread } from '@appubot/chat-core';
+import { threadActiveAt, type Bot, type Thread, type ThreadHold } from '@zuby/protocol';
+import { holdTime, isGoing, listedThreads, threadTitle, timeAgo, type ListedThread } from '@zuby/chat-core';
 import { Clock, MoreHorizontal } from '../ui/icons';
 import { Button, Icon, Menu, StatusOrb, cn, contextMenu } from '../ui';
 import { useNow } from '../../lib/hooks';

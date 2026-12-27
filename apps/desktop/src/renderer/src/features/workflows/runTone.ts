@@ -1,6 +1,6 @@
 // How a run looks on the board, as data: the tone of a connection from the states of the two steps it joins, and
 // the run's events for the screen reader's log. Pure.
-import type { WorkflowRun, WorkflowStepStatus } from '@appubot/protocol';
+import type { WorkflowRun, WorkflowStepStatus } from '@zuby/protocol';
 import type { Camera } from './geometry';
 
 /** a connection's tone: idle (a dashed line), run (into the step going, with a comet) or done (solid) */

@@ -5,14 +5,14 @@ import {
   type ProviderOptionDescriptor,
   type ProviderOptionSelection,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionDescriptors,
   isClaudeUltrathinkPrompt,
   resolveSelectableModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import { identityMessage, type MessageResolver } from "./messages";
 import {

@@ -447,7 +447,7 @@ describe('room ownership signature', () => {
     const nonce = new Uint8Array(32).fill(7);
     const sig = signChallenge(id.edSecret, nonce);
     const message = challengeMessage(nonce);
-    expect(Buffer.from(message.subarray(0, HOST_CHALLENGE_CONTEXT.length)).toString('utf8')).toBe('appubot-connect-host-v1\n');
+    expect(Buffer.from(message.subarray(0, HOST_CHALLENGE_CONTEXT.length)).toString('utf8')).toBe('zuby-connect-host-v1\n');
     expect([...message.subarray(HOST_CHALLENGE_CONTEXT.length)]).toEqual([...nonce]);
     expect(ed25519.verify(sig, message, id.edPublic)).toBe(true);
     expect(ed25519.verify(sig, nonce, id.edPublic)).toBe(false);
@@ -494,7 +494,7 @@ describe('QR and base64url', () => {
     expect(parsePairUrl(keyOnly)).toEqual({ hosts: ['192.168.1.5'], port: 7890, code: '123456', hostName: 'Mac', connectKey: key });
     // a room alone isn't written, nor read
     expect(buildPairUrl({ hosts: ['192.168.1.5'], port: 7890, code: '123456', hostName: 'Mac', connectId: room })).not.toContain('r=');
-    expect(parsePairUrl(`appubot://pair?h=192.168.1.5&p=7890&c=123456&n=Mac&r=${room}`)).toEqual({ hosts: ['192.168.1.5'], port: 7890, code: '123456', hostName: 'Mac' });
+    expect(parsePairUrl(`zuby://pair?h=192.168.1.5&p=7890&c=123456&n=Mac&r=${room}`)).toEqual({ hosts: ['192.168.1.5'], port: 7890, code: '123456', hostName: 'Mac' });
     // a key alone, no address: nothing to reach
     expect(parsePairUrl(buildPairUrl({ hosts: [], port: 7890, code: '123456', hostName: 'Mac', connectKey: key }))).toBeNull();
   });
@@ -514,9 +514,9 @@ describe('relay framing', () => {
   });
 });
 
-import { APPU_BOT_CONNECT_RELAY_URL, LEGACY_CONNECT_RELAY_URL, RelayAddresses } from './connect';
+import { zuby_BOT_CONNECT_RELAY_URL, LEGACY_CONNECT_RELAY_URL, RelayAddresses } from './connect';
 describe('relay addresses', () => {
-  const both = [APPU_BOT_CONNECT_RELAY_URL, LEGACY_CONNECT_RELAY_URL];
+  const both = [zuby_BOT_CONNECT_RELAY_URL, LEGACY_CONNECT_RELAY_URL];
 
   it('dials the old name alone while the switch is off', () => {
     const a = new RelayAddresses();
@@ -525,17 +525,17 @@ describe('relay addresses', () => {
     expect(a.url).toBe(LEGACY_CONNECT_RELAY_URL);
   });
 
-  it('prefers appu.bot, falls back to the old name, and stays on the one that works', () => {
+  it('prefers zuby.bot, falls back to the old name, and stays on the one that works', () => {
     const a = new RelayAddresses(undefined, both);
-    expect(a.url).toBe('wss://connect.appu.bot');
-    a.failed('wss://connect.appu.bot');
-    expect(a.url).toBe('wss://connect.appubot.com');
+    expect(a.url).toBe('wss://connect.zuby.bot');
+    a.failed('wss://connect.zuby.bot');
+    expect(a.url).toBe('wss://connect.zuby.com');
     // an older dial to the other address failing late doesn't move it back
-    a.failed('wss://connect.appu.bot/');
-    expect(a.url).toBe('wss://connect.appubot.com');
-    a.failed('wss://connect.appubot.com');
-    expect(a.url).toBe('wss://connect.appu.bot');
-    expect(a.has('wss://connect.appubot.com/')).toBe(true);
+    a.failed('wss://connect.zuby.bot/');
+    expect(a.url).toBe('wss://connect.zuby.com');
+    a.failed('wss://connect.zuby.com');
+    expect(a.url).toBe('wss://connect.zuby.bot');
+    expect(a.has('wss://connect.zuby.com/')).toBe(true);
     expect(a.has('wss://relay.test')).toBe(false);
   });
 

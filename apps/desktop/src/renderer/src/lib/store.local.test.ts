@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { getState, mergeConversation, replaceLocal, rowKeyOf, setState } from './store';
 
 const m = (id: string, at: number, extra: Partial<Message> = {}): Message =>

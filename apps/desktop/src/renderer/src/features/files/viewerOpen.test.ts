@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import type { FileAttachment } from '@appubot/protocol';
+import type { FileAttachment } from '@zuby/protocol';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -20,7 +20,7 @@ vi.mock('../cloud/cloudClient', async (orig) => ({
   ...(await orig<typeof import('../cloud/cloudClient')>()),
   cloudClientReady: async () => undefined,
 }));
-vi.mock('@appubot/chat-core', async (orig) => ({ ...(await orig<typeof import('@appubot/chat-core')>()), onBrain: () => true }));
+vi.mock('@zuby/chat-core', async (orig) => ({ ...(await orig<typeof import('@zuby/chat-core')>()), onBrain: () => true }));
 
 import { useCloudLink } from '../cloud/cloudClient';
 import { getState } from '../../lib/store';

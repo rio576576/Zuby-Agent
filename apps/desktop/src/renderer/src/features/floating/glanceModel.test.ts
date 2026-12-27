@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { GRID, LONG_TURN_MS, chatsToLoad, cornerRadius, earSize, gridScrolls, islandSize, needOf, newsReason, onIsland, openWidth, rankCells, rankWakes, waitingQuestion, workState } from './glanceModel';
 
 const notch = { notchWidth: 185, notchHeight: 32, band: 37, virtual: false };

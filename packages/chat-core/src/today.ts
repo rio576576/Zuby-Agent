@@ -4,7 +4,7 @@
  * read. Done: everything else that finished. Each item is one chat, named after the routine whose run is its newest
  * activity. Chats still working and a group room's threads aren't listed; approvals and questions are, however old.
  */
-import { ownThread, type Routine, type Thread } from '@appubot/protocol';
+import { ownThread, type Routine, type Thread } from '@zuby/protocol';
 
 /** how far back the page and the digest look */
 export const TODAY_WINDOW_MS = 24 * 60 * 60_000;

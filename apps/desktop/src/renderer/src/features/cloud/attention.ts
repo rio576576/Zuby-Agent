@@ -13,11 +13,11 @@
  *   says it finished or failed.
  */
 import { create } from 'zustand';
-import type { CloudAccountView, CloudNotice } from '@appubot/protocol';
+import type { CloudAccountView, CloudNotice } from '@zuby/protocol';
 import { GatewayError, localGateway } from '../../lib/gateway';
 import { cloudCall, useCloud } from './cloudAccount';
 import { screenComputerKey as screenKey, useCloudLink } from './cloudClient';
-import { computerOfSlot, slotTarget } from '@appubot/chat-core';
+import { computerOfSlot, slotTarget } from '@zuby/chat-core';
 import { cloudTargets, extraComputers } from './cloudView';
 
 /** the computers (by the rail's key: `local`, `cloud`, `cloud:<team>`, `cloud:c:<id>`) with something waiting while they are off screen */
@@ -105,7 +105,7 @@ export function noticeSources(view: CloudAccountView | null | undefined): Notice
 }
 
 /** where the person's look at each cloud computer's notices is kept: `{ [key]: { seq, at } }` */
-const SEEN_KEY = 'appubot:noticesSeen';
+const SEEN_KEY = 'zuby:noticesSeen';
 /** a cloud computer's notices as the person last saw them: the count then, and when it was last on screen */
 interface Seen { seq: number; at: number }
 

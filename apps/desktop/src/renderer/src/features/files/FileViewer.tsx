@@ -8,8 +8,8 @@
 import { useCallback, useEffect, useState } from 'react';
 export { viewerKind, type ViewerKind } from './viewerKind';
 import { create } from 'zustand';
-import type { FileAttachment } from '@appubot/protocol';
-import { parseCsv, fileTitle } from '@appubot/chat-core';
+import type { FileAttachment } from '@zuby/protocol';
+import { parseCsv, fileTitle } from '@zuby/chat-core';
 import { viewerKind, type ViewerKind } from './viewerKind';
 import { Check, Code, Copy, Download, ExternalLink, FolderSearch, MessageCircle, WrapText } from '../../components/ui/icons';
 import { Button, Dialog, Icon, StatusOrb, Tooltip, cn } from '../../components/ui';

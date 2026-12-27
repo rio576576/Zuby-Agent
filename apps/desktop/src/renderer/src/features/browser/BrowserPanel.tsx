@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import type { Bot, BrowserTab, LiveInput } from '@appubot/protocol';
+import type { Bot, BrowserTab, LiveInput } from '@zuby/protocol';
 import { GlobeSimple, LockKeyhole, Maximize2, MoreHorizontal } from '../../components/ui/icons';
 import { Button, Icon, Menu, Spinner } from '../../components/ui';
 import { confirm } from '../../lib/actions';

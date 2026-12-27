@@ -1,6 +1,6 @@
 // Voice mode's own log: what happened when (turns, the phrases heard, cut-ins checked and their verdicts, readings
 // started, stopped and failed), so "sometimes it doesn't speak" can be told from the log afterwards. The last `KEEP`
-// events stay in memory (`voiceEvents()`, also `appubotVoiceLog()` in the window's console), and each is printed as
+// events stay in memory (`voiceEvents()`, also `zubyVoiceLog()` in the window's console), and each is printed as
 // one `[voice] …` line, always, so a log of the window (`ELECTRON_ENABLE_LOGGING=1`) holds them. Nothing leaves the
 // computer.
 
@@ -41,4 +41,4 @@ export function voiceEvents(): VoiceEvent[] {
   return events.slice();
 }
 
-if (typeof window !== 'undefined') (window as unknown as { appubotVoiceLog?: () => string[] }).appubotVoiceLog = () => events.map(formatVoiceEvent);
+if (typeof window !== 'undefined') (window as unknown as { zubyVoiceLog?: () => string[] }).zubyVoiceLog = () => events.map(formatVoiceEvent);

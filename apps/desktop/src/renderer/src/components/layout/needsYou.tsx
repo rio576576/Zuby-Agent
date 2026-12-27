@@ -1,4 +1,4 @@
-import { shownPreview, stripMarkdown, type PermissionRequest, type Thread } from '@appubot/protocol';
+import { shownPreview, stripMarkdown, type PermissionRequest, type Thread } from '@zuby/protocol';
 import { Icon } from '../ui';
 import { MessageCircle, ShieldCheck } from '../ui/icons';
 import { t, useT } from '../../lib/i18n';

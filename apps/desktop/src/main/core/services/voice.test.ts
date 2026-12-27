@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, truncateSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { VOICE_MODELS, VOICE_WARM_MS, type EventPayload, type Message, type VoiceModelId } from '@appubot/protocol';
+import { VOICE_MODELS, VOICE_WARM_MS, type EventPayload, type Message, type VoiceModelId } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -79,7 +79,7 @@ async function boot(o: { models?: VoiceModelId[]; deps?: Partial<CoreDeps> } = {
   return core.services.voice;
 }
 
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'appubot-voice-')); events.length = 0; });
+beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'zuby-voice-')); events.length = 0; });
 afterEach(async () => { await core?.stop(); rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); });
 
 describe('VoiceService', () => {
@@ -138,7 +138,7 @@ describe('VoiceService', () => {
     expect(voiceAsked().length).toBeGreaterThan(0);
     await core.stop();
     rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
-    root = mkdtempSync(join(tmpdir(), 'appubot-voice-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-voice-'));
     asked.length = 0;
     await boot({ deps: { voiceRuntime: { addonPath: __filename, speakOnly: 'Reads aloud only.' }, fetch: offline, cloud: { ...HOSTED } } });
     for (let i = 0; i < 50 && !voiceAsked().length; i++) await new Promise((r) => setTimeout(r, 10));

@@ -112,5 +112,5 @@ export function openDashboardWindow(): BrowserWindow {
 
 export function registerDashboardWindowIpc(): void {
   // only the main window opens it (the board's header button, the rail's menu)
-  ipcMain.on('appubot:openDashboardWindow', (e) => { if (e.sender === mainWindow()?.webContents) openDashboardWindow(); });
+  ipcMain.on('zuby:openDashboardWindow', (e) => { if (e.sender === mainWindow()?.webContents) openDashboardWindow(); });
 }

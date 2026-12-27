@@ -4,7 +4,7 @@
 //
 //   node bench/scroll.mjs [--runs 3] [--json out.json] [--port 5298] [--no-build] [--speed 60]
 //
-// Scenarios (each run on a fresh page, Appu's 600-message chat open at its end, its first page loaded):
+// Scenarios (each run on a fresh page, zuby's 600-message chat open at its end, its first page loaded):
 //   up      wheel up from the end until the chat's very first message is on screen, `--speed` px a wheel event (150; the
 //           DevTools round trip paces them at ~55 ms, so ~2.7k px/s: skimming): the time it takes, the time spent stuck at the top while older messages are fetched or
 //           drawn ("stalled"), how often that happened, and the frames meanwhile (over 34 ms = at least one dropped
@@ -40,7 +40,7 @@ if (!args.includes('--no-build')) {
     root: ROOT, logLevel: 'error', configFile: false, base: './',
     plugins: [react(), tailwindcss(), pureProtocol(), mockPages(true)],
     resolve: { alias: { '@': join(ROOT, 'src') } },
-    define: { 'import.meta.env.VITE_APPUBOT_MOCK': JSON.stringify('1') },
+    define: { 'import.meta.env.VITE_ZUBY_MOCK': JSON.stringify('1') },
     build: { outDir: join(OUT, 'mock'), emptyOutDir: true, minify: true, reportCompressedSize: false, chunkSizeWarningLimit: 1e9 },
   });
 }
@@ -59,7 +59,7 @@ async function openPage() {
   await page.send('Runtime.enable');
   await page.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false });
   await page.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/mock/index.html?theme=dark&bench=1&long=${LONG}` });
-  await waitFor(() => page.eval(`!!window.__appubotBench && document.querySelectorAll('[data-transcript] [data-message-id]').length > 0 && !!window.__appubotBench.getState().convo[window.__appubotBench.getState().selectedThreadId]?.loaded`), { what: 'the chat', timeout: 30_000 });
+  await waitFor(() => page.eval(`!!window.__zubyBench && document.querySelectorAll('[data-transcript] [data-message-id]').length > 0 && !!window.__zubyBench.getState().convo[window.__zubyBench.getState().selectedThreadId]?.loaded`), { what: 'the chat', timeout: 30_000 });
   // the launch's own work (highlighting, the idle prefetches, Settings' chunk) out of the way
   await sleep(4000);
   page.closeTab = async () => { page.close(); await browser.send('Target.closeTarget', { targetId }); };
@@ -68,7 +68,7 @@ async function openPage() {
 
 /** Page-side recorder: frames, long animation frames, and time spent at the top with older messages still to come. */
 const RECORDER = `(() => {
-  const w = window; const B = w.__appubotBench;
+  const w = window; const B = w.__zubyBench;
   const el = document.querySelector('[data-transcript]');
   const tid = el.getAttribute('data-transcript');
   const more = () => { const c = B.getState().convo[tid]; const rows = el.querySelectorAll('[data-message-id]').length; return !!c && (c.hasMore || rows < c.ids.length); };

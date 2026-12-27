@@ -9,8 +9,8 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import {
   ASR_LEADERBOARD, CLOUD_HEARERS, CLOUD_READERS, CLOUD_VOICE_NAMES, callWithOf, findVoiceModel, isCloudHearer, isCloudReader, voiceFor,
   type CloudReader, type CloudVoiceProvider, type HearWith, type LiveCallStatus, type ReadWith, type Settings, type VoiceModelId, type VoiceModelStatus, type VoiceStatus,
-} from '@appubot/protocol';
-import { intlLocale, languageChoices, othersLabel, pickVoiceModel, pickedModel, shownLanguage, voiceModelFacts, voiceModelRows, voiceModelSize, type VoiceKind, type VoiceModelRow } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { intlLocale, languageChoices, othersLabel, pickVoiceModel, pickedModel, shownLanguage, voiceModelFacts, voiceModelRows, voiceModelSize, type VoiceKind, type VoiceModelRow } from '@zuby/chat-core';
 import { Badge, Button, Icon, Input, Menu, SETTINGS_ROW_BUTTON, Select, Spinner, Switch, cn, type MenuItem } from '../../../components/ui';
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Download, Play, Square } from '../../../components/ui/icons';
 import { call } from '../../../lib/actions';

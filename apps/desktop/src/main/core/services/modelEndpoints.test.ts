@@ -42,7 +42,7 @@ async function start(): Promise<{ core: Core; runtime: FakeRuntime }> {
   return { core, runtime };
 }
 
-beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'appubot-endpoints-')); });
+beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'zuby-endpoints-')); });
 afterAll(async () => {
   for (const c of cores) await c.stop().catch(() => undefined);
   rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });

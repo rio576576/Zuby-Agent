@@ -4,7 +4,7 @@
  * folders' names in their order (`Settings.rosterFolders`), so a folder stays while empty. Names only members carry
  * (filed on another computer, or by an app from before the list was kept) still show, after the kept ones, by name.
  */
-import { FOLDER_NAME_MAX } from '@appubot/protocol';
+import { FOLDER_NAME_MAX } from '@zuby/protocol';
 
 /** A folder's name as it is kept: one line, at most `FOLDER_NAME_MAX` characters; '' is none. */
 export const cleanFolderName = (name: string): string => name.replace(/\s+/g, ' ').trim().slice(0, FOLDER_NAME_MAX).trim();

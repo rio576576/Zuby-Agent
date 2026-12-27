@@ -4,7 +4,7 @@
  * other screens after an update, the dialog opens by itself (`useWhatsNewAutoOpen`; the card stays as the fallback).
  * The dialog shows one release: its header picture (`headerArt.ts`, with a stats card over it when the release has
  * one), its version, date and headline, and its features with an icon each; previous and next step through the
- * releases, All releases opens appu.bot/releases. Settings › What's new lists every release, the command palette
+ * releases, All releases opens zuby.bot/releases. Settings › What's new lists every release, the command palette
  * opens the dialog. What was seen is the app version kept in localStorage (this app's own, whichever computer is on
  * screen); onboarding records the version a new install starts on, so only updates are announced.
  */
@@ -14,8 +14,8 @@ import { create } from 'zustand';
 import {
   DIALOG_FEATURES, WHATS_NEW_OPEN_DELAY_MS, compareVersions, notesFor, releaseDate, releaseHeadline, releaseNeighbours, releasesNewestFirst, whatsNewOpensNow, whatsNewToShow,
   type ReleaseIcon, type ReleaseNotes, type ReleaseStat,
-} from '@appubot/chat-core';
-import { siteUrl } from '@appubot/protocol';
+} from '@zuby/chat-core';
+import { siteUrl } from '@zuby/protocol';
 import {
   AppsAdd, ArrowRight, ArrowUpRight, AudioLines, BarChart3, Bell, Bot, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Clock, Cloud, CreditCard,
   Eraser, FileText, FolderOpen, Globe, House, ImageIcon, KeyRound, Laptop, MessageCircle, Search, Settings, ShieldCheck, Smartphone, Sparkles,
@@ -33,7 +33,7 @@ import { RELEASES } from './releases';
 import { tn, useT } from '../../lib/i18n';
 import rebrandFilm from './media/rebrand.mp4';
 
-const SEEN_KEY = 'appubot.whatsNewSeen';
+const SEEN_KEY = 'zuby.whatsNewSeen';
 export const ALL_RELEASES_URL = siteUrl('/releases');
 
 /**
@@ -41,7 +41,7 @@ export const ALL_RELEASES_URL = siteUrl('/releases');
  * update, `?whatsnew=card` leaves only the sidebar card, `?whatsnew=open` starts with the dialog up. `&wnv=<version>` picks another release, `&wnart=0` shows it
  * without its picture and `&wnstats=1` with a sample stats card (layout only: never real numbers).
  */
-const PARAMS = (import.meta.env.DEV || import.meta.env.VITE_APPUBOT_MOCK === '1') && typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+const PARAMS = (import.meta.env.DEV || import.meta.env.VITE_ZUBY_MOCK === '1') && typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
 const PREVIEW_MODE = PARAMS?.get('whatsnew') ?? null;
 const PREVIEW = PREVIEW_MODE === '1' || PREVIEW_MODE === 'auto' || PREVIEW_MODE === 'card' || PREVIEW_MODE === 'open';
 const AUTO_OPEN = PREVIEW_MODE !== 'card';
@@ -68,7 +68,7 @@ interface WhatsNewState {
 
 const useWhatsNew = create<WhatsNewState>()(() => {
   // the web build has no install to announce: a new version there is a page load, not an update
-  const card = import.meta.env.VITE_APPUBOT_WEB === '1' && !PREVIEW ? undefined : whatsNewToShow(ALL, installed(), readSeen());
+  const card = import.meta.env.VITE_ZUBY_WEB === '1' && !PREVIEW ? undefined : whatsNewToShow(ALL, installed(), readSeen());
   return { card, view: PREVIEW_MODE === 'open' ? card?.version ?? null : null };
 });
 

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@appubot/theme/tokens.css";
+@import "@zuby/theme/tokens.css";
 @import "./components/ui/settingsSize.css"; /* Settings' own, larger sizes */
 @import "./components/ui/botAvatar.css"; /* the bot avatars' motion (shared with the agent cursor overlay) */
 @import "./components/layout/page.css"; /* the rail pages' scale, colours, frame and top bar (PageFrame) */
@@ -7,7 +7,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Fontsource registers "<Family> Variable" for variable fonts. One face for the whole app, headings included: Geist
-   (bundled, main.tsx), as appu.bot and the plan cards are set; a script it doesn't carry (Devanagari, Arabic, CJK,
+   (bundled, main.tsx), as zuby.bot and the plan cards are set; a script it doesn't carry (Devanagari, Arabic, CJK,
    Thai…) falls to the system's face behind it. */
 @theme {
   --font-display: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", system-ui, sans-serif;
@@ -520,7 +520,7 @@ html[data-glass="on"] .chat-float .chat-rail { top: var(--chat-top-room); bottom
 .chat-bubble-sent { background-image: linear-gradient(rgb(255 255 255 / .06), transparent); }
 .dark :is(.chat-bubble-reply, .chat-page) { background-image: linear-gradient(rgb(255 255 255 / .026), transparent); }
 .dark .chat-bubble-sent { background-image: linear-gradient(rgb(255 255 255 / .01), transparent); }
-/* a bot's chat: its colour is the accent (the tones are set inline from @appubot/theme `botAccentVars`). A group's
+/* a bot's chat: its colour is the accent (the tones are set inline from @zuby/theme `botAccentVars`). A group's
    shared pieces take a neutral accent, each member's messages and asks their own. Tailwind's colours are read from
    --color-*, resolved at the root, so both are given here. */
 .bot-accent {

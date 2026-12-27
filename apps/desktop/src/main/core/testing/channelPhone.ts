@@ -22,7 +22,7 @@ import {
   type MsgKind,
   type PhoneHandshake,
   type SecureChannel,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 
 export const toU8 = (d: RawData): Uint8Array => new Uint8Array(Buffer.isBuffer(d) ? d : Array.isArray(d) ? Buffer.concat(d) : Buffer.from(d));
 

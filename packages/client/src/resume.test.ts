@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
-import { MIN_PROTOCOL_VERSION, PROTOCOL_VERSION } from '@appubot/protocol';
+import { MIN_PROTOCOL_VERSION, PROTOCOL_VERSION } from '@zuby/protocol';
 import { GatewayClient, GatewayError, type ConnectionState } from './index';
 import type { WebSocketLike } from './connect';
 

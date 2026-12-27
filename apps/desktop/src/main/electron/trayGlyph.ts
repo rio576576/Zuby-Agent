@@ -1,5 +1,5 @@
 /**
- * The menu bar glyph: the app icon ("Appu", scripts/make-icon.mjs) as a one-colour template image. The tile is solid
+ * The menu bar glyph: the app icon ("zuby", scripts/make-icon.mjs) as a one-colour template image. The tile is solid
  * and the two pill eyes are cut out of it, so it reads like the icon in black or white. Pure (no electron import):
  * BGRA pixels, black with alpha, antialiased by supersampling.
  */

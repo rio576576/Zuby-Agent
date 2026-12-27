@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CoreCtx, NotifyResult } from '../context';
-import type { NotifyAbout } from '@appubot/protocol';
+import type { NotifyAbout } from '@zuby/protocol';
 import { NotificationsService, mutedKind } from './notifications';
 
 function setup(o: { focused: boolean; desktop?: boolean; result?: NotifyResult; access?: 'on' | 'off'; off?: NotifyAbout[] }) {

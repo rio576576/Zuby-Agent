@@ -3,8 +3,8 @@
  * keep it, and the person is asked once whether to switch them (core's `moveToAsk` lists them in `settings.askNudge`).
  */
 import { useEffect } from 'react';
-import { LEVEL_MODE_ID } from '@appubot/protocol';
-import { getLocale, permissionModeKind, shownMode } from '@appubot/chat-core';
+import { LEVEL_MODE_ID } from '@zuby/protocol';
+import { getLocale, permissionModeKind, shownMode } from '@zuby/chat-core';
 import { confirm, updateBot } from '../../lib/actions';
 import { setThreadMode, updateSettings } from '../../lib/choices';
 import { isSideView, useStore } from '../../lib/store';

@@ -1,5 +1,5 @@
-import { ProviderInstanceId, createModelCapabilities, toCustomModelSetting } from "@appubot/protocol";
-import type { ModelCapabilities } from "@appubot/protocol";
+import { ProviderInstanceId, createModelCapabilities, toCustomModelSetting } from "@zuby/protocol";
+import type { ModelCapabilities } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import {

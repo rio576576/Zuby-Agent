@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
-import { providerBase, type ModelEndpoint } from '@appubot/protocol';
+import { providerBase, type ModelEndpoint } from '@zuby/protocol';
 import { call } from '../../lib/actions';
 import { forgetChoices } from './useChoices';
 import { t } from '../../lib/i18n';

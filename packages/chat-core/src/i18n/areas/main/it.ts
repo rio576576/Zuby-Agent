@@ -898,8 +898,8 @@ export default {
   'main.action.accessibility': 'Ha letto l’albero di accessibilità',
   'main.action.lookedAt': 'Ha guardato {app}',
   'main.action.lookedAtWindow': 'Ha guardato una finestra',
-  'main.action.clipboardWrite': 'Ha scritto negli appunti',
-  'main.action.clipboardRead': 'Ha letto gli appunti',
+  'main.action.clipboardWrite': 'Ha scritto negli zubynti',
+  'main.action.clipboardRead': 'Ha letto gli zubynti',
   'main.action.ran': 'Ha eseguito {cmd}',
   // signing in from the browser
   'main.cloudLinks.noCode': 'non è tornato alcun codice',

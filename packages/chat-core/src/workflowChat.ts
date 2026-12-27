@@ -4,8 +4,8 @@
  * of everything that happened on the board meanwhile, and the board with it taken back or made again. One place for
  * the computer and the apps.
  */
-import { WORKFLOW_GRID, newId, type AgentWorkflowNode, type WorkflowChatStep, type WorkflowEdge, type WorkflowEdit, type WorkflowGroup, type WorkflowNode } from '@appubot/protocol';
-import { WorkflowNodeSchema } from '@appubot/protocol';
+import { WORKFLOW_GRID, newId, type AgentWorkflowNode, type WorkflowChatStep, type WorkflowEdge, type WorkflowEdit, type WorkflowGroup, type WorkflowNode } from '@zuby/protocol';
+import { WorkflowNodeSchema } from '@zuby/protocol';
 import { connectionProblem, groupsOn, nodeSize } from './workflows';
 
 /** a board: its steps and connections (and groups, kept as they stand) */

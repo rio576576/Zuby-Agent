@@ -8,9 +8,9 @@ import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import { PROTOCOL_VERSION, type Bot, type Thread } from '@appubot/protocol';
-import type { McpServerStdio } from '@appubot/agent-runtime';
+import { GatewayClient } from '@zuby/client';
+import { PROTOCOL_VERSION, type Bot, type Thread } from '@zuby/protocol';
+import type { McpServerStdio } from '@zuby/agent-runtime';
 import { createCore, type Core } from './app';
 import { corsOrigin, hostAllowed } from './gateway';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -66,7 +66,7 @@ function raw(path: string, headers: Record<string, string>, method = 'GET'): Pro
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-gw-robust-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-gw-robust-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -179,8 +179,8 @@ describe('what a web page can reach', () => {
     expect((await fetch(`${base}${att.url}?token=${core.ownerToken}`)).status).toBe(200);
     // any thread's agent token (the warm session made one)
     core.services.chat.warm(bot.id, thread.id, { session: true });
-    await vi.waitFor(() => expect(runtime.created.some((o) => o.env?.APPUBOT_BOT_ID === bot.id)).toBe(true));
-    const agentToken = (runtime.created.filter((o) => o.env?.APPUBOT_BOT_ID === bot.id).at(-1)!.mcpServers![0]! as McpServerStdio).env.APPUBOT_TOKEN!;
+    await vi.waitFor(() => expect(runtime.created.some((o) => o.env?.ZUBY_BOT_ID === bot.id)).toBe(true));
+    const agentToken = (runtime.created.filter((o) => o.env?.ZUBY_BOT_ID === bot.id).at(-1)!.mcpServers![0]! as McpServerStdio).env.ZUBY_TOKEN!;
     expect((await fetch(`${base}${att.url}?token=${agentToken}`)).status).toBe(403);
   });
 

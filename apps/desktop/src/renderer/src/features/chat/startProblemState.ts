@@ -5,8 +5,8 @@
  * words and fixes are a failed turn's (chat-core `turnFailure`), with Try again starting the agent once more. Null
  * while nothing is wrong: the bot is about to say its first words. Pure.
  */
-import type { Bot, Provider, Thread } from '@appubot/protocol';
-import { agentDisplayName, providerLogin, turnFailure, type FailureFix, type TurnFailure } from '@appubot/chat-core';
+import type { Bot, Provider, Thread } from '@zuby/protocol';
+import { agentDisplayName, providerLogin, turnFailure, type FailureFix, type TurnFailure } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 
 export function startProblem(thread: Thread | undefined, bot: Bot, providers: readonly Provider[]): TurnFailure | null {

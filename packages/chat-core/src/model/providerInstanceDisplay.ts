@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@appubot/protocol";
+import type { ProviderDriverKind } from "@zuby/protocol";
 
 import { defaultInstanceIdForDriver, PROVIDER_DISPLAY_NAMES } from "./modelDefaults";
 import type { ServerProvider } from "./serverProvider";

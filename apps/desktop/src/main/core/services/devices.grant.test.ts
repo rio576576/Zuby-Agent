@@ -9,7 +9,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PAIRED_DEVICES_MAX, readPairGrant, toBase64Url, type PairResponse } from '@appubot/protocol';
+import { PAIRED_DEVICES_MAX, readPairGrant, toBase64Url, type PairResponse } from '@zuby/protocol';
 import type { Core } from '../app';
 import { claim, coreOf, grantFor, OTHER_SECRET, type Kind } from '../testing/serverCore';
 import { silentLogger } from '../util';
@@ -23,7 +23,7 @@ afterAll(async () => {
   for (const r of roots) rmSync(r, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
-function newRoot(): string { const r = mkdtempSync(join(tmpdir(), 'appubot-grant-')); roots.push(r); return r; }
+function newRoot(): string { const r = mkdtempSync(join(tmpdir(), 'zuby-grant-')); roots.push(r); return r; }
 function make(kind: Kind, root = newRoot()): Core {
   const core = coreOf(kind, root);
   cores.push(core);

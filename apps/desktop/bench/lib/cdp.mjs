@@ -74,7 +74,7 @@ export const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.ap
 
 /** Headless Chrome on its own profile and debugging port; `stop()` ends it and removes the profile. */
 export async function launchChrome({ port = 9520 + Math.floor(Math.random() * 300), width = 1440, height = 900 } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'appubot-bench-chrome-'));
+  const dir = mkdtempSync(join(tmpdir(), 'zuby-bench-chrome-'));
   const proc = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, `--window-size=${width},${height}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-timer-throttling',

@@ -2,7 +2,7 @@
  * What the account's plan doesn't have (`locked` on a plan, an agent or a model: a cloud account on Free): it shows,
  * looks disabled, and a tap opens the Plans screen.
  */
-import { PLAN_REQUIRED } from '@appubot/protocol';
+import { PLAN_REQUIRED } from '@zuby/protocol';
 import { Button, Icon, cn, type ButtonProps } from '../../components/ui';
 import { Lock } from '../../components/ui/icons';
 import { ui } from '../../lib/store';

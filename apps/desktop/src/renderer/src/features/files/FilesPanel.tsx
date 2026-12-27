@@ -4,8 +4,8 @@
 // picture is its picture (the gallery), a clip its first frame (it plays in its tile), a song or recording the app's
 // voice note player right in the list; only a document is a row with a file's name, its kind and size.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { FileAttachment } from '@appubot/protocol';
-import { bytes, fileKind, fileKindLabel, fileTitle, type FileKind } from '@appubot/chat-core';
+import type { FileAttachment } from '@zuby/protocol';
+import { bytes, fileKind, fileKindLabel, fileTitle, type FileKind } from '@zuby/chat-core';
 import { BarChart3, ChevronRight, Download, ExternalLink, File, FileText, FolderSearch, Image, Music, Paperclip, Play, Video, type IconComponent } from '../../components/ui/icons';
 import { Button, EmptyState, Icon, RevealImg, Skeleton, Spinner, Tooltip, cn } from '../../components/ui';
 import { ROW_HOVER } from '../../components/layout/PanelChrome';

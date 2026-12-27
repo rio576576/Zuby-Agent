@@ -1,4 +1,4 @@
-import { VOICE_STT_MODEL_IDS } from '@appubot/protocol';
+import { VOICE_STT_MODEL_IDS } from '@zuby/protocol';
 import { EventEmitter } from 'node:events';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { HostRequest } from './voiceHostCore';

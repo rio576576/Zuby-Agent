@@ -1,7 +1,7 @@
 /**
  * The arithmetic of the windows over other apps (`floating.ts›, `glance.ts›, `talkPanel.ts›), kept free of Electron so
  * it can be tested: where a window goes when its content grows, whether a screen has a notch, and which push-to-talk
- * and Hey Appu shortcuts a platform offers.
+ * and Hey Zuby shortcuts a platform offers.
  */
 export type FloatAnchor = 'top' | 'bottom' | 'left' | 'right';
 export interface Rect { x: number; y: number; width: number; height: number }
@@ -101,24 +101,24 @@ export function talkShortcutFor(setting: string, platform: NodeJS.Platform): str
   return choices.includes(setting) ? setting : choices[0]!;
 }
 
-/** Hey Appu's shortcuts as they apply, the choices offered, and the one push to talk holds (null: push to talk is off). */
-export interface HeyAppuKeys { talk: string | null; open: string | null; choices: string[]; pushToTalk: string | null }
+/** Hey Zuby's shortcuts as they apply, the choices offered, and the one push to talk holds (null: push to talk is off). */
+export interface HeyZubyKeys { talk: string | null; open: string | null; choices: string[]; pushToTalk: string | null }
 
 /**
- * Hey Appu's two shortcuts (`settings.heyAppu.talkShortcut`, `openShortcut`): each is one of push to talk's choices,
+ * Hey Zuby's two shortcuts (`settings.heyZuby.talkShortcut`, `openShortcut`): each is one of push to talk's choices,
  * never the one push to talk holds while it is on, and never the other. A setting that is empty, not a choice or taken
  * goes to the first free choice, talk before open (null: none is free).
  */
-export function heyAppuKeys(
+export function heyZubyKeys(
   floating: { talk: boolean; talkShortcut: string },
-  heyAppu: { talkShortcut: string; openShortcut: string },
+  heyZuby: { talkShortcut: string; openShortcut: string },
   platform: NodeJS.Platform,
-): HeyAppuKeys {
+): HeyZubyKeys {
   const choices = talkShortcutChoices(platform);
   const pushToTalk = floating.talk ? talkShortcutFor(floating.talkShortcut, platform) : null;
   const pick = (want: string, taken: (string | null)[]): string | null =>
     (choices.includes(want) && !taken.includes(want) ? want : choices.find((c) => !taken.includes(c)) ?? null);
-  const talk = pick(heyAppu.talkShortcut, [pushToTalk]);
-  const open = pick(heyAppu.openShortcut, [pushToTalk, talk]);
+  const talk = pick(heyZuby.talkShortcut, [pushToTalk]);
+  const open = pick(heyZuby.openShortcut, [pushToTalk, talk]);
   return { talk, open, choices, pushToTalk };
 }

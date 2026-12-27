@@ -5,7 +5,7 @@
  * the one the bot asked for (by its address, name or id), or the user's default. An app with one account is left as
  * it was: nothing is named, and whatever the bot wrote goes through.
  */
-import type { AppConnection } from '@appubot/protocol';
+import type { AppConnection } from '@zuby/protocol';
 
 /** What Composio says of a call that names no account for an app with several (it then runs nothing). */
 export const NEEDS_ACCOUNT = /multiple \w+ accounts connected/i;

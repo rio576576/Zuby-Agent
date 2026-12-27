@@ -1,7 +1,7 @@
 // What each kind of Dashboard card shows inside its frame (DashboardView.tsx draws the frame).
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'lucide';
-import { DashboardChartSchema, chartFromText, type DashboardCard } from '@appubot/protocol';
+import { DashboardChartSchema, chartFromText, type DashboardCard } from '@zuby/protocol';
 import { Check } from '../../components/ui/icons';
 import { Icon, cn } from '../../components/ui';
 import { ChartFenceCtx, ChatMarkdown } from '../chat/Markdown';

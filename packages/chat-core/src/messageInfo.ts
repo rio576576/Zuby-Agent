@@ -2,9 +2,9 @@
 // Pure, so it's tested without the window; the machine's name is passed in ("Mac", "PC", "computer").
 import { clockHours, formatClockDuration } from './format';
 import { intlLocale, t, tn } from './i18n';
-import { heyAppuAvailable, type Message } from '@appubot/protocol';
+import { heyZubyAvailable, type Message } from '@zuby/protocol';
 
-export type InfoSource = 'computer' | 'phone' | 'telegram' | 'routine' | 'appubot' | 'bot';
+export type InfoSource = 'computer' | 'phone' | 'telegram' | 'routine' | 'zuby' | 'bot';
 /** `text` is the row as the (i) menu shows it, worded like a reply's "Replied …": "From your Mac", "Sent Fri, …" */
 export interface MessageInfoRow { label: string; value: string; text: string; note?: string }
 export interface MessageInfo { source: InfoSource; rows: MessageInfoRow[] }
@@ -15,12 +15,12 @@ const SOURCES: Record<Message['via'], { source: InfoSource; key: string; note?: 
   mobile: { source: 'phone', key: 'phone', note: true },
   channel: { source: 'telegram', key: 'telegram', note: true },
   routine: { source: 'routine', key: 'routine', note: true },
-  system: { source: 'appubot', key: 'appubot' },
+  system: { source: 'zuby', key: 'zuby' },
   bot: { source: 'bot', key: 'bot', note: true },
 };
 
-/** Hey Appu's name, the same in every language */
-const HEY_APPU = 'Hey Appu';
+/** Hey Zuby's name, the same in every language */
+const HEY_ZUBY = 'Hey Zuby';
 
 /** the exact moment, seconds and year included */
 export const exactTime = (t: number) =>
@@ -34,8 +34,8 @@ export function messageInfo(msg: Message, machine: string): MessageInfo {
   const k = `shared.messageInfo.${from.key}`;
   const note = from.note ? t(`${k}.note`) : undefined;
   // a bot's message names the bot; a routine's prompt its routine (one from before routines were named on it: "A routine");
-  // a request Hey Appu handed over names Hey Appu, and whether it was said or typed (while Hey Appu is in the product)
-  const sender = msg.heyAppu && heyAppuAvailable() ? { value: HEY_APPU, text: t('shared.messageInfo.fromBot', { name: HEY_APPU }), note: t(`shared.messageInfo.heyAppu.${msg.heyAppu.origin}`) }
+  // a request Hey Zuby handed over names Hey Zuby, and whether it was said or typed (while Hey Zuby is in the product)
+  const sender = msg.heyZuby && heyZubyAvailable() ? { value: HEY_ZUBY, text: t('shared.messageInfo.fromBot', { name: HEY_ZUBY }), note: t(`shared.messageInfo.heyZuby.${msg.heyZuby.origin}`) }
     : msg.via === 'bot' && msg.from ? { value: msg.from.name, text: t('shared.messageInfo.fromBot', { name: msg.from.name }), note: t('shared.messageInfo.fromBot.note') }
     : msg.via === 'routine' && msg.routine?.name.trim() ? { value: msg.routine.name.trim(), text: t('shared.messageInfo.fromRoutine', { name: msg.routine.name.trim() }), note }
       : { value: t(`${k}.value`, { machine }), text: t(`${k}.from`, { machine }), note };

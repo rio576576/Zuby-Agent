@@ -41,7 +41,7 @@ describe('the AI plans in the web app', () => {
     ]);
     expect(asked[3]!.body).toEqual({ code: 'abc#def' });
     // the cookie is the session: the app's header goes along, a bearer never
-    expect(asked.every((a) => a.headers.get('x-appubot-web') === '1' && !a.headers.has('authorization'))).toBe(true);
+    expect(asked.every((a) => a.headers.get('x-zuby-web') === '1' && !a.headers.has('authorization'))).toBe(true);
   });
 
   it('a refusal keeps its code, so one that needs a plan opens the plans', async () => {

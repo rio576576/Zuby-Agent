@@ -50,7 +50,7 @@ async function asAdmin(script: string, prompt: string): Promise<void> {
 
 const sh = (s: string): string => `'${s.replace(/'/g, `'\\''`)}'`;
 /** what an earlier build's single rule file granted this user */
-const lidRuleLegacyLine = (user: string): string => `${user} ALL=(root) NOPASSWD: APPUBOT_PMSET`;
+const lidRuleLegacyLine = (user: string): string => `${user} ALL=(root) NOPASSWD: ZUBY_PMSET`;
 
 export function createPowerHost(): PowerHost {
   let blocker: number | null = null;
@@ -112,7 +112,7 @@ export function createPowerHost(): PowerHost {
     },
     startWatchdog(markerPath) {
       stopWatchdog();
-      const child = spawn('/bin/sh', ['-c', watchdogScript(PMSET_OFF), 'appubot-power-watchdog', String(process.pid), markerPath], {
+      const child = spawn('/bin/sh', ['-c', watchdogScript(PMSET_OFF), 'zuby-power-watchdog', String(process.pid), markerPath], {
         detached: true, stdio: 'ignore',
       });
       child.on('error', () => undefined);

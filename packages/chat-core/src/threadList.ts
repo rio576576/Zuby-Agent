@@ -2,7 +2,7 @@
  * A bot's chats in its lists: the desktop's sidebar and side panel, and the phone's threads sheet. Which of them are
  * going, how an open bot lists them, and the Threads box's groups.
  */
-import { botThreads, type Thread } from '@appubot/protocol';
+import { botThreads, type Thread } from '@zuby/protocol';
 
 /** Going: a chat running or waiting on someone. */
 export const isGoing = (t: Pick<Thread, 'status'>): boolean => t.status === 'running' || t.status === 'waiting';

@@ -3,7 +3,7 @@
  * random delays, as the phone's native one (expo-crypto) does: sessions must behave the same, in the same order.
  */
 import { afterAll, beforeAll } from 'vitest';
-import { setChannelCipher } from '@appubot/protocol';
+import { setChannelCipher } from '@zuby/protocol';
 import { asyncCipher } from './testing/asyncCipher';
 import './connect.test';
 

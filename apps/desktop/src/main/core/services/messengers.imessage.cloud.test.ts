@@ -9,7 +9,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHmac } from 'node:crypto';
-import { IMESSAGE_SIGNED_IN_LINK, type Bot } from '@appubot/protocol';
+import { IMESSAGE_SIGNED_IN_LINK, type Bot } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -40,7 +40,7 @@ const ring = (headers: Record<string, string>, body: string, to = id) => fetch(`
 
 beforeAll(async () => {
   await photon.listen();
-  root = mkdtempSync(join(tmpdir(), 'appubot-imessage-cloud-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-imessage-cloud-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

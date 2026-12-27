@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { en } from '@appubot/chat-core';
+import { en } from '@zuby/chat-core';
 
 const { PRESETS, QUOTE_EVENT, QuoteSelection, askAbout, barLeft, withQuotes } = await import('./QuoteSelection');
 

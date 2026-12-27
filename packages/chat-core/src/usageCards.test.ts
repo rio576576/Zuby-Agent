@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BrainStatus, Credits, ProviderLimits } from '@appubot/protocol';
+import type { BrainStatus, Credits, ProviderLimits } from '@zuby/protocol';
 import { shortDate } from './cloud';
 import { brainCards, creditCards, limitCards } from './usageCards';
 

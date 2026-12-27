@@ -3,9 +3,9 @@
  * own cards: one question with choices (or one line to type) is a question card, like `ask_user`; anything more is a
  * form card, like `ask_form`. Pure: what to show, and how the answer goes back under the agent's own field ids.
  */
-import type { ElicitationAsk, ElicitationField } from '@appubot/agent-runtime';
-import type { FormValues } from '@appubot/chat-core';
-import { FormFieldSchema, type FormField } from '@appubot/protocol';
+import type { ElicitationAsk, ElicitationField } from '@zuby/agent-runtime';
+import type { FormValues } from '@zuby/chat-core';
+import { FormFieldSchema, type FormField } from '@zuby/protocol';
 import { t } from '../i18n';
 
 /** A question card: `read` turns the answer in words into the agent's values. */

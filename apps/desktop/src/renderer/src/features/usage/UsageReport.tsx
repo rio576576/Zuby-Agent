@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { intlLocale, threadTitle } from '@appubot/chat-core';
-import { USAGE_WORKFLOWS_DIR, type Bot, type UsageSummary, type UsageTotals } from '@appubot/protocol';
+import { intlLocale, threadTitle } from '@zuby/chat-core';
+import { USAGE_WORKFLOWS_DIR, type Bot, type UsageSummary, type UsageTotals } from '@zuby/protocol';
 import { ChevronDown, Waypoints } from '../../components/ui/icons';
 import { BotAvatar, Button, Icon, SETTINGS_ROW, SettingsSegmented, cn } from '../../components/ui';
 import { tn, useT } from '../../lib/i18n';

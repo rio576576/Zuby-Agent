@@ -1,6 +1,6 @@
 /** A link that asked to add one app: its Add starts only once what's connected is known, and never over one that works. */
 import { describe, expect, it } from 'vitest';
-import type { AppConnection, AppsStatus, AppToolkit } from '@appubot/protocol';
+import type { AppConnection, AppsStatus, AppToolkit } from '@zuby/protocol';
 import { addOnArrival } from './appsData';
 
 const app = (slug: string, authKind: AppToolkit['authKind'] = 'oauth'): AppToolkit => ({ slug, name: slug, description: '', logo: '', categories: [], authKind } as AppToolkit);

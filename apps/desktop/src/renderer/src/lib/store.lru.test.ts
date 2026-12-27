@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { KEPT_MESSAGES, MAX_CONVERSATIONS_IN_MEMORY, MAX_CONVERSATIONS_KEPT, getState, keepConversationLast, mergeConversation, setState, touchConversation } from './store';
 
 const msgs = (threadId: string, n: number): Message[] =>

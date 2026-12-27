@@ -10,7 +10,7 @@
  * A step: `pending`, then `running`; `waiting` on an approval, a wait, or before a try again; then `done`,
  * `failed` or `stopped`; `skipped` when the run ended before it. A retry puts a failed or stopped step back to pending.
  */
-import type { WorkflowRunStatus, WorkflowStepStatus } from '@appubot/protocol';
+import type { WorkflowRunStatus, WorkflowStepStatus } from '@zuby/protocol';
 
 export const RUN_EVENTS = ['start', 'wait', 'resume', 'done', 'fail', 'decline', 'stop', 'retry'] as const;
 export type RunEvent = (typeof RUN_EVENTS)[number];

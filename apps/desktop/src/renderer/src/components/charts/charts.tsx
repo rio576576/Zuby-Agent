@@ -4,7 +4,7 @@
 // that hides and shows them; the plot steps through its points under the pointer or the arrow keys, with a frosted
 // tooltip, and a hidden table reads it to screen readers.
 import { Component, cloneElement, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
-import type { DashboardChartSchema } from '@appubot/protocol';
+import type { DashboardChartSchema } from '@zuby/protocol';
 import type { z } from 'zod';
 import { cn } from '../ui';
 import { useT } from '../../lib/i18n';

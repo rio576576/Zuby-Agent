@@ -6,7 +6,7 @@ const hex = (b: Uint8Array) => Buffer.from(b).toString('hex');
 
 describe('md5 and hkdf', () => {
   it('match known answers', () => {
-    expect(hex(md5(Buffer.from('AppuBot')))).toBe('4bde684af70c7688517cf993fdf8dc5e');
+    expect(hex(md5(Buffer.from('Zuby Agent')))).toBe('cbdf8cc7713bb5d017481f2d6a69d2e6');
     // RFC 5869 test case 1
     const ikm = Buffer.alloc(22, 0x0b);
     const salt = Uint8Array.from({ length: 13 }, (_, i) => i);

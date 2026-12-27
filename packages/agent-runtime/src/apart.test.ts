@@ -1,7 +1,7 @@
 /**
  * A session started `apart` (macOS: a bot without computer use): an agent of its own starts through the launcher; an
  * adapter that runs on the app itself stays as it is, and the CLI it drives starts through the launcher instead; the
- * commands it runs in the client's terminals start through it too. A launcher here stands in for `appubot-spawn`: it
+ * commands it runs in the client's terminals start through it too. A launcher here stands in for `zuby-spawn`: it
  * notes what it starts, then becomes it.
  */
 import { chmodSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ describe.skipIf(process.platform === 'win32')('a session started apart', () => {
   const runtimes: AgentRuntime[] = [];
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'appubot-apart-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-apart-'));
     launcher = join(dir, 'launcher.sh');
     started = join(dir, 'started.txt');
     writeFileSync(launcher, `#!/bin/sh\nprintf '%s\\n' "$1" >> '${started}'\nexec "$@"\n`);
@@ -84,10 +84,10 @@ describe.skipIf(process.platform === 'win32')('a session started apart', () => {
 
   it('starts an agent of its own through the launcher', () => {
     const wrapper = (p: string) => `/data/apart/${p.split('/').pop()}`;
-    expect(apartSpec({ command: '/usr/local/bin/opencode', args: ['acp'], env: {} }, '/app/MacOS/appubot-spawn', '/app/MacOS/Zuby Agent'))
-      .toEqual({ command: '/app/MacOS/appubot-spawn', args: ['/usr/local/bin/opencode', 'acp'], env: {}, launcher: '/app/MacOS/appubot-spawn' });
-    expect(apartSpec({ command: '/app/MacOS/Zuby Agent', args: ['adapter.js'], env: { CODEX_PATH: '/usr/local/bin/codex' } }, '/app/MacOS/appubot-spawn', '/app/MacOS/Zuby Agent', { env: 'CODEX_PATH', wrapper }))
-      .toEqual({ command: '/app/MacOS/Zuby Agent', args: ['adapter.js'], env: { CODEX_PATH: '/data/apart/codex' }, launcher: '/app/MacOS/appubot-spawn' });
+    expect(apartSpec({ command: '/usr/local/bin/opencode', args: ['acp'], env: {} }, '/app/MacOS/zuby-spawn', '/app/MacOS/Zuby Agent'))
+      .toEqual({ command: '/app/MacOS/zuby-spawn', args: ['/usr/local/bin/opencode', 'acp'], env: {}, launcher: '/app/MacOS/zuby-spawn' });
+    expect(apartSpec({ command: '/app/MacOS/Zuby Agent', args: ['adapter.js'], env: { CODEX_PATH: '/usr/local/bin/codex' } }, '/app/MacOS/zuby-spawn', '/app/MacOS/Zuby Agent', { env: 'CODEX_PATH', wrapper }))
+      .toEqual({ command: '/app/MacOS/Zuby Agent', args: ['adapter.js'], env: { CODEX_PATH: '/data/apart/codex' }, launcher: '/app/MacOS/zuby-spawn' });
     expect(launcherScript("/a b/spawn", "/it's/claude")).toBe(`#!/bin/sh\nexec '/a b/spawn' '/it'\\''s/claude' "$@"\n`);
   });
 });

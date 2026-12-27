@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { VaultItem } from '@appubot/protocol';
+import type { VaultItem } from '@zuby/protocol';
 import { CARDS_STAY, carryKey, carryLine, carrySave, defaultCarryPicks, planVaultCarry } from './vaultCarryPlan';
 
 const item = (p: Partial<VaultItem> & Pick<VaultItem, 'id' | 'kind' | 'name'>): VaultItem => ({ secrets: [], createdAt: 1, updatedAt: 1, ...p });

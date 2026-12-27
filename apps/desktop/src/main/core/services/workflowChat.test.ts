@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { newId, WORKFLOW_CHAT_RUN, type Bot, type WorkflowNode } from '@appubot/protocol';
+import { newId, WORKFLOW_CHAT_RUN, type Bot, type WorkflowNode } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { checkRole } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -20,7 +20,7 @@ describe('a workflow\'s chat', () => {
   const edits: { workflowId: string; before: { nodes: WorkflowNode[] }; after: { nodes: WorkflowNode[] } }[] = [];
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-workflow-chat-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-workflow-chat-'));
     core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => { runtime = new FakeRuntime(hooks); return runtime; },

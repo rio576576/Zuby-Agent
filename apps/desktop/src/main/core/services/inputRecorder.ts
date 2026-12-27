@@ -1,7 +1,7 @@
 /**
  * Teach mode's recorder on Windows and Linux. The Electron host (`electron/inputWatch.ts`: uiohook-napi's global hooks,
  * a low-level hook on Windows, XRecord on X11) hands over raw mouse and keyboard events; this turns them into the same
- * InputEvent stream the macOS helper's watcher emits (native/appubot-helper Watcher.swift):
+ * InputEvent stream the macOS helper's watcher emits (native/zuby-helper Watcher.swift):
  * - a left press and release is a `click` (with its count: double and triple clicks by time and distance), or a
  *   `drag_end` with `from` when the pointer moved more than 5 points in between; a right press is a `right_click`,
  *   other buttons a `click`;

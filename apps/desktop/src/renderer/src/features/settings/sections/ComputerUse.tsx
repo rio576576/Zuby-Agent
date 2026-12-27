@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Settings } from '@appubot/protocol';
+import type { Settings } from '@zuby/protocol';
 import { Badge, Switch } from '../../../components/ui';
 import { PLATFORM } from '../../../lib/platform';
 import { machineParams, t, useT } from '../../../lib/i18n';

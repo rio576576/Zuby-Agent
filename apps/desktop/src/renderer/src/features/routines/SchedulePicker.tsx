@@ -2,7 +2,7 @@
 // choices, then one line below with the next run, a hint or what is wrong. The state behind it is scheduleSentence.ts.
 // The older fields below (SchedState) are the workflow trigger's.
 import { Cron } from 'croner';
-import { clockTime, cronToSpec, intlLocale, parseTimeValue, specToCron, timeValue, type ScheduleSpec } from '@appubot/chat-core';
+import { clockTime, cronToSpec, intlLocale, parseTimeValue, specToCron, timeValue, type ScheduleSpec } from '@zuby/chat-core';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import './schedule.css';
 import { FIELD_HINT, Icon, Menu, cn, type MenuItems } from '../../components/ui';

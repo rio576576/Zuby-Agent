@@ -1,6 +1,6 @@
 // The arithmetic of the scroll rail (ScrollRail.tsx): one tick per message you sent, which one you are reading, how
 // wide each tick draws as the pointer fans them out, and the words its card shows. Kept free of React for tests.
-import { stripMarkdown, type Message } from '@appubot/protocol';
+import { stripMarkdown, type Message } from '@zuby/protocol';
 
 /** a tick's spacing, and the share of the rail's height the ticks may take at most */
 export const TICK_PITCH = 8;

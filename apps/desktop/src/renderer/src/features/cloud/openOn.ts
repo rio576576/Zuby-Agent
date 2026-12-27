@@ -4,8 +4,8 @@
  * switch every picker makes, cloudClient `switchComputer`), then opens the chat: at once when the computer's saved
  * copy lists it, else once the computer has said what it has (a sleeping cloud computer wakes first).
  */
-import { CLOUD_READY_TIMEOUT_MS } from '@appubot/client';
-import { savedCloudComputer } from '@appubot/chat-core';
+import { CLOUD_READY_TIMEOUT_MS } from '@zuby/client';
+import { savedCloudComputer } from '@zuby/chat-core';
 import { gateway } from '../../lib/gateway';
 import { openBot, openThread } from '../../lib/actions';
 import { getState, ui } from '../../lib/store';

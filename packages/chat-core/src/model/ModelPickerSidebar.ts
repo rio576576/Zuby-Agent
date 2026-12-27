@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@appubot/protocol";
+import type { ProviderInstanceId } from "@zuby/protocol";
 
 import { fillMessage, identityMessage, type MessageResolver } from "./messages";
 import {

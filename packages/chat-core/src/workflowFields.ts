@@ -11,8 +11,8 @@
  * - The paths: for each way a run can go (which trigger started it, which way each condition went) a step that uses a
  *   field must get it from one step, not none (unless optional) and not two.
  */
-import type { WorkflowBranch, WorkflowEdge, WorkflowField, WorkflowFieldType, WorkflowNode } from '@appubot/protocol';
-import { WORKFLOW_FIELDS_MAX } from '@appubot/protocol';
+import type { WorkflowBranch, WorkflowEdge, WorkflowField, WorkflowFieldType, WorkflowNode } from '@zuby/protocol';
+import { WORKFLOW_FIELDS_MAX } from '@zuby/protocol';
 import { t } from './i18n';
 
 const FIELD_NAME = /^(?!__)[A-Za-z_][A-Za-z0-9_]{0,39}$/;

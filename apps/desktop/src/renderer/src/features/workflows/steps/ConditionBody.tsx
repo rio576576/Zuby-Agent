@@ -2,7 +2,7 @@
 // its last run failed, and its two ways on, yes and no, each with its output port; once it has run, the way it took is
 // marked and the other dimmed.
 import type { ReactNode } from 'react';
-import type { WorkflowBranch, WorkflowEdge, WorkflowNode, WorkflowStepRun } from '@appubot/protocol';
+import type { WorkflowBranch, WorkflowEdge, WorkflowNode, WorkflowStepRun } from '@zuby/protocol';
 import { CheckCircle2, XCircle } from '../../../components/ui/icons';
 import { Icon, Tooltip } from '../../../components/ui';
 import { useT } from '../../../lib/i18n';

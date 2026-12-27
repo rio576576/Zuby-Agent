@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { MACHINE_ALERTS, SettingsSchema, type Settings } from '@appubot/protocol';
+import { MACHINE_ALERTS, SettingsSchema, type Settings } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { FileRecord } from '../store';
 import { deepMerge, silentLogger } from '../util';
@@ -13,7 +13,7 @@ const dirs: string[] = [];
 afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); });
 
 function setup(saved: Record<string, unknown> = {}) {
-  const dataDir = mkdtempSync(join(tmpdir(), 'appubot-storage-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'zuby-storage-'));
   dirs.push(dataDir);
   const filesDir = join(dataDir, 'files'), logsDir = join(dataDir, 'logs');
   mkdirSync(filesDir); mkdirSync(logsDir);
@@ -43,7 +43,7 @@ function setup(saved: Record<string, unknown> = {}) {
     return dir;
   };
   const log = (day: string, ageDays: number) => {
-    const p = join(logsDir, `appubot-${day}.log`);
+    const p = join(logsDir, `zuby-${day}.log`);
     writeFileSync(p, 'x'.repeat(100));
     const t = (Date.now() - ageDays * DAY) / 1000;
     utimesSync(p, t, t);

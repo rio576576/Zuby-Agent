@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { WORK_DEVICES_FEATURE } from '@appubot/protocol';
+import { WORK_DEVICES_FEATURE } from '@zuby/protocol';
 
 const on = vi.hoisted(() => ({ brain: true }));
 vi.mock('../brain/brainSandbox', async (real) => ({ ...(await real<object>()), brainComputerView: () => on.brain, useBrainComputer: () => on.brain }));

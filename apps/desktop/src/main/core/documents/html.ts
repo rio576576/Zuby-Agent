@@ -2,7 +2,7 @@
  * Documents as HTML: the page a PDF is printed from, and the previews the chat shows of every file Zuby Agent makes (a
  * document's pages, a deck's slides, a workbook's sheets), drawn as the file looks: white paper in either theme.
  */
-import type { SheetSpec } from '@appubot/protocol';
+import type { SheetSpec } from '@zuby/protocol';
 import { chartSvg, PRINT_FONT, PRINT_PALETTE } from './chart';
 import { base64, cellText, esc } from './format';
 import type { Block, ImageMap, Run } from './model';
@@ -129,7 +129,7 @@ export function documentPreviewHtml(title: string, blocks: Block[], images: Imag
   const height = Math.round(o.landscape ? width / PAGE_RATIO : width * PAGE_RATIO);
   const face = o.office ? OFFICE_STACK : o.font ? `"${o.font.family}",${PRINT_FONT}` : PRINT_FONT;
   const sheets = documentPages(title, blocks).map((p) => `<div class="sheet" style="width:${width}px;min-height:${height}px;padding:${MARGIN.top}px ${MARGIN.side}px ${MARGIN.bottom}px"><div class="doc">${p.map((b) => blockHtml(b, images)).join('')}</div></div>`).join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${o.office ? '' : fontFace(o.font)}${PREVIEW_CSS}${docCss(face)}</style></head><body data-appubot-keep><div class="fit">${sheets}</div>${fitScript(width + 2)}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${o.office ? '' : fontFace(o.font)}${PREVIEW_CSS}${docCss(face)}</style></head><body data-zuby-keep><div class="fit">${sheets}</div>${fitScript(width + 2)}</body></html>`;
 }
 
 /* ---------------------------------------------------------------- slides */
@@ -181,7 +181,7 @@ export function slideHtml(s: SlideModel, images: ImageMap): string {
 
 export function slidesPreviewHtml(slides: SlideModel[], images: ImageMap): string {
   const sheets = slides.map((s) => `<div class="sheet" style="width:960px;height:540px">${slideHtml(s, images)}</div>`).join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${PREVIEW_CSS}.fit{gap:18px}${SLIDE_CSS}</style></head><body data-appubot-keep><div class="fit">${sheets}</div>${fitScript(962)}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${PREVIEW_CSS}.fit{gap:18px}${SLIDE_CSS}</style></head><body data-zuby-keep><div class="fit">${sheets}</div>${fitScript(962)}</body></html>`;
 }
 
 /* ---------------------------------------------------------------- sheets */
@@ -233,7 +233,7 @@ export function sheetsPreviewHtml(sheets: SheetView[]): string {
   const script = sheets.length > 1
     ? `<script>document.querySelector('.tabs').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;document.querySelectorAll('.tabs button').forEach((x,i)=>x.classList.toggle('on',i===k));document.querySelectorAll('.grid').forEach((g,i)=>{g.hidden=i!==k;});});</script>`
     : '';
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body data-appubot-keep><div class="book">${grids}${tabs}</div>${script}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body data-zuby-keep><div class="book">${grids}${tabs}</div>${script}</body></html>`;
 }
 
 export const sheetName = (s: Pick<SheetSpec, 'name'>, i: number): string => s.name.replace(/[[\]:*?/\\]/g, ' ').trim().slice(0, 31) || `Sheet${i + 1}`;

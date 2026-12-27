@@ -11,13 +11,13 @@ let unknownMethod = false;
 const fetched: string[] = [];
 let remoteHtml = '<p>v1</p>';
 
-vi.mock('@appubot/client', () => {
+vi.mock('@zuby/client', () => {
   class GatewayError extends Error { constructor(public code: string, msg: string) { super(msg); } }
   class GatewayClient {}
   return { GatewayError, GatewayClient, uploadFile: vi.fn() };
 });
 vi.mock('../../lib/gateway', async () => {
-  const { GatewayError } = await import('@appubot/client');
+  const { GatewayError } = await import('@zuby/client');
   return {
     cloudGateway: () => ({ state: 'connected' }),
     localGateway: () => ({

@@ -1,7 +1,7 @@
 // The send queue as the window uses it on this Mac (lib/outbox.ts with actions.ts's chat side and the real store):
 // what shows at once, the order things go in, a dropped connection, the computer's echo, and a refusal.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Message, Thread } from '@appubot/protocol';
+import type { Message, Thread } from '@zuby/protocol';
 import { GatewayError, type GatewayLike } from './gateway';
 import { MAC_KEY, enqueueSend, pumpOutbox, resetOutbox, retrySend, setMacOutboxLink, setOutboxLink, takeBackSend, useOutbox } from './outbox';
 import { applyEvent } from './events';

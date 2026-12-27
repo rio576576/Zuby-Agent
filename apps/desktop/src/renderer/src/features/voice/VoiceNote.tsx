@@ -3,7 +3,7 @@
 // file's id, not its sound: the waveform isn't stored), the time left with a speed to press through, and lights in
 // the bot's colour drifting round the pill while it plays. One plays at a time; it never shows as a file tile.
 import { useMemo, useState } from 'react';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { cn } from '../../components/ui';
 import { VoiceNote as RareVoiceNote } from '../../components/rare/VoiceNote';
 import { useCloudFiles } from '../cloud/cloudClient';

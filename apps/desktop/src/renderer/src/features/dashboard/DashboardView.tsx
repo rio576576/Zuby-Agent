@@ -6,7 +6,7 @@
 // the board back as the computer has it. A card with a refresh nobody allowed yet shows that exact URL or command over
 // its data with Allow and Don't allow; only this computer's own window can allow it.
 import { useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
-import { DASHBOARD_PRESETS, sizeFits, type Dashboard, type DashboardCard, type GridSize } from '@appubot/protocol';
+import { DASHBOARD_PRESETS, sizeFits, type Dashboard, type DashboardCard, type GridSize } from '@zuby/protocol';
 import { AlertTriangle, AppWindow, Globe, GripVertical, LayoutDashboard, MoreHorizontal, RefreshCw, RotateCw, Terminal, Trash2 } from '../../components/ui/icons';
 import { Button, Icon, Menu, Spinner, Tooltip, cn, type MenuItems } from '../../components/ui';
 import { PageFrame } from '../../components/layout/PageHeader';

@@ -3,8 +3,8 @@
 // about marked, each edit the bot makes as it lands (for the cursors), and at its end a card of what it changed (the
 // person's own edits meanwhile left out), with the changed steps flashed. A card can be undone and redone.
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type RefObject } from 'react';
-import type { Message, Workflow, WorkflowChatPick, WorkflowChatStep, WorkflowNode } from '@appubot/protocol';
-import { changeItems, onBoard, patchBoard, pickChanges, touchedIds, type WorkflowBoard, type WorkflowChangeItem } from '@appubot/chat-core';
+import type { Message, Workflow, WorkflowChatPick, WorkflowChatStep, WorkflowNode } from '@zuby/protocol';
+import { changeItems, onBoard, patchBoard, pickChanges, touchedIds, type WorkflowBoard, type WorkflowChangeItem } from '@zuby/chat-core';
 import { loadConversation } from '../../lib/actions';
 import { upload } from '../../lib/gateway';
 import { pushToast, useStore } from '../../lib/store';

@@ -3,7 +3,7 @@
  * the call, as a native cipher copies its input then, and handed back after `delay()` ms, so with random delays later
  * calls often finish first: what the client's in-order queues must cope with.
  */
-import { localChannelCipher, type ChannelCipher } from '@appubot/protocol';
+import { localChannelCipher, type ChannelCipher } from '@zuby/protocol';
 
 export function asyncCipher(delay: () => number = () => Math.random() * 3): ChannelCipher<Uint8Array, false> {
   const base = localChannelCipher();

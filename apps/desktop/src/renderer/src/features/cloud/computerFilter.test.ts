@@ -3,7 +3,7 @@
  * only its chip is quieter. A stopped one, one on hold and an offline server still dim theirs.
  */
 import { describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 
 (globalThis as { window?: unknown }).window ??= { addEventListener() {}, removeEventListener() {}, location: { search: '' } };
 vi.mock('../../lib/native', () => ({ native: () => ({ version: 'test' }) }));

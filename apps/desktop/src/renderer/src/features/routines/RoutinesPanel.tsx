@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Routine } from '@appubot/protocol';
+import type { Routine } from '@zuby/protocol';
 import { ArrowUpRight, CalendarClock, Clock, MoreHorizontal, Pencil, Play, Plus, Trash2 } from '../../components/ui/icons';
 import { Badge, Button, EmptyState, Icon, Menu, Skeleton, Switch, cn } from '../../components/ui';
 import { PanelCard, PanelScroll } from '../../components/layout/PanelRows';
 import { call, confirm, openThread } from '../../lib/actions';
 import { optimisticCall } from '../../lib/optimistic';
-import { routineScheduleText, timeAgo, timeUntil } from '@appubot/chat-core';
+import { routineScheduleText, timeAgo, timeUntil } from '@zuby/chat-core';
 import { useNow } from '../../lib/hooks';
 import { byId, getState, pushToast, selectSelectedBot, setState, ui, upsertBy, useStore } from '../../lib/store';
 import { activeComputer } from '../../lib/gateway';

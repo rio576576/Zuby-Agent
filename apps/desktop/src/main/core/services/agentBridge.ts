@@ -1,9 +1,9 @@
 /** agent.* handlers - called by the MCP bridge on behalf of a running agent (role 'agent'). */
 import { statSync } from 'node:fs';
 import { extname } from 'node:path';
-import { LEVEL_MODE_ID, appOn, approvalLevel, levelAtLeast, type ApprovalLevel, GOAL_TURNS_DEFAULT, GOAL_TURNS_MAX, GROUP_GOAL_MESSAGES_DEFAULT, BOT_MESSAGE_HOPS_MAX, BOT_MESSAGE_WAIT_MS, computerUseSupported, currentChat, machineName, newId, withAppOn, type Bot, type FileAttachment, type FormChange, type Message, type MethodParams, type MethodResult, type Part, type QuestionForm, FormFieldSchema, type Skill } from '@appubot/protocol';
-import { botCardFields, goalCardFields, cleanFormValues, cronToHuman, fileValueId, formAnswerText, formDeclinedText, formProblems, groupLead, renderBotMessagePreface, replyTextOf, routineFormCron, routineFormFields, routineFormSpec, skillPiece, transcriptText, withoutSecrets, type FormValues } from '@appubot/chat-core';
-import { permissionChoice, toOfferedMode } from '@appubot/agent-runtime';
+import { LEVEL_MODE_ID, appOn, approvalLevel, levelAtLeast, type ApprovalLevel, GOAL_TURNS_DEFAULT, GOAL_TURNS_MAX, GROUP_GOAL_MESSAGES_DEFAULT, BOT_MESSAGE_HOPS_MAX, BOT_MESSAGE_WAIT_MS, computerUseSupported, currentChat, machineName, newId, withAppOn, type Bot, type FileAttachment, type FormChange, type Message, type MethodParams, type MethodResult, type Part, type QuestionForm, FormFieldSchema, type Skill } from '@zuby/protocol';
+import { botCardFields, goalCardFields, cleanFormValues, cronToHuman, fileValueId, formAnswerText, formDeclinedText, formProblems, groupLead, renderBotMessagePreface, replyTextOf, routineFormCron, routineFormFields, routineFormSpec, skillPiece, transcriptText, withoutSecrets, type FormValues } from '@zuby/chat-core';
+import { permissionChoice, toOfferedMode } from '@zuby/agent-runtime';
 import type { AgentContext, Role } from '../auth';
 import type { CoreCtx } from '../context';
 import { mimeFromName, notFound, RpcError } from '../util';

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import { GatewayError, type GatewayLike } from '../../lib/gateway';
 import {
   SEND_WAIT_MS, absorbSent, discardSend, dropSendsFor, failWaiting, hasPending, localMessage, pumpOutbox, resetOutbox, restoreSends, retrySend,

@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Part, Thread, ToolContent } from '@appubot/protocol';
+import type { Bot, Part, Thread, ToolContent } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -37,7 +37,7 @@ async function turn(text: string): Promise<Extract<ToolContent, { type: 'image' 
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-tool-images-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-tool-images-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

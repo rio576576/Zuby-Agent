@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { updatedAgoText } from '@appubot/chat-core';
-import { USAGE_WORKFLOWS_DIR, type UsageSummary } from '@appubot/protocol';
+import { updatedAgoText } from '@zuby/chat-core';
+import { USAGE_WORKFLOWS_DIR, type UsageSummary } from '@zuby/protocol';
 import { Select } from '../../components/ui';
 import { rpc } from '../../lib/gateway';
 import { onTurnDone } from '../../lib/events';

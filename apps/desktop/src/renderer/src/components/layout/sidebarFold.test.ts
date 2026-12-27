@@ -13,12 +13,12 @@ describe('the folded sidebar', () => {
     expect(first.useSidebarFold.getState().folded).toBe(false);
     first.toggleSidebar();
     expect(first.useSidebarFold.getState().folded).toBe(true);
-    expect(stored.get('appubot.sidebarFolded')).toBe('1');
+    expect(stored.get('zuby.sidebarFolded')).toBe('1');
     vi.resetModules();
     const again = await import('./sidebarFold');
     expect(again.useSidebarFold.getState().folded).toBe(true);
     again.setSidebarFolded(false);
-    expect(stored.get('appubot.sidebarFolded')).toBe('0');
+    expect(stored.get('zuby.sidebarFolded')).toBe('0');
   });
 
   it('works where nothing can be stored', async () => {

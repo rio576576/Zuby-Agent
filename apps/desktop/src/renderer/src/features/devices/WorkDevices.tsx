@@ -4,8 +4,8 @@
  * renamed, woken, opened, told how much bots may do there, and deleted.
  */
 import { useEffect, useState } from 'react';
-import { deleteNote, deviceNote, deviceSize, deviceState, sortedDevices } from '@appubot/chat-core';
-import type { WorkDevice, WorkDeviceAsks } from '@appubot/protocol';
+import { deleteNote, deviceNote, deviceSize, deviceState, sortedDevices } from '@zuby/chat-core';
+import type { WorkDevice, WorkDeviceAsks } from '@zuby/protocol';
 import { ChevronLeft, ChevronRight, Laptop, Monitor, Plus } from '../../components/ui/icons';
 import { Button, Icon, Input, SETTINGS_ROW, SETTINGS_ROW_BUTTON, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, Switch, cn } from '../../components/ui';
 import { confirm, toastCallError } from '../../lib/actions';

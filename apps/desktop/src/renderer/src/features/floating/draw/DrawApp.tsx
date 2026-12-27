@@ -1,14 +1,14 @@
 /**
- * Hey Appu's drawings on the screen (`?view=draw&displayId=<id>`): one see-through page over a whole display, drawn by
- * main's electron/drawLayer.ts while Hey Appu is on. It hears the session's `heyAppu.draw` events for its display,
+ * Hey Zuby's drawings on the screen (`?view=draw&displayId=<id>`): one see-through page over a whole display, drawn by
+ * main's electron/drawLayer.ts while Hey Zuby is on. It hears the session's `heyZuby.draw` events for its display,
  * keeps what drawModel.ts lets through, and draws boxes, ellipses, circles, lines, arrows, strokes, step badges,
  * labels, cards, words, ink and answer cards. Clicks go through everywhere but a drawing's line and its words' bodies
- * (`appubot:drawHit`): a click there takes the drawing away, a right-click offers Erase and Erase all, and the session
- * hears both (`heyAppu.drawn`). Every drawn word carries Zuby Agent's mark.
+ * (`zuby:drawHit`): a click there takes the drawing away, a right-click offers Erase and Erase all, and the session
+ * hears both (`heyZuby.drawn`). Every drawn word carries Zuby Agent's mark.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
-import { HeyAppuDrawEventSchema, type HeyAppuDrawEvent, type HeyAppuDrawFeedback } from '@appubot/protocol';
+import { HeyZubyDrawEventSchema, type HeyZubyDrawEvent, type HeyZubyDrawFeedback } from '@zuby/protocol';
 import { FlatLogo } from '../../../components/ui';
 import { InkEraser, Trash2 } from '../../../components/ui/icons';
 import { MenuPanel, type MenuItems } from '../../../components/ui/Menu';
@@ -33,10 +33,10 @@ const OUTLINE_MS = 320;
 const ANSWER_TOP = 56;
 const ANSWER_WIDTH = 380;
 
-const MOCK = import.meta.env.DEV || import.meta.env.VITE_APPUBOT_MOCK === '1';
+const MOCK = import.meta.env.DEV || import.meta.env.VITE_ZUBY_MOCK === '1';
 
 function pageZoom(): number {
-  if (import.meta.env.VITE_APPUBOT_MOCK === '1' || !window.innerWidth) return 1;
+  if (import.meta.env.VITE_ZUBY_MOCK === '1' || !window.innerWidth) return 1;
   const z = window.outerWidth / window.innerWidth;
   return Number.isFinite(z) && z > 0.25 && z < 5 ? z : 1;
 }
@@ -44,7 +44,7 @@ function pageZoom(): number {
 /** the session's screen points to this page's: the window sits on its display's top-left (the browser preview: at 0, 0) */
 const origin = (demo: boolean): Point => (demo ? { x: 0, y: 0 } : { x: window.screenX, y: window.screenY });
 
-const tell = (feedback: HeyAppuDrawFeedback) => { void rpc('heyAppu.drawn', feedback).catch(() => undefined); };
+const tell = (feedback: HeyZubyDrawFeedback) => { void rpc('heyZuby.drawn', feedback).catch(() => undefined); };
 
 /** A path that draws itself in: `ms` long, after `delay`; ink goes at an even pace. */
 function Line({ d, width, ms = OUTLINE_MS, delay = 0, even, halo = true, className, fill }: { d: string; width: number; ms?: number; delay?: number; even?: boolean; halo?: boolean; className?: string; fill?: string }) {
@@ -181,9 +181,9 @@ export function DrawApp() {
   const commit = useCallback((next: DrawState) => { drawRef.current = next; setDraw(next); }, []);
 
   const onEvent = useCallback((raw: unknown) => {
-    const parsed = HeyAppuDrawEventSchema.safeParse(raw);
+    const parsed = HeyZubyDrawEventSchema.safeParse(raw);
     if (!parsed.success) return;
-    let ev: HeyAppuDrawEvent = parsed.data;
+    let ev: HeyZubyDrawEvent = parsed.data;
     if (ev.op === 'add') {
       if (ev.displayId !== displayId) return;
       const o = origin(!!demo);
@@ -202,7 +202,7 @@ export function DrawApp() {
     let alive = true;
     void initGateway().then((g) => {
       if (!alive) return;
-      off = g.onAny((event, payload) => { if (event === 'heyAppu.draw') onEvent(payload); });
+      off = g.onAny((event, payload) => { if (event === 'heyZuby.draw') onEvent(payload); });
       if (demo) void import('../../../dev/drawDemo').then((m) => { if (alive) m.playDrawDemo(demo, displayId); });
     });
     return () => { alive = false; off?.(); };

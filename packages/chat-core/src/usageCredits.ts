@@ -2,7 +2,7 @@
  * Usage Credits in words and numbers (protocol `credits.ts`): the balance as a meter, when it renews, and what each
  * line of the history says. Credits only: the apps never show what one costs.
  */
-import { modelDisplayName, type CreditEntry, type Credits } from '@appubot/protocol';
+import { modelDisplayName, type CreditEntry, type Credits } from '@zuby/protocol';
 import { shapeShort, shortDate } from './cloud';
 import { formatClockDuration } from './format';
 import { intlLocale, t } from './i18n';

@@ -3,9 +3,9 @@ import { create } from 'zustand';
 import type {
   AppsStatus, Bot, Channel, Messenger, Character, ComputerFrame, ComputerStatus, Device, EventPayload, FileAttachment, Message, NotificationAccess, PairingInfo,
   PermissionRequest, Provider, Routine, Settings, Skill, Snapshot, SystemInfo, TeachSession, Thread, VoiceStatus, ProviderLimits, Group, GroupMessage, AgentCatalog,
-} from '@appubot/protocol';
-import { currentChat, currentGroupChat } from '@appubot/protocol';
-import { absorbLocals, compareMessages, copyOfReply, dropReply, settleLocal } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { currentChat, currentGroupChat } from '@zuby/protocol';
+import { absorbLocals, compareMessages, copyOfReply, dropReply, settleLocal } from '@zuby/chat-core';
 import { activeComputer, type ConnectionState } from './gateway';
 import { markOnce } from './perfMarks';
 import { COMPUTER_USE } from './platform';
@@ -20,10 +20,10 @@ export const RAIL_WIDTH = 52;
 export const SETTINGS_PAGE_IDS = ['general', 'account', 'usage', 'billing', 'appearance', 'notifications', 'bots', 'voice', 'computer', 'workDevices', 'connections', 'data', 'about'] as const;
 export type SettingsPageId = (typeof SETTINGS_PAGE_IDS)[number];
 /** a section of a page that links, `ui.openSettings` and the search name by an id of its own: it opens its page there (`SETTINGS_PART_PAGE`) */
-export type SettingsPartId = 'keyboard' | 'team' | 'global' | 'instructions' | 'providers' | 'permissions' | 'heyAppu' | 'apps' | 'vault' | 'channels' | 'devices' | 'api' | 'storage' | 'backups' | 'import' | 'transfer' | 'whats-new';
+export type SettingsPartId = 'keyboard' | 'team' | 'global' | 'instructions' | 'providers' | 'permissions' | 'heyZuby' | 'apps' | 'vault' | 'channels' | 'devices' | 'api' | 'storage' | 'backups' | 'import' | 'transfer' | 'whats-new';
 /** everything `ui.openSettings` takes: a page, or a section of one */
 export type SettingsSection = SettingsPageId | SettingsPartId;
-/** an old name main still sends (`appubot:navigate {id: 'cloud'}` after a sign-in or checkout): opens Billing */
+/** an old name main still sends (`zuby:navigate {id: 'cloud'}` after a sign-in or checkout): opens Billing */
 export type LegacySettingsSection = 'cloud';
 
 /** the page each section is on (Permissions: `settingsPageOf`) */
@@ -31,7 +31,7 @@ export const SETTINGS_PART_PAGE: Record<Exclude<SettingsPartId, 'permissions'>, 
   keyboard: 'general',
   team: 'account',
   global: 'bots', instructions: 'bots', providers: 'bots',
-  heyAppu: 'voice',
+  heyZuby: 'voice',
   apps: 'connections', vault: 'connections', channels: 'connections', devices: 'connections', api: 'connections',
   storage: 'data', backups: 'data', import: 'data', transfer: 'data',
   'whats-new': 'about',
@@ -317,7 +317,7 @@ export type MainPage = 'search' | 'dashboard' | 'library' | 'planning' | 'workfl
 
 /** A thread's unread mark: the id of the first reply not seen yet, or `true` when that isn't known. */
 export type Unread = string | true;
-const UNREAD_KEY = 'appubot:unread:v1';
+const UNREAD_KEY = 'zuby:unread:v1';
 function loadUnread(): Record<string, Unread> {
   try { return JSON.parse(localStorage.getItem(UNREAD_KEY) ?? '{}') as Record<string, Unread>; } catch { return {}; }
 }
@@ -411,7 +411,7 @@ export function readingInFront(s: Screen, focused: boolean): string | null {
   return g ? roomKey(g.id, currentGroupChat(g).id) : null;
 }
 /** `chatInFront`, shared through this origin's storage with the bots at the top of the screen */
-export const IN_FRONT_KEY = 'appubot:inFront:v1';
+export const IN_FRONT_KEY = 'zuby:inFront:v1';
 export function saveChatInFront(threadId: string | null): void {
   if (isSideView()) return;
   try {
@@ -507,7 +507,7 @@ let openingPick: OpeningPick | null = null;
 export function setOpeningPick(pick: OpeningPick | null): void { openingPick = pick; }
 
 export function hydrate(snap: Snapshot): void {
-  markOnce('appubot:hydrated');
+  markOnce('zuby:hydrated');
   setState((s) => {
     // a chat or bot shown here before the computer has made it (lib/actions.ts) stays until its own id comes
     const bots = [...snap.bots, ...s.bots.filter((b) => isLocalCopy(b.id))];

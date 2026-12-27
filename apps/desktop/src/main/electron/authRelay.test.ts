@@ -24,7 +24,7 @@ describe('catchAuthReturn', () => {
       statuses.push((await fetch(`http://127.0.0.1:${port}/callback?code=old&state=other`)).status);
       const ok = await fetch(`http://127.0.0.1:${port}/callback?code=c9&state=st1`);
       statuses.push(ok.status);
-      expect(await ok.text()).toMatch(/Back to AppuBot/);
+      expect(await ok.text()).toMatch(/Back to Zuby Agent/);
     });
     expect(statuses).toEqual([404, 404, 200]);
     expect(url).toBe(`http://localhost:${port}/callback?code=c9&state=st1`);

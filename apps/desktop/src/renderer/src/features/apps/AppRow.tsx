@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { isDirectApp, type AppConnection, type AppToolkit } from '@appubot/protocol';
+import { isDirectApp, type AppConnection, type AppToolkit } from '@zuby/protocol';
 import { Check, ChevronDown, Plus, Trash2 } from '../../components/ui/icons';
 import { Icon, Menu, Spinner, Tooltip, cn } from '../../components/ui';
 import { useStore } from '../../lib/store';

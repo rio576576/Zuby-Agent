@@ -3,8 +3,8 @@
 // its id; what only one side changed keeps that change, and a step both sides changed is put together setting by
 // setting (where both changed the same setting, `prefer` decides). A connection left without its two steps, or one the
 // board no longer allows, is dropped; groups keep only steps still there. Pure, so the board and its tests share it.
-import type { WorkflowEdge } from '@appubot/protocol';
-import { connectionProblem, groupsOn } from '@appubot/chat-core';
+import type { WorkflowEdge } from '@zuby/protocol';
+import { connectionProblem, groupsOn } from '@zuby/chat-core';
 import type { BoardDoc } from './boardOps';
 
 export type Side = 'here' | 'there';

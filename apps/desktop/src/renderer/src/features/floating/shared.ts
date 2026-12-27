@@ -2,8 +2,8 @@
 // `electron/floating.ts›): a see-through page that reports its content's size so the window fits it, lets clicks
 // through around it, and reads which bots are working or need you.
 import { useCallback, useEffect, useRef } from 'react';
-import { buildRoster, openQuestion, type RosterRow } from '@appubot/chat-core';
-import type { Bot, Message, PermissionRequest, Thread } from '@appubot/protocol';
+import { buildRoster, openQuestion, type RosterRow } from '@zuby/chat-core';
+import type { Bot, Message, PermissionRequest, Thread } from '@zuby/protocol';
 import { native } from '../../lib/native';
 import './floating.css';
 

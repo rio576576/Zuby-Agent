@@ -1,12 +1,12 @@
 /**
  * Dev-only hooks for the renderer bench (apps/desktop/bench/renderer.mjs), on the mock gateway with `?bench=1`:
- * `window.__appubotBench` streams a long reply into the chat on screen the way the gateway delivers one (deltas
+ * `window.__zubyBench` streams a long reply into the chat on screen the way the gateway delivers one (deltas
  * coalesced every ~30ms), or into a reply drawn on its own over the app (`markdown`: `ChatMarkdown` while streaming,
  * nothing else), and hands the bench the store and the UI actions it drives.
  */
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { newId, type Message } from '@appubot/protocol';
+import { newId, type Message } from '@zuby/protocol';
 import { ChatMarkdown } from '../features/chat/Markdown';
 import { getState, mergeConversation, setState, ui } from '../lib/store';
 import { rpc } from '../lib/gateway';
@@ -73,5 +73,5 @@ export function installBench(g: MockGateway): void {
       });
     },
   };
-  (window as unknown as { __appubotBench: typeof api }).__appubotBench = api;
+  (window as unknown as { __zubyBench: typeof api }).__zubyBench = api;
 }

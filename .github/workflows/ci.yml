@@ -56,11 +56,11 @@ jobs:
         run: |
           scope=""
           if [ "${{ steps.changes.outputs.all }}" != true ]; then scope="--affected"; fi
-          if [ "${{ matrix.name }}" != linux ]; then scope="$scope --filter=!@appubot/chat-core --filter=!@appubot/client"; fi
+          if [ "${{ matrix.name }}" != linux ]; then scope="$scope --filter=!@zuby/chat-core --filter=!@zuby/client"; fi
           pnpm exec turbo run test $scope --continue -- --shard=${{ matrix.shard }}/2 --maxWorkers=4 --minWorkers=1
 
   # the Mac helper compiles, beside the tests; a pull request that changes only apps/ and packages/ leaves it as main has
-  # it, unless it changes Hey Appu's session or the helper's transport, which Hey Appu's end-to-end test drives here
+  # it, unless it changes Hey Zuby's session or the helper's transport, which Hey Zuby's end-to-end test drives here
   helper:
     name: Mac helper
     runs-on: macos-15
@@ -75,8 +75,8 @@ jobs:
           changed=""
           if [ "${{ github.event_name }}" = pull_request ]; then changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD"); fi
           if [ "${{ github.event_name }}" = pull_request ] && ! echo "$changed" | grep -qvE '^(apps|packages)/'; then
-            if echo "$changed" | grep -qE '^(apps/desktop/src/main/core/services/heyAppu/|apps/desktop/src/main/core/services/nativeHelper\.ts|apps/desktop/bench/computer/targets/mac_target\.swift|packages/protocol/src/heyAppu)'; then
-              echo "Hey Appu changed: the helper is built for its end-to-end test."
+            if echo "$changed" | grep -qE '^(apps/desktop/src/main/core/services/heyZuby/|apps/desktop/src/main/core/services/nativeHelper\.ts|apps/desktop/bench/computer/targets/mac_target\.swift|packages/protocol/src/heyZuby)'; then
+              echo "Hey Zuby changed: the helper is built for its end-to-end test."
               echo "helper=true" >> "$GITHUB_OUTPUT"
             else
               echo "Only apps/ and packages/ changed: the helper is as main has it."
@@ -87,40 +87,40 @@ jobs:
           fi
       - name: swift build
         if: steps.changes.outputs.helper == 'true'
-        working-directory: native/appubot-helper
+        working-directory: native/zuby-helper
         shell: bash
         run: |
           swift build -c release -q
           # the sidebar's glass module loads as a Node-API module and answers
-          node -e "const m = { exports: {} }; process.dlopen(m, '.build/release/libappubot-glass.dylib'); console.log('glass available:', m.exports.available())"
-      # Hey Appu's rules in the helper, then the built helper against the bench's fixture window (those tests say
+          node -e "const m = { exports: {} }; process.dlopen(m, '.build/release/libzuby-glass.dylib'); console.log('glass available:', m.exports.available())"
+      # Hey Zuby's rules in the helper, then the built helper against the bench's fixture window (those tests say
       # when this runner's permissions skip them)
       - name: swift test
         if: steps.changes.outputs.helper == 'true'
-        working-directory: native/appubot-helper
+        working-directory: native/zuby-helper
         shell: bash
         run: |
-          .build/release/appubot-helper permissions
+          .build/release/zuby-helper permissions
           swiftc -O ../../apps/desktop/bench/computer/targets/mac_target.swift -o "$RUNNER_TEMP/mac_target"
-          HELPER_BIN="$PWD/.build/release/appubot-helper" FIXTURE_BIN="$RUNNER_TEMP/mac_target" swift test
-      # Hey Appu end to end: the session over the built helper, acting on the same fixture window
+          HELPER_BIN="$PWD/.build/release/zuby-helper" FIXTURE_BIN="$RUNNER_TEMP/mac_target" swift test
+      # Hey Zuby end to end: the session over the built helper, acting on the same fixture window
       - uses: pnpm/action-setup@v6
         if: steps.changes.outputs.helper == 'true'
       - uses: actions/setup-node@v7
         if: steps.changes.outputs.helper == 'true'
         with: { node-version: 24, cache: pnpm }
-      - name: Hey Appu end to end
+      - name: Hey Zuby end to end
         if: steps.changes.outputs.helper == 'true'
         shell: bash
         run: |
           pnpm install --frozen-lockfile
-          HELPER_BIN="$PWD/native/appubot-helper/.build/release/appubot-helper" FIXTURE_BIN="$RUNNER_TEMP/mac_target" \
-            pnpm -C apps/desktop exec vitest run src/main/core/services/heyAppu/fixture.e2e.test.ts
+          HELPER_BIN="$PWD/native/zuby-helper/.build/release/zuby-helper" FIXTURE_BIN="$RUNNER_TEMP/mac_target" \
+            pnpm -C apps/desktop exec vitest run src/main/core/services/heyZuby/fixture.e2e.test.ts
 
-  # Hey Appu's helper on a real X11 desktop: Xvfb, a window manager and the accessibility bus, a GTK window with a
-  # password field (apps/desktop/src/main/core/services/heyAppu/desktop/linux.e2e.test.ts)
+  # Hey Zuby's helper on a real X11 desktop: Xvfb, a window manager and the accessibility bus, a GTK window with a
+  # password field (apps/desktop/src/main/core/services/heyZuby/desktop/linux.e2e.test.ts)
   x11:
-    name: Hey Appu on Linux (Xvfb)
+    name: Hey Zuby on Linux (Xvfb)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -131,7 +131,7 @@ jobs:
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb openbox xdotool dbus-x11 at-spi2-core libatk-adaptor python3-gi gir1.2-gtk-3.0 > /dev/null
-      - run: pnpm install --frozen-lockfile --filter @appubot/desktop...
+      - run: pnpm install --frozen-lockfile --filter @zuby/desktop...
       - run: pnpm -C packages/mcp-bridge build
       - name: X11 end to end
         shell: bash
@@ -143,8 +143,8 @@ jobs:
             for i in $(seq 1 50); do xdotool getdisplaygeometry >/dev/null 2>&1 && break; sleep 0.1; done
             openbox &
             sleep 1
-            export GTK_MODULES=gail:atk-bridge HEYAPPU_LINUX_E2E=1
-            pnpm -C apps/desktop exec vitest run src/main/core/services/heyAppu/desktop/linux.e2e.test.ts'
+            export GTK_MODULES=gail:atk-bridge HEYZUBY_LINUX_E2E=1
+            pnpm -C apps/desktop exec vitest run src/main/core/services/heyZuby/desktop/linux.e2e.test.ts'
 
   # the same on every OS, so once: types, the app's build and its start
   build:

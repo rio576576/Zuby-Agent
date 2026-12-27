@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { cloudText, controlNote, controlPill, computerDisplayName, computerOfSlot, serverOfSlot } from '@appubot/chat-core';
+import { cloudText, controlNote, controlPill, computerDisplayName, computerOfSlot, serverOfSlot } from '@zuby/chat-core';
 import { useSandboxStep } from '../brain/brainSandbox';
 import { ownComputerName } from './cloudView';
 import { RotateCw } from '../../components/ui/icons';

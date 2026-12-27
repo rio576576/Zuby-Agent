@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Group, Message, PermissionRequest, Thread } from '@appubot/protocol';
+import type { Group, Message, PermissionRequest, Thread } from '@zuby/protocol';
 import { unreadAfterDelete } from '../../lib/store';
 import { collectAsks, collectWork, type GlanceInput } from './glanceNews';
 
@@ -65,7 +65,7 @@ describe('bots at work in the panel', () => {
     expect(JSON.stringify(work)).not.toMatch(/python3/);
   });
   it('names one of Zuby Agent\'s own tools by what it does, not by its raw id', () => {
-    const tool = { type: 'tool_call', toolCallId: 'c3', title: 'mcp.appubot.get_workflow', kind: 'other', status: 'in_progress', content: [], locations: [], rawInput: { id: 'wfl_1' } };
+    const tool = { type: 'tool_call', toolCallId: 'c3', title: 'mcp.zuby.get_workflow', kind: 'other', status: 'in_progress', content: [], locations: [], rawInput: { id: 'wfl_1' } };
     const [w] = collectWork(input([thread('t_juno', 'b_juno', { status: 'running' })], { t_juno: [turn('t_juno', [tool])] }));
     expect(w?.step).toBe('Reading a workflow');
   });

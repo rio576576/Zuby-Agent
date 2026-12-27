@@ -4,7 +4,7 @@ import { Id, Timestamp } from './entities';
 /**
  * Model connections (Settings › Agents › Add): model providers and servers the user has a key for or runs, given to
  * OpenCode as providers of its own (`OPENCODE_CONFIG_CONTENT`), so their models show in OpenCode's model picker.
- * A provider from the list (`preset`: an id of @appubot/connections' `PROVIDER_PRESETS`: Anthropic, OpenRouter, Z.ai…),
+ * A provider from the list (`preset`: an id of @zuby/connections' `PROVIDER_PRESETS`: Anthropic, OpenRouter, Z.ai…),
  * Ollama and LM Studio on this computer, or any server of the user's own. Each speaks one of three request shapes
  * (`api`). An endpoint's API key stays on this computer (`model-endpoints.json`, this user's only), never on the wire.
  */

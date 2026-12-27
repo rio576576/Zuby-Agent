@@ -5,7 +5,7 @@
 // to it, a little smaller and drawn under the main one. When the turn ends the cursors visit what changed, join the
 // main one and fade. The camera keeps an edited step in view. Under reduced motion one cursor jumps instead of gliding.
 import { useEffect, useRef, useState } from 'react';
-import type { WorkflowChangeItem } from '@appubot/chat-core';
+import type { WorkflowChangeItem } from '@zuby/chat-core';
 import { cn } from '../../components/ui';
 import { nodeEl, type ChatSession } from './useChatSession';
 import type { CursorRun } from './chatSession';

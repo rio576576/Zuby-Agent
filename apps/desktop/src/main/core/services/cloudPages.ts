@@ -15,8 +15,8 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
-import { cloudFilesDir } from '@appubot/chat-core';
-import { CLOUD_PAGE_MAX_CHARS } from '@appubot/protocol';
+import { cloudFilesDir } from '@zuby/chat-core';
+import { CLOUD_PAGE_MAX_CHARS } from '@zuby/protocol';
 import { writeFileAtomic } from '../store';
 import { errMsg } from '../util';
 import { sameOwner, type CacheOwner } from './cloudCache';

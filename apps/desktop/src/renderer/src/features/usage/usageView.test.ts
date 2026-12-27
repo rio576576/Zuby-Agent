@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { UsageSummary } from '@appubot/protocol';
+import type { UsageSummary } from '@zuby/protocol';
 import { agentTotals, byMetric, chartStacks, compact, folderName, formatCost, hitRate, modelAgent, nothingPriced, percent1, seriesColors, shownTokens, tooOld } from './usageView';
 
 const totals = (o: Partial<UsageSummary['totals']> = {}) => ({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0, tokens: 0, costUsd: 0, cacheSavingsUsd: 0, unpricedTokens: 0, requests: 0, ...o });
@@ -82,7 +82,7 @@ describe('the answer', () => {
   });
 
   it('names a bot’s folder whichever the slashes', () => {
-    expect(folderName('/Users/me/AppuBot/bots/rivet/')).toBe('rivet');
+    expect(folderName('/Users/me/Zuby Agent/bots/rivet/')).toBe('rivet');
     expect(folderName('C:\\Users\\me\\bots\\pixel')).toBe('pixel');
     expect(folderName(undefined)).toBe('');
   });

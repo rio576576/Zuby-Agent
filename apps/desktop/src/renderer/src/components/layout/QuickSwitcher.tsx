@@ -1,11 +1,11 @@
 import { Fragment, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { botThreads, offeredModels, shownPreview, stripMarkdown, type Bot, type MessageSearchHit, type Thread } from '@appubot/protocol';
+import { botThreads, offeredModels, shownPreview, stripMarkdown, type Bot, type MessageSearchHit, type Thread } from '@zuby/protocol';
 import { AppsAdd, ArrowLeft, AudioLines, ChartArea, Brain, CalendarClock, Check, ChevronRight, GraduationCap, LayoutDashboard, Library, Mail, Store, MessageCircle, MessageSquare, Monitor, Moon, MousePointerClick, Plus, QrCode, RefreshCw, Search, Settings, SlidersHorizontal, Sparkles, Sun, Users, Workflow, Zap, type LucideIcon } from '../ui/icons';
 import { canSearchMessages, openMessage, searchMessages } from '../../features/search/messageSearch';
 import { BotAvatar, Dialog, Icon, Kbd, cn } from '../ui';
 import { PanelTabs } from '../ui/PanelTabs';
 import { openBot, openThread, updateBot } from '../../lib/actions';
-import { buildRoster, effortsFor, messageRawText, threadTitle, timeAgo } from '@appubot/chat-core';
+import { buildRoster, effortsFor, messageRawText, threadTitle, timeAgo } from '@zuby/chat-core';
 import { COMPUTER_USE, TEACH, shortcut } from '../../lib/platform';
 import { chordLabel, chordOf, commandLabel } from '../../lib/keys';
 import { getState, macSettingsOf, ui, useStore } from '../../lib/store';
@@ -176,7 +176,7 @@ function actions(botId: string | null, sub: Record<PageId, Page | null>): Row[] 
     ...page('theme', t('nav.palette.action.theme'), 'appearance dark light mode colour color'),
     // found by what people type when they need help, not only by the label
     a('support', MessageCircle, t('nav.palette.action.supportChat'), () => openSupport(), undefined, 'help contact feedback bug problem question'),
-    a('email-support', Mail, t('nav.palette.action.supportEmail', { email: 'sarthak@appubot.com' }), emailSupport, undefined, 'help contact feedback bug problem mail'),
+    a('email-support', Mail, t('nav.palette.action.supportEmail', { email: 'sarthak@zuby.com' }), emailSupport, undefined, 'help contact feedback bug problem mail'),
     a('whats-new', Sparkles, t('settings.page.whats-new'), openWhatsNew, undefined, 'changelog release notes'),
     a('update', RefreshCw, t('nav.palette.action.update'), () => void macCall('system.checkForUpdate', {}, { errorTitle: t('nav.palette.action.updateFailed') }), undefined, 'upgrade version'),
     a('settings', Settings, t('common.settings'), () => openSettingsHere(), commandLabel('settings'), 'preferences options'),

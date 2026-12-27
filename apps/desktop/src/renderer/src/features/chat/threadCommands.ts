@@ -1,4 +1,4 @@
-import type { SlashCommand } from '@appubot/protocol';
+import type { SlashCommand } from '@zuby/protocol';
 import { activeComputer, rpc } from '../../lib/gateway';
 import { getState, setState } from '../../lib/store';
 

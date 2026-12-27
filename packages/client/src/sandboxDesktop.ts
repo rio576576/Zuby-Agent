@@ -3,7 +3,7 @@
  * `desktopLink` is. Opening the screen is the person opening the computer, so one that isn't ready is started once
  * and waited for; one that can't start (the plan's computer time used up, a failure) says why.
  */
-import type { SandboxScreen, SandboxStatus } from '@appubot/protocol';
+import type { SandboxScreen, SandboxStatus } from '@zuby/protocol';
 
 export interface SandboxDesktopOps {
   screen(): Promise<SandboxScreen>;

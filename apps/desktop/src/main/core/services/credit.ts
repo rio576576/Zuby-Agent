@@ -4,7 +4,7 @@
  * its credit (bootstrap, `/control/state`, every heartbeat answer: `CloudCreditSettings`) and, when it is new, the
  * credit token. This service keeps them (`<dataDir>/cloud-credit.json`, 0600; the token stays in the core and never
  * goes on the wire: `SystemInfo.cloud.credit` carries the amounts alone), offers the agent "Zuby Agent AI"
- * (`APPUBOT_AI_PROVIDER_ID`: a Claude Code profile with a config folder of its own, so no login of the user's is
+ * (`ZUBY_AI_PROVIDER_ID`: a Claude Code profile with a config folder of its own, so no login of the user's is
  * mixed in) while the credit is on, gives its sessions the environment Claude Code reads a gateway from
  * (`ANTHROPIC_BASE_URL` = the backend's pass-through, `ANTHROPIC_AUTH_TOKEN` = the token, sent as `Authorization:
  * Bearer`; Claude Code's docs: a token in that variable takes precedence over any saved login at once), and, the first
@@ -22,8 +22,8 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { APPUBOT_AI_BIG_MODEL, APPUBOT_AI_DEFAULT_MODEL, APPUBOT_AI_NAME, APPUBOT_AI_PROVIDER_ID, CREDIT_MODELS_TEXT, PROMO_AGENT_NAME, PROMO_DEFAULT_MODEL, PROMO_PROFILE_NAME, creditModelAllowed, modelDisplayName, promoModelAllowed, type CloudCreditSettings, type CloudCreditStatus } from '@appubot/protocol';
-import type { ProviderSpec } from '@appubot/agent-runtime';
+import { ZUBY_AI_BIG_MODEL, ZUBY_AI_DEFAULT_MODEL, ZUBY_AI_NAME, ZUBY_AI_PROVIDER_ID, CREDIT_MODELS_TEXT, PROMO_AGENT_NAME, PROMO_DEFAULT_MODEL, PROMO_PROFILE_NAME, creditModelAllowed, modelDisplayName, promoModelAllowed, type CloudCreditSettings, type CloudCreditStatus } from '@zuby/protocol';
+import type { ProviderSpec } from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
 import { writeFileAtomic } from '../store';
@@ -43,7 +43,7 @@ interface StoredCredit {
   at: number;
 }
 
-export const isAppubotAi = (providerId: string): boolean => providerId === APPUBOT_AI_PROVIDER_ID;
+export const isZubyAi = (providerId: string): boolean => providerId === ZUBY_AI_PROVIDER_ID;
 
 /**
  * Zuby Agent AI (the launch bonus) runs Sonnet and Haiku at the standard speed only (the backend refuses the rest): a
@@ -51,7 +51,7 @@ export const isAppubotAi = (providerId: string): boolean => providerId === APPUB
  * pickers, the bot editor, `update_bot`, Telegram's /model and /fast).
  */
 export function checkCreditPick(providerId: string, pick: { modelId?: string; fast?: boolean }, gift = false): void {
-  if (!isAppubotAi(providerId)) return;
+  if (!isZubyAi(providerId)) return;
   if (pick.modelId && gift && !promoModelAllowed(pick.modelId)) throw new RpcError('invalid_params', t('main.credit.giftModelOnly'));
   if (pick.modelId && !creditModelAllowed(pick.modelId)) throw new RpcError('invalid_params', t('main.credit.modelsOnly', { models: CREDIT_MODELS_TEXT, model: modelDisplayName(pick.modelId) }));
   if (pick.fast) throw new RpcError('invalid_params', t('main.credit.noFast'));
@@ -102,7 +102,7 @@ export class CreditService {
 
   /** the config folder the Zuby Agent AI profile runs with (`CLAUDE_CONFIG_DIR`): made 0700 */
   home(): string {
-    const dir = join(this.ctx.paths.dataDir, 'profiles', 'claude-code', 'appubot-ai');
+    const dir = join(this.ctx.paths.dataDir, 'profiles', 'claude-code', 'zuby-ai');
     try { mkdirSync(dir, { recursive: true, mode: 0o700 }); } catch { /* exists */ }
     return dir;
   }
@@ -116,16 +116,16 @@ export class CreditService {
     // the launch gift: "Claude" under the profile "Zuby Agent Launch Gift", one model row named "Claude"
     if (this.stored?.promo) {
       return {
-        id: APPUBOT_AI_PROVIDER_ID, name: PROMO_AGENT_NAME, description: t('main.credit.giftDescription'),
+        id: ZUBY_AI_PROVIDER_ID, name: PROMO_AGENT_NAME, description: t('main.credit.giftDescription'),
         command: claude.command, args: [], env: {}, icon: claude.icon ?? 'sparkles', enabled: true,
         profile: { of: 'claude-code', name: PROMO_PROFILE_NAME, home: this.home(), source: 'credit' },
         oneModel: { id: this.giftModel(), name: PROMO_AGENT_NAME },
       };
     }
     return {
-      id: APPUBOT_AI_PROVIDER_ID, name: APPUBOT_AI_NAME, description: t('main.credit.bonusDescription'),
+      id: ZUBY_AI_PROVIDER_ID, name: ZUBY_AI_NAME, description: t('main.credit.bonusDescription'),
       command: claude.command, args: [], env: {}, icon: claude.icon ?? 'sparkles', enabled: true,
-      profile: { of: 'claude-code', name: APPUBOT_AI_NAME, home: this.home(), source: 'credit' },
+      profile: { of: 'claude-code', name: ZUBY_AI_NAME, home: this.home(), source: 'credit' },
     };
   }
 
@@ -136,7 +136,7 @@ export class CreditService {
    * a plan mode's pick) run Sonnet instead of failing.
    */
   env(providerId: string): Record<string, string> | undefined {
-    if (!isAppubotAi(providerId) || !this.offered()) return undefined;
+    if (!isZubyAi(providerId) || !this.offered()) return undefined;
     if (this.stored?.promo) {
       // the launch gift pays for one model: Claude Code's default and every alias of its (a subagent's or plan mode's pick) run it
       const model = this.giftModel();
@@ -149,9 +149,9 @@ export class CreditService {
     return {
       ANTHROPIC_BASE_URL: this.stored!.baseUrl!, ANTHROPIC_AUTH_TOKEN: this.stored!.token!,
       CLAUDE_CODE_DISABLE_FAST_MODE: '1',
-      ANTHROPIC_MODEL: this.stored?.status?.defaultModel ?? APPUBOT_AI_DEFAULT_MODEL,
-      ANTHROPIC_DEFAULT_OPUS_MODEL: APPUBOT_AI_BIG_MODEL,
-      ANTHROPIC_DEFAULT_FABLE_MODEL: APPUBOT_AI_BIG_MODEL,
+      ANTHROPIC_MODEL: this.stored?.status?.defaultModel ?? ZUBY_AI_DEFAULT_MODEL,
+      ANTHROPIC_DEFAULT_OPUS_MODEL: ZUBY_AI_BIG_MODEL,
+      ANTHROPIC_DEFAULT_FABLE_MODEL: ZUBY_AI_BIG_MODEL,
     };
   }
 
@@ -164,7 +164,7 @@ export class CreditService {
     const prev = this.stored;
     const wasOffered = this.offered(), wasActive = this.active();
     const status: CloudCreditStatus | undefined = c.enabled && c.budgetCents !== undefined && c.usedCents !== undefined && c.resetsAt !== undefined
-      ? { budgetCents: c.budgetCents, usedCents: c.usedCents, currency: c.currency ?? 'USD', resetsAt: c.resetsAt, exhausted: !!c.exhausted, defaultModel: c.defaultModel ?? APPUBOT_AI_DEFAULT_MODEL, ...(c.shared ? { shared: true } : {}), ...(c.ended ? { ended: true } : {}), ...(c.endsAt !== undefined ? { endsAt: c.endsAt } : {}) }
+      ? { budgetCents: c.budgetCents, usedCents: c.usedCents, currency: c.currency ?? 'USD', resetsAt: c.resetsAt, exhausted: !!c.exhausted, defaultModel: c.defaultModel ?? ZUBY_AI_DEFAULT_MODEL, ...(c.shared ? { shared: true } : {}), ...(c.ended ? { ended: true } : {}), ...(c.endsAt !== undefined ? { endsAt: c.endsAt } : {}) }
       : undefined;
     const next: StoredCredit = {
       enabled: c.enabled, ...(status ? { status } : {}), baseUrl: c.baseUrl ?? prev?.baseUrl,
@@ -181,12 +181,12 @@ export class CreditService {
       this.ctx.log.info(`cloud credit: ${nowActive ? 'on' : nowOffered ? 'paused' : 'off'}${status ? ` (${status.usedCents} of ${status.budgetCents} cents used)` : ''}`);
       if (nowOffered !== wasOffered) this.ctx.s.providers.applyCustom();
       if (nowActive && !next.promo) this.applyDefaultsOnce();
-      void this.ctx.s.providers.refreshQuiet(APPUBOT_AI_PROVIDER_ID);
+      void this.ctx.s.providers.refreshQuiet(ZUBY_AI_PROVIDER_ID);
       this.ctx.bus.emit('providers.updated', this.ctx.s.providers.list());
     } else if (nowActive && c.token && c.token !== prev?.token) {
       // a rotated token: the running sessions carry the old one in their environment
       this.ctx.log.info('cloud credit: a new token; Zuby Agent AI chats restart with it');
-      this.ctx.s.chat.restartAgents((id) => isAppubotAi(id));
+      this.ctx.s.chat.restartAgents((id) => isZubyAi(id));
     }
     this.ctx.s.system.cloudChanged();
   }
@@ -222,11 +222,11 @@ export class CreditService {
     if (this.ctx.s.freeAgent?.adopted()) { this.save({ ...this.stored!, defaultsAppliedAt: Date.now() }); this.ctx.log.info('cloud credit: OpenCode is the default agent here; the defaults are left as they are'); return; }
     if (this.ended()) { this.save({ ...this.stored!, defaultsAppliedAt: Date.now() }); this.ctx.log.info('cloud credit: the launch bonus has ended; the defaults are left as they are'); return; }
     const s = this.ctx.s;
-    const model = this.stored?.status?.defaultModel ?? APPUBOT_AI_DEFAULT_MODEL;
-    s.settings.update({ defaultProviderId: APPUBOT_AI_PROVIDER_ID, defaultModelId: model });
+    const model = this.stored?.status?.defaultModel ?? ZUBY_AI_DEFAULT_MODEL;
+    s.settings.update({ defaultProviderId: ZUBY_AI_PROVIDER_ID, defaultModelId: model });
     for (const bot of s.bots.list()) {
       if (bot.providerId !== 'claude-code') continue;
-      try { s.bots.update(bot.id, { providerId: APPUBOT_AI_PROVIDER_ID, modelId: model }); } catch (e) { this.ctx.log.warn(`cloud credit: moving ${bot.name} to Zuby Agent AI failed`, errMsg(e)); }
+      try { s.bots.update(bot.id, { providerId: ZUBY_AI_PROVIDER_ID, modelId: model }); } catch (e) { this.ctx.log.warn(`cloud credit: moving ${bot.name} to Zuby Agent AI failed`, errMsg(e)); }
     }
     this.save({ ...this.stored!, defaultsAppliedAt: Date.now() });
     this.ctx.log.info(`cloud credit: Zuby Agent AI (${model}) is the default agent now`);

@@ -1,6 +1,6 @@
 /** A step's results across runs: which tries count, in what order, the one being made, and when the strip shows. */
 import { describe, expect, it } from 'vitest';
-import type { WorkflowRun } from '@appubot/protocol';
+import type { WorkflowRun } from '@zuby/protocol';
 import { makingOf, resultsOf, showsStrip } from './ResultStrip';
 
 const node = { id: 'n_a', kind: 'agent', x: 0, y: 0 };

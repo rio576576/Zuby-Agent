@@ -1,9 +1,9 @@
-// A Marketplace bot before Add: its file from appu.bot, shown with BotFilePreview (the person's own
+// A Marketplace bot before Add: its file from zuby.bot, shown with BotFilePreview (the person's own
 // agent and model, Ask, its apps, routines paused). Add makes it and opens its chat (botFileActions.ts). Once a bot was
 // added from it, the sheet opens that bot's chat instead of making a second one.
 import { useEffect, useState, type ReactNode } from 'react';
-import type { BotFile } from '@appubot/protocol';
-import { botFileAgent, type BotFileAgent } from '@appubot/chat-core';
+import type { BotFile } from '@zuby/protocol';
+import { botFileAgent, type BotFileAgent } from '@zuby/chat-core';
 import { Button, Dialog } from '../../components/ui';
 import { directoryBot } from '../../lib/directory';
 import { useT } from '../../lib/i18n';

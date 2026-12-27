@@ -3,8 +3,8 @@
 // level with what feeds it), the sets stacked top to bottom, and the steps joined to nothing set in rows underneath.
 // Groups move as one; locked steps stay and the rest settles clear of them; loose notes, text and shapes near a step
 // move with it.
-import { WORKFLOW_GRID, type WorkflowNode } from '@appubot/protocol';
-import { nodeSize } from '@appubot/chat-core';
+import { WORKFLOW_GRID, type WorkflowNode } from '@zuby/protocol';
+import { nodeSize } from '@zuby/chat-core';
 
 interface Point { x: number; y: number }
 interface Box extends Point { w: number; h: number }

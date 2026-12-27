@@ -1,7 +1,7 @@
 // The agent cursor's avatar is the app's: both eyes in one gaze, a picture character's photo round, and never
 // the chief's badge (only the sidebar's bot list wears it).
 import { describe, expect, it } from 'vitest';
-import { CHIEF_BADGE } from '@appubot/chat-core';
+import { CHIEF_BADGE } from '@zuby/chat-core';
 import { cursorLook } from './agentCursorPage';
 
 describe("the agent cursor's avatar", () => {

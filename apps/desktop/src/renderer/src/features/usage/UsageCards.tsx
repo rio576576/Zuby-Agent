@@ -5,8 +5,8 @@
  * with Stop: outside a group's room this is the only place that has it.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { agentDisplayName, brainCards, computerText, creditCards, intlLocale, limitCards, type LimitTone, type PlanReach, type UsageCard } from '@appubot/chat-core';
-import type { ProviderLimits, SandboxComputer } from '@appubot/protocol';
+import { agentDisplayName, brainCards, computerText, creditCards, intlLocale, limitCards, type LimitTone, type PlanReach, type UsageCard } from '@zuby/chat-core';
+import type { ProviderLimits, SandboxComputer } from '@zuby/protocol';
 import { Button, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, cn } from '../../components/ui';
 import { TOP_WORK, accountPlan } from '../../components/layout/accountMenu';
 import { toastCallError } from '../../lib/actions';

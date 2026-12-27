@@ -9,8 +9,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import { parsePairUrl } from '@appubot/protocol';
+import { GatewayClient } from '@zuby/client';
+import { parsePairUrl } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import { TestPhone } from './testing/channelPhone';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -37,7 +37,7 @@ describe.skipIf(!lanIp)('gateway over the local network', () => {
   });
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-lan-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-lan-'));
     core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => new FakeRuntime(hooks),

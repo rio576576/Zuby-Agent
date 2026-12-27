@@ -1,6 +1,6 @@
 // The work trail's rules, after MonoCode's transcriptActivity.test.ts (MIT, Copyright (c) 2026 Nick), on Zuby Agent's parts.
 import { describe, expect, it } from 'vitest';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { bridgeTool, type ToolCallPart } from './toolText';
 import { layoutTurn } from './turn';
 import { liveStepLabel } from './liveStep';
@@ -26,9 +26,9 @@ const kinds = (items: TrailItem[]) => items.map((i) => i.type);
 
 describe('the bot\'s memory', () => {
   it('works quietly: its calls are never in the chat, the trail, the summary or the live step', () => {
-    const save = tool('other', { title: 'mcp__appubot__remember', rawInput: { text: 'Lives in Pune' } });
+    const save = tool('other', { title: 'mcp__zuby__remember', rawInput: { text: 'Lives in Pune' } });
     const look = tool('other', { title: 'Read memory' });
-    const find = tool('other', { title: 'mcp__appubot__recall', rawInput: { query: 'Pune' } });
+    const find = tool('other', { title: 'mcp__zuby__recall', rawInput: { query: 'Pune' } });
     expect([save, look, find].every((t) => isHiddenTool(t, live))).toBe(true);
     expect(trailItems([save, text('Noted.')], settled)).toEqual([]);
     expect(layoutTurn([save, text('Noted.')])).toMatchObject({ work: [], hasWork: false });
@@ -156,15 +156,15 @@ describe('summary line', () => {
     expect(workSummaryLine(steps([open, click]))).toBe('Used Numbers');
     expect(workSummaryLine(steps([open, click]), true)).toBe('Using Numbers');
     expect(workSummaryLine(steps([tool('computer', { title: 'Look at the screen', computer: { action: { type: 'screenshot' } } })]))).toBe('Used the computer');
-    const gmail = tool('other', { title: 'mcp__appubot__apps_execute', rawInput: { tools: [{ tool_slug: 'GMAIL_FETCH_EMAILS' }] } });
+    const gmail = tool('other', { title: 'mcp__zuby__apps_execute', rawInput: { tools: [{ tool_slug: 'GMAIL_FETCH_EMAILS' }] } });
     expect(workSummaryLine(steps([gmail]))).toBe('Used Gmail');
-    const cal = tool('other', { title: 'appubot.apps_execute', rawInput: { tools: [{ tool_slug: 'GOOGLECALENDAR_CREATE_EVENT' }] } });
+    const cal = tool('other', { title: 'zuby.apps_execute', rawInput: { tools: [{ tool_slug: 'GOOGLECALENDAR_CREATE_EVENT' }] } });
     expect(workSummaryLine(steps([gmail, cal]))).toBe('Used Gmail and Google Calendar');
     expect(workSummaryLine(steps([tool('fetch', { title: 'Fetch', rawInput: { url: 'https://example.com' } })]))).toBe('Fetched a page');
     expect(workSummaryLine(steps([tool('fetch', { title: 'Search', rawInput: { query: 'gst rate' } })]))).toBe('Searched the web');
     expect(workSummaryLine(steps([tool('other', { title: 'Ask you' })]))).toBe('Asked you a question');
     expect(workSummaryLine(steps([tool('other', { title: 'Send file to you', rawInput: { path: '/w/a.pdf' } })]))).toBe('Sent you a file');
-    expect(workSummaryLine(steps([tool('other', { title: 'mcp__appubot__send_message' })]))).toBe('Sent you a message');
+    expect(workSummaryLine(steps([tool('other', { title: 'mcp__zuby__send_message' })]))).toBe('Sent you a message');
     expect(workSummaryLine(steps([tool('think', { title: 'Explore the auth module', rawInput: { description: 'Explore', prompt: 'Look', subagent_type: 'Explore' } })]))).toBe('Ran a subagent');
     expect(workSummaryLine(steps([tool('other', { title: 'Look up the weather' }), tool('other', { title: 'Convert units' })]))).toBe('Used 2 tools');
   });
@@ -220,18 +220,18 @@ describe('words', () => {
   });
 
   it('names Zuby Agent’s own tools in words', () => {
-    expect(bridgeTool('mcp__appubot__apps_execute')).toBe('apps_execute');
-    expect(bridgeTool('appubot_apps_execute')).toBe('apps_execute');
+    expect(bridgeTool('mcp__zuby__apps_execute')).toBe('apps_execute');
+    expect(bridgeTool('zuby_apps_execute')).toBe('apps_execute');
     expect(bridgeTool('Read a.ts')).toBeUndefined();
-    const gmail = tool('other', { title: 'mcp__appubot__apps_execute', rawInput: { tools: [{ tool_slug: 'GMAIL_SEND_EMAIL' }] } });
+    const gmail = tool('other', { title: 'mcp__zuby__apps_execute', rawInput: { tools: [{ tool_slug: 'GMAIL_SEND_EMAIL' }] } });
     expect(trailSentence(gmail, false).verb).toBe('Used Gmail');
     expect(trailSentence(gmail, true).verb).toBe('Using Gmail');
-    expect(trailSentence(tool('other', { title: 'mcp__appubot__vault_list' }), false).verb).toBe('Looked in your Vault');
-    expect(trailSentence(tool('other', { title: 'mcp__appubot__something_new' }), false).verb).toBe('Used something new');
-    expect(trailSentence(tool('other', { title: 'mcp__appubot__dashboard_set_card', rawInput: { title: 'Revenue' } }), true)).toMatchObject({ verb: 'Changing the Dashboard', object: 'Revenue' });
-    expect(trailSentence(tool('other', { title: 'mcp__appubot__dashboard_list_cards' }), false).verb).toBe('Looked at the Dashboard');
-    expect(trailSentence(tool('other', { title: 'mcp__appubot__dashboard_remove_card' }), false).verb).toBe('Removed a Dashboard card');
+    expect(trailSentence(tool('other', { title: 'mcp__zuby__vault_list' }), false).verb).toBe('Looked in your Vault');
+    expect(trailSentence(tool('other', { title: 'mcp__zuby__something_new' }), false).verb).toBe('Used something new');
+    expect(trailSentence(tool('other', { title: 'mcp__zuby__dashboard_set_card', rawInput: { title: 'Revenue' } }), true)).toMatchObject({ verb: 'Changing the Dashboard', object: 'Revenue' });
+    expect(trailSentence(tool('other', { title: 'mcp__zuby__dashboard_list_cards' }), false).verb).toBe('Looked at the Dashboard');
+    expect(trailSentence(tool('other', { title: 'mcp__zuby__dashboard_remove_card' }), false).verb).toBe('Removed a Dashboard card');
     expect(trailSentence(shell('npm test'), false)).toMatchObject({ verb: 'Ran', object: 'npm test' });
-    expect(workCategory(tool('other', { title: 'mcp__appubot__mac_files_find' }))).toBe('research');
+    expect(workCategory(tool('other', { title: 'mcp__zuby__mac_files_find' }))).toBe('research');
   });
 });

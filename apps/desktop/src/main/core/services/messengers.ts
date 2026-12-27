@@ -13,7 +13,7 @@
  */
 import { readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { MessengerSchema, newId, type ChannelPerson, type FileAttachment, type Messenger, type MessengerKind, type MethodParams, type Part, type QuestionForm, type WhatsappMode, type WorkflowRole } from '@appubot/protocol';
+import { MessengerSchema, newId, type ChannelPerson, type FileAttachment, type Messenger, type MessengerKind, type MethodParams, type Part, type QuestionForm, type WhatsappMode, type WorkflowRole } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { resting } from '../memberAccess';
 import type { StoredMessenger } from '../store';

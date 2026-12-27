@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Settings } from '@appubot/protocol';
+import type { Bot, Settings } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -36,7 +36,7 @@ async function stop(core: Core): Promise<void> {
 
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T;
 
-beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'appubot-ask-')); });
+beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'zuby-ask-')); });
 afterAll(async () => {
   for (const c of [...running]) await c.stop();
   rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });

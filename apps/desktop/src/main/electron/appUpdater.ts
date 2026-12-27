@@ -3,7 +3,7 @@
  * names (built into the app as `resources/app-update.yml`). The core decides when to check (core/services/appUpdate.ts);
  * a newer release downloads at once and installs on the next quit, or now through `install` (Settings › About).
  */
-import { VERSION_POLICY_URL } from '@appubot/chat-core';
+import { VERSION_POLICY_URL } from '@zuby/chat-core';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { app } from 'electron';

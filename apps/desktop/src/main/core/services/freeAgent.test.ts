@@ -8,8 +8,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { FREE_MODELS_ACCOUNT } from '@appubot/protocol';
-import { providerLogin } from '@appubot/chat-core';
+import { FREE_MODELS_ACCOUNT } from '@zuby/protocol';
+import { providerLogin } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -20,7 +20,7 @@ interface Rig { core: Core; runtime: FakeRuntime; installs: number; results: boo
 const rigs: Rig[] = [];
 
 async function rig(o: { cloud?: boolean; server?: boolean; missing?: boolean; results?: boolean[]; claude?: 'logged_in' | 'logged_out'; onboarded?: boolean; savedOff?: boolean } = {}): Promise<Rig> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-free-agent-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-free-agent-'));
   const r = { installs: 0, results: o.results ?? [true], root } as Rig;
   r.core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

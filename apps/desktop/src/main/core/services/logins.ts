@@ -18,8 +18,8 @@
  */
 import { chmodSync, chownSync, closeSync, constants, copyFileSync, cpSync, existsSync, fchmodSync, fchownSync, fstatSync, mkdirSync, openSync, readdirSync, renameSync, rmSync, rmdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Bot, CloudTeamLogins } from '@appubot/protocol';
-import { botLoginsText } from '@appubot/chat-core';
+import type { Bot, CloudTeamLogins } from '@zuby/protocol';
+import { botLoginsText } from '@zuby/chat-core';
 import type { CoreCtx, MemberUser } from '../context';
 
 /** `''` = this computer's own; `member:<id>` a team member's; `member:unassigned` a team bot nobody owns yet (`own` only) */

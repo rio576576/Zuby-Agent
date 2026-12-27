@@ -7,8 +7,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { elicitationFields, type ElicitationAnswer, type ElicitationAsk } from '@appubot/agent-runtime';
-import type { Bot, Message, Part } from '@appubot/protocol';
+import { elicitationFields, type ElicitationAnswer, type ElicitationAsk } from '@zuby/agent-runtime';
+import type { Bot, Message, Part } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -93,7 +93,7 @@ describe('in a chat', () => {
   const text = (m: Message): string => m.parts.map((p) => (p.type === 'text' ? p.text : '')).join('');
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-agent-input-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-agent-input-'));
     core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

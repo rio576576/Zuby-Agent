@@ -4,8 +4,8 @@
 // the protocol's schemas first, so a workflow saved in an older shape (a list of steps) shows as a board and one
 // that can't be read is left out instead of breaking the page.
 import { create } from 'zustand';
-import { WORKFLOW_RUN_PAGE, WORKFLOW_STEP_RECORDS_MAX, WorkflowFoldersSchema, WorkflowNodeSchema, WorkflowRunSchema, WorkflowSchema, WorkflowVersionInfoSchema, WorkflowVersionSchema, isLiveRun, type MethodParams, type Workflow, type WorkflowFolderAction, type WorkflowFolders, type WorkflowRun, type WorkflowVersion, type WorkflowVersionInfo } from '@appubot/protocol';
-import { NO_FOLDERS, TRANSIENT_CODES, applyFolderAction } from '@appubot/chat-core';
+import { WORKFLOW_RUN_PAGE, WORKFLOW_STEP_RECORDS_MAX, WorkflowFoldersSchema, WorkflowNodeSchema, WorkflowRunSchema, WorkflowSchema, WorkflowVersionInfoSchema, WorkflowVersionSchema, isLiveRun, type MethodParams, type Workflow, type WorkflowFolderAction, type WorkflowFolders, type WorkflowRun, type WorkflowVersion, type WorkflowVersionInfo } from '@zuby/protocol';
+import { NO_FOLDERS, TRANSIENT_CODES, applyFolderAction } from '@zuby/chat-core';
 import { GatewayError, activeComputer, rpc, type ComputerId } from '../../lib/gateway';
 import { call as callOn, toastCallError } from '../../lib/actions';
 import { t } from '../../lib/i18n';

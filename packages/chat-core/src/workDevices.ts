@@ -2,7 +2,7 @@
  * The devices a person's bots can work on (protocol `workDevices.ts`) in words, as Settings › Devices lists them: a size
  * and a state in one word; and what adding one that stays offers.
  */
-import { workDevicePrice, type CloudShape, type WorkDevice, type WorkDeviceOffer, type WorkDeviceRates } from '@appubot/protocol';
+import { workDevicePrice, type CloudShape, type WorkDevice, type WorkDeviceOffer, type WorkDeviceRates } from '@zuby/protocol';
 import { shapeText, shortDate } from './cloud';
 import { intlLocale, t } from './i18n';
 

@@ -14,7 +14,7 @@
 import {
   CHARACTER_BODY_CHARS, CHARACTER_BODY_MAX, CHARACTER_NAME_MAX, CHARACTER_PROMPT_MAX,
   type BotShape, type Character, type CharacterDraft, type CharacterFace,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { t as tr } from './i18n';
 
 export type Pt = readonly [number, number];
@@ -896,7 +896,7 @@ export function cleanCharacterPrompt(prompt: string): string {
 /** What the user's agent is asked (a hidden one-off session, no tools): JSON with `n` characters. */
 export function characterPrompt(description: string, n = CHARACTER_CANDIDATES): string {
   return [
-    'You design avatar characters for AppuBot. Reply with JSON only: no prose, no code fence. Use no tools and make no files.',
+    'You design avatar characters for Zuby Agent. Reply with JSON only: no prose, no code fence. Use no tools and make no files.',
     '',
     `Draw ${n} different takes on: "${cleanCharacterPrompt(description)}"`,
     '',

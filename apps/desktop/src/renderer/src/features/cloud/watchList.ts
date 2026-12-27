@@ -21,8 +21,8 @@
  * - Closed when the computer sleeps, the window hides, one computer is picked in the filter, or it comes on screen
  *   (or still has its own connection open: cloudClient `heldComputer`, whose events the list follows already).
  */
-import { PRESENCE_EVERY_MS, WATCH_CALLS_FEATURE, WATCH_FEATURE, type CloudAccountView, type MethodName } from '@appubot/protocol';
-import { onBrain, viewOfSlot } from '@appubot/chat-core';
+import { PRESENCE_EVERY_MS, WATCH_CALLS_FEATURE, WATCH_FEATURE, type CloudAccountView, type MethodName } from '@zuby/protocol';
+import { onBrain, viewOfSlot } from '@zuby/chat-core';
 import type { GatewayLike } from '../../lib/gateway';
 import { isSideView } from '../../lib/store';
 import { cloudConnection, loadCloud, useCloud } from './cloudAccount';

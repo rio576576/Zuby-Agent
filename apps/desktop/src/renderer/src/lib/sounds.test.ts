@@ -36,7 +36,7 @@ describe('interface sounds', () => {
   });
 
   it('plays a high tick on a choice and a lower fall on an error, once within 60 ms', async () => {
-    vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'appubot:sounds' ? '1' : null), setItem: vi.fn(), removeItem: vi.fn() });
+    vi.stubGlobal('localStorage', { getItem: (k: string) => (k === 'zuby:sounds' ? '1' : null), setItem: vi.fn(), removeItem: vi.fn() });
     const { playSound } = await import('./sounds');
     playSound('select');
     playSound('select');

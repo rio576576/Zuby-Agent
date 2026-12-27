@@ -6,11 +6,11 @@
 // ticks inside) and the bot's reaction sits on its bottom edge.
 // Adapted from Synara (MIT; see THIRD_PARTY_NOTICES.md).
 import { memo, useEffect, useMemo, useState } from 'react';
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 import { AlertCircle, Bot as BotIcon, Clock, EyeOff, Repeat } from '../../components/ui/icons';
 import { Icon, contextMenu } from '../../components/ui';
 import { sentMenuItems } from './chatMenus';
-import { SENDING_QUIET_MS, WAITING_QUIET_MS, linkMentions, sendLook, splitFileLines } from '@appubot/chat-core';
+import { SENDING_QUIET_MS, WAITING_QUIET_MS, linkMentions, sendLook, splitFileLines } from '@zuby/chat-core';
 import { useBotFill } from '../../lib/botFill';
 import { call } from '../../lib/actions';
 import { t, useT } from '../../lib/i18n';

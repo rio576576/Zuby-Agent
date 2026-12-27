@@ -1,13 +1,13 @@
 /**
  * Memory turns run in the user's own chat, unseen, and the agent titles its session from everything said in it, so a
- * chat that opened with "hi" came out named "Appu Memory Summary" (2026-12-01). From its first memory turn a chat
+ * chat that opened with "hi" came out named "zuby Memory Summary" (2026-12-01). From its first memory turn a chat
  * keeps the title it has, and titles that came from memory turns before go back to "New thread", once.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -19,7 +19,7 @@ let root: string;
 let bot: Bot;
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-memory-titles-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-memory-titles-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -27,7 +27,7 @@ beforeAll(async () => {
     version: '0.0.0-test', hostName: 'test-mac', log: silentLogger, validate: true, port: 0, quiet: true,
   });
   await core.start();
-  bot = core.services.bots.create({ name: 'Appu', providerId: 'claude-code' } as Parameters<typeof core.services.bots.create>[0]);
+  bot = core.services.bots.create({ name: 'zuby', providerId: 'claude-code' } as Parameters<typeof core.services.bots.create>[0]);
 });
 
 afterAll(async () => {
@@ -68,15 +68,15 @@ describe('a chat’s title and the memory turns in it', () => {
     await vi.waitFor(() => expect(core.services.bots.getMemory(bot.id).memory).toContain('Says hi a lot'));
     runtime.reply = null;
     // the agent's title comes a moment after the turn that made it
-    runtime.hooks.onTurnOp(sid, { op: 'title', title: 'Appu Memory Summary' });
+    runtime.hooks.onTurnOp(sid, { op: 'title', title: 'zuby Memory Summary' });
     expect(get(t.id).memoryTurns).toBe(true);
-    expect(get(t.id).title).not.toBe('Appu Memory Summary');
+    expect(get(t.id).title).not.toBe('zuby Memory Summary');
   });
 
   it('puts titles from earlier memory turns back to "New thread", once, and hides no thread', async () => {
     const leaked = core.services.chat.startThread(bot.id);
     await say(leaked.id, 'hi');
-    core.services.threads.update(leaked.id, { title: 'Appu Memory Summary' }, false);
+    core.services.threads.update(leaked.id, { title: 'zuby Memory Summary' }, false);
     const asked = core.services.chat.startThread(bot.id);
     await say(asked.id, 'teach me the memory palace trick');
     core.services.threads.update(asked.id, { title: 'Memory palace basics' }, false);

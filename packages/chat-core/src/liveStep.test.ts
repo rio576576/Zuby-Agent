@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import type { ToolCallPart } from './toolText';
 import { liveStepLabel, previousStepLabel, stepLabel } from './liveStep';
 
@@ -18,13 +18,13 @@ describe('a step in plain words', () => {
     expect(stepLabel(tool('search', { title: 'grep', rawInput: { pattern: 'foo|bar\\(' } }))).toBe('Searching your files');
     expect(stepLabel(tool('fetch', { title: 'Fetch', rawInput: { url: 'https://www.news.ycombinator.com/item?id=1' } }))).toBe('Reading news.ycombinator.com');
     expect(stepLabel(tool('fetch', { title: 'WebSearch', rawInput: { query: 'Jammu weather' } }))).toBe('Searching the web for “Jammu weather”');
-    expect(stepLabel(tool('other', { title: 'mcp__appubot__apps_execute', rawInput: { tools: [{ tool_slug: 'GMAIL_FETCH_EMAILS' }] } }))).toBe('Using Gmail');
-    expect(stepLabel(tool('other', { title: 'mcp__appubot__computer_click' }))).toBe('Using the computer');
+    expect(stepLabel(tool('other', { title: 'mcp__zuby__apps_execute', rawInput: { tools: [{ tool_slug: 'GMAIL_FETCH_EMAILS' }] } }))).toBe('Using Gmail');
+    expect(stepLabel(tool('other', { title: 'mcp__zuby__computer_click' }))).toBe('Using the computer');
     expect(stepLabel(tool('computer', { title: 'Click' }))).toBe('Using the computer');
   });
 
   it('has no words for a tool it cannot name plainly', () => {
-    expect(stepLabel(tool('other', { title: 'mcp__appubot__some_new_tool' }))).toBeUndefined();
+    expect(stepLabel(tool('other', { title: 'mcp__zuby__some_new_tool' }))).toBeUndefined();
     expect(stepLabel(tool('other', { title: 'mcp__github__create_issue' }))).toBeUndefined();
   });
 

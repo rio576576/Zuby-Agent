@@ -14,7 +14,7 @@
  * (`LATER_MS`) or a restart try again. Other agents stay on demand. A Mac has none of this (`deps.cloud` absent), and
  * a person's own server doesn't start it (app.ts `startAgentUpkeep`): there a turn on Claude Code installs it.
  */
-import { APPUBOT_AI_PROVIDER_ID, providerBase, type CloudAgentSetup } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, providerBase, type CloudAgentSetup } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg } from '../util';
 
@@ -139,7 +139,7 @@ export class AgentSetupService {
         this.done = true;
         this.ctx.log.info(`cloud setup: Claude Code installed in ${Math.round((Date.now() - startedAt) / 1000)} s (try ${attempt})`);
         // Zuby Agent AI runs the same CLI: its status follows
-        if (this.ctx.s.credit?.offered()) await providers.refresh([APPUBOT_AI_PROVIDER_ID]).catch(() => undefined);
+        if (this.ctx.s.credit?.offered()) await providers.refresh([ZUBY_AI_PROVIDER_ID]).catch(() => undefined);
         this.set(undefined);
         this.ctx.bus.emit('providers.updated', providers.list());
         return true;

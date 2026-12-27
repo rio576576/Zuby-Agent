@@ -4,8 +4,8 @@
  * Click an avatar for its reaction.
  */
 import { useEffect, useState } from 'react';
-import { BOT_COLORS, BotShape } from '@appubot/protocol';
-import { BOT_ACT_NAMES, BOT_WORKS, type BotAct, type BotMood, type BotWork } from '@appubot/chat-core';
+import { BOT_COLORS, BotShape } from '@zuby/protocol';
+import { BOT_ACT_NAMES, BOT_WORKS, type BotAct, type BotMood, type BotWork } from '@zuby/chat-core';
 import { BotAvatar, Button, cn } from '../components/ui';
 import { dozeBots } from '../components/ui/BotAvatar';
 import { playBotAct } from '../lib/botActs';

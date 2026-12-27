@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SettingsSchema, type Bot, type VoiceModelStatus } from '@appubot/protocol';
+import { SettingsSchema, type Bot, type VoiceModelStatus } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { FileRecord } from '../store';
 import { silentLogger } from '../util';
@@ -14,7 +14,7 @@ afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, f
 
 /** a core with files in two chats (one Ben's on a team computer), logs, three voice models and three agent folders */
 function setup(voiceSettings: Record<string, unknown> = {}) {
-  const dataDir = mkdtempSync(join(tmpdir(), 'appubot-storage-pick-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'zuby-storage-pick-'));
   dirs.push(dataDir);
   const filesDir = join(dataDir, 'files'), logsDir = join(dataDir, 'logs'), agentsDir = join(dataDir, 'agents');
   for (const d of [filesDir, logsDir, agentsDir]) mkdirSync(d);
@@ -44,7 +44,7 @@ function setup(voiceSettings: Record<string, unknown> = {}) {
     writeFileSync(join(agentsDir, name, '1.0', 'bin'), Buffer.alloc(bytes));
   }
   for (const [day, age] of [['2026-12-01', 5], ['2026-12-05', 1]] as const) {
-    const p = join(logsDir, `appubot-${day}.log`);
+    const p = join(logsDir, `zuby-${day}.log`);
     writeFileSync(p, 'x'.repeat(100));
     utimesSync(p, (Date.now() - age * DAY) / 1000, (Date.now() - age * DAY) / 1000);
   }
@@ -142,17 +142,17 @@ describe('StorageService list and remove', () => {
   it('lists logs newest first and deletes the picked ones, nothing outside the folder', async () => {
     const t = setup();
     const list = await t.svc.list('logs');
-    expect(list.map((e) => e.id)).toEqual(['appubot-2026-12-05.log', 'appubot-2026-12-01.log']);
-    const r = await t.svc.remove('logs', ['appubot-2026-12-01.log', '..', 'a/b']);
-    expect(r.removed).toEqual(['appubot-2026-12-01.log']);
+    expect(list.map((e) => e.id)).toEqual(['zuby-2026-12-05.log', 'zuby-2026-12-01.log']);
+    const r = await t.svc.remove('logs', ['zuby-2026-12-01.log', '..', 'a/b']);
+    expect(r.removed).toEqual(['zuby-2026-12-01.log']);
     expect(r.failed).toEqual(['..', 'a/b']);
-    expect(existsSync(join(t.logsDir, 'appubot-2026-12-01.log'))).toBe(false);
-    expect(existsSync(join(t.logsDir, 'appubot-2026-12-05.log'))).toBe(true);
+    expect(existsSync(join(t.logsDir, 'zuby-2026-12-01.log'))).toBe(false);
+    expect(existsSync(join(t.logsDir, 'zuby-2026-12-05.log'))).toBe(true);
   });
 
   it('lets only an admin delete voice models, agents and logs on a team computer', async () => {
     const t = setup();
-    await expect(t.svc.remove('logs', ['appubot-2026-12-01.log'], { role: 'full', member: 'mem_ben' })).rejects.toThrow(/admin/);
-    await expect(t.svc.remove('logs', ['appubot-2026-12-01.log'], { role: 'owner', member: 'mem_ada' })).resolves.toMatchObject({ removed: ['appubot-2026-12-01.log'] });
+    await expect(t.svc.remove('logs', ['zuby-2026-12-01.log'], { role: 'full', member: 'mem_ben' })).rejects.toThrow(/admin/);
+    await expect(t.svc.remove('logs', ['zuby-2026-12-01.log'], { role: 'owner', member: 'mem_ada' })).resolves.toMatchObject({ removed: ['zuby-2026-12-01.log'] });
   });
 });

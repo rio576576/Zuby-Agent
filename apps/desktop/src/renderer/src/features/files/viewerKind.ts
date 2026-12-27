@@ -1,7 +1,7 @@
 // How the app's file viewer (FileViewer.tsx) shows a file: what chat-core's `viewKind` shows, plus PDFs in the
 // window's own PDF reader.
-import type { FileAttachment } from '@appubot/protocol';
-import { viewKind, type ViewKind } from '@appubot/chat-core';
+import type { FileAttachment } from '@zuby/protocol';
+import { viewKind, type ViewKind } from '@zuby/chat-core';
 
 /** PDFs bigger than this open in the PDF app */
 const PDF_MAX = 100 * 1024 * 1024;

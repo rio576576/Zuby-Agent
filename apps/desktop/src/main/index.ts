@@ -10,9 +10,9 @@ import { createRequire } from 'node:module';
 import { dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Notification, app, nativeImage, powerMonitor, safeStorage, shell } from 'electron';
-import { onLocaleChange } from '@appubot/chat-core';
-import { createAgentRuntime } from '@appubot/agent-runtime';
-import { computerUseSupported } from '@appubot/protocol';
+import { onLocaleChange } from '@zuby/chat-core';
+import { createAgentRuntime } from '@zuby/agent-runtime';
+import { computerUseSupported } from '@zuby/protocol';
 import { createCore, type Core } from './core/app';
 import type { CorePaths, ImageCodec } from './core/context';
 import type { VoiceRuntime } from './core/services/voice';
@@ -44,8 +44,8 @@ import { startDockIcon } from './electron/appIcon';
 import { computerName, onComputerName } from './electron/computerName';
 import { createMainWindow, isQuitting, mainWindow, markQuitting, onFirstHide, onMainWindow, showChat, showMainWindow, showSettings, showWorkflow } from './electron/window';
 import { traceMark } from './core/startupTrace';
-import { heyAppuFrameImages } from './electron/heyAppuImages';
-import { createHeyAppuDesktop } from './electron/heyAppuDesktop';
+import { heyZubyFrameImages } from './electron/heyZubyImages';
+import { createHeyZubyDesktop } from './electron/heyZubyDesktop';
 
 traceMark('main:module');
 
@@ -78,9 +78,9 @@ function showNotification(title: string, body: string, onClick?: () => void): Pr
 if (process.platform === 'win32') app.setAppUserModelId(BUNDLE_ID);
 /** macOS permissions whose stale entry was already dropped this run (requestCuaPermissions) */
 const tccReset = new Set<'accessibility' | 'screenRecording'>();
-process.env.APPUBOT_VERSION = app.getVersion();
+process.env.ZUBY_VERSION = app.getVersion();
 // An isolated instance (dev harness) gets its own Electron profile, and with it its own single-instance lock.
-if (process.env.APPUBOT_DATA_DIR) app.setPath('userData', join(process.env.APPUBOT_DATA_DIR, 'electron'));
+if (process.env.ZUBY_DATA_DIR) app.setPath('userData', join(process.env.ZUBY_DATA_DIR, 'electron'));
 
 /** Cua's entries, each loaded once (importCua); declared before `main()` runs, which starts loading the driver */
 const cuaModules = new Map<string, Promise<unknown>>();
@@ -92,20 +92,20 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 function resolvePaths(): CorePaths {
-  const dataDir = process.env.APPUBOT_DATA_DIR ?? app.getPath('userData');
+  const dataDir = process.env.ZUBY_DATA_DIR ?? app.getPath('userData');
   const repoRoot = resolve(app.getAppPath(), '../..');
   return {
     dataDir,
-    botsRoot: process.env.APPUBOT_BOTS_ROOT ?? join(homedir(), 'Zuby Agent'),
+    botsRoot: process.env.ZUBY_BOTS_ROOT ?? join(homedir(), 'Zuby Agent'),
     filesDir: join(dataDir, 'files'),
-    logsDir: process.env.APPUBOT_DATA_DIR ? join(dataDir, 'logs') : app.getPath('logs'),
+    logsDir: process.env.ZUBY_DATA_DIR ? join(dataDir, 'logs') : app.getPath('logs'),
     bridgePath: app.isPackaged
       ? join(process.resourcesPath, 'bridge', 'bridge.mjs')
       : join(repoRoot, 'packages', 'mcp-bridge', 'dist', 'bridge.mjs'),
     // the Swift helper (computer use, teach mode) is macOS only
     helperPath: process.platform !== 'darwin' ? undefined : app.isPackaged
-      ? join(process.resourcesPath, 'bin', 'appubot-helper')
-      : join(repoRoot, 'native', 'appubot-helper', '.build', 'release', 'appubot-helper'),
+      ? join(process.resourcesPath, 'bin', 'zuby-helper')
+      : join(repoRoot, 'native', 'zuby-helper', '.build', 'release', 'zuby-helper'),
     // beside main's own bundle (out/main); packaged it is unpacked from app.asar (electron-builder.yml asarUnpack), so
     // the Electron-as-Node child reads it from a real file
     voiceHostPath: unpacked(join(__dirname, 'voiceHost.js')),
@@ -121,12 +121,12 @@ function unpacked(p: string): string {
 }
 
 /**
- * The packaged Mac app: a bot without computer use starts through `appubot-spawn` (beside the app's executable), so
+ * The packaged Mac app: a bot without computer use starts through `zuby-spawn` (beside the app's executable), so
  * macOS doesn't give it Zuby Agent's Screen Recording and Accessibility (agent-runtime `apart`).
  */
 function agentApart(): { apart?: { launcher: string } } {
   if (process.platform !== 'darwin' || !app.isPackaged) return {};
-  const launcher = join(dirname(process.execPath), 'appubot-spawn');
+  const launcher = join(dirname(process.execPath), 'zuby-spawn');
   return existsSync(launcher) ? { apart: { launcher } } : {};
 }
 
@@ -168,12 +168,12 @@ function importCua(entry: '' | '/electron'): Promise<unknown> {
 
 /**
  * Only the real app flips system power: dev-harness instances (isolated data dir, port or capture) never do, unless
- * APPUBOT_POWER=1. `pmset disablesleep` (Windows: the power plan's lid action) would otherwise outlive a test run on
+ * ZUBY_POWER=1. `pmset disablesleep` (Windows: the power plan's lid action) would otherwise outlive a test run on
  * the developer's machine.
  */
 function powerAllowed(): boolean {
-  if (process.env.APPUBOT_POWER === '1') return true;
-  return !process.env.APPUBOT_DATA_DIR && !process.env.APPUBOT_PORT && !process.env.APPUBOT_DEV_CAPTURE;
+  if (process.env.ZUBY_POWER === '1') return true;
+  return !process.env.ZUBY_DATA_DIR && !process.env.ZUBY_PORT && !process.env.ZUBY_DEV_CAPTURE;
 }
 
 const jpegCodec: ImageCodec = {
@@ -234,7 +234,7 @@ async function main(): Promise<void> {
   traceMark('main:ready');
   watchSystemQuit();
   const paths = resolvePaths();
-  const log = fileLogger(paths.logsDir, !!process.env.APPUBOT_DEBUG);
+  const log = fileLogger(paths.logsDir, !!process.env.ZUBY_DEBUG);
   // the language the window last chose, before anything shows text (the tray, menus, notifications)
   await startLanguage(paths.dataDir);
   registerDeepLinks((m) => log.info(m));
@@ -284,9 +284,9 @@ async function main(): Promise<void> {
     // Cua and the agent cursor serve computer use (macOS, Windows and Linux); the cursor only where its overlay is safe
     ...(computerUseSupported(process.platform) ? { importCua } : {}),
     agentCursor: computerUseSupported(process.platform) && agentCursorSupported() ? createAgentCursorHost() : undefined,
-    // Hey Appu's crops for inspect and copy (nativeImage)
-    heyAppuImages: heyAppuFrameImages,
-    heyAppuDesktop: process.platform === 'win32' || process.platform === 'linux' ? createHeyAppuDesktop(log) : undefined,
+    // Hey Zuby's crops for inspect and copy (nativeImage)
+    heyZubyImages: heyZubyFrameImages,
+    heyZubyDesktop: process.platform === 'win32' || process.platform === 'linux' ? createHeyZubyDesktop(log) : undefined,
     // while a bot on another of the person's computers uses this one: which bot, doing what, and Stop
     controlBar: createControlBarHost(),
     // teach mode's recording: the Swift helper on macOS, global hooks elsewhere (uiohook-napi, loaded on first use)
@@ -297,8 +297,8 @@ async function main(): Promise<void> {
     // only the real app updates itself (never dev builds or test instances)
     appUpdater: app.isPackaged && powerAllowed() ? createAppUpdaterHost(log) : undefined,
     ...(app.isPackaged && powerAllowed() ? { versionPolicyUrl: VERSION_POLICY_URL } : {}),
-    // usage analytics: the real app only (APPUBOT_ANALYTICS=1 tries them from a dev build given MAIN_VITE_DATABUDDY_CLIENT_ID)
-    ...(ANALYTICS && ((app.isPackaged && powerAllowed()) || process.env.APPUBOT_ANALYTICS === '1') ? { analytics: ANALYTICS } : {}),
+    // usage analytics: the real app only (ZUBY_ANALYTICS=1 tries them from a dev build given MAIN_VITE_DATABUDDY_CLIENT_ID)
+    ...(ANALYTICS && ((app.isPackaged && powerAllowed()) || process.env.ZUBY_ANALYTICS === '1') ? { analytics: ANALYTICS } : {}),
     requestCuaPermissions: async () => {
       // macOS's grants only: Windows and Linux have no permission prompts (Cua ignores `prompt` there), nothing to ask
       if (process.platform !== 'darwin') return { accessibility: true, screenRecording: true };
@@ -325,10 +325,10 @@ async function main(): Promise<void> {
     systemLanguage: () => app.getPreferredSystemLanguages()[0] ?? app.getLocale(),
     log,
     validate: !app.isPackaged,
-    ...(process.env.APPUBOT_PORT ? { port: Number(process.env.APPUBOT_PORT) } : {}),
+    ...(process.env.ZUBY_PORT ? { port: Number(process.env.ZUBY_PORT) } : {}),
     // dev only: a fake Zuby Agent Cloud backend in this process, never in the packaged app
-    ...(!app.isPackaged && process.env.APPUBOT_CLOUD_FAKE ? { cloudFake: { state: process.env.APPUBOT_CLOUD_FAKE } } : {}),
-    ...(process.env.APPUBOT_CLOUD_URL ? { cloudBackendUrl: process.env.APPUBOT_CLOUD_URL } : {}),
+    ...(!app.isPackaged && process.env.ZUBY_CLOUD_FAKE ? { cloudFake: { state: process.env.ZUBY_CLOUD_FAKE } } : {}),
+    ...(process.env.ZUBY_CLOUD_URL ? { cloudBackendUrl: process.env.ZUBY_CLOUD_URL } : {}),
     // local-first: pairing and all local features work without requiring a cloud account sign-in
     accountRequired: false,
     // a new thread is opened by its bot, never left empty
@@ -362,20 +362,20 @@ async function main(): Promise<void> {
   }
 
   // Dev-only handshake for scripts/e2e-smoke.mjs; never written by packaged builds.
-  if (!app.isPackaged && process.env.APPUBOT_DEV_INFO) {
-    writeFileSync(process.env.APPUBOT_DEV_INFO, JSON.stringify({ url: `http://127.0.0.1:${core.gateway.port}`, token: core.ownerToken }), { mode: 0o600 });
+  if (!app.isPackaged && process.env.ZUBY_DEV_INFO) {
+    writeFileSync(process.env.ZUBY_DEV_INFO, JSON.stringify({ url: `http://127.0.0.1:${core.gateway.port}`, token: core.ownerToken }), { mode: 0o600 });
   }
 
   traceMark('core:started');
   registerIpc(core);
   // this Mac's name as Finder shows it, read again now and then: a rename reaches the pairing QR, the health check and
-  // the phones (system.updated) without a restart; the window asks for it itself (appubot:computerName)
+  // the phones (system.updated) without a restart; the window asks for it itself (zuby:computerName)
   onComputerName((name) => {
     if (!core) return;
     core.ctx.deps.hostName = name;
     core.ctx.bus.emit('system.updated', core.ctx.s.system.info());
   });
-  // `appubot://cloud/*` links (the browser sign-in, Dodo's return page) reach the core from here on
+  // `zuby://cloud/*` links (the browser sign-in, Dodo's return page) reach the core from here on
   setCloudLinksCore(core);
   // the window first: its page loads in its own process while the menu and the tray are built here
   // started by the OS at login, or back from an update restart that began out of sight: stay in the menu bar / tray
@@ -409,10 +409,10 @@ async function main(): Promise<void> {
     });
   }
 
-  // Dev-only: `kill -USR2 <pid>` writes a PNG of the window to $APPUBOT_DEV_CAPTURE (UI checks without screen
+  // Dev-only: `kill -USR2 <pid>` writes a PNG of the window to $ZUBY_DEV_CAPTURE (UI checks without screen
   // recording). If `<capture>.js` exists it is run in the renderer first (e.g. to click somewhere), then removed.
-  if (!app.isPackaged && process.env.APPUBOT_DEV_CAPTURE) {
-    const out = process.env.APPUBOT_DEV_CAPTURE;
+  if (!app.isPackaged && process.env.ZUBY_DEV_CAPTURE) {
+    const out = process.env.ZUBY_DEV_CAPTURE;
     process.on('SIGUSR2', () => {
       const w = mainWindow();
       if (!w) return;

@@ -1,6 +1,6 @@
 // Settings › Storage, a part's own list: what is picked, what a search shows, and what deleting the picked would take.
 // Pure, so the section only draws it.
-import type { StorageEntry, StoragePartId } from '@appubot/protocol';
+import type { StorageEntry, StoragePartId } from '@zuby/protocol';
 
 /** files can be seen newest first or largest first; the other parts are always largest first */
 export type StorageOrder = 'newest' | 'largest';

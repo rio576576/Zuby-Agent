@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BrainStatus } from '@appubot/protocol';
+import type { BrainStatus } from '@zuby/protocol';
 import { brainDaysLeft, brainMeters, brainOffer } from './brainUsage';
 
 const NOW = 1_800_000_000_000;

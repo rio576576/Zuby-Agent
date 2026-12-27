@@ -1,4 +1,4 @@
-import { CONTROL_IDLE_MS, type ScreenControl } from '@appubot/protocol';
+import { CONTROL_IDLE_MS, type ScreenControl } from '@zuby/protocol';
 import { t } from '../../lib/i18n';
 import type { CloudPhase } from './cloudView';
 import type { QualityLevels } from './desktopQuality';

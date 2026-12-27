@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, type VoiceModelStatus, type VoiceStatus } from '@appubot/protocol';
+import { DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, type VoiceModelStatus, type VoiceStatus } from '@zuby/protocol';
 import { HERE, macNeeds, macReadiness, readsFromAfar, voiceRouteFor } from './voiceRoute';
 
 const model = (id: string, kind: 'stt' | 'tts', phase: VoiceModelStatus['phase']): VoiceModelStatus =>

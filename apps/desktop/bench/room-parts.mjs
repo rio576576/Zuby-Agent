@@ -35,7 +35,7 @@ async function open(height) {
   await page.send('Page.enable');
   await page.send('Runtime.enable');
   await page.send('Emulation.setDeviceMetricsOverride', { width: W, height, deviceScaleFactor: 2, mobile: false });
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('appubot:language', 'en'); } catch {}
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('zuby:language', 'en'); } catch {}
     document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '[aria-label^="Chat with Sarthak"], [aria-label="Close chat"] { display: none !important; } ::-webkit-scrollbar { display: none !important; }'; document.head.appendChild(s); });` });
   await page.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/mock/index.html?theme=${theme}&groups=film${extra ? `&${extra}` : ''}` });
   await sleep(2200);

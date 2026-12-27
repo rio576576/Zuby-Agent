@@ -2,7 +2,7 @@
 // from the Library (recent, pictures, clips and sounds, with a search) or uploaded, then replaced, viewed full screen
 // (a picture or a clip) or downloaded.
 import { useEffect, useRef, useState } from 'react';
-import { LibraryItemSchema, WORKFLOW_ASSET_TYPES, type FileAttachment, type LibraryItem, type WorkflowNode } from '@appubot/protocol';
+import { LibraryItemSchema, WORKFLOW_ASSET_TYPES, type FileAttachment, type LibraryItem, type WorkflowNode } from '@zuby/protocol';
 import { Download, FileText, Image as ImageIcon, Maximize2, Music, RotateCcw, Search, Upload, Video } from '../../../components/ui/icons';
 import type { IconComponent } from '../../../components/ui/icons';
 import { Icon, Popover, SettingsSegmented, Spinner, Tooltip, cn } from '../../../components/ui';

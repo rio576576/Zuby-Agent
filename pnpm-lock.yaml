@@ -38,30 +38,6 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: ^1.8.0
         version: 1.8.0(zod@4.6.6)
-      '@appubot/agent-runtime':
-        specifier: workspace:*
-        version: link:../../packages/agent-runtime
-      '@appubot/chat-core':
-        specifier: workspace:*
-        version: link:../../packages/chat-core
-      '@appubot/client':
-        specifier: workspace:*
-        version: link:../../packages/client
-      '@appubot/connections':
-        specifier: workspace:*
-        version: link:../../packages/connections
-      '@appubot/mcp-bridge':
-        specifier: workspace:*
-        version: link:../../packages/mcp-bridge
-      '@appubot/protocol':
-        specifier: workspace:*
-        version: link:../../packages/protocol
-      '@appubot/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@appubot/whatsapp':
-        specifier: workspace:*
-        version: link:../../packages/whatsapp
       '@duckdb/node-api':
         specifier: 1.5.6-r.2
         version: 1.5.6-r.2
@@ -77,6 +53,30 @@ importers:
       '@trycua/cua-driver':
         specifier: ^0.35.4
         version: 0.35.4
+      '@zuby/agent-runtime':
+        specifier: workspace:*
+        version: link:../../packages/agent-runtime
+      '@zuby/chat-core':
+        specifier: workspace:*
+        version: link:../../packages/chat-core
+      '@zuby/client':
+        specifier: workspace:*
+        version: link:../../packages/client
+      '@zuby/connections':
+        specifier: workspace:*
+        version: link:../../packages/connections
+      '@zuby/mcp-bridge':
+        specifier: workspace:*
+        version: link:../../packages/mcp-bridge
+      '@zuby/protocol':
+        specifier: workspace:*
+        version: link:../../packages/protocol
+      '@zuby/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@zuby/whatsapp':
+        specifier: workspace:*
+        version: link:../../packages/whatsapp
       croner:
         specifier: ^10.0.0
         version: 10.0.1
@@ -274,7 +274,7 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: ^1.8.0
         version: 1.8.0(zod@4.6.6)
-      '@appubot/protocol':
+      '@zuby/protocol':
         specifier: workspace:*
         version: link:../protocol
       zod:
@@ -287,7 +287,7 @@ importers:
 
   packages/chat-core:
     dependencies:
-      '@appubot/protocol':
+      '@zuby/protocol':
         specifier: workspace:*
         version: link:../protocol
     devDependencies:
@@ -297,7 +297,7 @@ importers:
 
   packages/client:
     dependencies:
-      '@appubot/protocol':
+      '@zuby/protocol':
         specifier: workspace:*
         version: link:../protocol
       zod:
@@ -316,15 +316,15 @@ importers:
 
   packages/mcp-bridge:
     dependencies:
-      '@appubot/client':
-        specifier: workspace:*
-        version: link:../client
-      '@appubot/protocol':
-        specifier: workspace:*
-        version: link:../protocol
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.0
         version: 1.32.1(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.6.6)
+      '@zuby/client':
+        specifier: workspace:*
+        version: link:../client
+      '@zuby/protocol':
+        specifier: workspace:*
+        version: link:../protocol
       ws:
         specifier: ^8.22.0
         version: 8.22.0
@@ -409,10 +409,10 @@ importers:
 
   scripts:
     dependencies:
-      '@appubot/client':
+      '@zuby/client':
         specifier: workspace:*
         version: link:../packages/client
-      '@appubot/protocol':
+      '@zuby/protocol':
         specifier: workspace:*
         version: link:../packages/protocol
       ws:

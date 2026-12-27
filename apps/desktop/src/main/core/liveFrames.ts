@@ -4,7 +4,7 @@
  * socket or the round trip is slow, and steps back up after a run of frames that went out cleanly. This Mac's own
  * window (loopback) always gets the best tier.
  */
-import type { LiveQuality } from '@appubot/protocol';
+import type { LiveQuality } from '@zuby/protocol';
 
 export interface FrameTier { maxDim: number; quality: number }
 

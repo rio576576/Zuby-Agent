@@ -3,9 +3,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient, GatewayError } from '@appubot/client';
-import type { EventName, EventPayload } from '@appubot/protocol';
-import type { CreateSessionOptions, McpServerStdio } from '@appubot/agent-runtime';
+import { GatewayClient, GatewayError } from '@zuby/client';
+import type { EventName, EventPayload } from '@zuby/protocol';
+import type { CreateSessionOptions, McpServerStdio } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -54,7 +54,7 @@ class FakeConnect implements ComposioConnect {
     return mine.map((a) => ({ id: a.id, status: a.status, is_default: a === newest, ...(a.alias ? { alias: a.alias } : {}), ...(a.email ? { user_info: { email: a.email } } : {}) }));
   }
   async register(redirectUri: string) {
-    expect(redirectUri).toMatch(/^(http:\/\/127\.0\.0\.1:\d+\/apps\/signed-in|appubot:\/\/apps\/signed-in)$/);
+    expect(redirectUri).toMatch(/^(http:\/\/127\.0\.0\.1:\d+\/apps\/signed-in|zuby:\/\/apps\/signed-in)$/);
     const id = `client_${this.clients.length + 1}`;
     this.clients.push(id);
     return { clientId: id };
@@ -143,7 +143,7 @@ class FakeConnect implements ComposioConnect {
         return ok({ ran: tools, on: asked.map((t) => t.account ?? null) });
       }
       case 'COMPOSIO_REMOTE_WORKBENCH':
-        return ok({ results: '', stdout: this.fileGone ? 'APPUBOT_FILE_ERROR=File not found: /mnt/files/mex/foot.json\n' : `Uploading file to S3...\nS3 URL: ${FILE_LINK}\nAPPUBOT_FILE_URL=${FILE_LINK}\n` });
+        return ok({ results: '', stdout: this.fileGone ? 'ZUBY_FILE_ERROR=File not found: /mnt/files/mex/foot.json\n' : `Uploading file to S3...\nS3 URL: ${FILE_LINK}\nZUBY_FILE_URL=${FILE_LINK}\n` });
       default:
         return { text: 'unknown tool', isError: true };
     }
@@ -179,8 +179,8 @@ async function connectAs(token: string): Promise<GatewayClient> {
 }
 
 /** The agent sessions a thread's turns started, oldest first, and what its bridge was told. */
-const createdFor = (threadId: string): CreateSessionOptions[] => runtime.created.filter((o) => o.env?.APPUBOT_THREAD_ID === threadId);
-const bridgeApps = (o: CreateSessionOptions | undefined): string | undefined => (o?.mcpServers?.find((s) => s.name === 'appubot') as McpServerStdio | undefined)?.env?.APPUBOT_APPS;
+const createdFor = (threadId: string): CreateSessionOptions[] => runtime.created.filter((o) => o.env?.ZUBY_THREAD_ID === threadId);
+const bridgeApps = (o: CreateSessionOptions | undefined): string | undefined => (o?.mcpServers?.find((s) => s.name === 'zuby') as McpServerStdio | undefined)?.env?.ZUBY_APPS;
 
 async function turn(threadId: string): Promise<void> {
   const done = waitEvent('message.completed', (p) => p.threadId === threadId);
@@ -211,10 +211,10 @@ async function signIn(): Promise<void> {
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-apps-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-apps-'));
   // what the API-key version left behind
   mkdirSync(join(root, 'data'), { recursive: true });
-  writeFileSync(join(root, 'data', 'apps.json'), JSON.stringify({ apiKey: 'ak_old', userId: 'appubot-1', session: { id: 's' }, bots: {} }));
+  writeFileSync(join(root, 'data', 'apps.json'), JSON.stringify({ apiKey: 'ak_old', userId: 'zuby-1', session: { id: 's' }, bots: {} }));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -305,11 +305,11 @@ describe('apps (Composio for You)', () => {
     expect(shown).toBe(1);
     expect(core.services.composio.connectedSlugs()).toEqual(['gmail', 'slack']);
 
-    const [appu] = await owner.call('bots.list');
-    const t = await owner.call('threads.create', { botId: appu!.id });
+    const [zuby] = await owner.call('bots.list');
+    const t = await owner.call('threads.create', { botId: zuby!.id });
     await turn(t.id);
     expect(bridgeApps(createdFor(t.id).at(-1))).toBe('1');
-    const md = readFileSync(join(appu!.workspace, 'CLAUDE.md'), 'utf8');
+    const md = readFileSync(join(zuby!.workspace, 'CLAUDE.md'), 'utf8');
     expect(md).toContain('apps_search');
   });
 
@@ -324,9 +324,9 @@ describe('apps (Composio for You)', () => {
   }, 20_000);
 
   it('gives a bot only its own apps, checked on every call', async () => {
-    const [appu] = await owner.call('bots.list');
-    const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id)!;
-    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id }));
+    const [zuby] = await owner.call('bots.list');
+    const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id)!;
+    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id }));
     try {
       const found = await agent.call('agent.apps.search', { queries: [{ use_case: 'post and email' }] });
       expect(found.text).toMatch(/^Your apps: Gmail \(gmail\), Slack \(slack\)\./);
@@ -358,22 +358,22 @@ describe('apps (Composio for You)', () => {
 
       // turned off for this bot: refused at once, no restart needed
       const created = runtime.created.length;
-      await owner.call('bots.update', { id: appu!.id, patch: { appsOff: ['gmail'] } });
+      await owner.call('bots.update', { id: zuby!.id, patch: { appsOff: ['gmail'] } });
       expect((await failure(agent.call('agent.apps.execute', { tools: [{ tool_slug: 'GMAIL_SEND_EMAIL', arguments: {} }] }))).message).toMatch(/Gmail isn't one of your apps/);
       expect((await agent.call('agent.apps.search', { queries: [{ use_case: 'x' }] })).text).toMatch(/^Your apps: Slack \(slack\)\./);
       await turn(t.id);
       expect(runtime.created.length).toBe(created);
 
       // every connected app off: the ones that need no sign-in are still its own, so its agent keeps the apps tools
-      await owner.call('bots.update', { id: appu!.id, patch: { appsOff: ['gmail', 'slack'] } });
+      await owner.call('bots.update', { id: zuby!.id, patch: { appsOff: ['gmail', 'slack'] } });
       expect((await agent.call('agent.apps.search', { queries: [{ use_case: 'x' }] })).text).toMatch(/^Your apps: none connected\. No sign-in needed, also yours: /);
       expect((await failure(agent.call('agent.apps.execute', { tools: [{ tool_slug: 'SLACK_SEND_MESSAGE', arguments: {} }] }))).message).toMatch(/Slack isn't one of your apps/);
       await turn(t.id);
       expect(runtime.created.length).toBe(created);
       // one of those turned off for it is refused like any other
-      await owner.call('bots.update', { id: appu!.id, patch: { appsOff: ['osv'] } });
+      await owner.call('bots.update', { id: zuby!.id, patch: { appsOff: ['osv'] } });
       expect((await failure(agent.call('agent.apps.execute', { tools: [{ tool_slug: 'OSV_GET_VULNERABILITY', arguments: {} }] }))).message).toMatch(/OSV isn't one of your apps/);
-      await owner.call('bots.update', { id: appu!.id, patch: { appsOff: [] } });
+      await owner.call('bots.update', { id: zuby!.id, patch: { appsOff: [] } });
 
       // the owner's window can't make these calls, nor an agent the owner's
       expect((await failure(owner.call('agent.apps.search', { queries: [{ use_case: 'x' }] }))).code).toBe('forbidden');
@@ -382,15 +382,15 @@ describe('apps (Composio for You)', () => {
   });
 
   it('brings an answer too large to return back as a file in the bot\'s folder', async () => {
-    const [appu] = await owner.call('bots.list');
-    const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id)!;
-    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id }));
+    const [zuby] = await owner.call('bots.list');
+    const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id)!;
+    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id }));
     try {
       const ran = await agent.call('agent.apps.execute', { tools: [{ tool_slug: 'GMAIL_FETCH_EMAILS', arguments: { max_results: 40 } }] });
       const data = JSON.parse(ran.text).data as { results: Record<string, unknown>[]; full_answer: { path: string; bytes: number; note: string } };
       // Zuby Agent ran its own fixed code in Composio's sandbox for a link, and nothing else
       expect(fake.calls.at(-1)).toEqual({ name: 'COMPOSIO_REMOTE_WORKBENCH', args: { code_to_execute: fileLinkCode('/mnt/files/mex/foot.json') } });
-      expect(data.full_answer.path.startsWith(join(appu!.workspace, 'inbox', 'apps'))).toBe(true);
+      expect(data.full_answer.path.startsWith(join(zuby!.workspace, 'inbox', 'apps'))).toBe(true);
       expect(data.full_answer.path).toMatch(/gmail_fetch_emails-\d{8}-\d{6}-[0-9a-f]{4}\.json$/);
       expect(readFileSync(data.full_answer.path, 'utf8')).toBe(WHOLE_ANSWER);
       expect(data.full_answer.bytes).toBe(WHOLE_ANSWER.length);
@@ -427,9 +427,9 @@ describe('apps (Composio for You)', () => {
     expect(fake.calls.length).toBe(calls);
 
     // a bot asking for it gets no card that could never be finished
-    const [appu] = await owner.call('bots.list');
-    const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id)!;
-    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id }));
+    const [zuby] = await owner.call('bots.list');
+    const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id)!;
+    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id }));
     try {
       const refused = await failure(agent.call('agent.apps.request', { slug: 'airtable' }));
       expect(refused.code).toBe('unsupported');
@@ -448,9 +448,9 @@ describe('apps (Composio for You)', () => {
   });
 
   it('keeps the first account when a second is connected, and names the account on every call', async () => {
-    const [appu] = await owner.call('bots.list');
-    const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id)!;
-    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id }));
+    const [zuby] = await owner.call('bots.list');
+    const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id)!;
+    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id }));
     const connectGmail = async (email: string) => {
       await owner.call('apps.connect', { slug: 'gmail' });
       const done = waitEvent('apps.updated', (p) => !p.pending.includes('gmail'));
@@ -532,9 +532,9 @@ describe('apps (Composio for You)', () => {
   }, 30_000);
 
   it('adds another account right after launch, names the default before the list is in, and says so when Composio opens nothing', async () => {
-    const [appu] = await owner.call('bots.list');
-    const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id)!;
-    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id }));
+    const [zuby] = await owner.call('bots.list');
+    const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id)!;
+    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id }));
     const composio = core.services.composio as unknown as { accounts: Map<string, unknown>; listedAt: number };
     /** what a restart leaves: apps.json, and nothing listed yet */
     const relaunched = () => { composio.accounts.clear(); composio.listedAt = 0; };
@@ -570,9 +570,9 @@ describe('apps (Composio for You)', () => {
   }, 30_000);
 
   it('renews the access token, and signs out when Composio no longer takes the sign-in', async () => {
-    const [appu] = await owner.call('bots.list');
-    const t = (await owner.call('threads.list', {})).find((x) => x.botId === appu!.id)!;
-    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: appu!.id }));
+    const [zuby] = await owner.call('bots.list');
+    const t = (await owner.call('threads.list', {})).find((x) => x.botId === zuby!.id)!;
+    const agent = await connectAs(core.ctx.auth.issueAgentToken({ threadId: t.id, botId: zuby!.id }));
     try {
       // the token was refused (expired early): renewed once, the call goes through
       fake.tokens.clear();
@@ -613,12 +613,12 @@ describe('apps (Composio for You)', () => {
     // only the app's own link: never a web page, where the code could be read by someone else
     expect((await failure(owner.call('apps.signIn', { redirectUri: 'https://evil.example/cb' }))).message).toMatch(/return address/);
     const before = opened.length;
-    const s = await owner.call('apps.signIn', { redirectUri: 'appubot://apps/signed-in' });
+    const s = await owner.call('apps.signIn', { redirectUri: 'zuby://apps/signed-in' });
     // nothing opens on the computer: the phone opens `url`
     expect(opened.length).toBe(before);
     expect(s.signingIn).toBe(true);
     const url = new URL(s.url!);
-    expect(url.searchParams.get('redirect_uri')).toBe('appubot://apps/signed-in');
+    expect(url.searchParams.get('redirect_uri')).toBe('zuby://apps/signed-in');
     expect(url.searchParams.get('client_id')).toBe('client_2');
     const state = url.searchParams.get('state')!;
     expect((await owner.call('apps.finishSignIn', { code: 'good-code', state: 'forged' })).ok).toBe(false);
@@ -626,10 +626,10 @@ describe('apps (Composio for You)', () => {
     expect(r).toMatchObject({ ok: true, status: { configured: true, account: 'me@example.com' } });
     core.ctx.store.flush();
     // its own client, kept for next time; the computer's stays
-    expect(appsFile().deviceClients).toEqual({ 'appubot://apps/signed-in': 'client_2' });
+    expect(appsFile().deviceClients).toEqual({ 'zuby://apps/signed-in': 'client_2' });
     expect(appsFile().client).toMatchObject({ clientId: 'client_1' });
     expect(appsFile().auth).toMatchObject({ clientId: 'client_2' });
-    await owner.call('apps.signIn', { redirectUri: 'appubot://apps/signed-in' });
+    await owner.call('apps.signIn', { redirectUri: 'zuby://apps/signed-in' });
     expect(fake.clients).toEqual(['client_1', 'client_2']);
     await owner.call('apps.signOut');
   });
@@ -736,11 +736,11 @@ describe('Composio helpers', () => {
   });
 
   it('reads the link to a file in Composio\'s sandbox, and takes no other site\'s', () => {
-    expect(fileLinkCode('/mnt/files/mex/foot.json')).toBe('r, e = upload_local_file("/mnt/files/mex/foot.json")\nprint("APPUBOT_FILE_ERROR=" + str(e) if e else "APPUBOT_FILE_URL=" + str((r or {}).get("s3_url") or ""))');
-    expect(fileLinkIn(JSON.stringify({ data: { stdout: `S3 URL: ${FILE_LINK}\nAPPUBOT_FILE_URL=${FILE_LINK}\n` } }))).toEqual({ url: FILE_LINK });
-    expect(fileLinkIn(JSON.stringify({ data: { stdout: 'APPUBOT_FILE_ERROR=File not found: /x\n' } }))).toEqual({ error: 'File not found: /x' });
-    expect(fileLinkIn(JSON.stringify({ data: { stdout: 'APPUBOT_FILE_URL=https://evil.example/f\n' } })).error).toMatch(/unexpected link/);
-    expect(fileLinkIn(JSON.stringify({ data: { stdout: 'APPUBOT_FILE_URL=http://backend.composio.dev/f\n' } })).error).toMatch(/unexpected link/);
+    expect(fileLinkCode('/mnt/files/mex/foot.json')).toBe('r, e = upload_local_file("/mnt/files/mex/foot.json")\nprint("ZUBY_FILE_ERROR=" + str(e) if e else "ZUBY_FILE_URL=" + str((r or {}).get("s3_url") or ""))');
+    expect(fileLinkIn(JSON.stringify({ data: { stdout: `S3 URL: ${FILE_LINK}\nZUBY_FILE_URL=${FILE_LINK}\n` } }))).toEqual({ url: FILE_LINK });
+    expect(fileLinkIn(JSON.stringify({ data: { stdout: 'ZUBY_FILE_ERROR=File not found: /x\n' } }))).toEqual({ error: 'File not found: /x' });
+    expect(fileLinkIn(JSON.stringify({ data: { stdout: 'ZUBY_FILE_URL=https://evil.example/f\n' } })).error).toMatch(/unexpected link/);
+    expect(fileLinkIn(JSON.stringify({ data: { stdout: 'ZUBY_FILE_URL=http://backend.composio.dev/f\n' } })).error).toMatch(/unexpected link/);
     expect(fileLinkIn('nothing').error).toMatch(/No link/);
   });
 

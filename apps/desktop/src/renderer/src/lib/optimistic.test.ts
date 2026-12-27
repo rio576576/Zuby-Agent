@@ -1,7 +1,7 @@
 // Optimistic actions (lib/optimistic.ts through actions.ts): shown at once, kept over stale events, put back when the
 // computer refuses.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Message, PermissionRequest, Thread } from '@appubot/protocol';
+import type { Message, PermissionRequest, Thread } from '@zuby/protocol';
 
 const rpcMock = vi.hoisted(() => vi.fn());
 vi.mock('./gateway', async (orig) => ({ ...(await orig<typeof import('./gateway')>()), rpc: rpcMock }));
@@ -17,7 +17,7 @@ const thread: Thread = {
   id: 't1', botId: 'b1', title: 'Old', providerId: 'claude-code', cwd: '/x', status: 'idle', modes: [], models: [], efforts: [], fastAvailable: false, fast: false,
   commands: [], source: 'desktop', lastMessagePreview: '', createdAt: 1, updatedAt: 1,
 };
-const bot = { id: 'b1', name: 'Ada', pinned: false } as unknown as import('@appubot/protocol').Bot;
+const bot = { id: 'b1', name: 'Ada', pinned: false } as unknown as import('@zuby/protocol').Bot;
 
 /** a request whose answer the test hands over */
 function deferred<T>() {

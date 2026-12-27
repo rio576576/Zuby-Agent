@@ -2,8 +2,8 @@
  * The Usage page's numbers as the page shows them: the metric (cost, or tokens without cache reads), each agent's
  * series colour, shares, the chart's ticks and the amounts' formats. No React here, so it is tested on its own.
  */
-import type { UsageSummary, UsageTotals } from '@appubot/protocol';
-import { providerBase } from '@appubot/protocol';
+import type { UsageSummary, UsageTotals } from '@zuby/protocol';
+import { providerBase } from '@zuby/protocol';
 import { numberFormat } from '../../lib/intlFormat';
 
 export type UsageMetric = 'cost' | 'tokens';

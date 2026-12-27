@@ -3,8 +3,8 @@
 // what is behind the chat (a dithered wallpaper or a picture of the person's own, dimmed), the window's glass (macOS), how solid menus and the chat box are, and how chats read: maths, the send
 // shortcut, 12/24-hour times, the empty chat's animated background, and whether a chat shows the bot's work as a trail.
 // The scheme and the theme are this computer's settings; everything else stays on this device (lib/appearance.ts).
-import type { Settings } from '@appubot/protocol';
-import { DEFAULT_PALETTE, PALETTES, isBuiltInPalette, paletteOf, type Palette, type PaletteScheme } from '@appubot/theme';
+import type { Settings } from '@zuby/protocol';
+import { DEFAULT_PALETTE, PALETTES, isBuiltInPalette, paletteOf, type Palette, type PaletteScheme } from '@zuby/theme';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Button, Icon, Select, Switch, cn } from '../../../components/ui';
 import { ImageIcon, X } from '../../../components/ui/icons';
@@ -18,7 +18,7 @@ import { INTERFACE_SIZES, useInterfaceSize } from '../interfaceSize';
 import { Slider } from '../Slider';
 import { updateMacSettings, useMacSetting } from '../../../lib/thisMac';
 import { SectionLoading, SettingRow, SettingsCard, SettingsGroup, SettingsSegmented } from './shared';
-import { DIM_MAX, DIM_MIN, WALLPAPERS, type ChatBackground, type Wallpaper } from '@appubot/chat-core';
+import { DIM_MAX, DIM_MIN, WALLPAPERS, type ChatBackground, type Wallpaper } from '@zuby/chat-core';
 import { drawChatBackground, wallpaperSource } from '../../chat/chatBackgroundCanvas';
 import { clearChatPicture, pickChatPicture, useChatPictureState } from '../../../lib/chatPicture';
 import { dismissToast, getState, macSettingsOf, pushToast } from '../../../lib/store';

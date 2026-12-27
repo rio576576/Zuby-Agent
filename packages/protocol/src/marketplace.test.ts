@@ -21,22 +21,22 @@ describe('the skills list', () => {
 
 describe('Add links', () => {
   it('reads the desktop app’s link for a bot or a skill', () => {
-    expect(marketplaceLink('appubot://marketplace/add?bot=news-brief')).toEqual({ kind: 'bot', slug: 'news-brief' });
-    expect(marketplaceLink('appubot://marketplace/add/?skill=pdf&x=1')).toEqual({ kind: 'skill', slug: 'pdf' });
-    expect(marketplaceLink('APPUBOT://Marketplace/Add?skill=seo-audit')).toEqual({ kind: 'skill', slug: 'seo-audit' });
-    expect(marketplaceLink('appubot://directory/add?slug=job-scout')).toEqual({ kind: 'bot', slug: 'job-scout' });
+    expect(marketplaceLink('zuby://marketplace/add?bot=news-brief')).toEqual({ kind: 'bot', slug: 'news-brief' });
+    expect(marketplaceLink('zuby://marketplace/add/?skill=pdf&x=1')).toEqual({ kind: 'skill', slug: 'pdf' });
+    expect(marketplaceLink('ZUBY://Marketplace/Add?skill=seo-audit')).toEqual({ kind: 'skill', slug: 'seo-audit' });
+    expect(marketplaceLink('zuby://directory/add?slug=job-scout')).toEqual({ kind: 'bot', slug: 'job-scout' });
   });
   it('drops anything else', () => {
     for (const bad of [
-      'appubot://marketplace/add', 'appubot://marketplace/add?bot=', 'appubot://marketplace/add?bot=a', 'appubot://marketplace/add?bot=News',
-      'appubot://marketplace/add?skill=../x', 'appubot://marketplace/add?bot=a-b&skill=c-d', 'appubot://marketplace/remove?bot=news-brief',
-      'https://marketplace/add?bot=news-brief', 'appubot://apps/open?app=gmail', 'not a url',
+      'zuby://marketplace/add', 'zuby://marketplace/add?bot=', 'zuby://marketplace/add?bot=a', 'zuby://marketplace/add?bot=News',
+      'zuby://marketplace/add?skill=../x', 'zuby://marketplace/add?bot=a-b&skill=c-d', 'zuby://marketplace/remove?bot=news-brief',
+      'https://marketplace/add?bot=news-brief', 'zuby://apps/open?app=gmail', 'not a url',
     ]) expect(marketplaceLink(bad), bad).toBeNull();
   });
   it('makes the links the site sends, and reads the web app’s address', () => {
-    expect(marketplaceAddLink({ kind: 'skill', slug: 'pdf' })).toBe('appubot://marketplace/add?skill=pdf');
+    expect(marketplaceAddLink({ kind: 'skill', slug: 'pdf' })).toBe('zuby://marketplace/add?skill=pdf');
     expect(marketplaceLink(marketplaceAddLink({ kind: 'bot', slug: 'news-brief' }))).toEqual({ kind: 'bot', slug: 'news-brief' });
-    expect(marketplaceWebLink({ kind: 'bot', slug: 'news-brief' })).toBe('https://appu.bot/app/?bot=news-brief');
+    expect(marketplaceWebLink({ kind: 'bot', slug: 'news-brief' })).toBe('https://zuby.bot/app/?bot=news-brief');
     expect(marketItemOf(new URLSearchParams('?bot=news-brief'))).toEqual({ kind: 'bot', slug: 'news-brief' });
     expect(marketItemOf(new URLSearchParams('?app=gmail'))).toBeNull();
   });

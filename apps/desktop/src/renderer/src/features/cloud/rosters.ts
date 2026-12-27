@@ -17,8 +17,8 @@
  * says hello again. Its notices and failed replies show as on screen, carrying the computer a click opens them on.
  */
 import { create } from 'zustand';
-import { ownThread, shownPreview, type Bot, type EventName, type EventPayload, type Group, type Part, type Snapshot, type Thread } from '@appubot/protocol';
-import { botWorkMood, type BotMood } from '@appubot/chat-core';
+import { ownThread, shownPreview, type Bot, type EventName, type EventPayload, type Group, type Part, type Snapshot, type Thread } from '@zuby/protocol';
+import { botWorkMood, type BotMood } from '@zuby/chat-core';
 import { isSideView, pushToast, toastHere, ui, getState } from '../../lib/store';
 import { t } from '../../lib/i18n';
 

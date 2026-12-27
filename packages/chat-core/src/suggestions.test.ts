@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { eligibleSuggestions, pickPills, pickSuggestions, PILLS_MAX, RELEVANT_MAX, SETUP_MAX, shortReply, suggestionCount, SUGGESTIONS_MAX, SUGGESTIONS_MIN, type SuggestionFacts } from './suggestions';
 
 const NEW: SuggestionFacts = {
-  botName: 'Appu', bots: 1, routines: 0, groups: 0, phonePaired: false, telegram: false, appsSignedIn: false,
+  botName: 'zuby', bots: 1, routines: 0, groups: 0, phonePaired: false, telegram: false, appsSignedIn: false,
   apps: [], computerUse: true, voice: true, teach: true, cloudOffer: true, memory: false,
 };
 const DONE: SuggestionFacts = {
-  botName: 'Appu', bots: 5, routines: 2, groups: 1, phonePaired: true, telegram: true, appsSignedIn: true,
+  botName: 'zuby', bots: 5, routines: 2, groups: 1, phonePaired: true, telegram: true, appsSignedIn: true,
   apps: ['gmail', 'googlecalendar'], computerUse: false, voice: false, teach: false, cloudOffer: false, memory: true,
 };
 const ids = (f: SuggestionFacts) => eligibleSuggestions(f).map((s) => s.id);
@@ -25,7 +25,7 @@ describe('suggestions', () => {
   });
 
   it('says nothing about a fact it doesn’t know', () => {
-    const got = ids({ botName: 'Appu', bots: 3, routines: 1 });
+    const got = ids({ botName: 'zuby', bots: 3, routines: 1 });
     for (const unknown of ['apps', 'phone', 'telegram', 'voice', 'teach', 'group', 'cloud']) expect(got).not.toContain(unknown);
   });
 

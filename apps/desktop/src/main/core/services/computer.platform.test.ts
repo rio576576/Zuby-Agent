@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { silentLogger } from '../util';
 import { agentCursorSupport, AGENT_CURSOR_TITLE } from './agentCursor';
 import { CuaBackend, cuaModifier, findLabel, findRunningApp, isBrowserApp, isPressable, isWeb, isWebArea, launchArgs, shownText, type Borrow, type WindowGeometry } from './computer';
@@ -180,7 +180,7 @@ describe('opening apps on each OS', () => {
     expect((await open('google-chrome')).opened).toEqual({ pid: 536, windowId: 8 });
   });
 
-  it('opens an app already running for Hey Appu too, without the wait (Linux)', async () => {
+  it('opens an app already running for Hey Zuby too, without the wait (Linux)', async () => {
     const { backend } = await chrome(noNewWindow);
     const from = Date.now();
     const r = await backend.tool('launch_app', { name: 'google-chrome' });

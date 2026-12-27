@@ -7,7 +7,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { resolveExecutable } from '@appubot/agent-runtime';
+import { resolveExecutable } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -26,7 +26,7 @@ afterEach(async () => {
 interface Made { core: Core; home: string; asked: { url: string; auth: string }[] }
 
 async function make(io: Partial<GitIo> = {}, github: (auth: string) => Response = () => Response.json({ login: 'ada-l' }), extra: Partial<CoreDeps> = {}): Promise<Made> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-git-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-git-'));
   roots.push(root);
   const home = join(root, 'home');
   mkdirSync(home);

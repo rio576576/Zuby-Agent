@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { ArrowUp, ChevronRight, Download, Pencil, Plus, RefreshCw, Trash2 } from '../../../components/ui/icons';
-import type { ModelEndpoint, PlanId, Provider, RegistryAgent } from '@appubot/protocol';
-import { intlLocale, offeredInCloud, providerLogin } from '@appubot/chat-core';
+import type { ModelEndpoint, PlanId, Provider, RegistryAgent } from '@zuby/protocol';
+import { intlLocale, offeredInCloud, providerLogin } from '@zuby/chat-core';
 import { Badge, Button, Icon, Input, Switch, cn } from '../../../components/ui';
 import { call, confirm, toastCallError } from '../../../lib/actions';
 import { updateAgent, updateFailureText, type AgentUpdateResult } from '../../providers/agentUpdates';

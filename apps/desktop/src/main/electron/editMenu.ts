@@ -1,6 +1,6 @@
 /** Shows editMenuRows' menu on a window's right-click, where the page didn't open its own. */
 import { Menu, clipboard, shell, type MenuItemConstructorOptions, type WebContents } from 'electron';
-import { t } from '@appubot/chat-core';
+import { t } from '@zuby/chat-core';
 import { editMenuRows, type EditRow } from './editMenuRows';
 
 function item(wc: WebContents, row: EditRow): MenuItemConstructorOptions {

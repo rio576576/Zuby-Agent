@@ -9,7 +9,7 @@ import {
   type ModelCapabilities,
   type ProviderOptionDescriptor,
   type ProviderOptionSelection,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import type { ProviderSpec } from "./types";
 

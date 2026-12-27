@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { BATCH_FEATURE, BATCH_ITEMS_MAX, PROTOCOL_VERSION } from '@appubot/protocol';
+import { BATCH_FEATURE, BATCH_ITEMS_MAX, PROTOCOL_VERSION } from '@zuby/protocol';
 import { GatewayClient } from './index';
 import type { WebSocketLike } from './connect';
 

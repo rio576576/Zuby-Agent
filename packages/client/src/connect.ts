@@ -1,5 +1,5 @@
 /**
- * Zuby Agent Connect for clients: the gateway reached through the relay (connect.appubot.com) instead of over the
+ * Zuby Agent Connect for clients: the gateway reached through the relay (connect.zuby.com) instead of over the
  * network, end to end encrypted with the Mac (protocol `connect.ts`). The same channel runs straight to the Mac on the
  * same Wi-Fi (`directSession`: a WebSocket to the gateway's SECURE_PATH instead of the relay's join), so the local
  * network never sees the device token or anything else in the clear.
@@ -18,7 +18,7 @@
  * or opened, in call or arrival order, and `InOrder` hands the answers on in that same order: sealed messages go out,
  * and opened ones are handled, strictly one after another, never a later one first.
  */
-import { SECURE_PATH, bytesText, hostRoute, hostUrl, textBytes, type FileAttachment } from '@appubot/protocol';
+import { SECURE_PATH, bytesText, hostRoute, hostUrl, textBytes, type FileAttachment } from '@zuby/protocol';
 import { GatewayError } from './errors';
 import { type BodySource, NULL_BODY, type RelayResponse, RelaySession, type RelaySessionOptions, concat, relayAddresses, toBytes } from './relaySession';
 export { type WebSocketLike, type RelayTransport, type RelayTransportCtor, NO_HOST_MESSAGE, RELAY_BUSY_MESSAGE, setRelayAllowed, type RelaySessionOptions, type RelayRequest, type RelayResponse, type BodySource, CLOUD_READY_TIMEOUT_MS, CLOUD_SPARE_MS, RelaySession, RelaySocket } from './relaySession';
@@ -260,7 +260,7 @@ function quoteField(s: string): string {
 }
 
 function newBoundary(): string {
-  let b = '----AppuBotFormBoundary';
+  let b = '----ZubyAgentFormBoundary';
   for (let i = 0; i < 24; i++) b += 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'[Math.floor(Math.random() * 62)];
   return b;
 }

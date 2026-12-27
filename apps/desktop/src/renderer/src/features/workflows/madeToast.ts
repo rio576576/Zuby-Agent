@@ -2,7 +2,7 @@
 // Workflows page is already on screen. Only for a workflow just made, by a bot the person talked to in this window
 // lately, so a workflow seen for the first time later, or one made from another device, stays quiet.
 import { create } from 'zustand';
-import { WORKFLOW_CHAT_RUN, type Thread, type Workflow, type WorkflowRun } from '@appubot/protocol';
+import { WORKFLOW_CHAT_RUN, type Thread, type Workflow, type WorkflowRun } from '@zuby/protocol';
 import { getState, pushToast, dismissToast, ui, type AppState } from '../../lib/store';
 import { t } from '../../lib/i18n';
 

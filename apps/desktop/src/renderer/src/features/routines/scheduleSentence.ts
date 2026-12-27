@@ -1,7 +1,7 @@
 // A routine's schedule as one sentence (Weekly on Sat at 4:00 PM): its kind, and the parts that kind reads, kept as the
 // person switches kinds. Every repeating kind is a cron the computer runs; one this can't read back stays Custom. Once
 // is a date and a time (the routine's `once`).
-import { parseTimeValue, timeValue } from '@appubot/chat-core';
+import { parseTimeValue, timeValue } from '@zuby/chat-core';
 
 export type SchedKind = 'once' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'custom';
 export const SCHED_KINDS: SchedKind[] = ['once', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'custom'];

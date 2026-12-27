@@ -2,7 +2,7 @@ import { arch, homedir, platform } from 'node:os';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BotAccessory, BotShape, UPLOAD_MAX, type CloudCreditSettings, type CloudInfo, type CloudState, type CloudTeamLogins, type PromoStatus, type SystemInfo } from '@appubot/protocol';
+import { BotAccessory, BotShape, UPLOAD_MAX, type CloudCreditSettings, type CloudInfo, type CloudState, type CloudTeamLogins, type PromoStatus, type SystemInfo } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
 import { headless, publicDoor, relayReached } from '../mode';

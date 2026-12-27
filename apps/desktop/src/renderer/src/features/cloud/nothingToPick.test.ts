@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 
 vi.mock('../../lib/platform', async (orig) => ({ ...(await orig<typeof import('../../lib/platform')>()), IS_WEB: true }));
 

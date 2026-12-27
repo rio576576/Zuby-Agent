@@ -1,5 +1,5 @@
 /**
- * The bot file (`appubot.bot/v1`, saved as `<name>.appubot`): one bot as it can be shared with someone else. It
+ * The bot file (`zuby.bot/v1`, saved as `<name>.zuby`): one bot as it can be shared with someone else. It
  * carries what the bot is (its name, look, what it does, its instructions, skills and routines) and what it would like
  * (an agent and model, its apps, computer use, an approval level), never what belongs to the person who made it: no
  * memory, About you, chats or threads, Vault items, keys or tokens, chat-service links, files or the computer's own
@@ -14,9 +14,9 @@ import { APPROVAL_LEVELS, approvalLevel, type ApprovalLevel } from './approvals'
 import { CHARACTER_BODY_CHARS, CHARACTER_BODY_MAX, CHARACTER_NAME_MAX, CharacterFaceSchema, type Character } from './characters';
 import { BOT_COLORS, BotAccessory, BotShape, currentBotColor, type Bot, type Routine } from './entities';
 
-export const BOT_FILE_FORMAT = 'appubot.bot/v1';
-export const BOT_FILE_EXTENSION = 'appubot';
-export const BOT_FILE_MIME = 'application/vnd.appubot.bot+json';
+export const BOT_FILE_FORMAT = 'zuby.bot/v1';
+export const BOT_FILE_EXTENSION = 'zuby';
+export const BOT_FILE_MIME = 'application/vnd.zuby.bot+json';
 /** a bot file bigger than this isn't one */
 export const BOT_FILE_BYTES_MAX = 512 * 1024;
 
@@ -38,7 +38,7 @@ export const BOT_FILE_TAGS_MAX = 5;
 export const BOT_CATEGORIES = ['productivity', 'email', 'research', 'finance', 'shopping', 'careers', 'marketing', 'developer', 'personal'] as const;
 export type BotCategory = (typeof BOT_CATEGORIES)[number];
 
-/** A directory slug: what `appubot://directory/add?slug=…` and `https://appu.bot/directory/<slug>.appubot` name. */
+/** A directory slug: what `zuby://directory/add?slug=…` and `https://zuby.bot/directory/<slug>.zuby` name. */
 export const BOT_SLUG = /^[a-z0-9-]{2,48}$/;
 /** An app (its toolkit slug, as the apps catalogue names it). */
 export const BOT_FILE_APP = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -147,7 +147,7 @@ export function parseBotFile(raw: string | unknown): BotFile {
     try { data = JSON.parse(raw.replace(/^\uFEFF/, '')); } catch { throw new BotFileError('not-json'); }
   }
   const format = data && typeof data === 'object' ? (data as { format?: unknown }).format : undefined;
-  if (typeof format !== 'string' || !format.startsWith('appubot.bot/')) throw new BotFileError('not-a-bot-file');
+  if (typeof format !== 'string' || !format.startsWith('zuby.bot/')) throw new BotFileError('not-a-bot-file');
   if (format !== BOT_FILE_FORMAT) throw new BotFileError('newer');
   const parsed = BotFileSchema.safeParse(data);
   if (!parsed.success) throw new BotFileError('invalid', parsed.error.issues[0]?.path.join('.'));
@@ -311,22 +311,22 @@ export function botFileText(file: BotFile): string {
   return JSON.stringify(file, null, 2) + '\n';
 }
 
-/** A file name for it: `news-brief.appubot`. */
+/** A file name for it: `news-brief.zuby`. */
 export function botFileName(file: Pick<BotFile, 'name'>): string {
   const base = file.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
   return (base || 'bot') + '.' + BOT_FILE_EXTENSION;
 }
 
 /** The directory's address for a slug's file; null for a slug that isn't one. */
-export function directoryBotFileUrl(slug: string, site = 'https://appu.bot'): string | null {
+export function directoryBotFileUrl(slug: string, site = 'https://zuby.bot'): string | null {
   return BOT_SLUG.test(slug) ? site + '/directory/' + slug + '.' + BOT_FILE_EXTENSION : null;
 }
 
-/** An `appubot://directory/add?slug=…` link's slug; null for any other link or a slug that isn't one. */
+/** An `zuby://directory/add?slug=…` link's slug; null for any other link or a slug that isn't one. */
 export function directoryLinkSlug(url: string): string | null {
   let u: URL;
   try { u = new URL(url); } catch { return null; }
-  if (u.protocol !== 'appubot:') return null;
+  if (u.protocol !== 'zuby:') return null;
   // host `directory`, path `/add` (some platforms fold the host into the path)
   const path = (u.host + u.pathname).replace(/^\/+|\/+$/g, '').toLowerCase();
   if (path !== 'directory/add') return null;
@@ -334,15 +334,15 @@ export function directoryLinkSlug(url: string): string | null {
   return BOT_SLUG.test(slug) ? slug : null;
 }
 
-/* ---------- the directory's list (https://appu.bot/directory/index.json) ---------- */
+/* ---------- the directory's list (https://zuby.bot/directory/index.json) ---------- */
 
-export const DIRECTORY_INDEX_URL = 'https://appu.bot/directory/index.json';
+export const DIRECTORY_INDEX_URL = 'https://zuby.bot/directory/index.json';
 /** the same list where the Marketplace reads it (the site serves both) */
-export const BOTS_INDEX_URL = 'https://appu.bot/bots/index.json';
+export const BOTS_INDEX_URL = 'https://zuby.bot/bots/index.json';
 /** an index bigger than this isn't one */
 export const DIRECTORY_INDEX_BYTES_MAX = 8 * 1024 * 1024;
 
-const siteUrl = z.string().max(500).refine((u) => { try { return new URL(u).origin === 'https://appu.bot'; } catch { return false; } });
+const siteUrl = z.string().max(500).refine((u) => { try { return new URL(u).origin === 'https://zuby.bot'; } catch { return false; } });
 
 export const DirectoryBotSchema = z.object({
   slug: z.string().regex(BOT_SLUG),

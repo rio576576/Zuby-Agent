@@ -2,7 +2,7 @@
  * Batches on Zuby Agent Connect's route: a phone that reads them gets a streaming reply in a few frames per second instead
  * of one per event (every frame is a relay message), with no more delay than the window, while answers, urgent events
  * and live pictures don't wait; older phones and other routes get every frame as before; a resume replays across
- * batches with the same seqs. `APPUBOT_BENCH=1` prints the measurements.
+ * batches with the same seqs. `ZUBY_BENCH=1` prints the measurements.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -10,8 +10,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import WebSocket from 'ws';
-import { GatewayClient, type WebSocketLike } from '@appubot/client';
-import { BATCH_FEATURE, CONNECT_PEER_HEADER, PROTOCOL_VERSION, type Bot, type Thread } from '@appubot/protocol';
+import { GatewayClient, type WebSocketLike } from '@zuby/client';
+import { BATCH_FEATURE, CONNECT_PEER_HEADER, PROTOCOL_VERSION, type Bot, type Thread } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import { BATCH_WINDOW_MS } from './gateway';
 import type { Watcher } from './services/liveView';
@@ -20,7 +20,7 @@ import { silentLogger } from './util';
 
 type Rec = Record<string, unknown>;
 const WINDOW = BATCH_WINDOW_MS.connect!;
-const BENCH = process.env.APPUBOT_BENCH === '1';
+const BENCH = process.env.ZUBY_BENCH === '1';
 
 /**
  * How long this process stood still at most from now until `stop()`: how much later than due a 5 ms timer fired. A
@@ -116,7 +116,7 @@ const eventsIn = (p: Phone, from: number, to: number) => p.events().filter((x) =
 const conns = () => [...(core.gateway as unknown as { conns: Set<{ route: string; outbox?: unknown; watcher: Watcher }> }).conns];
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-gw-batch-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-gw-batch-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -206,7 +206,7 @@ describe('a streaming reply over Zuby Agent Connect', () => {
     // fewer frames, by the rule that holds on any machine: the older phone gets a frame per event, the batching one a
     // frame per window at most (a timer never fires early). How many times fewer that comes to depends on how late this
     // machine's timers fire (each one about 15 ms late and it drops under 3 times), so that is a measurement, printed
-    // with APPUBOT_BENCH=1, not a check
+    // with ZUBY_BENCH=1, not a check
     expect(eventsIn(legacy, a.legacy, b.legacy)).toBe(b.legacy - a.legacy);
     expect(b.batched - a.batched).toBeLessThanOrEqual(Math.ceil((b.t - a.t) / WINDOW) + 1);
     expect(b.batched - a.batched).toBeLessThan(b.legacy - a.legacy);

@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { WebSocket } from 'ws';
-import { CONNECT_PEER_HEADER, SECURE_PEER_HEADER, type Settings } from '@appubot/protocol';
+import { CONNECT_PEER_HEADER, SECURE_PEER_HEADER, type Settings } from '@zuby/protocol';
 import type { Core } from './app';
 import type { CoreDeps } from './context';
 import { connectionRole, hostAllowed, peerPolicy } from './gateway';
@@ -29,7 +29,7 @@ afterAll(async () => {
 });
 
 function make(kind: Kind, extra: Partial<CoreDeps> = {}): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-server-gw-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-server-gw-'));
   roots.push(root);
   const core = coreOf(kind, root, extra);
   cores.push(core);
@@ -118,7 +118,7 @@ describe('the channel’s replays (checkPeer)', () => {
     const core = await serverUp();
     core.services.settings.update({ connect: { enabled: false }, gateway: { ...core.services.settings.get().gateway, bind: 'loopback' } });
     expect(await core.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: true, route: 'connect', ip: '198.51.100.4', secure: true });
-    expect(await core.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: 'connect', 'x-appubot-stream': 'abc' })).toEqual({ ok: true, route: 'connect', ip: 'connect', secure: true, stream: 'abc', pairKey: 'connect/abc' });
+    expect(await core.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: 'connect', 'x-zuby-stream': 'abc' })).toEqual({ ok: true, route: 'connect', ip: 'connect', secure: true, stream: 'abc', pairKey: 'connect/abc' });
     // the header counts from loopback only
     expect(await core.gateway.checkPeer('203.0.113.5', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toMatchObject({ ok: false });
     // the relay not running (stopped, or the server not claimed): nothing comes that way

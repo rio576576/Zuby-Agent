@@ -68,7 +68,7 @@ afterAll(async () => {
 });
 
 async function makeCore(): Promise<Core> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-tg-start-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-tg-start-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

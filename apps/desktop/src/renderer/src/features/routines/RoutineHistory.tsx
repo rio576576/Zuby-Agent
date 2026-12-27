@@ -1,8 +1,8 @@
 // A routine's recent runs, newest first, in its editor: when each ran (by hand or at its time) and how it went. A run
 // that had a chat opens it.
 import { useEffect, useState } from 'react';
-import type { RoutineRun } from '@appubot/protocol';
-import { clockTime, intlLocale } from '@appubot/chat-core';
+import type { RoutineRun } from '@zuby/protocol';
+import { clockTime, intlLocale } from '@zuby/chat-core';
 import { Check, Clock, Minus, Pause, X } from '../../components/ui/icons';
 import { FIELD_LABEL, Icon, cn } from '../../components/ui';
 import { activeComputer, rpc } from '../../lib/gateway';

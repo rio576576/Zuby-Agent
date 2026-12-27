@@ -4,11 +4,11 @@
  * seconds; steps whose inputs are all in start together), so the board can be shown being made and run.
  * `&workflows=empty` starts with none; `&workflows=running` opens with a run going; `old`, `fail` and `slow` show a
  * computer too old for workflows, a list that can't be read and one still on its way; `newer`, a board with a step from
- * a later version (`&role=limited`: a device that may only look); `made`, Appu making one from its chat 6 s in. Dry runs use the computer's
+ * a later version (`&role=limited`: a device that may only look); `made`, zuby making one from its chat 6 s in. Dry runs use the computer's
  * own walk (chat-core `dryRunBoard`). `&workflowFolders=1` sorts the invoices board into a folder.
  */
-import { WorkflowNodeSchema, WorkflowRunSchema, WorkflowSchema, newId, type Workflow, type WorkflowEdge, type WorkflowFolders, type WorkflowNode, type WorkflowVersion, type WorkflowRun, type WorkflowStepRun } from '@appubot/protocol';
-import { NO_FOLDERS, applyFolderAction, prunedFolders, checkPasses, dryRunBoard, edgePasses, feedsOf, fieldTexts, fieldsOf, groupsOn, isMessageTrigger, parseCheck, runScope, upstreamOf, valuesInto, workflowNodeText, type FieldValues } from '@appubot/chat-core';
+import { WorkflowNodeSchema, WorkflowRunSchema, WorkflowSchema, newId, type Workflow, type WorkflowEdge, type WorkflowFolders, type WorkflowNode, type WorkflowVersion, type WorkflowRun, type WorkflowStepRun } from '@zuby/protocol';
+import { NO_FOLDERS, applyFolderAction, prunedFolders, checkPasses, dryRunBoard, edgePasses, feedsOf, fieldTexts, fieldsOf, groupsOn, isMessageTrigger, parseCheck, runScope, upstreamOf, valuesInto, workflowNodeText, type FieldValues } from '@zuby/chat-core';
 import { GatewayError } from '../lib/gateway';
 import type { MockGateway } from './MockGateway';
 import type { Handlers } from './mockHandlers';
@@ -18,7 +18,7 @@ import { heavyCopies, mockHeavy } from './mockStress';
 
 type WorkflowHandlers = Pick<Handlers, 'workflows.list' | 'workflows.create' | 'workflows.update' | 'workflows.delete' | 'workflows.folders' | 'workflows.folder' | 'workflows.versions' | 'workflows.version' | 'workflows.restore' | 'workflows.run' | 'workflows.runs' | 'workflows.stop' | 'workflows.retry' | 'workflows.answer' | 'workflows.places' | 'workflows.roles'>;
 
-const BOT_NAMES: Record<string, string> = { [IDS.appu]: 'Zuby', [IDS.ledger]: 'Ledger' };
+const BOT_NAMES: Record<string, string> = { [IDS.zuby]: 'Zuby', [IDS.ledger]: 'Ledger' };
 /** how long a bot "takes" in the preview */
 const REPLY_MS = 2200;
 const node = (n: Record<string, unknown> & { id: string; kind: WorkflowNode['kind']; x: number; y: number }): WorkflowNode => WorkflowNodeSchema.parse(n);
@@ -58,7 +58,7 @@ function samples(): Workflow[] {
         node({ id: 'n_sheet', kind: 'asset', name: 'Invoices sheet', x: 0, y: -312, file: mockPicture('sheet', 'numbers-invoices.png') }),
         node({ id: 'n_tone', kind: 'prompt', name: 'House style', x: 0, y: 440, text: 'Keep it warm and short. Sign off as the accounts team.' }),
         node({ id: 'n_find', kind: 'agent', name: 'Find unpaid', x: 448, y: 0, botId: IDS.ledger, task: 'List every invoice that is unpaid or past due, with the client, amount and days late.', retries: 2 }),
-        node({ id: 'n_draft', kind: 'agent', name: 'Draft reminders', x: 936, y: 96, botId: IDS.appu, task: 'Draft a short reminder email for each client in {{previous}}', retries: 1 }),
+        node({ id: 'n_draft', kind: 'agent', name: 'Draft reminders', x: 936, y: 96, botId: IDS.zuby, task: 'Draft a short reminder email for each client in {{previous}}', retries: 1 }),
         node({ id: 'n_ok', kind: 'approval', x: 1424, y: 96, question: 'Send these reminders?', expireHours: 24 }),
         node({ id: 'n_out', kind: 'output', x: 1872, y: 96, title: 'Reminders sent' }),
       ],
@@ -69,8 +69,8 @@ function samples(): Workflow[] {
     WorkflowSchema.parse({
       id: 'wfl_triage', name: 'Sort support requests', enabled: true,
       nodes: [
-        node({ id: 't_tr', kind: 'trigger', x: 0, y: 96, trigger: { type: 'slack', via: 'sl_appu', conv: 'C0SUPPORT' } }),
-        node({ id: 't_sort', kind: 'agent', name: 'Sort the request', x: 448, y: 32, botId: IDS.appu, task: 'Sort this support request by how urgent it is: {{input}}', answer: 'urgency: high | normal | low\nsummary: text' }),
+        node({ id: 't_tr', kind: 'trigger', x: 0, y: 96, trigger: { type: 'slack', via: 'sl_zuby', conv: 'C0SUPPORT' } }),
+        node({ id: 't_sort', kind: 'agent', name: 'Sort the request', x: 448, y: 32, botId: IDS.zuby, task: 'Sort this support request by how urgent it is: {{input}}', answer: 'urgency: high | normal | low\nsummary: text' }),
         node({ id: 't_if', kind: 'condition', name: 'Urgent?', x: 936, y: 64, check: 'urgency = high' }),
         node({ id: 't_ping', kind: 'output', name: 'Tell me now', x: 1424, y: -24, title: 'Urgent request', message: 'Urgent: {{summary}}' }),
         node({ id: 't_draft', kind: 'llm', name: 'Draft a reply', x: 1424, y: 336, prompt: 'Draft a short, friendly reply about: {{summary}}', system: 'Warm and plain. Three sentences at most.' }),
@@ -83,7 +83,7 @@ function samples(): Workflow[] {
       id: 'wfl_brief', name: 'Morning brief', enabled: false,
       nodes: [
         node({ id: 'b_tr', kind: 'trigger', x: 0, y: 48, trigger: { type: 'schedule', cron: '0 8 * * *' } }),
-        node({ id: 'b_sum', kind: 'agent', x: 448, y: 0, botId: IDS.appu, task: 'Gather yesterday’s news on AI and startups. List the five that matter most, one line each with its link.' }),
+        node({ id: 'b_sum', kind: 'agent', x: 448, y: 0, botId: IDS.zuby, task: 'Gather yesterday’s news on AI and startups. List the five that matter most, one line each with its link.' }),
         node({ id: 'b_out', kind: 'output', x: 952, y: 48, title: 'Morning brief' }),
       ],
       edges: [edge('b_tr', 'b_sum'), edge('b_sum', 'b_out')],
@@ -99,7 +99,7 @@ const previousOf = (r: Pick<WorkflowRun, 'nodes' | 'edges' | 'stepRuns'>, id: st
 /** a finished run of the whole board at `at`; `failAt` fails that step and skips what comes after */
 function pastRun(w: Workflow, number: number, at: number, failAt?: string): WorkflowRun {
   const heard = w.nodes.some((n) => n.kind === 'trigger' && isMessageTrigger(n.trigger));
-  const said = heard ? { trigger: 'message' as const, input: 'Hi, sign-in fails since the update. Three of us are stuck.', origin: { service: 'slack' as const, via: 'sl_appu', conv: 'C0SUPPORT', replyTo: '1765440000.0001', who: 'Maya' } } : { trigger: 'schedule' as const };
+  const said = heard ? { trigger: 'message' as const, input: 'Hi, sign-in fails since the update. Three of us are stuck.', origin: { service: 'slack' as const, via: 'sl_zuby', conv: 'C0SUPPORT', replyTo: '1765440000.0001', who: 'Maya' } } : { trigger: 'schedule' as const };
   const out: WorkflowRun = { id: `${w.id}_r${number}`, workflowId: w.id, number, ...said, dryRun: false, status: failAt ? 'failed' : 'done', name: w.name, nodes: w.nodes, edges: w.edges, stepRuns: w.nodes.map((n) => ({ stepId: n.id, status: 'pending', attempts: [] })), createdAt: at, startedAt: at };
   let t = at;
   const order = [...w.nodes].sort((a, b) => a.x - b.x);
@@ -224,11 +224,11 @@ export function createWorkflowHandlers(g: MockGateway): WorkflowHandlers {
     return r;
   };
   if (mode === 'running' && workflows[0]) start(workflows[0], {});
-  // Appu makes a workflow from its chat a few seconds in (shown to whoever sent Appu a message here meanwhile)
+  // zuby makes a workflow from its chat a few seconds in (shown to whoever sent zuby a message here meanwhile)
   if (mode === 'made') {
     setTimeout(() => {
       const now = Date.now();
-      putW(WorkflowSchema.parse({ ...samples()[1], id: newId('wfl'), name: 'Weekly sales digest', enabled: false, madeBy: IDS.appu, createdAt: now, updatedAt: now }));
+      putW(WorkflowSchema.parse({ ...samples()[1], id: newId('wfl'), name: 'Weekly sales digest', enabled: false, madeBy: IDS.zuby, createdAt: now, updatedAt: now }));
     }, 6000);
   }
 
@@ -283,9 +283,9 @@ export function createWorkflowHandlers(g: MockGateway): WorkflowHandlers {
       return next;
     },
     'workflows.places': () => [
-      { service: 'slack', via: 'sl_appu', conv: 'C0SUPPORT', name: '#support', at: ago(HOUR) },
+      { service: 'slack', via: 'sl_zuby', conv: 'C0SUPPORT', name: '#support', at: ago(HOUR) },
       { service: 'telegram', via: 'telegram', conv: '5521', name: 'Sarthak', at: ago(2 * HOUR) },
-      { service: 'slack', via: 'sl_appu', conv: 'C0TEAM', name: '#team', at: ago(DAY) },
+      { service: 'slack', via: 'sl_zuby', conv: 'C0TEAM', name: '#team', at: ago(DAY) },
     ],
     'workflows.roles': () => [
       { id: 'r_ops', name: 'Ops' },

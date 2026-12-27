@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SettingsSchema, type Bot } from '@appubot/protocol';
+import { SettingsSchema, type Bot } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -53,7 +53,7 @@ describe('Settings › Global on a computer', () => {
   let core: Core; let root: string;
   const s = () => core.services;
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-global-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-global-'));
     const data = join(root, 'data');
     mkdirSync(data, { recursive: true });
     // what an older version left: two bots without `follows`, one on Settings' model and one on its own

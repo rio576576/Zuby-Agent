@@ -3,7 +3,7 @@
  * one note, the confirmations, the steps as they run, the result, and the saved copies to pick from. Pure functions over
  * the protocol's `CloudRepair` / `CloudBackup`. The computer is "your Zuby Agent computer" here, never a product name.
  */
-import type { CloudBackup, CloudComputer, CloudRepair, CloudRepairKind, CloudRepairState } from '@appubot/protocol';
+import type { CloudBackup, CloudComputer, CloudRepair, CloudRepairKind, CloudRepairState } from '@zuby/protocol';
 import { clockTime } from './format';
 import { shortDate } from './cloud';
 import { t } from './i18n';

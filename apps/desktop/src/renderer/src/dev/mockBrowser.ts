@@ -4,7 +4,7 @@
  * `unavailable`: no browser can run here; `blank`: running on a blank tab, which offers no live view); without it the
  * browser is closed and the panel has no Browser tab.
  */
-import type { BrowserView } from '@appubot/protocol';
+import type { BrowserView } from '@zuby/protocol';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';
 

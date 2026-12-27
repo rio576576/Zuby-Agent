@@ -3,7 +3,7 @@
  * computer): `vault.saveMany` in runs of `VAULT_SAVE_MANY_MAX`, each run all or nothing, so a file of hundreds is a
  * few calls rather than a round trip each. A computer from before `vault.saveMany` gets them one `vault.save` at a time.
  */
-import { VAULT_SAVE_MANY_MAX, type MethodParams, type VaultItem } from '@appubot/protocol';
+import { VAULT_SAVE_MANY_MAX, type MethodParams, type VaultItem } from '@zuby/protocol';
 import { GatewayError, type GatewayLike } from '../../lib/gateway';
 
 export type VaultSave = MethodParams<'vault.save'>;

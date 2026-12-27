@@ -1,11 +1,11 @@
-// The Marketplace: every bot and skill on appu.bot and every app a bot can use, in the rail beside Workflows. The
+// The Marketplace: every bot and skill on zuby.bot and every app a bot can use, in the rail beside Workflows. The
 // header picks Bots, Skills or Apps and searches; under it, the categories as chips on a bar that stays put (as many as
 // fit, the rest under More), then the cards. A card opens its sheet (BotSheet, SkillSheet, AppSheet), where Add brings
 // it in; a bot's or skill's own Add opens the same sheet, an app's connects it; a bot already added from here, or a
 // skill a bot has, says Added, with those bots. A site Add opens a sheet here too (marketplaceStore.ts), so nothing is
 // added before Add.
 import { useEffect, useMemo, type KeyboardEvent } from 'react';
-import type { Bot, DirectoryBot, MarketSkill } from '@appubot/protocol';
+import type { Bot, DirectoryBot, MarketSkill } from '@zuby/protocol';
 import { AlertCircle, Search } from '../../components/ui/icons';
 import { BotAvatar, Button, EmptyState, Icon, Tooltip, cn } from '../../components/ui';
 import { SEGMENT, SEGMENT_TRACK, SegmentChip } from '../../components/ui/Tabs';

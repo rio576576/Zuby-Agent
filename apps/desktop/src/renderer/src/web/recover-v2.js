@@ -8,7 +8,7 @@
 // stays the same from one version to the next, so both have it, and browsers keep it for a year: a change to it needs a
 // new name (recover-v3.js), here and in webRecover.mjs, which goes on sending out the one before for pages that ask for it.
 (function () {
-  var KEY = 'appubot:recover';
+  var KEY = 'zuby:recover';
   var FILES = location.origin + '/app/web/assets/';
   var WAIT = 2000;
   var STEP = 1000;
@@ -59,7 +59,7 @@
 
   function words() {
     var asked = [];
-    try { asked.push(localStorage.getItem('appubot:language')); } catch (e) { /* the browser's */ }
+    try { asked.push(localStorage.getItem('zuby:language')); } catch (e) { /* the browser's */ }
     asked = asked.concat(navigator.languages || [], navigator.language);
     for (var i = 0; i < asked.length; i++) {
       var tag = asked[i];
@@ -121,7 +121,7 @@
     button.type = 'button';
     button.style.cssText = 'height:36px;padding:0 18px;border:0;border-radius:9999px;font:inherit;font-weight:500;background:CanvasText;color:Canvas;cursor:pointer';
     button.textContent = w.text[1];
-    button.onclick = function () { button.disabled = true; button.style.opacity = '.5'; count(0); window.appubotReload(); };
+    button.onclick = function () { button.disabled = true; button.style.opacity = '.5'; count(0); window.zubyReload(); };
     box.appendChild(line);
     box.appendChild(button);
     document.body.appendChild(box);
@@ -165,7 +165,7 @@
   }
 
   /** Reload, for the button here and the app's own (missingPart.ts): the files a browser remembers as missing are asked for first */
-  window.appubotReload = function () {
+  window.zubyReload = function () {
     var go = function () { location.reload(); };
     setTimeout(go, SLOW / 2);
     missing(files(), false).then(go, go);
@@ -180,7 +180,7 @@
   // one the app asks for itself
   window.addEventListener('vite:preloadError', failed);
   // back online with nothing on the page
-  window.addEventListener('online', function () { if (document.getElementById('recover') && blank()) window.appubotReload(); });
+  window.addEventListener('online', function () { if (document.getElementById('recover') && blank()) window.zubyReload(); });
 
   // the app has stood for a minute: the next time counts from the start
   setTimeout(function () { if (!blank() && !busy) count(0); }, WELL);

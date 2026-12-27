@@ -154,11 +154,11 @@ describe('WhatsApp', () => {
     const codes: unknown[] = [];
     x.d.events.failed = (e) => failed.push(e);
     x.d.events.signIn = (s) => codes.push(s);
-    const lib = await import('@appubot/whatsapp');
+    const lib = await import('@zuby/whatsapp');
     const c = new WhatsappClient({ dir: '/nonexistent', mode }, x.d, async () => lib);
     const sent: { jid: string; content: any }[] = [];
     const sock = {
-      user: { id: ME, lid: ME_LID, name: 'Appu' },
+      user: { id: ME, lid: ME_LID, name: 'zuby' },
       sendMessage: async (jid: string, content: unknown) => { sent.push({ jid, content }); return { key: { id: `S${sent.length}`, remoteJid: jid, fromMe: true } }; },
       readMessages: async () => undefined,
       ev: { removeAllListeners: () => undefined },

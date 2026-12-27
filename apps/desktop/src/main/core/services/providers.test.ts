@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BotSchema, ThreadSchema, type Provider } from '@appubot/protocol';
+import { BotSchema, ThreadSchema, type Provider } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { buildHandlers, checkRole } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -17,7 +17,7 @@ const emitted: Provider[] = [];
 const bot = (id: string, providerId: string) => BotSchema.parse({ id, slug: id, name: id, providerId, workspace: join(root, 'bots', id), createdAt: 1, updatedAt: 1 });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-providers-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-providers-'));
   const data = join(root, 'data');
   mkdirSync(data, { recursive: true });
   // what an older Zuby Agent left behind: Gemini's switch saved as a built-in, the default and a bot on it, a chat on it,

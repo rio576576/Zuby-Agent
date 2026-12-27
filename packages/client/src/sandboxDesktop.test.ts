@@ -3,7 +3,7 @@
  * that isn't is started once and waited for; one that can't start says why; and the wait has an end.
  */
 import { describe, expect, test } from 'vitest';
-import type { SandboxStatus } from '@appubot/protocol';
+import type { SandboxStatus } from '@zuby/protocol';
 import { SANDBOX_READY_WAIT_MS, sandboxDesktopLink } from './sandboxDesktop';
 
 class NotReady extends Error {}

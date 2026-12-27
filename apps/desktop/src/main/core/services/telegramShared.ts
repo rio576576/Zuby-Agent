@@ -2,8 +2,8 @@
 import { randomInt } from 'node:crypto';
 import { Agent as HttpsAgent } from 'node:https';
 import { GrammyError, HttpError } from 'grammy';
-import type { Bot } from '@appubot/protocol';
-import { characterKey, type CharacterFigure } from '@appubot/chat-core';
+import type { Bot } from '@zuby/protocol';
+import { characterKey, type CharacterFigure } from '@zuby/chat-core';
 import { errMsg } from '../util';
 import { t } from '../i18n';
 

@@ -3,7 +3,7 @@ import {
   AlignmentType, BorderStyle, Document, ExternalHyperlink, HeadingLevel, ImageRun, LevelFormat, Packer, PageBreak, PageOrientation,
   Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType, type IParagraphOptions, type ParagraphChild,
 } from 'docx';
-import type { ChartSpec } from '@appubot/protocol';
+import type { ChartSpec } from '@zuby/protocol';
 import { chartSvg, PRINT_PALETTE } from './chart';
 import { formatValue } from './format';
 import { documentPages, INK, LINK, OFFICE_FONT } from './html';

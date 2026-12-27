@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { DeviceLogin } from '@appubot/protocol';
+import type { DeviceLogin } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -55,7 +55,7 @@ describe('DeviceLoginService', () => {
   };
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-device-login-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-device-login-'));
     script = join(root, 'login.cjs');
     writeFileSync(script, `
       const mode = process.argv[2];

@@ -11,7 +11,7 @@ import {
   ACCOUNT_GROUP, type AnalyticsAgent, type AnalyticsApp, type AnalyticsEvent, type AnalyticsFeature, type EventProps,
   type ProfileTraits, cleanEvent, cleanProfileTraits, cleanValue, isMoneyEvent, utcDay,
 } from './catalog';
-import { DATABUDDY } from '@appubot/protocol';
+import { DATABUDDY } from '@zuby/protocol';
 import { errorReport } from './exceptions';
 
 /** Databuddy's ingestion host (events, errors, identify) */
@@ -52,10 +52,10 @@ export interface ErrorItem {
 export type AnalyticsKey = 'id' | 'account' | 'group' | 'opened' | 'daily' | 'first_task' | 'queue';
 
 /**
- * Where the web app (appu.bot/app) keeps each key in its browser's localStorage. The site shares that origin and
+ * Where the web app (zuby.bot/app) keeps each key in its browser's localStorage. The site shares that origin and
  * reads `account` to identify its own tracker as the signed-in person.
  */
-export const webAnalyticsKey = (k: AnalyticsKey): string => `appubot:analytics:${k}`;
+export const webAnalyticsKey = (k: AnalyticsKey): string => `zuby:analytics:${k}`;
 
 export interface AnalyticsStorage {
   get(key: AnalyticsKey): string | null | undefined;

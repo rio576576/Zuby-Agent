@@ -1,7 +1,7 @@
-// The web build of the desktop window (appu.bot/app): the same renderer as electron.vite.config.ts's, served by the
+// The web build of the desktop window (zuby.bot/app): the same renderer as electron.vite.config.ts's, served by the
 // backend under /app (its files under /app/web/), with the preload bridge and this Mac's gateway replaced in the
 // browser (src/renderer/src/web). `pnpm dev:web` serves it at http://localhost:5199/app with /app's account and API
-// proxied to appu.bot (APPUBOT_WEB_BACKEND for another), its cookies kept on localhost.
+// proxied to zuby.bot (ZUBY_WEB_BACKEND for another), its cookies kept on localhost.
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -11,10 +11,10 @@ import { pureProtocol } from './scripts/pureProtocol.mjs';
 import { mockPages } from './scripts/mockPages.mjs';
 import { webRecover } from './scripts/webRecover.mjs';
 
-const BACKEND = (process.env.APPUBOT_WEB_BACKEND ?? 'https://appu.bot').replace(/\/+$/, '');
-const mock = process.env.VITE_APPUBOT_MOCK === '1';
+const BACKEND = (process.env.ZUBY_WEB_BACKEND ?? 'https://zuby.bot').replace(/\/+$/, '');
+const mock = process.env.VITE_ZUBY_MOCK === '1';
 /** the site beside the app: the Marketplace's lists and bot files (/directory, /skills), proxied in dev */
-const SITE = (process.env.APPUBOT_WEB_SITE ?? 'https://appu.bot').replace(/\/+$/, '');
+const SITE = (process.env.ZUBY_WEB_SITE ?? 'https://zuby.bot').replace(/\/+$/, '');
 const toSite: ProxyOptions = { target: SITE, changeOrigin: true, secure: true };
 
 /** the newest version in What's new: what this build tells a computer it pairs with */
@@ -26,7 +26,7 @@ function latestVersion(): string {
 /** /app and the app's own paths load the page (web.html); everything else under /app goes to the backend */
 const APP_PAGE = /^\/app\/?(\?.*)?$/;
 const pageAtApp = (): Plugin => ({
-  name: 'appubot-web-page',
+  name: 'zuby-web-page',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       if (req.url && APP_PAGE.test(req.url)) req.url = `/app/web.html${req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''}`;
@@ -60,11 +60,11 @@ export default defineConfig({
   plugins: [pageAtApp(), react(), tailwindcss(), pureProtocol(), mockPages(mock), webRecover()],
   resolve: { alias: { '@': resolve('src/renderer/src') } },
   define: {
-    'import.meta.env.VITE_APPUBOT_WEB': JSON.stringify('1'),
-    'import.meta.env.VITE_APPUBOT_VERSION': JSON.stringify(process.env.APPUBOT_WEB_VERSION ?? latestVersion()),
+    'import.meta.env.VITE_ZUBY_WEB': JSON.stringify('1'),
+    'import.meta.env.VITE_ZUBY_VERSION': JSON.stringify(process.env.ZUBY_WEB_VERSION ?? latestVersion()),
   },
   server: {
-    port: Number(process.env.APPUBOT_WEB_PORT ?? 5199),
+    port: Number(process.env.ZUBY_WEB_PORT ?? 5199),
     strictPort: true,
     proxy: mock ? { '/directory': toSite, '/bots': toSite, '/skills': toSite } : {
       '/directory': toSite,

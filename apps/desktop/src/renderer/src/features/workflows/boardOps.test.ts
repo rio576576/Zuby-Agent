@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { WorkflowNodeSchema, type WorkflowEdge, type WorkflowNode } from '@appubot/protocol';
+import { WorkflowNodeSchema, type WorkflowEdge, type WorkflowNode } from '@zuby/protocol';
 import { copyText, duplicate, group, guidesFor, insertOnEdge, paste, readClip, readingOrder, removeNodes, reorder, resetSize, resizeTo, search, snippet, toggleLock, ungroup, unlockAll, type BoardDoc } from './boardOps';
 import { newNote, newShape, newText } from './annotations';
-import { nodeSize } from '@appubot/chat-core';
+import { nodeSize } from '@zuby/chat-core';
 import { TIDY_COLUMN_GAP, snap } from './geometry';
 
 const node = (id: string, kind: WorkflowNode['kind'], x: number, y: number, extra: Record<string, unknown> = {}): WorkflowNode => WorkflowNodeSchema.parse({ id, kind, x, y, ...extra });

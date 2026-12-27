@@ -1,4 +1,4 @@
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import type { BubbleSpot } from './Bubble';
 
 /** messages of yours this close together read as one run */

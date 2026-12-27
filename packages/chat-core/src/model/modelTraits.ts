@@ -1,10 +1,10 @@
-import type { ModelSelection, ProviderOptionDescriptor } from "@appubot/protocol";
+import type { ModelSelection, ProviderOptionDescriptor } from "@zuby/protocol";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   isClaudeUltrathinkPrompt,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import { REASONING_EFFORT_OPTION_IDS } from "./threadExecution";
 import { fillMessage, identityMessage, type MessageResolver } from "./messages";
 

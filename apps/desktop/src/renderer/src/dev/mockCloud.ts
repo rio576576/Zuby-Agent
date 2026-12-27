@@ -37,13 +37,13 @@
 import type {
   CloudAccountView, CloudBackup, CloudCatalog, CloudRepair, CloudRepairKind, CloudRepairState, CloudComputer, CloudInterval, CloudPlanChangePreview, CloudPlanId, CloudSubscription, CloudTeam, CloudTeamMember, CloudTeamRole,
   CloudTeamView, CloudWorkPlanId, CloudWorkspaceView, DeviceLogin, CloudCredit, CloudPairedDevice,
-} from '@appubot/protocol';
-import { APPUBOT_AI_DEFAULT_MODEL, CLOUD_SEATS_MAX, cloudCreditUsd, cloudPlanSeats } from '@appubot/protocol';
-import { computerDisplayName, seatDropOffer } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { ZUBY_AI_DEFAULT_MODEL, CLOUD_SEATS_MAX, cloudCreditUsd, cloudPlanSeats } from '@zuby/protocol';
+import { computerDisplayName, seatDropOffer } from '@zuby/chat-core';
 import { GatewayError } from '../lib/gateway';
 import { fixStart, paywallStart } from '../features/cloud/cloudAccount';
 import type { Handlers } from './mockHandlers';
-import type { SandboxComputer, SandboxComputers } from '@appubot/protocol';
+import type { SandboxComputer, SandboxComputers } from '@zuby/protocol';
 import { mockBrainState } from './mockBrain';
 import { mockCredits, mockCreditsHistory } from './mockCredits';
 import type { MockGateway } from './MockGateway';
@@ -162,7 +162,7 @@ export function mockCredit(plan: CloudPlanId = currentPlan): CloudCredit {
   const p = catalogPlan(plan);
   const budgetCents = cloudCreditUsd((p.monthly?.amount ?? 4900) / 100) * 100;
   const out = q().get('credit') === 'out', ended = q().get('credit') === 'ended';
-  return { budgetCents, usedCents: out ? budgetCents + 12 : Math.round(budgetCents * 0.6), currency: 'USD', resetsAt: Date.now() + 9 * DAY, exhausted: out || ended, ...(ended ? { ended: true } : {}), defaultModel: APPUBOT_AI_DEFAULT_MODEL };
+  return { budgetCents, usedCents: out ? budgetCents + 12 : Math.round(budgetCents * 0.6), currency: 'USD', resetsAt: Date.now() + 9 * DAY, exhausted: out || ended, ...(ended ? { ended: true } : {}), defaultModel: ZUBY_AI_DEFAULT_MODEL };
 }
 
 function planInfo(): NonNullable<CloudComputer['plan']> {
@@ -426,7 +426,7 @@ function makeTeam(role: CloudTeamRole): MockTeam {
   ];
   return { state: (q().get('teamcloud') as MockTeam['state'] | null) ?? 'asleep', paired: true, team: recount({
     id: 'team_acme', name: q().get('teamname') ?? 'Acme', role, plan: 'team', interval: 'monthly', status: 'active', seats: 5, members: 0, used: 0,
-    minMembers: 2, maxMembers: 5, people, canManage: role === 'admin', accountUrl: 'https://appu.bot/app/account/teams/team_acme',
+    minMembers: 2, maxMembers: 5, people, canManage: role === 'admin', accountUrl: 'https://zuby.bot/app/account/teams/team_acme',
     subscription: { status: 'active', plan: 'team', interval: 'monthly', periodStart: now - 20 * DAY, periodEnd: now + 10 * DAY, cancelAtPeriodEnd: false, seats: 5 },
   }) };
 }
@@ -622,13 +622,13 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
   return {
     // a refresh reads afresh (a few seconds old at most), as main's service does
     'cloudAccount.status': (p) => (p?.refresh ? (view = { ...view, readAt: Date.now() }) : view),
-    'cloudAccount.signIn': () => { move(signedInto(), 1800); return { url: 'https://appu.bot/app/sign-in?mock=1', state: 'mock-state' }; },
+    'cloudAccount.signIn': () => { move(signedInto(), 1800); return { url: 'https://zuby.bot/app/sign-in?mock=1', state: 'mock-state' }; },
     'cloudAccount.finishSignIn': () => { state = signedInto(); view = mockCloudView(state); return view; },
     'cloudAccount.signOut': () => { move('signed-out'); return { ok: true as const }; },
     'cloudAccount.deleteAccount': async () => { await new Promise((r) => setTimeout(r, 900)); move('signed-out'); return { ok: true as const }; },
     'cloudAccount.checkout': (p) => {
       // Work plans aren't sold any more: the backend refuses their checkout (apps/cloud `workNotSold`)
-      if (workPlan(p.plan)) throw new GatewayError('conflict', 'Work plans aren’t sold any more. Pro takes 2 people and Ultra 5; for more, write to sarthak@appubot.com.');
+      if (workPlan(p.plan)) throw new GatewayError('conflict', 'Work plans aren’t sold any more. Pro takes 2 people and Ultra 5; for more, write to sarthak@zuby.com.');
       currentPlan = p.plan; currentInterval = p.interval; scheduledTo = null;
       move('provisioning', 1500); move('asleep', 9000);
       return { checkoutUrl: 'https://checkout.dodopayments.com/mock', sessionId: 'cks_mock' };
@@ -637,7 +637,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       const all = computersDb();
       if (!all) throw new GatewayError('not_found', 'computer not found: new');
       const own = view.account?.status;
-      if (own === 'suspended') throw new GatewayError('suspended', 'This account is paused; write to sarthak@appubot.com.');
+      if (own === 'suspended') throw new GatewayError('suspended', 'This account is paused; write to sarthak@zuby.com.');
       if (own === 'on_hold') throw new GatewayError('on_hold', 'Your payment is on hold; update your card from Manage billing, then add a computer.');
       if (own !== 'active' && own !== 'past_due' && own !== 'cancelling') throw new GatewayError('no_subscription', 'Start your Zuby Agent plan first, from Settings › Billing. Then you can add more computers.');
       const max = Number(q().get('addcap')) || 5;
@@ -663,7 +663,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       return w;
     },
     'cloudAccount.portal': (p) => { if (p.computer) needComputer(p.computer); if (p.team) needAdmin(p.team); return { url: 'https://customer.dodopayments.com/mock', expiresAt: Date.now() + 600_000 }; },
-    'cloudAccount.accountPage': (p) => { if (p.team) needAdmin(p.team); return { url: p.team ? `https://appu.bot/app/account/teams/${p.team}` : 'https://appu.bot/app/account' }; },
+    'cloudAccount.accountPage': (p) => { if (p.team) needAdmin(p.team); return { url: p.team ? `https://zuby.bot/app/account/teams/${p.team}` : 'https://zuby.bot/app/account' }; },
     'cloudAccount.previewPlanChange': (p) => (p.computer ? preview(p, needComputer(p.computer).plan) : p.team ? teamChange(needAdmin(p.team), p) : preview(p)),
     'cloudAccount.changePlan': (p) => {
       if (p.computer) {
@@ -699,7 +699,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       claimAt = Date.now();
       claimEnded = false;
       const code = 'K7QM-9TDW-X2PH';
-      return { id: 'clm_mock', code, expiresAt: Date.now() + 10 * 60_000, command: `curl -fsSL https://account.appubot.com/server | sh -s -- ${code}` };
+      return { id: 'clm_mock', code, expiresAt: Date.now() + 10 * 60_000, command: `curl -fsSL https://account.zuby.com/server | sh -s -- ${code}` };
     },
     'cloudAccount.serverClaimStatus': () => {
       const how = q().get('claim');
@@ -831,7 +831,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
     'cloudAccount.invite': (p) => {
       const t = needAdmin(p.team);
       const cap = Math.min(t.team.seats ?? 0, t.team.scheduledSeats ?? t.team.seats ?? 0);
-      if (t.team.workspace && t.team.used >= cap) throw new GatewayError('seat_limit', `Your plan takes up to ${cap} people (open invites count). ${cap < CLOUD_SEATS_MAX ? `Move up a plan (Ultra takes ${CLOUD_SEATS_MAX}), or write to sarthak@appubot.com for more.` : 'For more people, write to sarthak@appubot.com.'}`);
+      if (t.team.workspace && t.team.used >= cap) throw new GatewayError('seat_limit', `Your plan takes up to ${cap} people (open invites count). ${cap < CLOUD_SEATS_MAX ? `Move up a plan (Ultra takes ${CLOUD_SEATS_MAX}), or write to sarthak@zuby.com for more.` : 'For more people, write to sarthak@zuby.com.'}`);
       if (t.team.used >= cap) throw new GatewayError('seat_limit', 'Every seat is taken: add a seat first (or take an invite back).');
       if (t.team.people.some((m) => m.email === p.email.toLowerCase())) throw new GatewayError('conflict', `${p.email} is on the team or invited already.`);
       const now = Date.now();

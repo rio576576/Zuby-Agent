@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import decodeWebp, { init as initWebp } from '@jsquash/webp/decode';
-import { RELEASES, fallbackHeaderPixels } from '@appubot/chat-core';
+import { RELEASES, fallbackHeaderPixels } from '@zuby/chat-core';
 import { HEADER_GROUND, HEADER_H, HEADER_MAX_BYTES, HEADER_W, headerPicture } from './headerArt';
 
 const DIR = join(__dirname, 'headers');

@@ -4,7 +4,7 @@
 // bot speaks cuts the reading short. Everything said lands in the thread, so leaving shows it. Escape ends it.
 import type { CSSProperties, ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { Bot, PermissionRequest } from '@appubot/protocol';
+import type { Bot, PermissionRequest } from '@zuby/protocol';
 import { useShallow } from 'zustand/react/shallow';
 import { Mic, MicOff, X } from '../../components/ui/icons';
 import { Button, Icon, Tooltip, cn, isDialogOpen } from '../../components/ui';

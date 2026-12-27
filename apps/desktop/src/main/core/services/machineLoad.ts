@@ -6,7 +6,7 @@
 import { execFile } from 'node:child_process';
 import { statfs } from 'node:fs/promises';
 import { cpus, freemem, platform, totalmem } from 'node:os';
-import type { SystemLoad } from '@appubot/protocol';
+import type { SystemLoad } from '@zuby/protocol';
 
 interface CpuTimes { busy: number; total: number }
 

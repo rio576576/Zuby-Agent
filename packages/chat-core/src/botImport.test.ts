@@ -4,7 +4,7 @@ import {
 } from './botImport';
 
 const DOC = {
-  format: 'appubot-import', version: 1, from: 'Grok Bot',
+  format: 'zuby-import', version: 1, from: 'Grok Bot',
   bots: [{
     name: 'Ada', job: 'Keeps the books', instructions: 'Be brief.\nAsk before paying anything.',
     memory: ['Sarthak lives in Jammu.', '- Invoices are in INR.', 'Sarthak lives in Jammu.', '[left out]'],
@@ -20,9 +20,9 @@ describe('importPrompt', () => {
   it('names the product, shows the shape and asks for no secrets', () => {
     const p = importPrompt('grokbot');
     expect(p).toContain('"from": "Grok Bot"');
-    expect(p).toContain('"format": "appubot-import"');
+    expect(p).toContain('"format": "zuby-import"');
     expect(p).toMatch(/passwords, API keys/);
-    expect(p).toContain('appubot-import.json');
+    expect(p).toContain('zuby-import.json');
     // every source has a prompt of its own, and an unknown one falls back to the general one
     for (const s of IMPORT_SOURCES) expect(importPrompt(s.id)).toContain(s.hint);
     expect(importPrompt('nope')).toContain(IMPORT_SOURCES[0]!.hint);

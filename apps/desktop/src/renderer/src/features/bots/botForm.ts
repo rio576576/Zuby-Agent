@@ -1,7 +1,7 @@
 // What a new bot is made with: the New bot dialog picks a look and a name, the rest is Settings' defaults for new
 // bots, on an agent that can run. A bot is changed afterwards in its side panel (BotHero, BotPanel).
-import { BOT_COLORS, BOT_SHAPES_V1, BotShape, type Bot, type BotAccessory, type Provider } from '@appubot/protocol';
-import { newBotName, providerLogin } from '@appubot/chat-core';
+import { BOT_COLORS, BOT_SHAPES_V1, BotShape, type Bot, type BotAccessory, type Provider } from '@zuby/protocol';
+import { newBotName, providerLogin } from '@zuby/chat-core';
 import { getState } from '../../lib/store';
 import { t } from '../../lib/i18n';
 

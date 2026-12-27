@@ -2,7 +2,7 @@ import {
   ProviderDriverKind,
   type ModelCapabilities,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { getProviderModelCapabilities } from "./providerModels";

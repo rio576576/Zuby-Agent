@@ -4,8 +4,8 @@
  * checkout doesn't. Before the catalog has come (a first launch offline) the price falls back to the smallest plan's
  * at the time of writing. Pure: tested with vitest.
  */
-import type { CloudCatalog } from '@appubot/protocol';
-import { cloudPromoFrom, trialFree } from '@appubot/chat-core';
+import type { CloudCatalog } from '@zuby/protocol';
+import { cloudPromoFrom, trialFree } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 
 /** the smallest plan's monthly price, said while the catalog hasn't come yet */

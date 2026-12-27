@@ -16,8 +16,8 @@
 // silence) is never sent (`endpoint.ts`). The next recording opens as soon as a turn ends: speech within `GRACE_MS` of
 // it being sent, before the reply makes a sound, continues it (the bot's turn is cancelled and both parts go as one).
 import { create } from 'zustand';
-import type { Message, SpeechLanguage } from '@appubot/protocol';
-import { callWithOf, findVoiceModel, type CallWith } from '@appubot/protocol';
+import type { Message, SpeechLanguage } from '@zuby/protocol';
+import { callWithOf, findVoiceModel, type CallWith } from '@zuby/protocol';
 import { loadConversation, sentShown, showSending, unsentShown } from '../../lib/actions';
 import { activeComputer, errorMessage, localGateway, rpc } from '../../lib/gateway';
 import { native } from '../../lib/native';

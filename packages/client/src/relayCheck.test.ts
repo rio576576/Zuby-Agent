@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { textBytes } from '@appubot/protocol';
+import { textBytes } from '@zuby/protocol';
 import { relayCheck, type RelayResponse } from './connect';
 
 const answer = (status: number, body: unknown): RelayResponse => ({ status, headers: {}, body: textBytes(JSON.stringify(body)) });

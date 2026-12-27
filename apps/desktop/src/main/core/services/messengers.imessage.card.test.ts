@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { IMESSAGE_SIGNED_IN_LINK, type Bot, type Messenger } from '@appubot/protocol';
+import { IMESSAGE_SIGNED_IN_LINK, type Bot, type Messenger } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { StoredMessenger } from '../store';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -90,7 +90,7 @@ function parse(card: string): Record<string, string> {
 
 beforeAll(async () => {
   await photon.listen();
-  root = mkdtempSync(join(tmpdir(), 'appubot-imessage-card-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-imessage-card-'));
   await boot();
   bot = core.services.bots.list()[0]!;
   core.services.messengers.imessage.provisionWaits = [10];
@@ -219,7 +219,7 @@ describe('the card file', () => {
     expect(p['EMAIL;TYPE=INTERNET']).toBe('bot@icloud.com');
     expect(p['TEL;TYPE=CELL']).toBeUndefined();
     expect(cardFileName('Ops/Bot: 2')).toBe('Ops_Bot_ 2.vcf');
-    expect(cardFileName('   ')).toBe('AppuBot.vcf');
+    expect(cardFileName('   ')).toBe('Zuby Agent.vcf');
     // a long name with letters of more than one byte folds between characters
     const long = vcard({ name: 'Ünïcödé '.repeat(20), tel: LINE });
     for (const line of long.split('\r\n')) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);

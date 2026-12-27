@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ThreadSchema } from '@appubot/protocol';
+import { ThreadSchema } from '@zuby/protocol';
 import { Store } from './store';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-store-cites-')); mkdirSync(join(dir, 'threads'), { recursive: true }); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-store-cites-')); mkdirSync(join(dir, 'threads'), { recursive: true }); });
 afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 const MARK = 'citeturn0forecast0';

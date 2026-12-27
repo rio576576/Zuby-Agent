@@ -4,8 +4,8 @@
 // over, a ring in the head and a card under it show how far, how fast and how long is left. Esc closes unless a menu
 // or dialog is open, and focus goes back to the file that opened it.
 import { useEffect, useRef, useState } from 'react';
-import type { FileAttachment } from '@appubot/protocol';
-import { bytes, fileTitle } from '@appubot/chat-core';
+import type { FileAttachment } from '@zuby/protocol';
+import { bytes, fileTitle } from '@zuby/chat-core';
 import { Download, ExternalLink, FolderOpen, MessageCircle, X } from '../../components/ui/icons';
 import { Icon, Tooltip, cn, isDialogOpen } from '../../components/ui';
 import { PageFrame, PageHistoryNav } from '../../components/layout/PageHeader';

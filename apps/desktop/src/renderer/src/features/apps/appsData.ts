@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { create } from 'zustand';
-import { isDirectApp, withAppOn, type AppCategory, type AppConnection, type AppToolkit, type AppsStatus, type Bot, type MethodResult } from '@appubot/protocol';
-import { connectedSlugs, teamOfSlot } from '@appubot/chat-core';
+import { isDirectApp, withAppOn, type AppCategory, type AppConnection, type AppToolkit, type AppsStatus, type Bot, type MethodResult } from '@zuby/protocol';
+import { connectedSlugs, teamOfSlot } from '@zuby/chat-core';
 import { call, confirm, updateBot } from '../../lib/actions';
 import { errorMessage, rpc } from '../../lib/gateway';
 import { setState, useStore } from '../../lib/store';
@@ -207,7 +207,7 @@ export async function setAppOn(bot: Bot, slug: string, on: boolean): Promise<voi
 }
 
 /**
- * A link that asked to add one app (`appubot://apps/open`), once the app is looked up: `wait` while what's connected
+ * A link that asked to add one app (`zuby://apps/open`), once the app is looked up: `wait` while what's connected
  * isn't known yet, `add` to start its Add, `show` to leave it on screen (connected already, signing in already, an app
  * with nothing to sign in to, the directory without it, or the connections not readable).
  */
@@ -221,7 +221,7 @@ export function addOnArrival(t: AppToolkit | undefined, status: AppsStatus, conn
 export async function startConnect(t: AppToolkit): Promise<boolean> {
   // signed out: sign in first, then this app (`useAppsLive`); an app on its own server needs no Composio sign-in
   if (!isDirectApp(t.slug) && !useStore.getState().apps?.configured) {
-    if (import.meta.env.VITE_APPUBOT_WEB === '1') { await turnOnAppsOnWeb(t.slug); return false; }
+    if (import.meta.env.VITE_ZUBY_WEB === '1') { await turnOnAppsOnWeb(t.slug); return false; }
     useAppsUi.setState({ afterSignIn: t });
     await signIn();
     return false;
@@ -286,8 +286,8 @@ async function turnOnAppsOnWeb(slug?: string): Promise<void> {
 
 /** Opens the apps sign-in (Composio's) in the browser; `apps.updated` says when it's done. */
 export async function signIn(): Promise<void> {
-  if (import.meta.env.VITE_APPUBOT_WEB === '1') return turnOnAppsOnWeb();
-  // the cloud computer's sign-in comes back to this app's own link (`appubot://apps/signed-in`)
+  if (import.meta.env.VITE_ZUBY_WEB === '1') return turnOnAppsOnWeb();
+  // the cloud computer's sign-in comes back to this app's own link (`zuby://apps/signed-in`)
   if (onCloud()) return startCloudSignIn();
   const s = await call('apps.signIn', undefined, { errorTitle: tr('apps.error.signIn') });
   if (s) setState({ apps: s });

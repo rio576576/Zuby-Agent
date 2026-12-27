@@ -1,6 +1,6 @@
 /**
  * A person's own server from end to end, with nothing of production: a local relay, a core that runs as a claimed
- * server (no window, loopback only), and the app's own client (`@appubot/client`: the relay session, the end-to-end
+ * server (no window, loopback only), and the app's own client (`@zuby/client`: the relay session, the end-to-end
  * channel and the gateway client the apps use). The device is handed a grant signed with a test key as the account
  * service would sign one, pins the server's key, opens its room on the relay, pairs with the grant inside the channel
  * and then makes calls as the owner. The server is reachable no other way, a grant works once, and nothing in its
@@ -12,8 +12,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import WS from 'ws';
-import { GatewayClient, relayFetch, relaySession, type RelaySession } from '@appubot/client';
-import { fromBase64Url, type PairResponse } from '@appubot/protocol';
+import { GatewayClient, relayFetch, relaySession, type RelaySession } from '@zuby/client';
+import { fromBase64Url, type PairResponse } from '@zuby/protocol';
 import type { Core } from './app';
 import { FakeRelay } from './testing/fakeRelay';
 import { claim, coreOf, grantFor } from './testing/serverCore';
@@ -41,7 +41,7 @@ describe('a person’s own server, end to end', () => {
     const relay = new FakeRelay();
     relays.push(relay);
     await relay.listening;
-    const root = mkdtempSync(join(tmpdir(), 'appubot-server-e2e-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-server-e2e-'));
     roots.push(root);
     const core = coreOf('server', root, { connect: { relayUrl: relay.url, spreadMs: 0 }, host: '0.0.0.0' });
     cores.push(core);

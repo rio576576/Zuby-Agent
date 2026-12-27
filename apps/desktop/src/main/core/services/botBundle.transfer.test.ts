@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId, type Message } from '@appubot/protocol';
+import { newId, type Message } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { checkRole, type CallCtx } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -41,7 +41,7 @@ function skill(dir: string, name: string, description: string, body: string, ext
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-transfer-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-transfer-'));
   home = join(root, 'home');
   // the person's shared skills: one in Claude Code's folder (a link to where its maker keeps it), one in the shared
   // agents folder, one clashing with a bot's own, one with no SKILL.md (not a skill)

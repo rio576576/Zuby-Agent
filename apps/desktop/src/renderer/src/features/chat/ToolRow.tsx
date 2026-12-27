@@ -19,7 +19,7 @@ import { Trans } from '../../lib/Trans';
 import {
   basename, editedFiles, rawCommand, failureInfo, isRunning, summarizeGroup, thoughtLine, toolIconKey, toolMeta, trailSentence,
   type Category, type ToolCallPart, type ToolIconKey, type ToolMeta,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { copyText } from './copyImage';
 
 /** The row itself; the icon and sentence carry the tone so they brighten as one unit. */

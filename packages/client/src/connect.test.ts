@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import * as protocol from '@appubot/protocol';
+import * as protocol from '@zuby/protocol';
 import {
   CHANNEL_ACK_EVERY, CHANNEL_CHUNK, CHANNEL_FRAME_MAX, CHANNEL_VERSION, CHANNEL_WINDOW, Msg, SecureChannel, acceptHello,
   ackPayload, bytesText, channelCipher, chunks, createEphemeralKeypair, jsonBytes, parseAck, parseJsonBytes, setChannelCipher, textBytes,
   type HttpRequestHead, type MsgKind, type WsCloseInfo, type WsOpenHead,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import {
   CLOUD_READY_TIMEOUT_MS, CLOUD_SPARE_MS, GatewayClient, GatewayError, RELAY_BUSY_MESSAGE, RelaySession, checkHealth, cloudDirectUrl, closeRelaySessions, directSession, directUrl, isCloudUrl, multipartBody, pathOfUrl,
   probeHosts, relayFetch, relaySession, uploadBytes, uploadStream, type BodySource, type RelayTransport,
@@ -295,9 +295,9 @@ describe('RelaySession', () => {
 
   test('a Mac on another channel version is told apart from an impostor, and says which side is older', async () => {
     const newer = world({ version: CHANNEL_VERSION + 1 });
-    await expect(session(newer).ready).rejects.toMatchObject({ code: 'incompatible', data: { update: 'client' }, message: expect.stringMatching(/newer AppuBot. Update this app/) });
+    await expect(session(newer).ready).rejects.toMatchObject({ code: 'incompatible', data: { update: 'client' }, message: expect.stringMatching(/newer Zuby Agent. Update this app/) });
     const older = world({ version: CHANNEL_VERSION - 1 });
-    await expect(session(older).ready).rejects.toMatchObject({ code: 'incompatible', data: { update: 'server' }, message: expect.stringMatching(/older AppuBot. Update it/) });
+    await expect(session(older).ready).rejects.toMatchObject({ code: 'incompatible', data: { update: 'server' }, message: expect.stringMatching(/older Zuby Agent. Update it/) });
   });
 
   test('a Mac that never says READY times out', async () => {

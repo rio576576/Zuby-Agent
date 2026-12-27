@@ -17,7 +17,7 @@ describe('the launch gift card', () => {
     expect(new Set(LAUNCH_POSTS).size).toBe(20);
     for (const post of LAUNCH_POSTS) {
       expect(post).toMatch(/Product Hunt/);
-      expect(post).toMatch(/@appudotbot/);
+      expect(post).toMatch(/@zubydotbot/);
       expect(post).toMatch(/unlimited Claude/i);
       expect(post).toMatch(/24 hours/);
       // what X counts: the words, a space and a 23-character link (an emoji counts two)
@@ -42,9 +42,9 @@ describe('the launch gift card', () => {
     expect(own.origin + own.pathname).toBe('https://x.com/intent/post');
     expect(own.searchParams.get('text')).toBe(LAUNCH_POST_TEXT);
     expect(own.searchParams.get('url')).toBe(LAUNCH_URL);
-    const sent = new URL(launchPostUrl('We are live & free!', 'https://www.producthunt.com/posts/appubot'));
+    const sent = new URL(launchPostUrl('We are live & free!', 'https://www.producthunt.com/posts/zuby'));
     expect(sent.searchParams.get('text')).toBe('We are live & free!');
-    expect(sent.searchParams.get('url')).toBe('https://www.producthunt.com/posts/appubot');
+    expect(sent.searchParams.get('url')).toBe('https://www.producthunt.com/posts/zuby');
   });
 
   it('says when it ends, and what Start is doing', () => {
@@ -78,8 +78,8 @@ describe('the launch gift card', () => {
 
 describe('the gift’s agent in the pickers', () => {
   const claude = { id: 'claude-code', name: 'Claude Code' };
-  const gift = { id: 'claude-code@appubot-ai', name: 'Claude', profile: { of: 'claude-code', name: 'Zuby Agent Launch Gift', home: '/x', source: 'credit' as const } };
-  const bonus = { id: 'claude-code@appubot-ai', name: 'Zuby Agent AI', profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/x', source: 'credit' as const } };
+  const gift = { id: 'claude-code@zuby-ai', name: 'Claude', profile: { of: 'claude-code', name: 'Zuby Agent Launch Gift', home: '/x', source: 'credit' as const } };
+  const bonus = { id: 'claude-code@zuby-ai', name: 'Zuby Agent AI', profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/x', source: 'credit' as const } };
 
   it('is "Claude" under the profile "Zuby Agent Launch Gift", its model "Claude"', () => {
     expect(isLaunchGift(gift)).toBe(true);

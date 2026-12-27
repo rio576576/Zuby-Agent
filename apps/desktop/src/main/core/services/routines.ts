@@ -9,8 +9,8 @@
  * computer is paused (`SystemService.cloudState`: payment on hold) runs are skipped and listed in one notice when it is back.
  */
 import { Cron } from 'croner';
-import { RoutineSchema, newId, type Message, type MethodParams, type Routine, type RoutineRun, type Thread } from '@appubot/protocol';
-import { skippedRoutinesText } from '@appubot/chat-core';
+import { RoutineSchema, newId, type Message, type MethodParams, type Routine, type RoutineRun, type Thread } from '@zuby/protocol';
+import { skippedRoutinesText } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { hasTeam, resting } from '../memberAccess';
 import type { StoredRoutineRun } from '../store';

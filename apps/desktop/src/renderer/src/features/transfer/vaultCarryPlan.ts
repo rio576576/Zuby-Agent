@@ -8,7 +8,7 @@
  * An item the other Vault already has (a login for the same site and username, a key with the same variable name,
  * contact info of the same name) starts unticked; ticked, it replaces that one's fields and secrets.
  */
-import { VAULT_SECRETS, type VaultItem, type VaultKind, type VaultSecretField } from '@appubot/protocol';
+import { VAULT_SECRETS, type VaultItem, type VaultKind, type VaultSecretField } from '@zuby/protocol';
 import type { VaultSave } from '../vault/vaultCarry';
 import { t, tn } from '../../lib/i18n';
 

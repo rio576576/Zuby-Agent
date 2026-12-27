@@ -2,7 +2,7 @@
 // once that day at the time picked (the next whole hour today, 9:00 on a later day). Saved on, the calendar shows it.
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
-import type { Bot, Routine } from '@appubot/protocol';
+import type { Bot, Routine } from '@zuby/protocol';
 import { Check, ChevronDown, ChevronsUpDown, X } from '../../components/ui/icons';
 import { BotAvatar, Button, FIELD_CLASS, Icon, MENU_ITEM, MENU_ITEM_IDLE, Menu, Popover, Spinner, Switch, Textarea, Tooltip, cn } from '../../components/ui';
 import { rpc } from '../../lib/gateway';

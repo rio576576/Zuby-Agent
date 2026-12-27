@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { currentChat, ownThread, type PermissionRequest } from '@appubot/protocol';
-import { threadTitle } from '@appubot/chat-core';
-import { botAccentVars } from '@appubot/theme';
+import { currentChat, ownThread, type PermissionRequest } from '@zuby/protocol';
+import { threadTitle } from '@zuby/chat-core';
+import { botAccentVars } from '@zuby/theme';
 import { Bell, MonitorSmartphone, Plus, ShieldQuestion } from '../../components/ui/icons';
 import { Button, EmptyState, Icon, cn } from '../../components/ui';
 import { connectionDropped, openThread, sendMessage } from '../../lib/actions';

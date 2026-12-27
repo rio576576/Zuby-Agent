@@ -8,18 +8,18 @@
  */
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { Provider, RegistryAgent, RegistryUnavailableAgent } from '@appubot/protocol';
+import type { Provider, RegistryAgent, RegistryUnavailableAgent } from '@zuby/protocol';
 import {
   REGISTRY_SNAPSHOT, RegistryEntrySchema, RegistryInstallError, RegistryInstaller, fetchRegistry, registryAvailability, registryPlatforms,
   type ProviderSpec, type RegistryEntry, type RegistrySnapshot,
-} from '@appubot/agent-runtime';
+} from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { errMsg, notFound, RpcError } from '../util';
 import { machineParams, t } from '../i18n';
 
 export {
   REGISTRY_URL, chooseInstall, npmBin, packageName, platformTarget, runnerInstallHint, unpack, unpackCommands, uvBin, uvSpec, type PackageRunner,
-} from '@appubot/agent-runtime';
+} from '@zuby/agent-runtime';
 
 /** A cached registry this young is used as is. */
 const FRESH_MS = 6 * 60 * 60_000;

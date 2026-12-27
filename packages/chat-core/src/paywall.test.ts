@@ -2,7 +2,7 @@
  * THE paywall (the landing page's PlanCards): what every surface draws from `paywallView` says what the site says.
  */
 import { describe, expect, it } from 'vitest';
-import type { CloudCatalog, CloudShape } from '@appubot/protocol';
+import type { CloudCatalog, CloudShape } from '@zuby/protocol';
 import { AI_TIMES, CREDIT_BONUS_NOTE, FREE_CARD, CUSTOM_CARD, PAYWALL_BREAKPOINTS, freeCard, paywallCss, paywallView, planHasTrial, startFor, stepPeople, trialBadge, trialCtaYour, trialDaysOf, trialNote, trialPlanNames, trialPriceLine, trialPriceOf, trialThen, trialTry } from './paywall';
 import { addTranslations, setLocale } from './i18n';
 import { TRANSLATIONS } from './i18n/translations';

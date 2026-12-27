@@ -11,8 +11,8 @@ import { join } from 'node:path';
 import {
   ENV_NAME, VAULT_SECRETS, VaultContactSchema, cardBrand, computerUseSupported, newId, parsePasswordRef,
   type MethodParams, type MethodResult, type QuestionForm, type VaultContact, type VaultItem, type VaultKind, type VaultSecretField,
-} from '@appubot/protocol';
-import { VAULT_CONTACT_FIELDS, cleanFormValues, formEyebrow, formProblems, vaultAnswerText, vaultFormFields } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { VAULT_CONTACT_FIELDS, cleanFormValues, formEyebrow, formProblems, vaultAnswerText, vaultFormFields } from '@zuby/chat-core';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { errMsg, notFound, RpcError } from '../util';

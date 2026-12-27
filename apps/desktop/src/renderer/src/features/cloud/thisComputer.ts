@@ -4,9 +4,9 @@
  * team's "Acme Cloud Computer" (chat-core `computerDisplayName`). Settings pages
  * and dialogs that say where something is kept or runs read it, so a cloud computer's pages never say "this Mac".
  */
-import { computerDisplayName, computerOfSlot, getLocale, viewOfSlot } from '@appubot/chat-core';
+import { computerDisplayName, computerOfSlot, getLocale, viewOfSlot } from '@zuby/chat-core';
 import { THIS_MACHINE } from '../../lib/platform';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { brainOwnView } from '../brain/brainSandbox';
 import { useCloud } from './cloudAccount';
 import { useCloudLink } from './cloudClient';

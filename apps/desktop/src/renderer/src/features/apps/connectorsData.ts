@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
-import type { Connector, ConnectorBots, ConnectorSave } from '@appubot/protocol';
+import type { Connector, ConnectorBots, ConnectorSave } from '@zuby/protocol';
 import { call, toastCallError } from '../../lib/actions';
 import { t } from '../../lib/i18n';
 import { GatewayError, activeComputer, gateway, onActiveComputer, rpc, type ComputerId } from '../../lib/gateway';

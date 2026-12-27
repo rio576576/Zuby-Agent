@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { LiveFrame, LiveVideo } from '@appubot/protocol';
+import type { LiveFrame, LiveVideo } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import {
   LiveViewService, VIDEO_BACKLOG_MAX, VIDEO_QUICK_RUN, VIDEO_SLOW_MS, VIDEO_START, VIDEO_TIERS, caughtUp, stepVideoTier, tierForRate, trendSlope, VIDEO_TREND, videoBudget, videoGate,

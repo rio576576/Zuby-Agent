@@ -7,7 +7,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { AgentContext } from './auth';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import { buildHandlers, type CallCtx, type Handlers } from './handlers';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -43,7 +43,7 @@ async function refused(cx: CallCtx): Promise<void> {
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-computer-gate-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-computer-gate-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),

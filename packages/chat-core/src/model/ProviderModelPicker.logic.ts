@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@appubot/protocol";
+import type { ProviderDriverKind } from "@zuby/protocol";
 
 import type { ModelEsque } from "./providerIconUtils";
 

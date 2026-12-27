@@ -31,7 +31,7 @@ function rig(o: {
   apps?: { connected: boolean; check?: { successful: boolean; error?: string }; star?: { successful: boolean; error?: string } };
   openFails?: boolean; dir?: string; now?: number;
 } = {}): Rig {
-  const dir = o.dir ?? mkdtempSync(join(tmpdir(), 'appubot-star-'));
+  const dir = o.dir ?? mkdtempSync(join(tmpdir(), 'zuby-star-'));
   if (!o.dir) roots.push(dir);
   const calls: string[][] = [];
   const opened: string[] = [];

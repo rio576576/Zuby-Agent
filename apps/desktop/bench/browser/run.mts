@@ -8,14 +8,14 @@
  * Steps go through BotBrowsers.act, as a bot's browser tool calls do: a look (the page as text), a picture, a click,
  * a click into a field, typing, a key, filling a named field, a scroll, and "type and send, then look" in one call.
  * `--sites` also opens a few public sites and reads them, timed from the call to the page's text. Results go to
- * ../computer/results/<label>-browser-<platform>.json; the browser is the one on the computer (APPUBOT_BROWSER_PATH).
+ * ../computer/results/<label>-browser-<platform>.json; the browser is the one on the computer (ZUBY_BROWSER_PATH).
  */
 import { createServer, type ServerResponse } from 'node:http';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { arch, cpus, release, tmpdir, totalmem } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { BrowserAction, BrowserActResult } from '@appubot/protocol';
+import type { BrowserAction, BrowserActResult } from '@zuby/protocol';
 import { BotBrowsers } from '../../src/main/core/services/browser/botBrowser';
 import { sleep } from '../../src/main/core/util';
 

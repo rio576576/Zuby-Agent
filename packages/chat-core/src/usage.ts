@@ -1,5 +1,5 @@
 /** Settings › Usage's words and numbers: estimated costs and token counts as people read them. */
-import type { UsageRange } from '@appubot/protocol';
+import type { UsageRange } from '@zuby/protocol';
 import { t } from './i18n';
 
 /** "$1,234", "$12.34", "$0.42", "<$0.01", "$0" */

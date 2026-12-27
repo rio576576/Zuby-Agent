@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { checkLogin, claudeAccountFromConfig } from './login';
 
-const root = mkdtempSync(join(tmpdir(), 'appubot-claude-account-'));
+const root = mkdtempSync(join(tmpdir(), 'zuby-claude-account-'));
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 /** a stand-in `claude` whose `auth status` prints `json` */

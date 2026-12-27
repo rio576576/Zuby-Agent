@@ -2,7 +2,7 @@
 // as its longest line until a side is dragged. MarkText is the text area notes, shapes and free text share: a click
 // picks the mark, a double-click (or typing once it's picked) edits it.
 import type { CSSProperties, PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent } from 'react';
-import { WORKFLOW_NOTE_MAX, type WorkflowText } from '@appubot/protocol';
+import { WORKFLOW_NOTE_MAX, type WorkflowText } from '@zuby/protocol';
 import { cn } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 import { inkColor } from './tones';

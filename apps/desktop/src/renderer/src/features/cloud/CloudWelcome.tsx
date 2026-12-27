@@ -11,18 +11,18 @@
  *    routines come switched off and nothing runs twice. Nothing is ever deleted from the Mac.
  * 3. A few things left: the phone app, agents' sign-ins, apps, Telegram.
  *
- * Once per computer on this Mac (localStorage `appubot.cloudWelcomed`); ✕ or Escape puts it away, and everything on
+ * Once per computer on this Mac (localStorage `zuby.cloudWelcomed`); ✕ or Escape puts it away, and everything on
  * it is in Settings afterwards. Someone who took the cloud computer in first-run setup never sees it (setup marks it
  * seen: they have nothing here to bring, and its first bot says hello).
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { bytes, computerDisplayName } from '@appubot/chat-core';
-import type { BotExportPart, ExportableBot } from '@appubot/protocol';
+import { bytes, computerDisplayName } from '@zuby/chat-core';
+import type { BotExportPart, ExportableBot } from '@zuby/protocol';
 import { BotAvatar, Button, Icon, Logo, Spinner, cn, useModalPresence } from '../../components/ui';
 import { AlertTriangle, AppsAdd, ArrowRight, Blocks, Check, CircleCheck, RotateCw, Send, Smartphone, X } from '../../components/ui/icons';
-import { getLocale } from '@appubot/chat-core';
+import { getLocale } from '@zuby/chat-core';
 import { machineParams, tn, useT } from '../../lib/i18n';
 import { MAC_WINDOW } from '../../lib/platform';
 import { ui, useStore, type Modal } from '../../lib/store';
@@ -39,10 +39,10 @@ import { EASE_OUT } from '../../lib/motion';
 import { TaskCheck } from '../../components/rare/TaskCheck';
 import { openMarketApps } from '../marketplace/marketplaceStore';
 
-const SEEN_KEY = 'appubot.cloudWelcomed';
+const SEEN_KEY = 'zuby.cloudWelcomed';
 
 /** the mocks' page opens on a screen, as a first visit every time: `?cloud=running&on=cloud&cloudstep=start|transfer|next` */
-const PREVIEW = import.meta.env.VITE_APPUBOT_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+const PREVIEW = import.meta.env.VITE_ZUBY_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
 const PREVIEW_STEP = PREVIEW?.get('cloudstep') ?? null;
 
 /** The computers (by their cache keys) this Mac has been told about. */

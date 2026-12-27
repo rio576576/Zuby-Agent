@@ -9,11 +9,11 @@ import { useT } from '../../lib/i18n';
 // slash commands, per-chat drafts, pasted/dropped images and files, and attached files carry over.
 // Adapted from Synara and Akeru Bot (MIT; see THIRD_PARTY_NOTICES.md).
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
-import { stripCitations, type Bot, type SlashCommand, type Thread } from '@appubot/protocol';
+import { stripCitations, type Bot, type SlashCommand, type Thread } from '@zuby/protocol';
 import { ArrowUp, AudioLines, File, GraduationCap, Paperclip, Plus, Stop, X } from '../../components/ui/icons';
 import { Icon, Menu, Tooltip, cn, contextMenu, type MenuItem } from '../../components/ui';
 import { call, questionWaitingIn } from '../../lib/actions';
-import { basename, mentionChoices, mentionQuery } from '@appubot/chat-core';
+import { basename, mentionChoices, mentionQuery } from '@zuby/chat-core';
 import { appearanceNow, isSendKey } from '../../lib/appearance';
 import { PLATFORM, TEACH } from '../../lib/platform';
 import { useCloudLacks } from '../cloud/useCloudLacks';

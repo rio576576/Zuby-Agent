@@ -20,8 +20,8 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import type { Readable, Writable } from 'node:stream';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { isAbsolute, join, resolve } from 'node:path';
-import { userEnv } from '@appubot/agent-runtime';
-import type { BotBrowserSummary, BrowserAction, BrowserActResult, BrowserTab, BrowserView, LiveInput } from '@appubot/protocol';
+import { userEnv } from '@zuby/agent-runtime';
+import type { BotBrowserSummary, BrowserAction, BrowserActResult, BrowserTab, BrowserView, LiveInput } from '@zuby/protocol';
 import type { CoreCtx, MemberUser } from '../../context';
 import type { Watcher } from '../liveView';
 import { errMsg, RpcError } from '../../util';
@@ -932,7 +932,7 @@ export class BotBrowsers {
   /** its profile (its sign-ins): in its person's own home when it runs as them, so no one else can read it */
   profileDir(botId: string): string {
     const user = this.userOf(botId);
-    return user ? join(user.home, '.appubot', 'browser', botId) : join(this.ctx.paths.dataDir, 'browsers', 'profiles', botId);
+    return user ? join(user.home, '.zuby', 'browser', botId) : join(this.ctx.paths.dataDir, 'browsers', 'profiles', botId);
   }
   workspace(botId: string): string | undefined { return this.ctx.s.bots.get(botId)?.workspace; }
   downloadsDir(botId: string): string | undefined { const w = this.workspace(botId); return w ? join(w, 'Downloads') : undefined; }

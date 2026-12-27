@@ -3,8 +3,8 @@ import {
   type ModelCapabilities,
   type ProviderInstanceId,
   type ServerProviderModel,
-} from "@appubot/protocol";
-import { createModelCapabilities, resolveSelectableModel } from "@appubot/protocol";
+} from "@zuby/protocol";
+import { createModelCapabilities, resolveSelectableModel } from "@zuby/protocol";
 
 import {
   DEFAULT_MODEL,

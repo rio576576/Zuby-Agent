@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WorkflowSchema, type WorkflowEdge, type WorkflowNode } from '@appubot/protocol';
+import { WorkflowSchema, type WorkflowEdge, type WorkflowNode } from '@zuby/protocol';
 import { connectionProblem, downstreamOf, dryRunBoard, fillWorkflowText, groupsOn, nodeSize, runScope, upstreamOf, portTypeOf, usesModel, workflowAgentPrompt, workflowLlmPrompt, workflowNodeProblem } from './workflows';
 
 const now = new Date(2026, 11, 10, 9, 5).getTime();

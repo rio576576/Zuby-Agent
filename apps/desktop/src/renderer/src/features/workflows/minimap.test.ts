@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WorkflowNodeSchema } from '@appubot/protocol';
+import { WorkflowNodeSchema } from '@zuby/protocol';
 import { newNote, newText } from './annotations';
 import { MINIMAP, minimapLayout } from './minimap';
 

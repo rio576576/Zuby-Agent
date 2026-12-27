@@ -7,7 +7,7 @@ import {
   ProviderInstanceId,
   providerBase,
   type Provider,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import { agentDisplayName, providerLogin } from "../providers";
 import { providerInstanceEntriesFor, type ProviderInstanceEntry } from "./providerInstances";

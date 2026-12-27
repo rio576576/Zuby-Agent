@@ -8,7 +8,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ThreadSchema, type Message } from '@appubot/protocol';
+import { ThreadSchema, type Message } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -22,7 +22,7 @@ afterAll(async () => {
 });
 
 async function boot(root?: string): Promise<{ core: Core; runtime: FakeRuntime; root: string }> {
-  const dir = root ?? mkdtempSync(join(tmpdir(), 'appubot-main-'));
+  const dir = root ?? mkdtempSync(join(tmpdir(), 'zuby-main-'));
   if (!root) dirs.push(dir);
   let runtime!: FakeRuntime;
   const core = createCore({

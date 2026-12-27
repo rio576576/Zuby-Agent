@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { BRAIN_PING_EVERY_MS, BRAIN_PROTOCOL } from '@appubot/protocol';
+import { BRAIN_PING_EVERY_MS, BRAIN_PROTOCOL } from '@zuby/protocol';
 import { BrainApiError, BrainClient, type BrainConnectionState } from './brainClient';
 import type { WebSocketLike } from './relaySession';
 

@@ -2,8 +2,8 @@
 // with several accounts (two Gmails), each of them and the one the bots use by default; and what's said when the apps
 // can't be reached or their sign-in ended. An app is connected once, for every bot; any bot can have it turned off.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { isDirectApp, type AppConnection, type AppToolkit } from '@appubot/protocol';
-import { activeSlugs } from '@appubot/chat-core';
+import { isDirectApp, type AppConnection, type AppToolkit } from '@zuby/protocol';
+import { activeSlugs } from '@zuby/chat-core';
 import { AlertCircle, Check, ChevronLeft, ChevronRight, ExternalLink, MoreHorizontal, Plus, Trash2 } from '../../components/ui/icons';
 import { Badge, Button, Icon, Menu, Spinner, Tooltip } from '../../components/ui';
 import { useStore } from '../../lib/store';

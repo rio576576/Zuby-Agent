@@ -4,7 +4,7 @@
  * saves go one at a time from the copy they were made from, holding the board here when the connection is gone.
  */
 import { describe, expect, it, vi } from 'vitest';
-import type { Workflow, WorkflowNode } from '@appubot/protocol';
+import type { Workflow, WorkflowNode } from '@zuby/protocol';
 
 vi.mock('./workflowsClient', () => ({ saveBoard: vi.fn(), keepWorkflow: vi.fn() }));
 

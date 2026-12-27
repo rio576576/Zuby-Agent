@@ -7,7 +7,7 @@ import type {
   ProviderDriverKind,
   ProviderInstanceId,
   ServerProviderModel as CatalogProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 export type ServerProviderState = "ready" | "warning" | "error" | "disabled";
 

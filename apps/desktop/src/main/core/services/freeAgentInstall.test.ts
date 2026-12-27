@@ -37,7 +37,7 @@ describe('which package', () => {
 
 /** a registry with one package whose program is a shell script that says its version */
 function registry(version = '2.3.0', tamper = false): { fetch: typeof fetch; hits: string[] } {
-  const src = mkdtempSync(join(tmpdir(), 'appubot-oc-src-'));
+  const src = mkdtempSync(join(tmpdir(), 'zuby-oc-src-'));
   roots.push(src);
   mkdirSync(join(src, 'package', 'bin'), { recursive: true });
   writeFileSync(join(src, 'package', 'bin', 'opencode'), `#!/bin/sh\necho "opencode v${version}"\n`);
@@ -60,7 +60,7 @@ function registry(version = '2.3.0', tamper = false): { fetch: typeof fetch; hit
 
 describe.skipIf(process.platform === 'win32')('installing', () => {
   const place = () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-oc-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-oc-'));
     roots.push(root);
     return { dir: join(root, 'data', 'free-agent'), home: join(root, 'home') };
   };

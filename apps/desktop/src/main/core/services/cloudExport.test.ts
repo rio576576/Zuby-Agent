@@ -42,7 +42,7 @@ const SIGN_IN_FILES: ReadonlyArray<readonly [string, string]> = [
 const hasUnzip = (() => { try { execFileSync('unzip', ['-v'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-export-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-export-'));
   const dataDir = join(root, 'data');
   const botsRoot = join(root, 'bots');
   core = createCore({
@@ -71,7 +71,7 @@ beforeAll(async () => {
   writeFileSync(join(dataDir, 'channels.json'), JSON.stringify([{ id: 'telegram', enabled: true, token: '123:abc', allowedUsers: [], status: 'stopped' }]));
   writeFileSync(join(dataDir, 'providers.json'), JSON.stringify({ custom: [{ id: 'x', env: { API_KEY: 'k' } }] }));
   mkdirSync(join(dataDir, 'logs'), { recursive: true });
-  writeFileSync(join(dataDir, 'logs', 'appubot-2026-11-03.log'), 'log');
+  writeFileSync(join(dataDir, 'logs', 'zuby-2026-11-03.log'), 'log');
   for (const [file, content] of SIGN_IN_FILES) {
     mkdirSync(dirname(join(dataDir, file)), { recursive: true });
     writeFileSync(join(dataDir, file), content);
@@ -90,7 +90,7 @@ const listing = (path: string): string[] => execFileSync('unzip', ['-Z1', path],
 describe('the cloud export', () => {
   it('makes a zip of the bots and the store without the secrets, and replaces the previous one', async () => {
     const r = await core.services.cloudExport.export();
-    expect(r.name).toMatch(/^appubot-export-\d{4}-\d{2}-\d{2}\.zip$/);
+    expect(r.name).toMatch(/^zuby-export-\d{4}-\d{2}-\d{2}\.zip$/);
     expect(r.mimeType).toBe('application/zip');
     expect(r.skipped).toEqual([]);
     const rec = core.services.files.getRecord(r.id)!;
@@ -105,20 +105,20 @@ describe('the cloud export', () => {
       expect(names.some((n) => /^Zuby Agent\/[^/]+\/outbox\/report\.txt$/.test(n))).toBe(true);
       expect(names.some((n) => n.includes('node_modules'))).toBe(false);
       expect(names.some((n) => n.includes('outbox-link'))).toBe(false);
-      expect(names).toContain('appubot-data/channels.json');
-      expect(names).toContain('appubot-data/providers.json');
-      expect(names).toContain('appubot-data/bots.json');
-      expect(names.some((n) => /^appubot-data\/files\/[^/]+\/note\.txt$/.test(n))).toBe(true);
-      for (const secret of ['agent-keys.json', 'vault.json', 'vault-keys/bot.env', 'apps.json', 'connectors.json', 'devices.json', 'connect.json', 'logs/appubot-2026-11-03.log', 'cloud-state.json']) {
-        expect(names).not.toContain(`appubot-data/${secret}`);
+      expect(names).toContain('zuby-data/channels.json');
+      expect(names).toContain('zuby-data/providers.json');
+      expect(names).toContain('zuby-data/bots.json');
+      expect(names.some((n) => /^zuby-data\/files\/[^/]+\/note\.txt$/.test(n))).toBe(true);
+      for (const secret of ['agent-keys.json', 'vault.json', 'vault-keys/bot.env', 'apps.json', 'connectors.json', 'devices.json', 'connect.json', 'logs/zuby-2026-11-03.log', 'cloud-state.json']) {
+        expect(names).not.toContain(`zuby-data/${secret}`);
       }
-      for (const [file] of SIGN_IN_FILES) expect(names, file).not.toContain(`appubot-data/${file}`);
+      for (const [file] of SIGN_IN_FILES) expect(names, file).not.toContain(`zuby-data/${file}`);
       for (const n of names) for (const [, content] of SIGN_IN_FILES) expect(execFileSync('unzip', ['-p', rec.storedPath, n]).includes(content), n).toBe(false);
-      expect(names.some((n) => n.includes('appubot-export-'))).toBe(false);
-      const channels = execFileSync('unzip', ['-p', rec.storedPath, 'appubot-data/channels.json'], { encoding: 'utf8' });
+      expect(names.some((n) => n.includes('zuby-export-'))).toBe(false);
+      const channels = execFileSync('unzip', ['-p', rec.storedPath, 'zuby-data/channels.json'], { encoding: 'utf8' });
       expect(channels).not.toContain('123:abc');
       expect(JSON.parse(channels)[0]).toMatchObject({ id: 'telegram', enabled: true });
-      const providers = execFileSync('unzip', ['-p', rec.storedPath, 'appubot-data/providers.json'], { encoding: 'utf8' });
+      const providers = execFileSync('unzip', ['-p', rec.storedPath, 'zuby-data/providers.json'], { encoding: 'utf8' });
       expect(providers).not.toContain('"k"');
       const memory = execFileSync('unzip', ['-p', rec.storedPath, names.find((n) => n.endsWith('/MEMORY.md'))!], { encoding: 'utf8' });
       expect(memory).toContain('short answers');
@@ -127,7 +127,7 @@ describe('the cloud export', () => {
     const r2 = await core.services.cloudExport.export();
     expect(r2.id).not.toBe(r.id);
     expect(existsSync(rec.storedPath)).toBe(false);
-    expect(core.ctx.store.files.get().filter((f) => f.name.startsWith('appubot-export-'))).toHaveLength(1);
+    expect(core.ctx.store.files.get().filter((f) => f.name.startsWith('zuby-export-'))).toHaveLength(1);
     // the download path the channel serves
     const res = await fetch(`http://127.0.0.1:${core.gateway.port}/files/${r2.id}?download=1`, { headers: { authorization: `Bearer ${core.ownerToken}` } });
     expect(res.status).toBe(200);
@@ -141,7 +141,7 @@ describe('the cloud export', () => {
     writeFileSync(join(bot.workspace, 'film.bin'), Buffer.alloc(3_000_000));
     disk.free = 1024 ** 3 + 2_900_000;
     await expect(core.services.cloudExport.export()).rejects.toMatchObject({ code: 'no_space', message: 'Not enough free space: this needs 1.1 GB, and 1.0 GB is free.' });
-    expect(core.ctx.store.files.get().filter((f) => f.name.startsWith('appubot-export-'))).toEqual([]);
+    expect(core.ctx.store.files.get().filter((f) => f.name.startsWith('zuby-export-'))).toEqual([]);
     const left = files();
     disk.free = 1024 ** 3 + 6_000_000;
     expect((await core.services.cloudExport.export()).size).toBeGreaterThan(0);

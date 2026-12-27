@@ -2,7 +2,7 @@
 // HTML; the same for other stuff too"): a bot's page is a visual, a picture a picture, a clip a clip, a song something
 // to play; only a document is a row with a file's name. Pure: the kind, its words, and the list as runs (tiles side by
 // side, then rows).
-import type { FileAttachment, LibraryKind, LibraryType } from '@appubot/protocol';
+import type { FileAttachment, LibraryKind, LibraryType } from '@zuby/protocol';
 import { t } from './i18n';
 
 export type FileKind = 'page' | 'image' | 'video' | 'audio' | 'file';

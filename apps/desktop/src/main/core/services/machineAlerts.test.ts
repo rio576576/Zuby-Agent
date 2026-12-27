@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MACHINE_ALERTS, type SystemLoad } from '@appubot/protocol';
+import { MACHINE_ALERTS, type SystemLoad } from '@zuby/protocol';
 import { freshAlertState, machineAlertsDue } from './machineAlerts';
 
 const load = (cpu: number, memory: number, disk?: number): SystemLoad => ({

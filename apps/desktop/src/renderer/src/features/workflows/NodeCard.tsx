@@ -4,8 +4,8 @@
 // agent step (a bot and its task), an LLM step (a prompt and a model), a file (an asset), a condition, an approval,
 // an output and a wait.
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import { WORKFLOW_OUTPUT_TARGETS, WORKFLOW_PORTS, WORKFLOW_RETRIES_MAX, type Bot, type WorkflowBranch, type WorkflowEdge, type WorkflowNode, type WorkflowPortType, type WorkflowStepRun } from '@appubot/protocol';
-import { isMessageTrigger, nodeSize, portTypeOf, workflowNodeProblem } from '@appubot/chat-core';
+import { WORKFLOW_OUTPUT_TARGETS, WORKFLOW_PORTS, WORKFLOW_RETRIES_MAX, type Bot, type WorkflowBranch, type WorkflowEdge, type WorkflowNode, type WorkflowPortType, type WorkflowStepRun } from '@zuby/protocol';
+import { isMessageTrigger, nodeSize, portTypeOf, workflowNodeProblem } from '@zuby/chat-core';
 import { Bell, Bot as BotIcon, CalendarClock, Check, CheckCircle2, ChevronDown, Copy, ExternalLink, FileText, Hand, Image as ImageIcon, Hourglass, Lock, MessageSquareText, MoreHorizontal, Music, File as FileIcon, Play, RotateCcw, Send, Sparkles, Split, StepUnknown, TextType, UserCheck, Video, X, XCircle, Zap } from '../../components/ui/icons';
 import type { IconComponent } from '../../components/ui/icons';
 import { BotAvatar, Icon, Menu, Spinner, StatusOrb, Tooltip, cn, type MenuItems, type OrbState } from '../../components/ui';

@@ -1,4 +1,4 @@
-import { ProviderSchema, type Provider } from "@appubot/protocol";
+import { ProviderSchema, type Provider } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { agentDisplayName, providerLogin } from "../providers";
@@ -23,7 +23,7 @@ const claude = agent({ id: "claude-code", name: "Claude Code" });
 const claudeWork = agent({
   id: "claude-code@work",
   name: "Claude Code · work",
-  profile: { of: "claude-code", name: "work", home: "/profiles/work", source: "appubot" },
+  profile: { of: "claude-code", name: "work", home: "/profiles/work", source: "zuby" },
 });
 const codex = agent({ id: "codex", name: "Codex" });
 const registryAgent = (id: string) =>

@@ -6,7 +6,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { PlanId, PlanOption, PlanSignIn } from '@appubot/protocol';
+import type { PlanId, PlanOption, PlanSignIn } from '@zuby/protocol';
 import { Check, Copy, ExternalLink } from '../../components/ui/icons';
 import { Badge, Button, Field, Input, SETTINGS_CARD, Spinner, cn } from '../../components/ui';
 import { native } from '../../lib/native';

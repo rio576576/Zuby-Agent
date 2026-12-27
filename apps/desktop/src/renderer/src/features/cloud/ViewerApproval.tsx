@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { PermissionRequest } from '@appubot/protocol';
+import type { PermissionRequest } from '@zuby/protocol';
 import { cn } from '../../components/ui/cn';
 import { lazyComponent } from '../../lib/lazyComponent';
 import { useStore } from '../../lib/store';

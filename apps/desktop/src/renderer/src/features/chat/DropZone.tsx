@@ -4,7 +4,7 @@ import { useState, type DragEvent, type ReactNode } from 'react';
 import { cn } from '../../components/ui';
 import { t, useT } from '../../lib/i18n';
 
-export const DROP_EVENT = 'appubot:drop-files';
+export const DROP_EVENT = 'zuby:drop-files';
 export interface DropRequest { draftKey: string; files: globalThis.File[] }
 
 /** a drag that carries files (not text or a link dragged out of a message) */

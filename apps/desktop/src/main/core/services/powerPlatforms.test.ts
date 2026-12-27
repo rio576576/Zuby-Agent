@@ -181,7 +181,7 @@ describe('Linux lid lock', () => {
   it('blocks the lid switch and sleep for as long as the app lives', () => {
     const args = linuxInhibitArgs(1234);
     expect(args.slice(0, 4)).toEqual(['--what=handle-lid-switch:sleep', '--who=Zuby Agent', '--why=Your bots keep working with the lid closed', '--mode=block']);
-    expect(args.slice(-2)).toEqual(['appubot-lid', '1234']);
+    expect(args.slice(-2)).toEqual(['zuby-lid', '1234']);
   });
 
   // the child is a /bin/sh script that only the Linux host spawns

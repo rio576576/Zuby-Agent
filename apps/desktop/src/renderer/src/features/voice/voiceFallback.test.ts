@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SettingsSchema, type CallWith, type LiveCallStatus } from '@appubot/protocol';
+import { SettingsSchema, type CallWith, type LiveCallStatus } from '@zuby/protocol';
 import { setState } from '../../lib/store';
 import { callMode, callOnDevice, endVoice, startVoice, useVoiceState } from './useVoiceConversation';
 import { rpc } from '../../lib/gateway';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CONTROL_IDLE_MS } from '@appubot/protocol';
+import { CONTROL_IDLE_MS } from '@zuby/protocol';
 import { DEFAULT_SCREEN, NO_SCREEN_CLOSE, VIEWER_HEADER_H, VIEWER_MARGIN, VIEWER_PILL_H, controlUntil, fitScreen, fullRoom, localControl, mayStream, screenCard, screenRefused, screenUrl, shortcutKeysym } from './screenView';
 
 describe('a bot’s own screen', () => {

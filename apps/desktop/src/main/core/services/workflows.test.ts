@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId, type Bot, type Workflow, type WorkflowEdge, type WorkflowNode, type WorkflowRun } from '@appubot/protocol';
+import { newId, type Bot, type Workflow, type WorkflowEdge, type WorkflowNode, type WorkflowRun } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -51,7 +51,7 @@ describe('workflows', () => {
   const settled = (id: string) => until(() => !['queued', 'running'].includes(run(id).status) && !(run(id).status === 'waiting' && run(id).stepRuns.some((s, i) => s.status === 'waiting' && run(id).nodes[i]!.kind === 'agent')));
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-workflows-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-workflows-'));
     core = makeCore(root, (r) => (runtime = r));
     await core.start();
     await core.services.providers.refresh();
@@ -509,7 +509,7 @@ describe('workflows', () => {
 
 describe('workflows after a restart', () => {
   it('tries a step cut off mid-turn again, and ends a wait that ran out meanwhile', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-workflows-restart-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-workflows-restart-'));
     const data = join(root, 'data');
     mkdirSync(data, { recursive: true });
     let runtime!: FakeRuntime;
@@ -549,7 +549,7 @@ describe('workflows after a restart', () => {
   });
 
   it('reads a workflow saved as a list, and its runs, as a board', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-workflows-old-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-workflows-old-'));
     const data = join(root, 'data');
     mkdirSync(data, { recursive: true });
     const old = { id: 'wfl_old', name: 'Old', enabled: true, trigger: { kind: 'manual' }, steps: [{ id: 's1', kind: 'notify', text: 'hi', retries: 0, onFail: 'stop' }], createdAt: 1, updatedAt: 1 };

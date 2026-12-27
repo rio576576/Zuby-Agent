@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ProviderSchema } from '@appubot/protocol';
+import { ProviderSchema } from '@zuby/protocol';
 import { AGENT_UPDATE_SNOOZE_MS, agentUpdateNotice, agentUpdateOffers, agentUpdatesToAnnounce, agentUpdateVersions, liveSnoozes } from './agentUpdates';
 
 const prov = (x: Record<string, unknown>) => ProviderSchema.parse({ name: String(x.id), command: 'x', installed: true, ...x });

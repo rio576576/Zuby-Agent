@@ -3,12 +3,12 @@
  * and the tokens; where the browser comes back to depends on where that computer is:
  *
  * - this computer: it opens its own browser and its gateway's page finishes it (`messengers.signIn` with no address);
- * - the cloud computer, from the desktop app: the browser comes back to `appubot://imessage/signed-in`, main hands it
+ * - the cloud computer, from the desktop app: the browser comes back to `zuby://imessage/signed-in`, main hands it
  *   here (`onImessageSignedIn`) and it goes to the cloud computer with `messengers.finishSignIn`;
  * - the web app: the browser comes back to the web app's page (`/app/imessage/signed-in`), which hands it to this tab
  *   over a BroadcastChannel and closes.
  */
-import { IMESSAGE_SIGNED_IN_LINK, IMESSAGE_SIGNED_IN_PATH, type Messenger } from '@appubot/protocol';
+import { IMESSAGE_SIGNED_IN_LINK, IMESSAGE_SIGNED_IN_PATH, type Messenger } from '@zuby/protocol';
 import { cloudGateway, errorMessage, rpc } from '../../lib/gateway';
 import { native } from '../../lib/native';
 import { IS_WEB } from '../../lib/platform';
@@ -17,7 +17,7 @@ import { t as tr } from '../../lib/i18n';
 import { connected, onCloud } from '../apps/cloudApps';
 
 /** the channel the web app's return page posts what came back on */
-export const IMESSAGE_CHANNEL = 'appubot-imessage';
+export const IMESSAGE_CHANNEL = 'zuby-imessage';
 
 type Back = { code?: string; state?: string; error?: string };
 

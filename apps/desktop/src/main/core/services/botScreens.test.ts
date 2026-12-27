@@ -10,8 +10,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import type { ComputerAction } from '@appubot/protocol';
+import { GatewayClient } from '@zuby/client';
+import type { ComputerAction } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -76,7 +76,7 @@ afterEach(async () => {
 });
 
 async function start(world: World, host?: BotScreenHost, extra: Partial<CoreDeps> = {}): Promise<Core> {
-  root = mkdtempSync(join(tmpdir(), 'appubot-screens-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-screens-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),

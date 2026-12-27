@@ -1,4 +1,4 @@
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 
 /** the bot's replies from the first unread one on (that one included) */
 export function repliesFrom(list: readonly (Pick<Message, 'id' | 'role'> | undefined)[], from: string): number {

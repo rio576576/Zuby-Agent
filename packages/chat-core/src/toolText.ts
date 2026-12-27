@@ -3,7 +3,7 @@
  * "Running `npm test`", "Read package.json", "Sent you invoice.pdf"), plus its output and failure
  * excerpt. Adapted from Synara (MIT; see THIRD_PARTY_NOTICES.md).
  */
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { basename, formatClockDuration, joinList, truncate } from './format';
 import { actionSentence } from './computerSummary';
 import { t as tr } from './i18n';
@@ -11,9 +11,9 @@ import { diffLines, diffStats } from './diff';
 
 export type ToolCallPart = Extract<Part, { type: 'tool_call' }>;
 
-/** Zuby Agent's own bridge tool behind a raw title (`mcp__appubot__apps_execute`, `mcp.appubot.get_workflow`, `appubot.send_message`, OpenCode's `appubot_send_message`), if any. */
+/** Zuby Agent's own bridge tool behind a raw title (`mcp__zuby__apps_execute`, `mcp.zuby.get_workflow`, `zuby.send_message`, OpenCode's `zuby_send_message`), if any. */
 export function bridgeTool(title: string): string | undefined {
-  return /^(?:mcp(?:__|[./:_-]))?(?:appubot__|appubot[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec(title.trim())?.[1];
+  return /^(?:mcp(?:__|[./:_-]))?(?:zuby__|zuby[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec(title.trim())?.[1];
 }
 
 /** A tool's raw MCP id (`mcp__linear__create_issue`, `mcp.github.list_issues`): its own name in words ("create issue"), else undefined. */

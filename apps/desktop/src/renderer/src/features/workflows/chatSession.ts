@@ -1,8 +1,8 @@
 // A workflow chat's own bookkeeping, apart from the screen: what each turn changed (a card of the steps it touched, its
 // board before and after, undone or not, kept while the app runs), the lines saying the model changed, how they sit
 // among the messages, and whether a card can still be undone.
-import type { FileAttachment, Message, WorkflowNode } from '@appubot/protocol';
-import { stepLabel as toolStepLabel, t as tr, touchedIds, type WorkflowBoard, type WorkflowChangeItem } from '@appubot/chat-core';
+import type { FileAttachment, Message, WorkflowNode } from '@zuby/protocol';
+import { stepLabel as toolStepLabel, t as tr, touchedIds, type WorkflowBoard, type WorkflowChangeItem } from '@zuby/chat-core';
 
 export interface ChatCard {
   id: string;

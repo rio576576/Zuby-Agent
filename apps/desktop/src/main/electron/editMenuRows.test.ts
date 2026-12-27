@@ -21,7 +21,7 @@ describe('the platform’s right-click menu', () => {
   });
 
   it('on a web link no surface took: Open Link and Copy Link', () => {
-    expect(shown({ linkURL: 'https://appu.bot' })).toEqual(['openLink', 'copyLink']);
+    expect(shown({ linkURL: 'https://zuby.bot' })).toEqual(['openLink', 'copyLink']);
     expect(shown({ linkURL: 'javascript:alert(1)' })).toEqual([]);
   });
 

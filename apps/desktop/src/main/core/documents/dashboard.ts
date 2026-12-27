@@ -2,7 +2,7 @@
  * A dashboard: tiles (a number, a table, a chart), each the result of a query over the user's data files, drawn as a
  * page in the chat (the theme's colours, so it follows light and dark). Its numbers are those of the moment it was made.
  */
-import type { ChartSpec, DashboardTile } from '@appubot/protocol';
+import type { ChartSpec, DashboardTile } from '@zuby/protocol';
 import { chartSvg, PAGE_PALETTE } from './chart';
 import type { QueryResult } from './result';
 import { cellText, dateText, esc, formatValue } from './format';

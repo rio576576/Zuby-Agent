@@ -1,5 +1,5 @@
 /**
- * Dev-only in-memory gateway (VITE_APPUBOT_MOCK=1). Mimics @appubot/client's GatewayClient:
+ * Dev-only in-memory gateway (VITE_ZUBY_MOCK=1). Mimics @zuby/client's GatewayClient:
  * connect() → 'connecting' → 'connected' + `hello` (snapshot) through onAny; events carry an
  * incrementing seq; `call` resolves after a little artificial latency.
  *
@@ -7,9 +7,9 @@
  *               &step=welcome|agents|permissions|pair|follow|done to open a step, &perms=granted to start granted)
  *               ?theme=dark|light  ?voice=ready|off (speech models downloaded / unsupported)  ?live=off|old (Codex signed out / too old for live calls)  ?panel=skills|memory|routines|files|computer (computer: with ?screen=asleep|waking|connecting|live|reconnecting|paused|unreachable)  ?page=apps|connected (the Connect apps popup, or its connected apps)
  *               ?settings=providers (or any Settings section)
- *               ?bot=bot_ledger (another bot than Appu)   ?approval=0|purchase   ?forms=1 (a form and a Vault card)   ?apps=onboarding|none|one|many|accounts (signed out of Composio, nothing connected, one Gmail, fifteen connected, apps with several accounts)
+ *               ?bot=bot_ledger (another bot than zuby)   ?approval=0|purchase   ?forms=1 (a form and a Vault card)   ?apps=onboarding|none|one|many|accounts (signed out of Composio, nothing connected, one Gmail, fifteen connected, apps with several accounts)
  *               ?unread=1 (Ledger pinned, its GSTR-1 reply not seen yet: the tile's blue dot, the chat's NEW line)
- *               ?threadlist=1 (Appu in the list with more threads: two unread, one waiting on you)
+ *               ?threadlist=1 (zuby in the list with more threads: two unread, one waiting on you)
  *               ?editor=1 (the bot's side panel open on Details, where it is set up)
  *               ?botscreens=1 (your Zuby Agent computer's bots with screens of their own: a bot's Computer tab opens its own)
  *               ?characters=off|fail|worn (a computer without characters / Generate failing / Ledger wearing one)
@@ -21,12 +21,12 @@
  *               &billing=y opens the paywall on yearly, &members=<n> a team's plan cards for n people,
  *               &needs=cloud|team|local a bot starts waiting on that computer just after launch: the rail's dot on a computer off screen)
  */
-import { APPUBOT_AI_NAME, APPUBOT_AI_PROVIDER_ID } from '@appubot/protocol';
+import { ZUBY_AI_NAME, ZUBY_AI_PROVIDER_ID } from '@zuby/protocol';
 import {
   DUPLICATE_FEATURE, DELETE_MESSAGE_FEATURE, IMESSAGE_FEATURE, WATCH_CALLS_FEATURE, WATCH_FEATURE, applyDelta, leanThread, newId, setPart,
   type ComputerAction, type ComputerFrame, type EventName, type EventPayload, type FileAttachment, type MethodName,
   type MethodParams, type MethodResult, type Message, type Part, type Snapshot, type Thread,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { GatewayError, type ConnectionState, type GatewayLike } from '../lib/gateway';
 import { setState, ui } from '../lib/store';
 import { openBot, openThread } from '../lib/actions';
@@ -98,18 +98,18 @@ export class MockGateway implements GatewayLike {
     this.handlers = createHandlers(this);
     if (this.cloud) this.becomeCloud(opts.hostName);
     if (mockLocked()) this.db.providers = this.db.providers.map((p) => (p.id === 'opencode' || p.profile?.source === 'credit' ? p : { ...p, locked: true }));
-    // the renderer bench (apps/desktop/bench): `?long=600` puts a long history before Appu's main chat, `?bench=1`
-    // adds window.__appubotBench
+    // the renderer bench (apps/desktop/bench): `?long=600` puts a long history before zuby's main chat, `?bench=1`
+    // adds window.__zubyBench
     const q = new URLSearchParams(location.search);
     const long = Number(q.get('long'));
     if (!this.cloud && long > 0) {
       const main = this.threadMessages(IDS.main);
       this.messages[IDS.main] = [...benchMessages(IDS.main, long, (main[0]?.createdAt ?? Date.now()) - 3_600_000), ...main];
-      // the long chat is Appu's current one (what opening Appu shows), ahead of the routine chat that runs every few minutes
+      // the long chat is zuby's current one (what opening zuby shows), ahead of the routine chat that runs every few minutes
       const t = this.db.threads.find((x) => x.id === IDS.main);
       if (t) t.lastActiveAt = Date.now();
     }
-    // `?pills=` and `?followups=` are about Appu's main chat: it is the one that opens
+    // `?pills=` and `?followups=` are about zuby's main chat: it is the one that opens
     if (!this.cloud && (this.opts.pills !== undefined || this.opts.followUps)) {
       const t = this.db.threads.find((x) => x.id === IDS.main);
       if (t) t.lastActiveAt = Date.now();
@@ -126,8 +126,8 @@ export class MockGateway implements GatewayLike {
     this.db.system = { ...this.db.system, hostName, platform: 'linux', arch: 'x64', homeDir: '/home/node', power: undefined, cloud: { state, ...(state === 'on-hold' ? { resetsAt } : {}), publicUrl: 'https://k3v9x2mq8p0w4rt7zb1c.agent37.app', credit } };
     // the included credit's agent (§6.13): a Claude Code profile of its own, signed in by the credit; the cloud bots run on it
     const claude = this.db.providers.find((p) => p.id === 'claude-code');
-    if (claude) this.db.providers = [{ ...claude, id: APPUBOT_AI_PROVIDER_ID, name: APPUBOT_AI_NAME, description: 'Claude on your plan’s launch bonus, for a limited time.', auth: { state: 'logged_in', account: 'Claude launch bonus', checkedAt: Date.now() }, canLogOut: false, latestVersion: undefined, updateAvailable: undefined, update: undefined, profile: { of: 'claude-code', name: APPUBOT_AI_NAME, home: '/home/node/.appubot/profiles/claude-code/appubot-ai', source: 'credit' } }, ...this.db.providers];
-    this.db.settings = { ...this.db.settings, defaultProviderId: APPUBOT_AI_PROVIDER_ID, defaultModelId: credit.defaultModel };
+    if (claude) this.db.providers = [{ ...claude, id: ZUBY_AI_PROVIDER_ID, name: ZUBY_AI_NAME, description: 'Claude on your plan’s launch bonus, for a limited time.', auth: { state: 'logged_in', account: 'Claude launch bonus', checkedAt: Date.now() }, canLogOut: false, latestVersion: undefined, updateAvailable: undefined, update: undefined, profile: { of: 'claude-code', name: ZUBY_AI_NAME, home: '/home/node/.zuby/profiles/claude-code/zuby-ai', source: 'credit' } }, ...this.db.providers];
+    this.db.settings = { ...this.db.settings, defaultProviderId: ZUBY_AI_PROVIDER_ID, defaultModelId: credit.defaultModel };
     // each cloud computer its own two bots: the person's first Scout and Atlas, the others by their host name
     const sets: [string, string, string][][] = [
       [['Scout', '#3B82F6', 'Always on: watches the inbox and answers on Telegram'], ['Atlas', '#10B981', 'Runs the nightly reports']],
@@ -139,11 +139,11 @@ export class MockGateway implements GatewayLike {
     const at = !q.has('copies') || hostName === mockHostOf({}) || hostName === 'Zuby Agent computer' ? 0 : hostName === mockHostOf({ team: 'team' }) ? 1 : /^[a-z0-9-]+$/.test(hostName) ? 2 : 3;
     const set = sets[at]!;
     const names: Record<string, { name: string; color: string; job: string }> = {
-      [IDS.appu]: { name: set[0]![0], color: set[0]![1], job: set[0]![2] },
+      [IDS.zuby]: { name: set[0]![0], color: set[0]![1], job: set[0]![2] },
       [IDS.ledger]: { name: set[1]![0], color: set[1]![1], job: set[1]![2] },
     };
-    this.db.bots = this.db.bots.filter((b) => names[b.id]).map((b) => ({ ...b, ...names[b.id]!, createdAt: b.createdAt + at * 2_700_000, computerUse: true, pinned: false, workspace: `/home/node/AppuBot/${names[b.id]!.name.toLowerCase()}`, providerId: APPUBOT_AI_PROVIDER_ID, modelId: credit.defaultModel }));
-    for (const t of this.db.threads) if (names[t.botId]) { t.providerId = APPUBOT_AI_PROVIDER_ID; t.modelId = credit.defaultModel; }
+    this.db.bots = this.db.bots.filter((b) => names[b.id]).map((b) => ({ ...b, ...names[b.id]!, createdAt: b.createdAt + at * 2_700_000, computerUse: true, pinned: false, workspace: `/home/node/Zuby Agent/${names[b.id]!.name.toLowerCase()}`, providerId: ZUBY_AI_PROVIDER_ID, modelId: credit.defaultModel }));
+    for (const t of this.db.threads) if (names[t.botId]) { t.providerId = ZUBY_AI_PROVIDER_ID; t.modelId = credit.defaultModel; }
     this.db.devices = [];
     this.db.pendingPermissions = [];
   }
@@ -335,16 +335,16 @@ export class MockGateway implements GatewayLike {
     }
     this.emit('computer.frame', this.makeFrame(0, { id: IDS.liveFrame }));
 
-    openBot(this.opts.bot && this.db.bots.some((b) => b.id === this.opts.bot) ? this.opts.bot : IDS.appu);
-    if (this.opts.thread === 'media') void openThread(IDS.appuMedia);
-    if (this.opts.thread === 'routines') void openThread(IDS.appuRoutines);
-    if (this.opts.thread === 'work') void openThread(IDS.appuWork);
-    if (this.opts.thread === 'report') void openThread(IDS.appuReport);
-    if (this.opts.thread === 'failed') void openThread(IDS.appuFailed);
-    if (this.opts.thread === 'backup') void openThread(IDS.appuBackup);
-    if (this.opts.thread === 'docs') void openThread(IDS.appuDocs);
-    if (this.opts.thread === 'note' || this.opts.thread === 'question' || this.opts.thread === 'waits') void openThread(IDS.appuMidJob);
-    if (this.opts.thread === 'handoff') void openThread(IDS.appuHandoff);
+    openBot(this.opts.bot && this.db.bots.some((b) => b.id === this.opts.bot) ? this.opts.bot : IDS.zuby);
+    if (this.opts.thread === 'media') void openThread(IDS.zubyMedia);
+    if (this.opts.thread === 'routines') void openThread(IDS.zubyRoutines);
+    if (this.opts.thread === 'work') void openThread(IDS.zubyWork);
+    if (this.opts.thread === 'report') void openThread(IDS.zubyReport);
+    if (this.opts.thread === 'failed') void openThread(IDS.zubyFailed);
+    if (this.opts.thread === 'backup') void openThread(IDS.zubyBackup);
+    if (this.opts.thread === 'docs') void openThread(IDS.zubyDocs);
+    if (this.opts.thread === 'note' || this.opts.thread === 'question' || this.opts.thread === 'waits') void openThread(IDS.zubyMidJob);
+    if (this.opts.thread === 'handoff') void openThread(IDS.zubyHandoff);
     if (this.opts.control === 'ask' || this.opts.ask) void openThread(IDS.main);
     // the room first: showing it closes the side panel, which the switches below open
     if (this.opts.groups && !this.opts.bot) ui.selectGroup(GROUP_ID);
@@ -353,7 +353,7 @@ export class MockGateway implements GatewayLike {
     if (this.opts.page) openMarketApps({ view: this.opts.page === 'connected' ? 'connected' : 'browse' });
     if (this.opts.settings) ui.openSettings(this.opts.settings);
     if (this.opts.unread) ui.markUnread(IDS.ledgerChat, 'm_gst_2');
-    if (this.opts.threadList) { ui.markUnread(IDS.appuScreens); ui.markUnread(IDS.appuGoa); }
+    if (this.opts.threadList) { ui.markUnread(IDS.zubyScreens); ui.markUnread(IDS.zubyGoa); }
     if (this.opts.editor) setState({ rightOpen: true, rightTab: 'bot' });
     if (this.opts.newBot) ui.openModal({ kind: 'new-bot' });
     if (this.opts.main === 'usage') ui.openSettings('usage');

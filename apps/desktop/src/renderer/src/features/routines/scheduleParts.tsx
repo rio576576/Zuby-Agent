@@ -1,6 +1,6 @@
 // The parts of the schedule sentence that open a small panel: a time (typed hour and minute, AM/PM on a 12-hour
 // clock) and days (a strip of seven, Sunday first). The chips read short: "9 AM", "Mon–Fri", "4 days".
-import { clockHours, clockTime, intlLocale, parseTimeValue, shortDayName, timeValue } from '@appubot/chat-core';
+import { clockHours, clockTime, intlLocale, parseTimeValue, shortDayName, timeValue } from '@zuby/chat-core';
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
 import { Button, Icon, Menu, Popover, cn } from '../../components/ui';
 import { Check, ChevronLeft, ChevronRight } from '../../components/ui/icons';

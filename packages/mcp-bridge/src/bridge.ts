@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
  * Zuby Agent MCP bridge. Spawned by the ACP agent (per session). Env:
- *   APPUBOT_GATEWAY_URL  http://127.0.0.1:7890
- *   APPUBOT_TOKEN        per-session agent token (role 'agent')
- *   APPUBOT_THREAD_ID, APPUBOT_BOT_ID, APPUBOT_BOT_NAME, APPUBOT_COMPUTER_USE=1|0, APPUBOT_APPS=1|0, APPUBOT_CLOUD=1 (an Zuby Agent Cloud computer),
- *   APPUBOT_MAC_FILES=<name> (one of the user's own computers lends this one its files, and may let its bots use it),
- *   APPUBOT_CONNECTORS=1 (the bot may use some custom connector's tools), APPUBOT_BROWSER=0 (no browser tools)
+ *   ZUBY_GATEWAY_URL  http://127.0.0.1:7890
+ *   ZUBY_TOKEN        per-session agent token (role 'agent')
+ *   ZUBY_THREAD_ID, ZUBY_BOT_ID, ZUBY_BOT_NAME, ZUBY_COMPUTER_USE=1|0, ZUBY_APPS=1|0, ZUBY_CLOUD=1 (an Zuby Agent Cloud computer),
+ *   ZUBY_MAC_FILES=<name> (one of the user's own computers lends this one its files, and may let its bots use it),
+ *   ZUBY_CONNECTORS=1 (the bot may use some custom connector's tools), ZUBY_BROWSER=0 (no browser tools)
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import WebSocket from 'ws';
 import { z } from 'zod';
-import { GatewayClient } from '@appubot/client';
-import { MEMORY_LOAD_MAX, type BrowserAction, type ControlOp, type MethodResult } from '@appubot/protocol';
+import { GatewayClient } from '@zuby/client';
+import { MEMORY_LOAD_MAX, type BrowserAction, type ControlOp, type MethodResult } from '@zuby/protocol';
 import { appsTools, botTools, browserTools, computerTools, desktopTools, macFilesTools, userTools, vaultTools } from './tools';
 import { computerCalls, stepAction, type ScreenCall } from './computerCalls';
 import { addConnectorTools } from './connectorTools';
@@ -25,19 +25,19 @@ import { runFloorHook } from './floorHook';
 // Claude Code's pre-tool hook (floorHook.ts), not the MCP server
 if (process.argv.includes('--floor-hook')) await runFloorHook();
 
-const url = process.env.APPUBOT_GATEWAY_URL ?? 'http://127.0.0.1:7890';
-const token = process.env.APPUBOT_TOKEN ?? '';
-const threadId = process.env.APPUBOT_THREAD_ID ?? '';
-const computerUse = (process.env.APPUBOT_COMPUTER_USE ?? '1') !== '0';
-/** the bot's own browser (every bot has one; `APPUBOT_BROWSER=0` leaves its tools out) */
-const browser = (process.env.APPUBOT_BROWSER ?? '1') !== '0';
-const apps = process.env.APPUBOT_APPS === '1';
-const connectors = process.env.APPUBOT_CONNECTORS === '1';
+const url = process.env.ZUBY_GATEWAY_URL ?? 'http://127.0.0.1:7890';
+const token = process.env.ZUBY_TOKEN ?? '';
+const threadId = process.env.ZUBY_THREAD_ID ?? '';
+const computerUse = (process.env.ZUBY_COMPUTER_USE ?? '1') !== '0';
+/** the bot's own browser (every bot has one; `ZUBY_BROWSER=0` leaves its tools out) */
+const browser = (process.env.ZUBY_BROWSER ?? '1') !== '0';
+const apps = process.env.ZUBY_APPS === '1';
+const connectors = process.env.ZUBY_CONNECTORS === '1';
 /** one of the user's own computers lends this one its files: its name */
-const macFiles = (process.env.APPUBOT_MAC_FILES ?? '').trim();
+const macFiles = (process.env.ZUBY_MAC_FILES ?? '').trim();
 /** the user's own devices are offered: a file sent is told with its id, which brings it to one of them */
 let devices = false;
-const log = (...a: unknown[]) => process.stderr.write(`[appubot-mcp] ${a.map(String).join(' ')}\n`);
+const log = (...a: unknown[]) => process.stderr.write(`[zuby-mcp] ${a.map(String).join(' ')}\n`);
 
 const client = new GatewayClient({
   baseUrl: url, token,
@@ -76,7 +76,7 @@ async function screen(c: ScreenCall): Promise<ToolResult> {
   return out;
 }
 
-const server = new McpServer({ name: 'appubot', version: '0.1.0' });
+const server = new McpServer({ name: 'zuby', version: '0.1.0' });
 
 if (computerUse) {
   // Claude Code would hide these behind its tool search (one more model turn before the first action): load them
@@ -156,7 +156,7 @@ server.registerTool('notify_user', { description: U.notify_user.description, inp
   try { await waitConnected(); await client.call('agent.notify', a); return text('Notification sent.'); } catch (e) { return err(e); }
 });
 // the app's look is the person's own computer's: an Zuby Agent Cloud computer has no window of theirs to theme
-if (process.env.APPUBOT_CLOUD !== '1') {
+if (process.env.ZUBY_CLOUD !== '1') {
   server.registerTool('set_theme', { description: U.set_theme.description, inputSchema: U.set_theme.input.shape }, async (a) => {
     try {
       await waitConnected();
@@ -552,7 +552,7 @@ async function main() {
     } catch (e) { log('connector tools unavailable', e instanceof Error ? e.message : String(e)); }
   }
   // the user's own devices, where the cloud says this bot may have them
-  if (process.env.APPUBOT_CLOUD === '1') {
+  if (process.env.ZUBY_CLOUD === '1') {
     try {
       await waitConnected();
       const { text: known } = await client.call('agent.devices.list', {}, { timeoutMs: 5_000 });

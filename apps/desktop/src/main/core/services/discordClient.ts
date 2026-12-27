@@ -6,11 +6,11 @@
  */
 import { readFile } from 'node:fs/promises';
 import WebSocket from 'ws';
-import { discordChunks, discordInviteUrl } from '@appubot/chat-core';
+import { discordChunks, discordInviteUrl } from '@zuby/chat-core';
 import type { Button, MessengerFace, MessengerTransport, OutFile, Place, TransportDeps } from './messengers';
 import { SignInError } from './messengers';
 import { t } from '../i18n';
-import type { WorkflowRole } from '@appubot/protocol';
+import type { WorkflowRole } from '@zuby/protocol';
 
 const API = 'https://discord.com/api/v10';
 /** guilds, guild messages, direct messages, message content */

@@ -1,8 +1,8 @@
 /**
  * macOS: the glass behind the main window's frame (the rail and the sidebar; the chat and every page on it are
  * solid). The window always has the system's sidebar vibrancy behind its page (window.ts); on macOS 26 and later our
- * native module (native/appubot-helper/Sources/appubot-glass) lays Liquid Glass (NSGlassEffectView) over that, flush
- * with the window's edges, while the page asks for it (`appubot:windowGlass`, renderer lib/windowGlass.ts). The glass
+ * native module (native/zuby-helper/Sources/zuby-glass) lays Liquid Glass (NSGlassEffectView) over that, flush
+ * with the window's edges, while the page asks for it (`zuby:windowGlass`, renderer lib/windowGlass.ts). The glass
  * only shows what is in the window, so it never goes without the vibrancy under it. The page lets them show through
  * only while its translucent sidebar is on and the window is in front (renderer lib/appearance.ts): the window's
  * focus and the system's Reduce transparency are passed on to it as they change.
@@ -27,8 +27,8 @@ function glassModule(): GlassModule | null {
   loaded = null;
   if (process.platform !== 'darwin') return null;
   const file = app.isPackaged
-    ? join(process.resourcesPath, 'bin', 'appubot-glass.node')
-    : resolve(app.getAppPath(), '../..', 'native', 'appubot-helper', '.build', 'release', 'libappubot-glass.dylib');
+    ? join(process.resourcesPath, 'bin', 'zuby-glass.node')
+    : resolve(app.getAppPath(), '../..', 'native', 'zuby-helper', '.build', 'release', 'libzuby-glass.dylib');
   try {
     const m = { exports: {} as GlassModule };
     process.dlopen(m, file);
@@ -47,25 +47,25 @@ export function registerWindowGlass(): void {
     if (!wanted.has(win)) { glass.remove(handle); return false; }
     return glass.place(handle, glassRadius(win.isFullScreen()));
   };
-  ipcMain.handle('appubot:windowGlass', (e, on: unknown) => {
+  ipcMain.handle('zuby:windowGlass', (e, on: unknown) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (!win || win !== mainWindow()) return false;
     if (on === true) wanted.add(win); else wanted.delete(win);
     return place(win);
   });
-  ipcMain.handle('appubot:windowActive', (e) => BrowserWindow.fromWebContents(e.sender)?.isFocused() ?? true);
+  ipcMain.handle('zuby:windowActive', (e) => BrowserWindow.fromWebContents(e.sender)?.isFocused() ?? true);
   onMainWindow((win) => {
-    const tell = (active: boolean): void => { if (!win.isDestroyed()) win.webContents.send('appubot:windowActive', active); };
+    const tell = (active: boolean): void => { if (!win.isDestroyed()) win.webContents.send('zuby:windowActive', active); };
     win.on('focus', () => tell(true));
     win.on('blur', () => tell(false));
     win.on('enter-full-screen', () => { if (wanted.has(win)) place(win); });
     win.on('leave-full-screen', () => { if (wanted.has(win)) place(win); });
   });
-  ipcMain.handle('appubot:reducedTransparency', () => nativeTheme.prefersReducedTransparency);
+  ipcMain.handle('zuby:reducedTransparency', () => nativeTheme.prefersReducedTransparency);
   let reduced = nativeTheme.prefersReducedTransparency;
   nativeTheme.on('updated', () => {
     if (nativeTheme.prefersReducedTransparency === reduced) return;
     reduced = nativeTheme.prefersReducedTransparency;
-    for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('appubot:reducedTransparency', reduced);
+    for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('zuby:reducedTransparency', reduced);
   });
 }

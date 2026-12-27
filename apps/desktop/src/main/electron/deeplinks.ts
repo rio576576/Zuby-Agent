@@ -1,39 +1,39 @@
 /**
- * `appubot://` scheme: the phone uses it for pairing links; on the Mac it surfaces the app, and Zuby Agent Cloud's browser
+ * `zuby://` scheme: the phone uses it for pairing links; on the Mac it surfaces the app, and Zuby Agent Cloud's browser
  * pages come back through it (plan §6.5, §6.6):
  *
- * - `appubot://cloud/signed-in?code=…&state=…` (or `?error=…`): the sign-in page is done; the code is swapped for a
+ * - `zuby://cloud/signed-in?code=…&state=…` (or `?error=…`): the sign-in page is done; the code is swapped for a
  *   session with PKCE (`cloudAccount.finishSignIn`);
- * - `appubot://cloud/checkout-done`: Dodo's checkout returned; the account is read again (`cloudAccount.status
+ * - `zuby://cloud/checkout-done`: Dodo's checkout returned; the account is read again (`cloudAccount.status
  *   {refresh}`);
- * - `appubot://cloud/invite?token=…`: a team invite's email opened in the app (Work plans, §6.11); the account is read
+ * - `zuby://cloud/invite?token=…`: a team invite's email opened in the app (Work plans, §6.11); the account is read
  *   again and Settings › Cloud shows the invite (addressed to the signed-in email) with Join / Decline: nothing is
  *   accepted by the link alone;
- * - `appubot://apps/signed-in?code=…&state=…` (or `?error=…`, protocol `APPS_SIGNED_IN_LINK`): the Composio sign-in the
+ * - `zuby://apps/signed-in?code=…&state=…` (or `?error=…`, protocol `APPS_SIGNED_IN_LINK`): the Composio sign-in the
  *   window ran for the cloud computer came back. The cloud holds the sign-in, so the window (whose second gateway client
- *   reaches it) hands it over with `apps.finishSignIn` (`appubot:appsSignedIn`); this Mac's own sign-in never comes
+ *   reaches it) hands it over with `apps.finishSignIn` (`zuby:appsSignedIn`); this Mac's own sign-in never comes
  *   here (it returns to the gateway's loopback page);
- * - `appubot://imessage/signed-in?code=…&state=…` (protocol `IMESSAGE_SIGNED_IN_LINK`): Photon's sign-in for a bot's
+ * - `zuby://imessage/signed-in?code=…&state=…` (protocol `IMESSAGE_SIGNED_IN_LINK`): Photon's sign-in for a bot's
  *   iMessage, started for the cloud computer; the window hands it to that computer with `messengers.finishSignIn`;
- * - `appubot://apps/open?app=<slug>`: Open in Zuby Agent on an app's page at appu.bot. The slug is the app's in the apps
+ * - `zuby://apps/open?app=<slug>`: Open in Zuby Agent on an app's page at zuby.bot. The slug is the app's in the apps
  *   directory (`gmail`, `microsoft_teams`); the window comes forward with Connect apps on that app alone, where nothing
  *   is connected until the person presses Add. Any other path or slug is dropped;
- * - `appubot://marketplace/add?bot=<slug>` or `?skill=<slug>` (protocol `marketplaceLink`; `appubot://directory/add?slug=`
- *   names a bot too): Add on a bot's or a skill's page at appu.bot. The window comes forward on the Marketplace with
+ * - `zuby://marketplace/add?bot=<slug>` or `?skill=<slug>` (protocol `marketplaceLink`; `zuby://directory/add?slug=`
+ *   names a bot too): Add on a bot's or a skill's page at zuby.bot. The window comes forward on the Marketplace with
  *   that item open, where nothing is added until the person presses Add. Any other path or slug is dropped.
  *
  * The core finishes them (`cloudLinks.ts`, which keeps a link until the core is up) and the app comes forward on
  * Settings › Cloud. Only a link `parseCloudLink` reads goes on. macOS hands links to `open-url`; Windows and Linux
  * start a second instance with the link in its argv.
  *
- * Only the installed app answers `appubot://` (`schemePlan`). A dev build runs as Electron itself (`electron .`), and
- * taking the scheme there would hand the site's links to "Electron" instead of Zuby Agent, so it answers `appubot-dev://`
- * links instead (the same paths: `open appubot-dev://apps/open?app=gmail`) and gives `appubot://` back if an older
+ * Only the installed app answers `zuby://` (`schemePlan`). A dev build runs as Electron itself (`electron .`), and
+ * taking the scheme there would hand the site's links to "Electron" instead of Zuby Agent, so it answers `zuby-dev://`
+ * links instead (the same paths: `open zuby-dev://apps/open?app=gmail`) and gives `zuby://` back if an older
  * dev build took it.
  */
 import { resolve } from 'node:path';
 import { app } from 'electron';
-import { marketplaceLink } from '@appubot/protocol';
+import { marketplaceLink } from '@zuby/protocol';
 import { handleCloudLink } from './cloudLinks';
 import { mainWindow, showMainWindow } from './window';
 
@@ -43,18 +43,18 @@ export type CloudLink =
   | { kind: 'checkout-done'; status?: string }
   | { kind: 'invite' };
 
-/** What a Composio sign-in brought back to `appubot://apps/signed-in`, as the window hands it to `apps.finishSignIn`. */
+/** What a Composio sign-in brought back to `zuby://apps/signed-in`, as the window hands it to `apps.finishSignIn`. */
 export type AppsSignInReturn = { code: string; state: string } | { error: string; state?: string };
 
 /**
- * An `appubot://apps/signed-in` link as what it carries; null for anything else. The state is ours (hex), the code
+ * An `zuby://apps/signed-in` link as what it carries; null for anything else. The state is ours (hex), the code
  * Composio's (URL-safe, base64 at most); anything that doesn't look like them is dropped, never passed on.
  */
 export function parseAppsLink(url: string): AppsSignInReturn | null {
   return parseSignInLink(url, 'apps/signed-in');
 }
 
-/** An `appubot://imessage/signed-in` link (Photon's sign-in for a bot's iMessage) as what it carries; null for anything else. */
+/** An `zuby://imessage/signed-in` link (Photon's sign-in for a bot's iMessage) as what it carries; null for anything else. */
 export function parseImessageLink(url: string): AppsSignInReturn | null {
   return parseSignInLink(url, 'imessage/signed-in');
 }
@@ -62,7 +62,7 @@ export function parseImessageLink(url: string): AppsSignInReturn | null {
 function parseSignInLink(url: string, at: string): AppsSignInReturn | null {
   let u: URL;
   try { u = new URL(url); } catch { return null; }
-  if (u.protocol !== 'appubot:') return null;
+  if (u.protocol !== 'zuby:') return null;
   const path = `${u.host}${u.pathname}`.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (path !== at) return null;
   const q = u.searchParams;
@@ -75,23 +75,23 @@ function parseSignInLink(url: string, at: string): AppsSignInReturn | null {
   return null;
 }
 
-/** An `appubot://apps/open?app=<slug>` link as the app's slug; null for anything else (`apps/signed-in` too). */
+/** An `zuby://apps/open?app=<slug>` link as the app's slug; null for anything else (`apps/signed-in` too). */
 export function parseAppOpenLink(url: string): string | null {
   let u: URL;
   try { u = new URL(url); } catch { return null; }
-  if (u.protocol !== 'appubot:') return null;
+  if (u.protocol !== 'zuby:') return null;
   const path = `${u.host}${u.pathname}`.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (path !== 'apps/open') return null;
   const slug = u.searchParams.get('app');
   return slug && /^[a-z0-9_]{1,64}$/.test(slug) ? slug : null;
 }
 
-/** An `appubot://cloud/…` link as what it asks for; null for anything else (a pairing link, a typo, a forged path). */
+/** An `zuby://cloud/…` link as what it asks for; null for anything else (a pairing link, a typo, a forged path). */
 export function parseCloudLink(url: string): CloudLink | null {
   let u: URL;
   try { u = new URL(url); } catch { return null; }
-  if (u.protocol !== 'appubot:') return null;
-  // `appubot://cloud/signed-in`: host `cloud`, path `/signed-in` (some platforms fold the host into the path)
+  if (u.protocol !== 'zuby:') return null;
+  // `zuby://cloud/signed-in`: host `cloud`, path `/signed-in` (some platforms fold the host into the path)
   const path = `${u.host}${u.pathname}`.replace(/^\/+|\/+$/g, '').toLowerCase();
   const q = u.searchParams;
   const short = (v: string | null, max: number): string | null => (v && v.length <= max && /^[\w.~-]+$/.test(v) ? v : null);
@@ -126,7 +126,7 @@ function sendToWindow(channel: string, payload: unknown, log: (msg: string) => v
 
 /** The app forward on Settings › Cloud (once its page has loaded), where the account shows how the link went. */
 function showCloudSettings(log: (msg: string) => void): void {
-  sendToWindow('appubot:navigate', { to: 'settings', id: 'cloud' }, log);
+  sendToWindow('zuby:navigate', { to: 'settings', id: 'cloud' }, log);
 }
 
 export function handle(url: string, log: (msg: string) => void): void {
@@ -134,28 +134,28 @@ export function handle(url: string, log: (msg: string) => void): void {
   if (app.isReady()) showMainWindow();
   const item = marketplaceLink(url);
   if (item) {
-    const open = () => sendToWindow('appubot:navigate', { to: 'marketplace', id: `${item.kind}:${item.slug}` }, log);
+    const open = () => sendToWindow('zuby:navigate', { to: 'marketplace', id: `${item.kind}:${item.slug}` }, log);
     if (app.isReady()) open();
     else void app.whenReady().then(open);
     return;
   }
   const slug = parseAppOpenLink(url);
   if (slug) {
-    const open = () => sendToWindow('appubot:navigate', { to: 'apps', id: slug }, log);
+    const open = () => sendToWindow('zuby:navigate', { to: 'apps', id: slug }, log);
     if (app.isReady()) open();
     else void app.whenReady().then(open);
     return;
   }
   const imessage = parseImessageLink(url);
   if (imessage) {
-    if (app.isReady()) sendToWindow('appubot:imessageSignedIn', imessage, log);
-    else void app.whenReady().then(() => sendToWindow('appubot:imessageSignedIn', imessage, log));
+    if (app.isReady()) sendToWindow('zuby:imessageSignedIn', imessage, log);
+    else void app.whenReady().then(() => sendToWindow('zuby:imessageSignedIn', imessage, log));
     return;
   }
   const apps = parseAppsLink(url);
   if (apps) {
-    if (app.isReady()) sendToWindow('appubot:appsSignedIn', apps, log);
-    else void app.whenReady().then(() => sendToWindow('appubot:appsSignedIn', apps, log));
+    if (app.isReady()) sendToWindow('zuby:appsSignedIn', apps, log);
+    else void app.whenReady().then(() => sendToWindow('zuby:appsSignedIn', apps, log));
     return;
   }
   // only a well-formed cloud link goes on to the core (cloudLinks.ts, which keeps it until the core is up)
@@ -164,14 +164,14 @@ export function handle(url: string, log: (msg: string) => void): void {
   else void app.whenReady().then(() => showCloudSettings(log));
 }
 
-export const APP_SCHEME = 'appubot';
-export const DEV_SCHEME = 'appubot-dev';
+export const APP_SCHEME = 'zuby';
+export const DEV_SCHEME = 'zuby-dev';
 
 /**
  * Which scheme this build answers, whether it makes itself the system's handler for it, and which scheme it gives
- * back. The installed app takes `appubot` (again at every launch it isn't the handler, so a Mac whose links went
- * elsewhere gets them back by opening Zuby Agent). A dev build answers `appubot-dev` and hands back an `appubot` it
- * holds. On Linux a dev build takes nothing: the handler there is the installed app's `appubot.desktop`, never the
+ * back. The installed app takes `zuby` (again at every launch it isn't the handler, so a Mac whose links went
+ * elsewhere gets them back by opening Zuby Agent). A dev build answers `zuby-dev` and hands back an `zuby` it
+ * holds. On Linux a dev build takes nothing: the handler there is the installed app's `zuby.desktop`, never the
  * dev build.
  */
 export function schemePlan(packaged: boolean, platform: NodeJS.Platform): { scheme: string; claim: boolean; release?: string } {
@@ -180,7 +180,7 @@ export function schemePlan(packaged: boolean, platform: NodeJS.Platform): { sche
   return { scheme: DEV_SCHEME, claim: true, release: APP_SCHEME };
 }
 
-/** A link in this build's scheme as the `appubot://` link it stands for; null for a link in any other scheme. */
+/** A link in this build's scheme as the `zuby://` link it stands for; null for a link in any other scheme. */
 export function asAppLink(url: string, scheme: string): string | null {
   const prefix = `${scheme}:`;
   if (url.slice(0, prefix.length).toLowerCase() !== prefix) return null;

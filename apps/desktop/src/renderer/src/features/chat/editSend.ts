@@ -2,7 +2,7 @@
 // go back into that chat's composer (Composer.tsx listens), so nothing typed is ever lost.
 import { takeBackSend } from '../../lib/outbox';
 
-export const EDIT_SEND_EVENT = 'appubot:editSend';
+export const EDIT_SEND_EVENT = 'zuby:editSend';
 export interface EditSendRequest {
   threadId: string;
   text: string;

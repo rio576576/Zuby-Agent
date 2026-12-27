@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { CUSTOM_PRESET_ID, presetApis, presetBaseUrl, type PresetNote, type ProviderPreset } from '@appubot/connections';
-import { ENDPOINT_PRESETS, USAGE_COMMAND_MAX, type EndpointApi, type EndpointKind, type ModelEndpoint, type PlanId } from '@appubot/protocol';
+import { CUSTOM_PRESET_ID, presetApis, presetBaseUrl, type PresetNote, type ProviderPreset } from '@zuby/connections';
+import { ENDPOINT_PRESETS, USAGE_COMMAND_MAX, type EndpointApi, type EndpointKind, type ModelEndpoint, type PlanId } from '@zuby/protocol';
 import { Check, ChevronLeft, ChevronRight, ExternalLink, Plus, Search } from '../../components/ui/icons';
 import { Badge, Button, Dialog, FIELD_LABEL, Field, Icon, Input, SETTINGS_CARD, SETTINGS_ROW_DESCRIPTION, SettingsSegmented, Switch, Textarea, cn } from '../../components/ui';
 import { call } from '../../lib/actions';

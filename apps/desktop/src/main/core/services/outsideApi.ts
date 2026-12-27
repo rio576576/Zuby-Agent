@@ -14,7 +14,7 @@
 import { rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { timingSafeEqual } from 'node:crypto';
-import { API_PATH, BOT_KEY_PREFIX, MCP_KEY_PREFIX, type ApiKeyGrant, type ApiStatus, type NetRoute } from '@appubot/protocol';
+import { API_PATH, BOT_KEY_PREFIX, MCP_KEY_PREFIX, type ApiKeyGrant, type ApiStatus, type NetRoute } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { JsonFile, writeFileAtomic } from '../store';
 import { errMsg, randomToken, RpcError, sha256 } from '../util';
@@ -72,10 +72,10 @@ export class OutsideApiService {
     const launcher = defaultBridgeLauncher();
     const mcpConfig = JSON.stringify({
       mcpServers: {
-        appubot: {
+        zuby: {
           command: launcher.command,
           args: [join(dirname(this.ctx.paths.bridgePath), MCP_SERVER_FILE)],
-          env: { ...launcher.env, APPUBOT_MCP_ACCESS: this.accessPath },
+          env: { ...launcher.env, ZUBY_MCP_ACCESS: this.accessPath },
         },
       },
     }, null, 2);

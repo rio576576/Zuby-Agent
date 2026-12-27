@@ -6,16 +6,16 @@
  * agents current itself, and the notice's Update is the owner's to press there.
  */
 import { useEffect } from 'react';
-import type { Provider } from '@appubot/protocol';
+import type { Provider } from '@zuby/protocol';
 import {
   AGENT_UPDATE_FIRST_DELAY_MS, AGENT_UPDATE_SNOOZE_MS, agentUpdateNotice, agentUpdateOffers, agentUpdatesToAnnounce, liveSnoozes,
   type AgentUpdateOffer, type AgentUpdateSnoozes,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { activeComputer, errorMessage, onActiveComputer, rpc } from '../../lib/gateway';
 import { dismissToast, pushToast, ui, updateToast, useStore } from '../../lib/store';
 import { t } from '../../lib/i18n';
 
-const SNOOZE_KEY = 'appubot.agentUpdateSnoozed';
+const SNOOZE_KEY = 'zuby.agentUpdateSnoozed';
 const toastId = (agentId: string) => `agent-update:${agentId}`;
 
 function readSnoozes(): AgentUpdateSnoozes {

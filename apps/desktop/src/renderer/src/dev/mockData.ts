@@ -9,7 +9,7 @@ import {
   type Provider, type Routine, type Settings, type Skill, type Snapshot, type SystemInfo, type Thread, type ThreadHold,
   type Group, type GroupMessage,
   BotAccessory, BotShape,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { RightTab, SettingsSection } from '../lib/store';
 import { buildMessages } from './mockMessages';
 import { MOCK_REGISTRY } from './mockRegistry';
@@ -17,7 +17,7 @@ import { mockCloudVoiceSettings, mockVoiceStatus } from './mockVoice';
 import { mockCharacters, mockCharactersWorn } from './mockCharacters';
 import { MOCK_LIMITS_STATES, mockLimits, type MockLimitsState } from './mockLimits';
 import { stressSnapshot } from './mockStress';
-import { APPU_WS, COMMANDS, DAY, EFFORTS, FILM_IDS, FILM_PIXEL_CHAT, HOST_NAME, HOUR, IDS, LAN_IP, LEDGER_WS, MIN, MODELS, MODES, PORT, T0, TS_DNS, TS_IP, ago } from './mockIds';
+import { zuby_WS, COMMANDS, DAY, EFFORTS, FILM_IDS, FILM_PIXEL_CHAT, HOST_NAME, HOUR, IDS, LAN_IP, LEDGER_WS, MIN, MODELS, MODES, PORT, T0, TS_DNS, TS_IP, ago } from './mockIds';
 
 /* ---------- URL switches ---------- */
 export interface MockOptions {
@@ -29,26 +29,26 @@ export interface MockOptions {
   panel?: RightTab;
   /** `?page=apps` opens the Connect apps popup, `?page=connected` on its connected apps */
   page?: 'apps' | 'connected';
-  /** `?bot=bot_ledger` opens another bot than Appu */
+  /** `?bot=bot_ledger` opens another bot than zuby */
   bot?: string;
   approval: boolean;
   /** `?approval=purchase`: the waiting approval is the purchase gate's ("Place your order") */
   purchase: boolean;
-  /** `?working=1`: Appu is mid-turn in its main thread, on a tool step (the working row's status line) */
+  /** `?working=1`: zuby is mid-turn in its main thread, on a tool step (the working row's status line) */
   working: boolean;
   /** `?busy=1`: Ledger is working too (the bots at the top of the screen, the dock) */
   busy: boolean;
-  /** `?forms=1`: Appu's main thread ends with a form card and a Vault card waiting to be filled in */
+  /** `?forms=1`: zuby's main thread ends with a form card and a Vault card waiting to be filled in */
   forms: boolean;
-  /** `?ask=1`: Appu's main thread ends with a question waiting for an answer (ask_user) */
+  /** `?ask=1`: zuby's main thread ends with a question waiting for an answer (ask_user) */
   ask: boolean;
-  /** `?control=ask|idle|paused|nolink|error`: Appu's main thread ends with the Allow cards for using this computer; the bar between steps; Stop pressed; no linked computer; the cloud unreachable */
+  /** `?control=ask|idle|paused|nolink|error`: zuby's main thread ends with the Allow cards for using this computer; the bar between steps; Stop pressed; no linked computer; the cloud unreachable */
   control?: 'ask' | 'idle' | 'paused' | 'nolink' | 'error';
-  /** `?groups=1`: a group of Appu and Ledger with a conversation, open on screen */
+  /** `?groups=1`: a group of zuby and Ledger with a conversation, open on screen */
   groups: boolean;
   /** `?groups=pinned`: the group pinned to the top of the roster */
   groupsPinned?: boolean;
-  /** `?groups=film`: the launch film's group instead: five bots (Appu leading), a launch day's conversation with
+  /** `?groups=film`: the launch film's group instead: five bots (zuby leading), a launch day's conversation with
    * @mentions, a group goal on, one member working */
   groupsFilm: boolean;
   /** `?folders=1`: the sidebar's folders, Scout, Pixel and Echo in Marketing, Ledger in Ops, and Personal empty */
@@ -63,9 +63,9 @@ export interface MockOptions {
   noChannels: boolean;
   /** `?unread=1`: Ledger pinned, with a reply you haven't seen (its tile's blue dot; its chat's NEW line) */
   unread: boolean;
-  /** `?threadlist=1`: Appu in the list (not pinned) with its threads open: more of them, two unread, one waiting on you */
+  /** `?threadlist=1`: zuby in the list (not pinned) with its threads open: more of them, two unread, one waiting on you */
   threadList: boolean;
-  /** `?main=1`: Appu has a main thread (`Bot.mainThreadId`) and chats from before it, one still running; `?main=upgrade`: Appu's first look after the upgrade (a fresh main thread, its old chats listed as threads); `?main=only`: Appu has its main thread and no other chat */
+  /** `?main=1`: zuby has a main thread (`Bot.mainThreadId`) and chats from before it, one still running; `?main=upgrade`: zuby's first look after the upgrade (a fresh main thread, its old chats listed as threads); `?main=only`: zuby has its main thread and no other chat */
   mainThread?: 'on' | 'upgrade' | 'only';
   /** `?main=1&done=1`: none of them still running */
   threadsDone?: boolean;
@@ -80,34 +80,34 @@ export interface MockOptions {
   /** `?gift=1|signedout|on|over`: Zuby Agent's launch gift card (the free Claude day) */
   gift?: 'offer' | 'signedout' | 'on' | 'over';
   /**
-   * `?computer=on-screen|background|waiting`: Appu is using the computer in its main thread, with its window in front,
+   * `?computer=on-screen|background|waiting`: zuby is using the computer in its main thread, with its window in front,
    * in the background, or waiting for the user to pause (add `&approval=0`: an approval hides the line)
    */
   computer?: 'on-screen' | 'background' | 'waiting';
-  /** `?thread=media` opens Appu's thread of media and odd cases (images, a page, voice, a failed turn); `?thread=routines`
+  /** `?thread=media` opens zuby's thread of media and odd cases (images, a page, voice, a failed turn); `?thread=routines`
    * its chat where a routine runs every 10 minutes (runs with nothing to say fold into one line); `?thread=work` a long
-   * working turn and one still running (the work trail: add `&work=1`); `?thread=handoff` a chat with Appu where
+   * working turn and one still running (the work trail: add `&work=1`); `?thread=handoff` a chat with zuby where
    * tasks were handed to Ledger with @Ledger, its answers in its name; `?thread=note` a job in hand with the bot's notes
    * on the way, `?thread=report` a finished report and a command waiting for your OK, `?thread=question` a question asked mid-job and answered while the job goes on, `?thread=waits` a
    * message sent to a bot whose agent can't take it mid-job (it waits, and says so) */
   thread?: 'media' | 'routines' | 'work' | 'report' | 'failed' | 'handoff' | 'note' | 'question' | 'waits' | 'backup' | 'docs';
-  /** `?backups=1`: Appu has backup models; `?backups=none`: it has none (Details offers some); `?backups=default`: it has none, and Settings has a default list; `?backups=nothing`: none, and no other agent to offer */
+  /** `?backups=1`: zuby has backup models; `?backups=none`: it has none (Details offers some); `?backups=default`: it has none, and Settings has a default list; `?backups=nothing`: none, and no other agent to offer */
   backups?: 'some' | 'none' | 'default' | 'nothing';
   /** `?defaults=1`: Settings has a default list of backup models too */
   defaults?: boolean;
-  /** `?custom=1`: Appu has a model of its own instead of Settings › Global's */
+  /** `?custom=1`: zuby has a model of its own instead of Settings › Global's */
   custom?: boolean;
-  /** `?longname=1`: Appu has a very long name (truncation in the header, roster and composer) */
+  /** `?longname=1`: zuby has a very long name (truncation in the header, roster and composer) */
   longName: boolean;
   /**
-   * `?followups=1..4`: the newest reply of Appu's main chat came with that many follow-ups of the bot's own (the first
+   * `?followups=1..4`: the newest reply of zuby's main chat came with that many follow-ups of the bot's own (the first
    * pills under it), and so does every reply the mock bot gives after it
    */
   followUps: number;
   /** `?pills=2..5`: that reply is one that gets this many of the app's own pills (chat-core `suggestionCount`) */
   pills?: number;
   /**
-   * `?profile=sarthakfour`: a Claude Code profile of that name is the agent for new bots and Appu's, on Sonnet 5
+   * `?profile=sarthakfour`: a Claude Code profile of that name is the agent for new bots and zuby's, on Sonnet 5
    * (Claude Code's own list, as a real session reports it): the model picker's trigger with a long account label
    */
   profile?: string;
@@ -117,7 +117,7 @@ export interface MockOptions {
    */
   limits?: MockLimitsState;
   /**
-   * `?held=1|wait`: Appu's chat has its last message on hold at Claude Code's usage limit (`Thread.held`), until the
+   * `?held=1|wait`: zuby's chat has its last message on hold at Claude Code's usage limit (`Thread.held`), until the
    * five-hour window's reset with `?limits=out` (no time known otherwise); `wait`: the person chose to wait
    */
   held?: 'on' | 'wait';
@@ -147,7 +147,7 @@ const PANELS: readonly RightTab[] = ['overview', 'bot', 'skills', 'memory', 'rou
 const SECTIONS: readonly SettingsSection[] = [
   'general', 'appearance', 'notifications', 'account', 'bots', 'voice', 'computer', 'connections', 'data', 'about',
   // a section of a page: Settings opens there
-  'keyboard', 'team', 'global', 'instructions', 'providers', 'heyAppu', 'apps', 'vault', 'channels', 'devices', 'api', 'storage', 'backups', 'import', 'transfer', 'whats-new', 'permissions',
+  'keyboard', 'team', 'global', 'instructions', 'providers', 'heyZuby', 'apps', 'vault', 'channels', 'devices', 'api', 'storage', 'backups', 'import', 'transfer', 'whats-new', 'permissions',
   'billing', 'usage',
 ];
 
@@ -227,19 +227,19 @@ export function mockGroup(film = false): Group {
   if (film) {
     const now = Date.now();
     return {
-      id: GROUP_ID, name: 'Launch team', botIds: [IDS.appu, IDS.ledger, FILM_IDS.scout, FILM_IDS.pixel, FILM_IDS.echo], leadId: IDS.appu,
+      id: GROUP_ID, name: 'Launch team', botIds: [IDS.zuby, IDS.ledger, FILM_IDS.scout, FILM_IDS.pixel, FILM_IDS.echo], leadId: IDS.zuby,
       lastMessagePreview: 'Zuby: All set for Friday 9:00.', working: [FILM_IDS.echo], workingIn: { [FILM_IDS.echo]: GROUP_ID },
       chats: [{ id: GROUP_ID, title: 'We launch on Friday', lastMessagePreview: 'Zuby: All set for Friday 9:00.', createdAt: ago(30 * MIN), lastActiveAt: ago(MIN),
         goal: { objective: 'Get the Friday launch ready: the thread, the graphic, the ad budget and the creators', status: 'active', turns: 9, maxTurns: 40, startedAt: now - 20 * MIN, updatedAt: now - MIN } }],
       createdAt: ago(3 * DAY), updatedAt: ago(MIN), lastActiveAt: ago(MIN),
     };
   }
-  return { id: GROUP_ID, name: 'Launch team', botIds: [IDS.appu, IDS.ledger], lastMessagePreview: 'Zuby: All set: the venue is booked and the budget sheet is updated.', working: [], workingIn: {}, chats: [], createdAt: ago(3 * DAY), updatedAt: ago(10 * MIN), lastActiveAt: ago(10 * MIN) };
+  return { id: GROUP_ID, name: 'Launch team', botIds: [IDS.zuby, IDS.ledger], lastMessagePreview: 'Zuby: All set: the venue is booked and the budget sheet is updated.', working: [], workingIn: {}, chats: [], createdAt: ago(3 * DAY), updatedAt: ago(10 * MIN), lastActiveAt: ago(10 * MIN) };
 }
 export function mockGroupMessages(film = false): GroupMessage[] {
   const t0 = ago(film ? 24 * MIN : 42 * MIN);
   const m = (i: number, from: GroupMessage['from'], text: string, mentions: string[] = [], hop = 0): GroupMessage => ({ id: `gm_mock_${i}`, groupId: GROUP_ID, from, text, mentions, hop, createdAt: t0 + i * (film ? 150_000 : 90_000) });
-  const appu = { kind: 'bot' as const, botId: IDS.appu, name: 'Zuby' };
+  const zuby = { kind: 'bot' as const, botId: IDS.zuby, name: 'Zuby' };
   const ledger = { kind: 'bot' as const, botId: IDS.ledger, name: 'Ledger' };
   if (film) {
     const scout = { kind: 'bot' as const, botId: FILM_IDS.scout, name: 'Scout' };
@@ -247,31 +247,31 @@ export function mockGroupMessages(film = false): GroupMessage[] {
     const echo = { kind: 'bot' as const, botId: FILM_IDS.echo, name: 'Echo' };
     return [
       m(0, { kind: 'user' }, 'We launch on Friday. Get everything ready: the thread, the graphic, the ad budget and the creators.'),
-      m(1, appu, 'On it. @Pixel make the launch graphic, @Echo draft the X thread, @Ledger check what’s left for ads, @Scout find creators who covered tools like ours.', [FILM_IDS.pixel, FILM_IDS.echo, IDS.ledger, FILM_IDS.scout], 1),
+      m(1, zuby, 'On it. @Pixel make the launch graphic, @Echo draft the X thread, @Ledger check what’s left for ads, @Scout find creators who covered tools like ours.', [FILM_IDS.pixel, FILM_IDS.echo, IDS.ledger, FILM_IDS.scout], 1),
       m(2, ledger, '$580 left for ads this month. I’d keep $120 back for Saturday.', [], 2),
       m(3, scout, 'Found 12 creators with 50k+ followers who reviewed AI tools this month. The list is in the shared sheet.', [], 3),
       m(4, pixel, 'Launch graphic is done, in three sizes: X, LinkedIn and Instagram.', [], 4),
       m(5, echo, 'Thread drafted: six posts, the video first. @Pixel can you put the graphic on the first one?', [FILM_IDS.pixel], 5),
       m(6, pixel, 'Done, it’s on post one.', [], 6),
-      m(7, appu, 'All set for Friday 9:00: thread scheduled, graphic on, $460 on ads and 12 creators emailed. Shall I send it?', [], 7),
+      m(7, zuby, 'All set for Friday 9:00: thread scheduled, graphic on, $460 on ads and 12 creators emailed. Shall I send it?', [], 7),
     ];
   }
   return [
     m(0, { kind: 'user' }, 'Get the Goa offsite sorted for the first week of December: venue, budget and the invite.'),
-    m(1, appu, 'On it. @Ledger pull the travel budget we have left this quarter and what a 40-person venue cost last year.', [IDS.ledger], 1),
+    m(1, zuby, 'On it. @Ledger pull the travel budget we have left this quarter and what a 40-person venue cost last year.', [IDS.ledger], 1),
     m(2, ledger, '₹6.4L left in travel for the quarter. Last year’s venue (Alila Diwa, 38 people, 3 nights) came to ₹4.1L all in.', [], 2),
-    m(3, appu, 'Thanks. Shortlisting three venues under ₹4.5L now and drafting the invite; I’ll book once you confirm the dates.', [], 3),
+    m(3, zuby, 'Thanks. Shortlisting three venues under ₹4.5L now and drafting the invite; I’ll book once you confirm the dates.', [], 3),
     m(4, { kind: 'user' }, 'Dec 4 to 7 works. Book the one closest to the airport.'),
-    m(5, appu, 'All set: the venue is booked and the budget sheet is updated.', [], 1),
+    m(5, zuby, 'All set: the venue is booked and the budget sheet is updated.', [], 1),
   ];
 }
 
 /* ---------- entities ---------- */
 const bots: Bot[] = [
   {
-    id: IDS.appu, slug: 'appu', name: 'Zuby', title: 'Team lead', emoji: '🪔', color: '#F28327', shape: 'circle', job: 'Your teammate on this Mac',
-    instructions: 'You are Zuby, Sarthak\'s helpful teammate on his Mac. Be concise, ask before deleting anything, and keep invoices in ~/AppuBot/appu/invoices.',
-    providerId: 'claude-code', modelId: 'sonnet', modeId: 'auto', effort: 'medium', fast: false, workspace: APPU_WS, computerUse: true, autoApprove: 'safe', appsOff: [], pinned: true, chief: true, passwordVaults: ['onepassword:work'],
+    id: IDS.zuby, slug: 'zuby', name: 'Zuby', title: 'Team lead', emoji: '🪔', color: '#F28327', shape: 'circle', job: 'Your teammate on this Mac',
+    instructions: 'You are Zuby, Sarthak\'s helpful teammate on his Mac. Be concise, ask before deleting anything, and keep invoices in ~/Zuby Agent/zuby/invoices.',
+    providerId: 'claude-code', modelId: 'sonnet', modeId: 'auto', effort: 'medium', fast: false, workspace: zuby_WS, computerUse: true, autoApprove: 'safe', appsOff: [], pinned: true, chief: true, passwordVaults: ['onepassword:work'],
     createdAt: ago(40 * DAY), updatedAt: ago(2 * DAY),
   },
   {
@@ -319,7 +319,7 @@ export function newThreadFor(bot: Bot, id: string, title: string, extra: Partial
  * login unknown, and switched off. */
 const NO_CAPS = { loadSession: false, image: false, audio: false, embeddedContext: false };
 const ACP_CAPS = { loadSession: true, image: true, audio: false, embeddedContext: true };
-const ADAPTERS = '/Applications/AppuBot.app/Contents/Resources/app.asar.unpacked/node_modules/@agentclientprotocol';
+const ADAPTERS = '/Applications/Zuby Agent.app/Contents/Resources/app.asar.unpacked/node_modules/@agentclientprotocol';
 const providers: Provider[] = [
   {
     id: 'claude-code', name: 'Claude Code', description: "Anthropic's coding agent. Uses your Claude subscription or API key.", command: '$node', args: [`${ADAPTERS}/claude-agent-acp/dist/index.js`], env: {},
@@ -364,7 +364,7 @@ const providers: Provider[] = [
   {
     // added from the ACP registry, one version behind it
     id: 'goose', name: 'goose', description: 'A local, extensible, open source AI agent that automates engineering tasks',
-    command: '/Users/sarthak/Library/Application Support/AppuBot/agents/goose/1.11.2/goose', args: ['acp'], env: {},
+    command: '/Users/sarthak/Library/Application Support/Zuby Agent/agents/goose/1.11.2/goose', args: ['acp'], env: {},
     icon: 'bot', builtin: false, enabled: true, installed: true, authStatus: 'authenticated', authMethods: [{ id: 'oauth', name: 'Sign in', kind: 'agent' }],
     capabilities: ACP_CAPS, version: '1.11.2', canLogOut: false, keysSaved: [], registry: { id: 'goose', version: '1.11.2' },
     latestVersion: '1.12.0', updateAvailable: true, update: { current: '1.11.2', checkedAt: T0, via: 'the ACP registry', running: false },
@@ -407,7 +407,7 @@ const onceIn = (days: number, hour: number) => { const d = new Date(); d.setDate
 
 const routines: Routine[] = [
   {
-    id: IDS.routineInbox, botId: IDS.appu, name: 'Morning inbox digest',
+    id: IDS.routineInbox, botId: IDS.zuby, name: 'Morning inbox digest',
     prompt: 'Check my Mail inbox for anything unread since yesterday. Summarise what needs a reply today and draft short answers for the easy ones.',
     schedule: '0 9 * * 1-5', enabled: true, deliverTo: 'notify', lastRunAt: ago(3 * HOUR), nextRunAt: nextAt(9, [1, 2, 3, 4, 5]), lastThreadId: IDS.main,
     createdAt: ago(30 * DAY), updatedAt: ago(6 * DAY),
@@ -421,8 +421,8 @@ const routines: Routine[] = [
   // Planning's preview (`?main=planning`): a fuller month
   ...(typeof location !== 'undefined' && new URLSearchParams(location.search).get('main') === 'planning' ? [
     { id: 'rt_gst', botId: IDS.ledger, name: 'GSTR-1 draft', prompt: 'Draft this month’s GSTR-1 from the sales sheet.', schedule: '0 11 8 * *', enabled: true, deliverTo: 'thread', createdAt: ago(60 * DAY), updatedAt: ago(60 * DAY) },
-    { id: 'rt_backup', botId: IDS.appu, name: 'Back up the photo library', prompt: 'Copy new photos to the backup drive.', schedule: '30 7 * * 0,3', enabled: true, deliverTo: 'notify', createdAt: ago(40 * DAY), updatedAt: ago(40 * DAY) },
-    { id: 'rt_build', botId: IDS.appu, name: 'Watch the build', prompt: 'Check the CI run and tell me if it failed.', schedule: '*/15 9-18 * * 1-5', enabled: true, deliverTo: 'notify', createdAt: ago(10 * DAY), updatedAt: ago(10 * DAY) },
+    { id: 'rt_backup', botId: IDS.zuby, name: 'Back up the photo library', prompt: 'Copy new photos to the backup drive.', schedule: '30 7 * * 0,3', enabled: true, deliverTo: 'notify', createdAt: ago(40 * DAY), updatedAt: ago(40 * DAY) },
+    { id: 'rt_build', botId: IDS.zuby, name: 'Watch the build', prompt: 'Check the CI run and tell me if it failed.', schedule: '*/15 9-18 * * 1-5', enabled: true, deliverTo: 'notify', createdAt: ago(10 * DAY), updatedAt: ago(10 * DAY) },
     { id: 'rt_invoices', botId: IDS.ledger, name: 'Chase unpaid invoices', prompt: 'List invoices past due and draft reminders.', schedule: '0 10 * * 2', enabled: false, deliverTo: 'notify', createdAt: ago(30 * DAY), updatedAt: ago(30 * DAY) },
     { id: 'rt_spend', botId: IDS.ledger, name: 'Weekly spending', prompt: 'Summarise the week’s spending in five lines.', schedule: '0 17 * * 4', timeZone: 'Asia/Kolkata', enabled: true, deliverTo: 'notify', createdAt: ago(25 * DAY), updatedAt: ago(25 * DAY) },
     { id: 'rt_tax', botId: IDS.ledger, name: 'Advance tax reminder', prompt: 'Work out this quarter’s advance tax and remind me to pay it.', ...onceIn(2, 15), onMissed: 'once', enabled: true, deliverTo: 'notify', createdAt: ago(2 * DAY), updatedAt: ago(2 * DAY) },
@@ -431,45 +431,45 @@ const routines: Routine[] = [
 
 const channels: Channel[] = [
   {
-    id: 'telegram', enabled: true, botId: IDS.appu, status: 'running', allowedUsers: ['sarthak'], pairingCode: '481920', botUsername: 'appu_desk_bot',
+    id: 'telegram', enabled: true, botId: IDS.zuby, status: 'running', allowedUsers: ['sarthak'], pairingCode: '481920', botUsername: 'zuby_desk_bot',
     pending: [{ id: '5521907', name: 'Meera Iyer', text: 'Hi! Sarthak said I could ask you about the invoices', at: ago(40 * 60_000) }],
   },
 ];
 
 const messengers: Messenger[] = [
   {
-    id: 'sl_appu', kind: 'slack', botId: IDS.appu, enabled: true, status: 'connected', signedIn: true, handle: 'appu', place: 'Sarthak Labs',
-    link: 'https://slack.com/app_redirect?app=A07APPU&team=T01LABS', allowed: [{ id: 'U01SARTHAK', name: 'Sarthak' }, { id: 'U02RIYA', name: 'Riya Shah' }],
+    id: 'sl_zuby', kind: 'slack', botId: IDS.zuby, enabled: true, status: 'connected', signedIn: true, handle: 'zuby', place: 'Sarthak Labs',
+    link: 'https://slack.com/app_redirect?app=A07zuby&team=T01LABS', allowed: [{ id: 'U01SARTHAK', name: 'Sarthak' }, { id: 'U02RIYA', name: 'Riya Shah' }],
     pending: [{ id: 'U03KABIR', name: 'Kabir Mehta', text: 'can you pull last week\'s numbers?', at: ago(12 * 60_000) }],
   },
   {
     id: 'dc_ledger', kind: 'discord', botId: IDS.ledger, enabled: false, status: 'needs-sign-in', signedIn: false, allowed: [], pending: [],
   },
   {
-    id: 'wa_appu', kind: 'whatsapp', botId: IDS.appu, enabled: true, status: 'connected', signedIn: true, mode: 'dedicated', handle: '+91 98100 24680',
+    id: 'wa_zuby', kind: 'whatsapp', botId: IDS.zuby, enabled: true, status: 'connected', signedIn: true, mode: 'dedicated', handle: '+91 98100 24680',
     link: 'https://wa.me/919810024680', allowed: [{ id: '919820012345', name: 'Sarthak' }, { id: '919833054321', name: 'Riya Shah' }],
     pending: [{ id: '919876501234', name: 'Arjun Rao', text: 'Is the GST invoice for October ready?', at: ago(25 * 60_000) }],
   },
   {
     id: 'wa_ledger', kind: 'whatsapp', botId: IDS.ledger, enabled: true, status: 'needs-sign-in', signedIn: false, mode: 'dedicated', allowed: [], pending: [],
-    qr: '2@Qm9vdHN0cmFwIGEgV2hhdHNBcHAgbGlua2VkIGRldmljZQ==,mJ3v0sYQvXk1o2Lw8nS4bP0cA9uR7tE6yH5gF3dD1aA=,Zp8xL2kW9qT4mN7vB1cX5rY3sH6jG0fD8eA2uI4oP9k=,AppuBotMockQR',
+    qr: '2@Qm9vdHN0cmFwIGEgV2hhdHNBcHAgbGlua2VkIGRldmljZQ==,mJ3v0sYQvXk1o2Lw8nS4bP0cA9uR7tE6yH5gF3dD1aA=,Zp8xL2kW9qT4mN7vB1cX5rY3sH6jG0fD8eA2uI4oP9k=,ZubyAgentMockQR',
   },
 ];
 
 const skills: Skill[] = [
   {
-    name: 'file-gst-invoice', description: 'Create a GST invoice in Numbers, export it as PDF and file it under invoices/.', source: 'taught', botId: IDS.appu,
-    path: `${APPU_WS}/.claude/skills/file-gst-invoice/SKILL.md`, updatedAt: ago(4 * DAY),
+    name: 'file-gst-invoice', description: 'Create a GST invoice in Numbers, export it as PDF and file it under invoices/.', source: 'taught', botId: IDS.zuby,
+    path: `${zuby_WS}/.claude/skills/file-gst-invoice/SKILL.md`, updatedAt: ago(4 * DAY),
     body: '# File a GST invoice\n\n1. Open **Numbers** → `Invoices.numbers`.\n2. Duplicate the last row and fill client, amount and date.\n3. GST is 18% of the amount; total = amount + GST.\n4. File → Export To → PDF, save as `Invoice-<Client>-<NNNN>.pdf` in `invoices/2026/`.\n5. Tell Sarthak the total and ask whether to email it.',
   },
   {
-    name: 'summarise-inbox', description: 'Summarise unread Mail and draft quick replies.', source: 'user', botId: IDS.appu,
-    path: `${APPU_WS}/.claude/skills/summarise-inbox/SKILL.md`, updatedAt: ago(12 * DAY),
+    name: 'summarise-inbox', description: 'Summarise unread Mail and draft quick replies.', source: 'user', botId: IDS.zuby,
+    path: `${zuby_WS}/.claude/skills/summarise-inbox/SKILL.md`, updatedAt: ago(12 * DAY),
     body: '# Summarise inbox\n\nGroup unread email by sender, flag anything with a deadline, and draft replies under 60 words.',
   },
   {
-    name: 'pdf', description: 'Read, merge, split and fill PDF files.', source: 'bundled', botId: IDS.appu,
-    path: `${APPU_WS}/.claude/skills/pdf/SKILL.md`, updatedAt: ago(40 * DAY),
+    name: 'pdf', description: 'Read, merge, split and fill PDF files.', source: 'bundled', botId: IDS.zuby,
+    path: `${zuby_WS}/.claude/skills/pdf/SKILL.md`, updatedAt: ago(40 * DAY),
     body: '# PDF toolkit\n\nUse `pypdf` for merging/splitting and `pdfplumber` for text extraction.',
   },
 ];
@@ -487,10 +487,10 @@ export const computerStatus: ComputerStatus = {
   // starts with neither (`&perms=granted`: both)
   permissions: mockPermissions(),
   screen: { width: 1512, height: 982, scale: 2 }, busy: false, paused: false, liveView: true, background: true,
-  // `?botscreens=1`: your Zuby Agent computer with bots' own screens (Appu working on its own, Ledger's asleep)
+  // `?botscreens=1`: your Zuby Agent computer with bots' own screens (zuby working on its own, Ledger's asleep)
   ...(new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('botscreens') === '1' ? {
     onScreenOnly: true, background: false,
-    screens: [{ botId: IDS.appu, state: 'on' as const, busy: true, activeThreadId: IDS.main }, { botId: IDS.ledger, state: 'asleep' as const, busy: false }],
+    screens: [{ botId: IDS.zuby, state: 'on' as const, busy: true, activeThreadId: IDS.main }, { botId: IDS.ledger, state: 'asleep' as const, busy: false }],
   } : {}),
 };
 
@@ -516,30 +516,30 @@ const system: SystemInfo = {
 };
 
 export const seedFiles: FileAttachment[] = [
-  { id: 'f_1', name: 'Invoice-Acme-0042.pdf', mimeType: 'application/pdf', size: 48213, url: '/files/f_1', path: `${APPU_WS}/Invoice-Acme-0042.pdf` },
-  { id: 'f_2', name: 'numbers-invoices.png', mimeType: 'image/png', size: 412_877, url: '/files/f_2', path: `${APPU_WS}/screens/numbers-invoices.png`, caption: 'Invoices sheet after the update' },
+  { id: 'f_1', name: 'Invoice-Acme-0042.pdf', mimeType: 'application/pdf', size: 48213, url: '/files/f_1', path: `${zuby_WS}/Invoice-Acme-0042.pdf` },
+  { id: 'f_2', name: 'numbers-invoices.png', mimeType: 'image/png', size: 412_877, url: '/files/f_2', path: `${zuby_WS}/screens/numbers-invoices.png`, caption: 'Invoices sheet after the update' },
   { id: 'f_3', name: 'expenses-oct.csv', mimeType: 'text/csv', size: 9_412, url: '/files/f_3', path: `${LEDGER_WS}/exports/expenses-oct.csv` },
-  { id: 'f_4', name: 'goa-itinerary.md', mimeType: 'text/markdown', size: 3_108, url: '/files/f_4', path: `${APPU_WS}/trips/goa-itinerary.md` },
-  { id: 'f_5', name: 'reply-2026-11-14T09-06-12.ogg', mimeType: 'audio/ogg', size: 44_120, url: '/files/f_5', path: `${APPU_WS}/inbox/reply-2026-11-14T09-06-12.ogg` },
-  { id: 'f_6', name: 'voice.wav', mimeType: 'audio/wav', size: 110_400, url: '/files/f_6', path: `${APPU_WS}/inbox/voice.wav` },
+  { id: 'f_4', name: 'goa-itinerary.md', mimeType: 'text/markdown', size: 3_108, url: '/files/f_4', path: `${zuby_WS}/trips/goa-itinerary.md` },
+  { id: 'f_5', name: 'reply-2026-11-14T09-06-12.ogg', mimeType: 'audio/ogg', size: 44_120, url: '/files/f_5', path: `${zuby_WS}/inbox/reply-2026-11-14T09-06-12.ogg` },
+  { id: 'f_6', name: 'voice.wav', mimeType: 'audio/wav', size: 110_400, url: '/files/f_6', path: `${zuby_WS}/inbox/voice.wav` },
 ];
 
 export const seedMemory: Record<string, string> = {
-  [IDS.appu]: '# Memory\n\n- Sarthak runs **AppGrowthKit** from Bengaluru.\n- Invoices are in INR with 18% GST; numbering continues from INV-0042.\n- Accountant: Priya (priya@ledgerworks.in) - CC her on invoices.\n- Prefers short answers and bullet points.\n',
+  [IDS.zuby]: '# Memory\n\n- Sarthak runs **AppGrowthKit** from Bengaluru.\n- Invoices are in INR with 18% GST; numbering continues from INV-0042.\n- Accountant: Priya (priya@ledgerworks.in) - CC her on invoices.\n- Prefers short answers and bullet points.\n',
   [IDS.ledger]: '# Memory\n\n- Financial year runs April → March.\n- GST returns (GSTR-1) are due on the 11th.\n',
 };
 
 export function permissionRequest(purchase = false, report = false): PermissionRequest {
   if (purchase) {
     return {
-      id: IDS.permission, threadId: IDS.main, botId: IDS.appu, title: 'Place your order', kind: 'computer', content: [], rawInput: { label: 'Place your order' }, purchase: true,
+      id: IDS.permission, threadId: IDS.main, botId: IDS.zuby, title: 'Place your order', kind: 'computer', content: [], rawInput: { label: 'Place your order' }, purchase: true,
       options: [{ optionId: 'confirm', name: 'Confirm purchase', kind: 'allow_once' }, { optionId: 'cancel', name: 'Deny', kind: 'reject_once' }],
       createdAt: ago(20_000),
     };
   }
   const command = report ? 'rm -r ~/Downloads/october-receipts' : 'rm -rf build && npm run build';
   return {
-    id: IDS.permission, threadId: report ? IDS.appuReport : IDS.main, botId: IDS.appu, toolCallId: IDS.permissionToolCall,
+    id: IDS.permission, threadId: report ? IDS.zubyReport : IDS.main, botId: IDS.zuby, toolCallId: IDS.permissionToolCall,
     title: `Run \`${command}\``, kind: 'execute',
     content: [{ type: 'text', text: report ? 'Deletes the 38 receipts already filed.' : 'Deletes the build/ folder and regenerates all invoice templates.' }],
     rawInput: { command },
@@ -600,40 +600,40 @@ function withProfile(name: string): { provider: Provider } {
     provider: {
       ...base, id: `claude-code@${slug}`, name: `Claude Code · ${name}`, builtin: false, latestVersion: undefined, updateAvailable: undefined, update: undefined,
       auth: { state: 'logged_in', account: `${slug}@example.com`, plan: 'Pro', checkedAt: T0 },
-      profile: { of: 'claude-code', name, home: `/Users/sarthak/.claude-${slug}`, source: 'appubot' },
+      profile: { of: 'claude-code', name, home: `/Users/sarthak/.claude-${slug}`, source: 'zuby' },
     },
   };
 }
 
 export function buildSeed(opts: MockOptions): Seed {
   const messages = buildMessages(opts);
-  // Appu has four threads (the current one last sent to), Ledger one, plus a Telegram chat of Ledger's (on its own)
+  // zuby has four threads (the current one last sent to), Ledger one, plus a Telegram chat of Ledger's (on its own)
   const threads: Thread[] = [
-    thread({ id: IDS.main, botId: IDS.appu, title: opts.mainThread === 'on' || opts.mainThread === 'only' ? 'Zuby' : 'Acme invoice and GST templates', status: opts.approval ? 'waiting' : opts.working ? 'running' : 'idle', createdAt: ago(3 * HOUR + MIN), lastActiveAt: ago(3 * MIN), ...(opts.held ? { held: mockHeld(messages[IDS.main] ?? [], opts.held, opts.limits) } : {}) }),
-    thread({ id: IDS.appuScreens, botId: IDS.appu, title: 'Tidy the Desktop screenshots', createdAt: ago(DAY + 2 * HOUR + MIN), lastActiveAt: ago(DAY + 2 * HOUR) }),
-    thread({ id: IDS.appuGoa, botId: IDS.appu, title: 'Goa trip in December', createdAt: ago(3 * DAY + HOUR + MIN), lastActiveAt: ago(3 * DAY + HOUR) }),
-    thread({ id: IDS.appuDaily, botId: IDS.appu, title: 'Everyday errands', createdAt: ago(40 * DAY), lastActiveAt: ago(4 * DAY) }),
-    thread({ id: IDS.appuRoutines, botId: IDS.appu, title: 'Asana check', status: opts.mainThread === 'on' ? 'idle' : 'running', lastMessagePreview: '2 new tasks for you: “Logo review” (due Friday) and a comment from Anna on “Budget 2027”.', createdAt: ago(4 * HOUR), lastActiveAt: ago(2 * MIN) }),
-    // only where asked for: it is the newest thread, so it would be Appu's current one everywhere
-    ...(opts.thread === 'work' ? [thread({ id: IDS.appuWork, botId: IDS.appu, title: 'October expense report', status: 'running', createdAt: ago(20 * MIN), lastActiveAt: ago(MIN) })] : []),
-    ...(opts.thread === 'report' ? [thread({ id: IDS.appuReport, botId: IDS.appu, title: 'October expense report', status: 'waiting', createdAt: ago(20 * MIN), lastActiveAt: ago(MIN) })] : []),
-    ...(opts.thread === 'note' || opts.thread === 'question' || opts.thread === 'waits' ? [thread({ id: IDS.appuMidJob, botId: IDS.appu, title: 'October expense report', status: 'running', createdAt: ago(6 * MIN), lastActiveAt: ago(MIN) })] : []),
-    ...(opts.thread === 'docs' ? [thread({ id: IDS.appuDocs, botId: IDS.appu, title: 'Q3 sales report', createdAt: ago(9 * MIN), lastActiveAt: ago(MIN) })] : []),
+    thread({ id: IDS.main, botId: IDS.zuby, title: opts.mainThread === 'on' || opts.mainThread === 'only' ? 'Zuby' : 'Acme invoice and GST templates', status: opts.approval ? 'waiting' : opts.working ? 'running' : 'idle', createdAt: ago(3 * HOUR + MIN), lastActiveAt: ago(3 * MIN), ...(opts.held ? { held: mockHeld(messages[IDS.main] ?? [], opts.held, opts.limits) } : {}) }),
+    thread({ id: IDS.zubyScreens, botId: IDS.zuby, title: 'Tidy the Desktop screenshots', createdAt: ago(DAY + 2 * HOUR + MIN), lastActiveAt: ago(DAY + 2 * HOUR) }),
+    thread({ id: IDS.zubyGoa, botId: IDS.zuby, title: 'Goa trip in December', createdAt: ago(3 * DAY + HOUR + MIN), lastActiveAt: ago(3 * DAY + HOUR) }),
+    thread({ id: IDS.zubyDaily, botId: IDS.zuby, title: 'Everyday errands', createdAt: ago(40 * DAY), lastActiveAt: ago(4 * DAY) }),
+    thread({ id: IDS.zubyRoutines, botId: IDS.zuby, title: 'Asana check', status: opts.mainThread === 'on' ? 'idle' : 'running', lastMessagePreview: '2 new tasks for you: “Logo review” (due Friday) and a comment from Anna on “Budget 2027”.', createdAt: ago(4 * HOUR), lastActiveAt: ago(2 * MIN) }),
+    // only where asked for: it is the newest thread, so it would be zuby's current one everywhere
+    ...(opts.thread === 'work' ? [thread({ id: IDS.zubyWork, botId: IDS.zuby, title: 'October expense report', status: 'running', createdAt: ago(20 * MIN), lastActiveAt: ago(MIN) })] : []),
+    ...(opts.thread === 'report' ? [thread({ id: IDS.zubyReport, botId: IDS.zuby, title: 'October expense report', status: 'waiting', createdAt: ago(20 * MIN), lastActiveAt: ago(MIN) })] : []),
+    ...(opts.thread === 'note' || opts.thread === 'question' || opts.thread === 'waits' ? [thread({ id: IDS.zubyMidJob, botId: IDS.zuby, title: 'October expense report', status: 'running', createdAt: ago(6 * MIN), lastActiveAt: ago(MIN) })] : []),
+    ...(opts.thread === 'docs' ? [thread({ id: IDS.zubyDocs, botId: IDS.zuby, title: 'Q3 sales report', createdAt: ago(9 * MIN), lastActiveAt: ago(MIN) })] : []),
     // `?thread=failed`: a chat whose latest turn failed on its model (the failure card with its fixes)
-    ...(opts.thread === 'failed' ? [thread({ id: IDS.appuFailed, botId: IDS.appu, title: 'Plan the offsite', status: 'error', createdAt: ago(6 * MIN), lastActiveAt: ago(MIN) })] : []),
-    // `?thread=backup`: a chat answered by a backup model while Appu's own was at its limit, then by its own again
-    ...(opts.thread === 'backup' ? [thread({ id: IDS.appuBackup, botId: IDS.appu, title: 'Q3 numbers for the board', createdAt: ago(3 * HOUR), lastActiveAt: ago(MIN) })] : []),
-    // `?thread=handoff`: a chat where Appu and the user handed Ledger tasks with @Ledger
-    ...(opts.thread === 'handoff' ? [thread({ id: IDS.appuHandoff, botId: IDS.appu, title: 'Acme’s October invoice', createdAt: ago(20 * MIN), lastActiveAt: ago(MIN) })] : []),
-    thread({ id: IDS.appuMedia, botId: IDS.appu, title: 'Photos, voice notes and a chart of this month’s spending, with a very long title that has to truncate', createdAt: ago(5 * DAY), lastActiveAt: ago(5 * DAY) }),
+    ...(opts.thread === 'failed' ? [thread({ id: IDS.zubyFailed, botId: IDS.zuby, title: 'Plan the offsite', status: 'error', createdAt: ago(6 * MIN), lastActiveAt: ago(MIN) })] : []),
+    // `?thread=backup`: a chat answered by a backup model while zuby's own was at its limit, then by its own again
+    ...(opts.thread === 'backup' ? [thread({ id: IDS.zubyBackup, botId: IDS.zuby, title: 'Q3 numbers for the board', createdAt: ago(3 * HOUR), lastActiveAt: ago(MIN) })] : []),
+    // `?thread=handoff`: a chat where zuby and the user handed Ledger tasks with @Ledger
+    ...(opts.thread === 'handoff' ? [thread({ id: IDS.zubyHandoff, botId: IDS.zuby, title: 'Acme’s October invoice', createdAt: ago(20 * MIN), lastActiveAt: ago(MIN) })] : []),
+    thread({ id: IDS.zubyMedia, botId: IDS.zuby, title: 'Photos, voice notes and a chart of this month’s spending, with a very long title that has to truncate', createdAt: ago(5 * DAY), lastActiveAt: ago(5 * DAY) }),
     ...(opts.threadList ? [
-      thread({ id: 'th_appu_dogs', botId: IDS.appu, title: 'Gen a photo with two dogs', lastMessagePreview: 'Which style: photo or illustration?', status: 'waiting', createdAt: ago(40 * MIN), lastActiveAt: ago(25 * MIN) }),
-      thread({ id: 'th_appu_diwali', botId: IDS.appu, title: 'Diwali gifts for the team', lastMessagePreview: 'Shortlisted 12 gift boxes under ₹1,500.', createdAt: ago(2 * DAY), lastActiveAt: ago(2 * DAY) }),
-      thread({ id: 'th_appu_cab', botId: IDS.appu, title: 'Book a cab for Saturday', lastMessagePreview: 'Booked for 7:30 am, pickup at home.', createdAt: ago(6 * DAY), lastActiveAt: ago(6 * DAY) }),
-      thread({ id: 'th_appu_landlord', botId: IDS.appu, title: 'Email to the landlord', lastMessagePreview: 'Sent. He usually replies within a day.', createdAt: ago(9 * DAY), lastActiveAt: ago(9 * DAY) }),
-      thread({ id: 'th_appu_gym', botId: IDS.appu, title: 'Find a gym near the office', lastMessagePreview: 'Three options within a 10-minute walk.', createdAt: ago(12 * DAY), lastActiveAt: ago(12 * DAY) }),
+      thread({ id: 'th_zuby_dogs', botId: IDS.zuby, title: 'Gen a photo with two dogs', lastMessagePreview: 'Which style: photo or illustration?', status: 'waiting', createdAt: ago(40 * MIN), lastActiveAt: ago(25 * MIN) }),
+      thread({ id: 'th_zuby_diwali', botId: IDS.zuby, title: 'Diwali gifts for the team', lastMessagePreview: 'Shortlisted 12 gift boxes under ₹1,500.', createdAt: ago(2 * DAY), lastActiveAt: ago(2 * DAY) }),
+      thread({ id: 'th_zuby_cab', botId: IDS.zuby, title: 'Book a cab for Saturday', lastMessagePreview: 'Booked for 7:30 am, pickup at home.', createdAt: ago(6 * DAY), lastActiveAt: ago(6 * DAY) }),
+      thread({ id: 'th_zuby_landlord', botId: IDS.zuby, title: 'Email to the landlord', lastMessagePreview: 'Sent. He usually replies within a day.', createdAt: ago(9 * DAY), lastActiveAt: ago(9 * DAY) }),
+      thread({ id: 'th_zuby_gym', botId: IDS.zuby, title: 'Find a gym near the office', lastMessagePreview: 'Three options within a 10-minute walk.', createdAt: ago(12 * DAY), lastActiveAt: ago(12 * DAY) }),
     ] : []),
-    ...(opts.mainThread === 'on' ? mainThreads(opts.threadsDone) : opts.mainThread === 'upgrade' ? [thread({ id: MAIN_NEW, botId: IDS.appu, title: 'Zuby', createdAt: ago(MIN), lastActiveAt: ago(MIN) })] : []),
+    ...(opts.mainThread === 'on' ? mainThreads(opts.threadsDone) : opts.mainThread === 'upgrade' ? [thread({ id: MAIN_NEW, botId: IDS.zuby, title: 'Zuby', createdAt: ago(MIN), lastActiveAt: ago(MIN) })] : []),
     thread({ id: IDS.ledgerChat, botId: IDS.ledger, title: 'New chat', ...(opts.busy ? { status: 'running' as const } : {}), createdAt: ago(7 * DAY), lastActiveAt: ago(5 * HOUR) }),
     thread({ id: IDS.expenses, botId: IDS.ledger, title: 'Telegram chat', source: 'channel', channel: 'telegram:4242', createdAt: ago(2 * DAY + 3 * HOUR) }),
     // the film's Pixel has its own chat, where Echo wrote to it directly
@@ -646,23 +646,23 @@ export function buildSeed(opts: MockOptions): Seed {
   });
   const many = mockRosterMany() ? rosterExtras({ bot: bots[0]!, thread }) : null;
   if (many) threads.push(...many.threads);
-  if (opts.mainThread === 'only') threads.splice(0, threads.length, ...threads.filter((t) => t.botId !== IDS.appu || t.id === IDS.main));
+  if (opts.mainThread === 'only') threads.splice(0, threads.length, ...threads.filter((t) => t.botId !== IDS.zuby || t.id === IDS.main));
 
   const characters = mockCharacters();
   const background = !!opts.computer && opts.computer !== 'on-screen';
   const prof = opts.profile ? withProfile(opts.profile) : null;
-  if (prof) for (const t of threads) if (t.botId === IDS.appu) Object.assign(t, { providerId: prof.provider.id, modelId: 'claude-sonnet-5', models: CLAUDE_MODELS });
-  if (opts.custom) for (const t of threads) if (t.botId === IDS.appu) Object.assign(t, { modelId: 'opus', effortId: 'high' });
-  const heyAppuOn = typeof location !== 'undefined' && new URLSearchParams(location.search).get('heyappu') === 'on';
+  if (prof) for (const t of threads) if (t.botId === IDS.zuby) Object.assign(t, { providerId: prof.provider.id, modelId: 'claude-sonnet-5', models: CLAUDE_MODELS });
+  if (opts.custom) for (const t of threads) if (t.botId === IDS.zuby) Object.assign(t, { modelId: 'opus', effortId: 'high' });
+  const heyZubyOn = typeof location !== 'undefined' && new URLSearchParams(location.search).get('heyZuby') === 'on';
   const settings = SettingsSchema.parse({
     onboarded: opts.onboarded, theme: opts.theme ?? 'system', computer: { ...(opts.computer ? { background } : {}), ...(COMPUTER_USE_OFF ? { enabled: false } : {}) },
     ...(mockCloudVoiceSettings() ? { voice: mockCloudVoiceSettings() } : {}),
     ...(opts.palette ? { palette: opts.palette } : {}),
     ...(opts.customTheme ? { customThemes: [HARBOR] } : {}),
-    // `?heyappu=on`: Hey Appu on, with the screen once sent to one company (Settings › Hey Appu)
-    ...(heyAppuOn ? { heyAppu: { enabled: true, consent: [{ company: 'Anthropic', at: ago(2 * DAY) }] } } : {}),
+    // `?heyZuby=on`: Hey Zuby on, with the screen once sent to one company (Settings › Hey Zuby)
+    ...(heyZubyOn ? { heyZuby: { enabled: true, consent: [{ company: 'Anthropic', at: ago(2 * DAY) }] } } : {}),
     ...(opts.folders ? { rosterFolders: ['Marketing', 'Ops', 'Personal'] } : {}),
-    // Settings › Global: Appu is on it, Ledger has a model of its own (`?custom=1`: Appu too)
+    // Settings › Global: zuby is on it, Ledger has a model of its own (`?custom=1`: zuby too)
     defaultModelId: 'sonnet', defaultEffort: 'medium', defaultModeId: 'auto',
     ...(prof ? { defaultProviderId: prof.provider.id, defaultModelId: 'claude-sonnet-5' } : {}),
     ...(opts.backups === 'default' || opts.defaults ? { defaultBackups: [{ providerId: 'copilot', modelId: 'gpt-6.2', effort: 'medium' }, { providerId: 'codex', modelId: 'gpt-6.2-sol', effort: 'medium' }] } : {}),
@@ -674,15 +674,15 @@ export function buildSeed(opts: MockOptions): Seed {
 
   return {
     snapshot: stressSnapshot({
-      bots: [...bots, ...(opts.groupsFilm ? FILM_BOTS.map((f, i) => ({ ...bots[1]!, ...f, slug: f.name.toLowerCase(), chief: false, pinned: false, workspace: `/Users/sarthak/AppuBot/${f.name.toLowerCase()}`, createdAt: ago((10 - i) * DAY), updatedAt: ago(i * HOUR) })) : []), ...(many?.bots ?? [])].map((b) => (mockCharactersWorn() && b.id === IDS.ledger && characters?.[1] ? { ...b, characterId: characters[1].id }
+      bots: [...bots, ...(opts.groupsFilm ? FILM_BOTS.map((f, i) => ({ ...bots[1]!, ...f, slug: f.name.toLowerCase(), chief: false, pinned: false, workspace: `/Users/sarthak/Zuby Agent/${f.name.toLowerCase()}`, createdAt: ago((10 - i) * DAY), updatedAt: ago(i * HOUR) })) : []), ...(many?.bots ?? [])].map((b) => (mockCharactersWorn() && b.id === IDS.ledger && characters?.[1] ? { ...b, characterId: characters[1].id }
         : opts.folders && (b.id === IDS.ledger || FILM_BOTS.some((f) => f.id === b.id)) ? { ...b, folder: b.id === IDS.ledger ? 'Ops' : 'Marketing' }
-        : opts.longName && b.id === IDS.appu ? { ...b, name: 'Zuby the Extraordinarily Thorough Bookkeeping Assistant' }
+        : opts.longName && b.id === IDS.zuby ? { ...b, name: 'Zuby the Extraordinarily Thorough Bookkeeping Assistant' }
         : opts.unread && b.id === IDS.ledger ? { ...b, pinned: true }
-        : opts.mainThread && b.id === IDS.appu ? { ...b, pinned: false, mainThreadId: opts.mainThread === 'upgrade' ? MAIN_NEW : IDS.main }
-        : opts.threadList && b.id === IDS.appu ? { ...b, pinned: false }
-        : prof && b.id === IDS.appu ? { ...b, providerId: prof.provider.id, modelId: 'claude-sonnet-5' }
-        : (opts.backups === 'some' || (opts.thread === 'backup' && opts.backups !== 'default')) && b.id === IDS.appu ? { ...b, backups: [{ providerId: 'copilot', modelId: 'gpt-6.2', effort: 'medium' }, { providerId: 'claude-code', modelId: 'haiku' }, { providerId: 'codex' }] }
-        : { ...b })).map((b) => (opts.custom && b.id === IDS.appu ? { ...b, modelId: 'opus', effort: 'high' } : b)).map((b) => ({ ...b, follows: mockFollows(b, settings) })),
+        : opts.mainThread && b.id === IDS.zuby ? { ...b, pinned: false, mainThreadId: opts.mainThread === 'upgrade' ? MAIN_NEW : IDS.main }
+        : opts.threadList && b.id === IDS.zuby ? { ...b, pinned: false }
+        : prof && b.id === IDS.zuby ? { ...b, providerId: prof.provider.id, modelId: 'claude-sonnet-5' }
+        : (opts.backups === 'some' || (opts.thread === 'backup' && opts.backups !== 'default')) && b.id === IDS.zuby ? { ...b, backups: [{ providerId: 'copilot', modelId: 'gpt-6.2', effort: 'medium' }, { providerId: 'claude-code', modelId: 'haiku' }, { providerId: 'codex' }] }
+        : { ...b })).map((b) => (opts.custom && b.id === IDS.zuby ? { ...b, modelId: 'opus', effort: 'high' } : b)).map((b) => ({ ...b, follows: mockFollows(b, settings) })),
       threads,
       providers: [...providers.map((p) => (opts.backups === 'nothing' && p.id !== 'claude-code' ? { ...p, installed: false, authStatus: 'not_installed' as const } : opts.agents ? freshAgent(p, opts.agents) : withGrok(p, opts.grok))), ...(prof ? [prof.provider] : []), ...(opts.agentText ? [QWEN] : [])],
       pendingPermissions: opts.approval ? [permissionRequest(opts.purchase, opts.thread === 'report')] : [],
@@ -711,13 +711,13 @@ const CHAT_MODELS: Record<string, { id: string; name: string }[]> = {
   opencode: [{ id: 'opencode/deepseek-v4.1-flash-free', name: 'DeepSeek V4.1 Flash (Free)' }, { id: 'opencode/nemotron-3.5-super-vl-free', name: 'Nemotron 3.5 Super VL (Free)' }],
 };
 
-/** `?main=upgrade`: the main thread the upgrade gave Appu, nothing said in it yet */
-export const MAIN_NEW = 'th_appu_main';
+/** `?main=upgrade`: the main thread the upgrade gave zuby, nothing said in it yet */
+export const MAIN_NEW = 'th_zuby_main';
 
-/** `?main=1`: Appu's chats from before its main thread (side threads it once started read as chats of its own now) */
+/** `?main=1`: zuby's chats from before its main thread (side threads it once started read as chats of its own now) */
 export function mainThreads(allDone = false): Thread[] {
   const chat = (id: string, title: string, running: boolean, at: number, agent: string, said?: string, archived?: boolean): Thread => thread({
-    id, botId: IDS.appu, title, providerId: agent, modelId: CHAT_MODELS[agent]![0]!.id, models: CHAT_MODELS[agent]!, ...(said ? { lastMessagePreview: said } : {}),
+    id, botId: IDS.zuby, title, providerId: agent, modelId: CHAT_MODELS[agent]![0]!.id, models: CHAT_MODELS[agent]!, ...(said ? { lastMessagePreview: said } : {}),
     status: running && !allDone ? 'running' : 'idle', createdAt: at, updatedAt: at + 2 * MIN, lastActiveAt: 0, ...(archived ? { archivedAt: at + 60 * MIN } : {}),
   });
   return [

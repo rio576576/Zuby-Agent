@@ -10,7 +10,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket } from 'ws';
-import { RelayFrame, decodeRelayFrame, encodeRelayFrame, textBytes } from '@appubot/protocol';
+import { RelayFrame, decodeRelayFrame, encodeRelayFrame, textBytes } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { LinkPhone } from '../testing/channelPhone';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -27,7 +27,7 @@ afterEach(async () => {
 });
 
 function makeCore(): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-lanes-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-lanes-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

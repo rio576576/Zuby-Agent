@@ -9,7 +9,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { Bell, Check, Clock, Hand, Repeat, Telegram } from '../../components/ui/icons';
 import { BotAvatar, Icon, cn } from '../../components/ui';
-import { APPU_ORANGE } from './art';
+import { zuby_ORANGE } from './art';
 import { DEMO_BOT_NAME, type DemoScreen } from './demoScript';
 import { useBotFill } from '../../lib/botFill';
 import { t } from '../../lib/i18n';
@@ -59,7 +59,7 @@ export function MockCard({ children, width, className }: { children: ReactNode; 
 
 /** Your message, as the chat draws it: right-aligned, in the bot's colour. */
 export function MockSent({ text }: { text: string }) {
-  const b = useBotFill(APPU_ORANGE);
+  const b = useBotFill(zuby_ORANGE);
   return (
     <div className="squircle max-w-[86%] self-end rounded-[16px] px-3 py-[7px] text-[14.5px] leading-[20px] whitespace-pre-line" style={{ background: b.fill, color: b.ink }}>
       {text}
@@ -83,7 +83,7 @@ export function MockReply({ text, spot = 'only' }: { text: string; spot?: keyof 
 export function MockStatus({ text, done }: { text: string; done?: boolean }) {
   return (
     <div className="flex min-h-[26px] items-center gap-2">
-      <BotAvatar shape="circle" color={APPU_ORANGE} size={24} mood={done ? 'happy' : 'working'} compact />
+      <BotAvatar shape="circle" color={zuby_ORANGE} size={24} mood={done ? 'happy' : 'working'} compact />
       <motion.span key={text} {...pop} className={cn('truncate text-[13.5px]', done ? 'text-muted' : 'text-fg-2')}>{done ? text : `${text}…`}</motion.span>
     </div>
   );
@@ -93,7 +93,7 @@ export function MockStatus({ text, done }: { text: string; done?: boolean }) {
 export function MockChatHeader({ working }: { working: boolean }) {
   return (
     <div className="flex items-center gap-2.5 border-b border-border-subtle pb-2">
-      <BotAvatar shape="circle" color={APPU_ORANGE} size={30} mood={working ? 'working' : 'rest'} compact />
+      <BotAvatar shape="circle" color={zuby_ORANGE} size={30} mood={working ? 'working' : 'rest'} compact />
       <div className="min-w-0 flex-1">
         <div className="text-[15px] leading-[19px] font-semibold text-fg">{DEMO_BOT_NAME}</div>
         <div className={cn('text-[12px] leading-4', working ? 'text-accent' : 'text-muted')}>{working ? t('onboarding.demo.working') : t('onboarding.mock.ready')}</div>
@@ -323,7 +323,7 @@ export function MockAway({ width, playing }: { width: number; playing?: boolean 
       {step >= 3 ? (
         <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }}
           className="squircle flex items-center gap-2.5 rounded-[18px] bg-[color-mix(in_srgb,var(--ab-fg)_6%,transparent)] p-2.5">
-          <BotAvatar shape="circle" color={APPU_ORANGE} size={30} mood="happy" compact />
+          <BotAvatar shape="circle" color={zuby_ORANGE} size={30} mood="happy" compact />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-[5px] text-[11.5px] text-muted"><Icon icon={Bell} size={11} />{t('onboarding.mock.now')}</div>
             <div className="line-clamp-2 text-[13.5px] leading-[18px] font-medium text-fg">{t('onboarding.mock.finished')}</div>

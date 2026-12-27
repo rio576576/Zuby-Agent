@@ -7,7 +7,7 @@
 import { activeComputer } from '../../lib/gateway';
 import type { PalettePick } from './paletteSearch';
 
-const KEY = 'appubot:palette:picks:v1';
+const KEY = 'zuby:palette:picks:v1';
 /** picks kept per computer */
 export const PICKS_KEPT = 40;
 /** a pick counts this long */

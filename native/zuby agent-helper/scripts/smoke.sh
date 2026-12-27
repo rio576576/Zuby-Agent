@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds appubot-helper and exercises the read-only commands via argv mode.
+# Builds zuby-helper and exercises the read-only commands via argv mode.
 # Safe to run: it never clicks, types or changes app state.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -9,7 +9,7 @@ if ! swift build -c release 2>&1 | tail -n 3; then
   echo "build failed" >&2
   exit 1
 fi
-BIN=".build/release/appubot-helper"
+BIN=".build/release/zuby-helper"
 [ -x "$BIN" ] || { echo "binary missing: $BIN" >&2; exit 1; }
 
 run() {
@@ -31,13 +31,13 @@ run running_apps
 run list_windows
 
 echo
-echo "== screenshot {} -> /tmp/appubot-shot.png"
+echo "== screenshot {} -> /tmp/zuby-shot.png"
 SHOT_JSON="$("$BIN" screenshot '{}' 2>/dev/null)"
 if printf '%s' "$SHOT_JSON" | grep -q '"ok":true'; then
-  printf '%s' "$SHOT_JSON" | grep -o '"image_base64":"[^"]*"' | sed -e 's/^"image_base64":"//' -e 's/"$//' | base64 -D > /tmp/appubot-shot.png
+  printf '%s' "$SHOT_JSON" | grep -o '"image_base64":"[^"]*"' | sed -e 's/^"image_base64":"//' -e 's/"$//' | base64 -D > /tmp/zuby-shot.png
   echo "meta: $(printf '%s' "$SHOT_JSON" | sed 's/"image_base64":"[^"]*"/"image_base64":"<omitted>"/' | cut -c1-600)"
-  echo "file: /tmp/appubot-shot.png  bytes=$(stat -f%z /tmp/appubot-shot.png)"
-  sips -g pixelWidth -g pixelHeight /tmp/appubot-shot.png | tail -n 2
+  echo "file: /tmp/zuby-shot.png  bytes=$(stat -f%z /tmp/zuby-shot.png)"
+  sips -g pixelWidth -g pixelHeight /tmp/zuby-shot.png | tail -n 2
 else
   echo "screenshot failed: $(printf '%s' "$SHOT_JSON" | cut -c1-600)"
 fi

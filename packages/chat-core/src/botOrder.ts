@@ -6,7 +6,7 @@
  * neighbours' (or a step past the end one's). Only when there is no room left between them does every bot of the
  * list get a fresh key.
  */
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 
 /** the gap a bot moved to either end keeps from the one it passes */
 export const ORDER_STEP = 1024;

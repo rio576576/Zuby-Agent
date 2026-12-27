@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ProviderOptionSelection } from './model/contracts';
-import { HEY_APPU_SETTINGS_DEFAULTS, HeyAppuSettingsSchema } from './heyAppu';
+import { HEY_ZUBY_SETTINGS_DEFAULTS, HeyZubySettingsSchema } from './heyZuby';
 import { BotVoiceSchema, CallWith, CloudVoiceId, DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, HearWith, ReadWith, SpeechVoice, VoiceModelId, VoiceSttModelId, VoiceTtsModelId } from './voiceModels';
 
 /**
@@ -84,8 +84,8 @@ export const ProviderProfileSchema = z.object({
   name: z.string(),
   /** its config folder (absolute) */
   home: z.string(),
-  /** `appubot`: a folder Zuby Agent made for it; `synara`: one of Synara's; `folder`: one the user had; `credit`: Zuby Agent AI, the included Claude credit's own (cloud.ts §6.13) */
-  source: z.enum(['appubot', 'synara', 'folder', 'credit']).default('appubot'),
+  /** `zuby`: a folder Zuby Agent made for it; `synara`: one of Synara's; `folder`: one the user had; `credit`: Zuby Agent AI, the included Claude credit's own (cloud.ts §6.13) */
+  source: z.enum(['zuby', 'synara', 'folder', 'credit']).default('zuby'),
 });
 export type ProviderProfile = z.infer<typeof ProviderProfileSchema>;
 
@@ -287,7 +287,7 @@ export const BotSchema = z.object({
   fast: z.boolean().default(false),
   /** its model's other options as picked (Thinking off, …), by the option's id; one the model lacks is left out when applied */
   modelOptions: z.array(ProviderOptionSelection).optional(),
-  workspace: z.string(),                   // absolute dir (~/AppuBot/<slug>)
+  workspace: z.string(),                   // absolute dir (~/Zuby Agent/<slug>)
   computerUse: z.boolean().default(true),
   /** unused for now (permissions follow the agent's own mode); kept so saved bots and older phones still parse */
   autoApprove: z.enum(['never', 'safe', 'always']).default('safe'),
@@ -718,7 +718,7 @@ export const PartSchema = z.discriminatedUnion('type', [
     savedId: Id.optional(),
   }),
   /**
-   * A line from AppuBot. `memory`: a line older versions added to say what the bot saved to its memory on its own;
+   * A line from Zuby Agent. `memory`: a line older versions added to say what the bot saved to its memory on its own;
    * memory works quietly now, so the chats leave such lines out (chat-core `isMemoryNotice`) and the core takes them out.
    */
   z.object({
@@ -781,10 +781,10 @@ export const MessageSchema = z.object({
    */
   routine: z.object({ id: Id, name: z.string() }).optional(),
   /**
-   * A request the person gave Hey Appu (spoken or typed at the notch) that it handed to this bot: the apps mark the
-   * message as coming from Hey Appu. `via` stays `desktop`, so apps from before it read it as an ordinary message.
+   * A request the person gave Hey Zuby (spoken or typed at the notch) that it handed to this bot: the apps mark the
+   * message as coming from Hey Zuby. `via` stays `desktop`, so apps from before it read it as an ordinary message.
    */
-  heyAppu: z.object({ origin: z.enum(['voice', 'typed']).catch('typed') }).optional().catch(undefined),
+  heyZuby: z.object({ origin: z.enum(['voice', 'typed']).catch('typed') }).optional().catch(undefined),
   reactions: z.array(ReactionSchema).optional(),
   /**
    * What the person may want next, in their words: up to four short lines the bot wrote at the end of this reply
@@ -860,7 +860,7 @@ export type PermissionRequest = z.infer<typeof PermissionRequestSchema>;
 /**
  * Where a phone can reach the Mac directly: a Tailscale address (100.64.0.0/10 or fd7a:115c:a1e0::/48), its MagicDNS
  * name (`*.ts.net`), a private local-network address (the Mac's Wi-Fi/Ethernet IP), or this Mac itself. Zuby Agent
- * Connect is not a host in this list: it is one relay (connect.appubot.com) plus a room id, tracked on its own.
+ * Connect is not a host in this list: it is one relay (connect.zuby.com) plus a room id, tracked on its own.
  */
 export const HostKind = z.enum(['tailscale', 'lan', 'loopback', 'magicdns']);
 export type HostKind = z.infer<typeof HostKind>;
@@ -948,7 +948,7 @@ export const PairingInfoSchema = z.object({
    * pins it from the QR (always there, Connect on or off)
    */
   connectKey: z.string().optional(),
-  url: z.string(),               // appubot://pair?... encoded for QR
+  url: z.string(),               // zuby://pair?... encoded for QR
   hostName: z.string(),
 });
 export type PairingInfo = z.infer<typeof PairingInfoSchema>;
@@ -1336,10 +1336,10 @@ export type AppsStatus = z.infer<typeof AppsStatusSchema>;
  * {redirectUri}`): the browser on the user's computer comes back to Zuby Agent with `?code=…&state=…` (or `?error=…`),
  * and the window hands them to the cloud with `apps.finishSignIn`. This computer's own sign-in keeps its loopback page.
  */
-export const APPS_SIGNED_IN_LINK = 'appubot://apps/signed-in';
+export const APPS_SIGNED_IN_LINK = 'zuby://apps/signed-in';
 /** where Photon's sign-in for a bot's iMessage comes back to in the desktop app (a computer that isn't this one) */
-export const IMESSAGE_SIGNED_IN_LINK = 'appubot://imessage/signed-in';
-/** the path Photon's sign-in comes back to: the gateway's page here, the web app's at appu.bot/app */
+export const IMESSAGE_SIGNED_IN_LINK = 'zuby://imessage/signed-in';
+/** the path Photon's sign-in comes back to: the gateway's page here, the web app's at zuby.bot/app */
 export const IMESSAGE_SIGNED_IN_PATH = '/imessage/signed-in';
 
 /** How a toolkit signs in: OAuth in a browser window, an API key, nothing at all, or only through Composio's page. */
@@ -1387,9 +1387,9 @@ export type ChatView = z.infer<typeof ChatView>;
 
 /**
  * Themes (Settings › Appearance › Theme, a bot's `set_theme`): the built-in ones by id (their colours are in
- * @appubot/theme `PALETTES`), and one the person or a bot designed: five colours for light and for dark.
+ * @zuby/theme `PALETTES`), and one the person or a bot designed: five colours for light and for dark.
  */
-export const BUILT_IN_THEMES = ['appubot', 'mono', 'paper', 'slate', 'ocean', 'moss', 'cocoa', 'rose', 'plum'] as const;
+export const BUILT_IN_THEMES = ['zuby', 'mono', 'paper', 'slate', 'ocean', 'moss', 'cocoa', 'rose', 'plum'] as const;
 export const CUSTOM_THEMES_MAX = 12;
 const HexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 export const ThemeTonesSchema = z.object({ side: HexColor, page: HexColor, raised: HexColor, ink: HexColor, accent: HexColor });
@@ -1421,7 +1421,7 @@ export const SettingsSchema = z.object({
   rosterFolders: z.array(z.string().max(FOLDER_NAME_MAX)).max(200).optional().catch(undefined),
   theme: z.enum(['system', 'light', 'dark']).default('system'),
   /**
-   * This computer's app theme: a built-in one's id or one of `customThemes` (absent: `appubot`), and the themes
+   * This computer's app theme: a built-in one's id or one of `customThemes` (absent: `zuby`), and the themes
    * designed here, newest first. The colour scheme stays `theme`.
    */
   palette: z.string().max(48).optional(),
@@ -1569,8 +1569,8 @@ export const SettingsSchema = z.object({
     /** `glance` on every screen at once (`all`), or only on the main one */
     glanceScreens: z.enum(['all', 'main']).default('all'),
   }).default({ talk: true, talkShortcut: '', glance: true, dock: false, dockSide: 'right', glanceScreens: 'all' }),
-  /** Hey Appu, the notch's voice and screen mode (heyAppu.ts): off until `enabled`. Absent: its defaults. */
-  heyAppu: HeyAppuSettingsSchema.default(HEY_APPU_SETTINGS_DEFAULTS),
+  /** Hey Zuby, the notch's voice and screen mode (heyZuby.ts): off until `enabled`. Absent: its defaults. */
+  heyZuby: HeyZubySettingsSchema.default(HEY_ZUBY_SETTINGS_DEFAULTS),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 
@@ -1759,7 +1759,7 @@ export const CloudMemberSchema = z.object({ id: z.string(), email: z.string() })
 export type CloudMember = z.infer<typeof CloudMemberSchema>;
 /**
  * The included Claude credit as this computer knows it: the agent "Zuby Agent AI"
- * (`APPUBOT_AI_PROVIDER_ID`) runs on it. Amounts in USD cents; the token itself never leaves the core.
+ * (`ZUBY_AI_PROVIDER_ID`) runs on it. Amounts in USD cents; the token itself never leaves the core.
  */
 export const CloudCreditStatusSchema = z.object({
   budgetCents: z.number().int().nonnegative(), usedCents: z.number().int().nonnegative(), currency: z.string().length(3),

@@ -3,7 +3,7 @@
 // saving over it, and the two are put together (boardMerge.ts) and saved again. Saves go one at a time, the newest
 // board each time. A save the connection cut off keeps the board as it is here and goes again when the connection is
 // back (or on Try again); a copy the computer sends meanwhile is put together with it, never put in its place.
-import type { Workflow } from '@appubot/protocol';
+import type { Workflow } from '@zuby/protocol';
 import { activeComputer } from '../../lib/gateway';
 import { getState, useStore } from '../../lib/store';
 import { keepWorkflow, saveBoard } from './workflowsClient';

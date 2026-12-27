@@ -1,5 +1,5 @@
 /**
- * The install screens' art, drawn around the app icon (resources/icon.svg, scripts/make-icon.mjs: Appu's orange tile):
+ * The install screens' art, drawn around the app icon (resources/icon.svg, scripts/make-icon.mjs: zuby's orange tile):
  * - macOS: the window the .dmg opens in, where Zuby Agent is dragged into Applications (`resources/background.tiff`,
  *   660×400 with its 2x inside). Finder draws the icons' labels black in light mode and white in dark mode, whatever
  *   the picture, so the row they sit on is a warm stone mid-tone both read on (about 4.4:1 for white, 4.8:1 for black),
@@ -76,7 +76,7 @@ const dmgBody = `
 <div class="abs" style="left:0; right:0; top:46px; text-align:center; font-size:23px; font-weight:650; letter-spacing:-.2px">Drag Zuby Agent into Applications</div>
 <div class="abs" style="left:0; right:0; top:80px; text-align:center; font-size:13.5px; color:rgba(30,23,19,.72)">Then open it from Applications, or with Spotlight.</div>
 ${dmgArrow()}
-<div class="abs" style="left:0; right:0; bottom:20px; text-align:center; font-size:11.5px; font-weight:500; color:rgba(255,244,232,.82)">appu.bot</div>`;
+<div class="abs" style="left:0; right:0; bottom:20px; text-align:center; font-size:11.5px; font-weight:500; color:rgba(255,244,232,.82)">zuby.bot</div>`;
 
 /* ---------- Windows: the installer's sidebar (welcome and finish pages) and its pages' header ---------- */
 const SIDEBAR = { w: 164, h: 314 };
@@ -86,7 +86,7 @@ const sidebarBody = `
 <img class="abs" src="${TILE}" style="left:${(SIDEBAR.w - 76) / 2}px; top:62px; width:76px; height:76px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))">
 <div class="abs" style="left:0; right:0; top:160px; text-align:center; font-size:21px; font-weight:650; letter-spacing:-.2px; color:${CREAM}">Zuby Agent</div>
 <div class="abs" style="left:14px; right:14px; top:190px; text-align:center; font-size:11.5px; line-height:1.4; color:rgba(255,242,226,.66)">AI teammates that use your apps for you</div>
-<div class="abs" style="left:0; right:0; bottom:16px; text-align:center; font-size:10.5px; font-weight:500; color:rgba(255,242,226,.5)">appu.bot</div>`;
+<div class="abs" style="left:0; right:0; bottom:16px; text-align:center; font-size:10.5px; font-weight:500; color:rgba(255,242,226,.5)">zuby.bot</div>`;
 
 const HEADER = { w: 150, h: 57 };
 const headerBody = `
@@ -95,7 +95,7 @@ const headerBody = `
 <div class="abs" style="right:54px; top:0; bottom:0; display:flex; align-items:center; font-size:15px; font-weight:650; letter-spacing:-.1px; color:#1B1B1F">Zuby Agent</div>`;
 
 /* ---------- rendering ---------- */
-const work = mkdtempSync(join(tmpdir(), 'appubot-installer-art-'));
+const work = mkdtempSync(join(tmpdir(), 'zuby-installer-art-'));
 let n = 0;
 
 /** The page at `scale`× its size, as a NativeImage. */

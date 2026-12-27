@@ -5,8 +5,8 @@
  * address) opens an item here; nothing is added until its Add.
  */
 import { create } from 'zustand';
-import { filterDirectory } from '@appubot/chat-core';
-import type { Bot, DirectoryIndex, MarketItem, MarketSkill, Skill, SkillsIndex } from '@appubot/protocol';
+import { filterDirectory } from '@zuby/chat-core';
+import type { Bot, DirectoryIndex, MarketItem, MarketSkill, Skill, SkillsIndex } from '@zuby/protocol';
 import { ui } from '../../lib/store';
 
 export type MarketTab = 'bots' | 'skills' | 'apps';

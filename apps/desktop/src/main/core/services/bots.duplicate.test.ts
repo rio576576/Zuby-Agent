@@ -3,12 +3,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { placeOf } from '@appubot/chat-core';
+import { placeOf } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
 
-const root = mkdtempSync(join(tmpdir(), 'appubot-bot-duplicate-'));
+const root = mkdtempSync(join(tmpdir(), 'zuby-bot-duplicate-'));
 let core: Core;
 let runtime: FakeRuntime;
 

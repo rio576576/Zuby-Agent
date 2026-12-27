@@ -3,7 +3,7 @@
  * says the status error's own words, no toast beside it, and Try again asks for the computer once more.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { SandboxStatus } from '@appubot/protocol';
+import type { SandboxStatus } from '@zuby/protocol';
 
 (globalThis as { window?: unknown }).window ??= { addEventListener() {}, removeEventListener() {}, location: { search: '', hash: '', pathname: '/' } };
 (globalThis as { location?: unknown }).location ??= { search: '', hash: '', pathname: '/' };

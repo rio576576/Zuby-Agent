@@ -5,7 +5,7 @@ import type {
   SessionNotification,
   SetSessionConfigOptionRequest,
 } from "@agentclientprotocol/sdk";
-import type { ModelSelection, ProviderOptionSelection } from "@appubot/protocol";
+import type { ModelSelection, ProviderOptionSelection } from "@zuby/protocol";
 
 import { ACP_EMPTY_OPTION_VALUE, ACP_SESSION_MODE_OPTION_ID, flattenSelectChoices } from "./sessionConfig";
 
@@ -237,7 +237,7 @@ export function syntheticLoadSessionResponseFromInitialize(
   return {
     ...(modes ? { modes } : {}),
     _meta: {
-      appubotSessionLoadReady: "replay_idle",
+      zubySessionLoadReady: "replay_idle",
     },
   };
 }
@@ -350,7 +350,7 @@ export function adoptSessionSetup(
     meta !== null &&
     typeof meta === "object" &&
     !Array.isArray(meta) &&
-    (meta as { readonly appubotSessionLoadReady?: unknown }).appubotSessionLoadReady ===
+    (meta as { readonly zubySessionLoadReady?: unknown }).zubySessionLoadReady ===
       "replay_idle";
   const extractedModelConfigId = extractModelConfigId(sessionSetupResult);
   const nextModelConfigId =

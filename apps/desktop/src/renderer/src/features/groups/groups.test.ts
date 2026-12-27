@@ -1,7 +1,7 @@
 // A room's reads and posts (groups.ts): a post the computer refuses goes back to the composer, a read that fails says
 // so, older messages come a page at a time, and a member's working time survives the room being drawn again.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Group, GroupMessage } from '@appubot/protocol';
+import type { Group, GroupMessage } from '@zuby/protocol';
 
 const rpcMock = vi.hoisted(() => vi.fn());
 vi.mock('../../lib/gateway', async (orig) => ({ ...(await orig<typeof import('../../lib/gateway')>()), rpc: rpcMock }));

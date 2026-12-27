@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { CloudInterval, CloudPlanId } from '@appubot/protocol';
-import { plansGiveCredits, setupComputer, withMachine } from '@appubot/chat-core';
+import type { CloudInterval, CloudPlanId } from '@zuby/protocol';
+import { plansGiveCredits, setupComputer, withMachine } from '@zuby/chat-core';
 import { Button, Spinner } from '../../components/ui';
 import { machineParams, useT } from '../../lib/i18n';
 import { acceptInvite, busyKey, buyCloud, loadCloud, useCloud } from '../cloud/cloudAccount';

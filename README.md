@@ -35,7 +35,7 @@ Connect directly to your preferred AI model via **Direct API** (OpenAI-compatibl
 - **Scheduled routines:** Automate recurring jobs such as morning digests, inbox summaries, or weekly reports.
 - **Channels & integrations:** Connect bots to Telegram, WhatsApp, Slack, Discord, or iMessage, plus tools and apps you choose to grant per bot.
 - **Files, documents & voice:** Send PDFs, spreadsheets, images, and voice notes in; receive structured reports, charts, and files out.
-- **Multi-language UI:** Full localization across 20 languages powered by `@appubot/chat-core`.
+- **Multi-language UI:** Full localization across 20 languages powered by `@zuby/chat-core`.
 
 ## Direct API Support
 
@@ -104,9 +104,9 @@ Bash
 pnpm -C packages/mcp-bridge build
 
 # macOS only: build the Swift helper for screenshots, input, and notifications
-cd native/appubot-helper
+cd native/zuby-helper
 swift build -c release
-codesign --force --sign - .build/release/appubot-helper .build/release/appubot-notify .build/release/appubot-spawn
+codesign --force --sign - .build/release/zuby-helper .build/release/zuby-notify .build/release/zuby-spawn
 cd ../..
 Start development mode:
 
@@ -124,7 +124,7 @@ pnpm build
 To build the desktop app bundle directly:
 
 Bash
-pnpm --filter @appubot/desktop build
+pnpm --filter @zuby/desktop build
 Package Installers (Optional)
 Bash
 pnpm -C apps/desktop dist        # macOS: unpacked .app
@@ -142,10 +142,10 @@ packages/agent-runtime	Runs ACP-compatible AI agents
 packages/mcp-bridge	MCP tools bridge for computer use, files, and user prompts
 packages/theme	Design tokens, colors, typography, and shapes
 packages/whatsapp	WhatsApp channel client
-native/appubot-helper	macOS Swift helper for screenshots, input, and notifications
+native/zuby-helper	macOS Swift helper for screenshots, input, and notifications
 native/cua-driver	Computer-use driver build scripts
 scripts	Development, testing, release, and benchmark scripts
-Note: Internal @appubot/* workspace package names and appubot:// deep-link scheme identifiers are intentionally preserved in code for build compatibility.
+Note: Internal @zuby/* workspace package names and zuby:// deep-link scheme identifiers are intentionally preserved in code for build compatibility.
 
 Contributing
 Issues and pull requests are welcome at github.com/rio576576/Zuby-Agent. Please review CONTRIBUTING.md, CODE_OF_CONDUCT.md, and CLA.md before submitting changes.

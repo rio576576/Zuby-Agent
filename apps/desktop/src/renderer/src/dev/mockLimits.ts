@@ -5,8 +5,8 @@
  * up; OpenCode without a Go plan; a `?profile=` Claude profile on Pro with its 5-hour window used up; Grok on
  * SuperGrok, Cursor on Premium (one weekly window each) and Antigravity's two quota groups, where those agents are on.
  */
-import { heldWindow } from '@appubot/chat-core';
-import type { LimitSample, Provider, ProviderLimits } from '@appubot/protocol';
+import { heldWindow } from '@zuby/chat-core';
+import type { LimitSample, Provider, ProviderLimits } from '@zuby/protocol';
 import { HOUR, MIN, ago } from './mockIds';
 
 export const MOCK_LIMITS_STATES = ['low', 'out', 'held', 'apikey', 'none'] as const;

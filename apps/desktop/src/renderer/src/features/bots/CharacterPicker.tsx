@@ -7,8 +7,8 @@
  * gets the shapes only.
  */
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type PointerEvent, type WheelEvent } from 'react';
-import { IMAGE_SOURCE_MAX, isHeic } from '@appubot/chat-core';
-import { BOT_COLORS, BotAccessory, BotShape, botAccessoriesOf, botShapesOf, CHARACTER_NAME_MAX, CHARACTER_PHOTO_BYTES, CHARACTER_PHOTO_PX, CHARACTER_PROMPT_MAX, newId, type Character, type CharacterDraft } from '@appubot/protocol';
+import { IMAGE_SOURCE_MAX, isHeic } from '@zuby/chat-core';
+import { BOT_COLORS, BotAccessory, BotShape, botAccessoriesOf, botShapesOf, CHARACTER_NAME_MAX, CHARACTER_PHOTO_BYTES, CHARACTER_PHOTO_PX, CHARACTER_PROMPT_MAX, newId, type Character, type CharacterDraft } from '@zuby/protocol';
 import { AlertTriangle, Image, Pencil, Sparkles, X } from '../../components/ui/icons';
 import { PanelTabs } from '../../components/ui/PanelTabs';
 import { BotAvatar, Button, Icon, Input, SETTINGS_CARD, Spinner, cn } from '../../components/ui';

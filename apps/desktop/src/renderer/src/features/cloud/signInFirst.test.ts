@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CloudAccountView, CloudCatalog } from '@appubot/protocol';
+import type { CloudAccountView, CloudCatalog } from '@zuby/protocol';
 import { gateState } from './signInFirst';
 
 const catalog = (requireSignIn?: boolean): CloudCatalog => ({ plans: [], asOf: 0, ...(requireSignIn === undefined ? {} : { requireSignIn }) });

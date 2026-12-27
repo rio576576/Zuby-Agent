@@ -4,7 +4,7 @@
  * status read on connect and then kept by its events.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SandboxComputer, SandboxComputers, SandboxStatus } from '@appubot/protocol';
+import type { SandboxComputer, SandboxComputers, SandboxStatus } from '@zuby/protocol';
 
 const calls: string[] = [];
 let answer: SandboxStatus = { phase: 'none' };

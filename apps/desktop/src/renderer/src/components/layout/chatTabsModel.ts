@@ -108,7 +108,7 @@ export function openingTab(saved: Saved | null, s: Lists): { botId: string | nul
 /* ---------- kept per computer, on this device ---------- */
 
 export interface Saved { ids: TabId[]; on: TabId | null }
-export const tabsKey = (computer: string): string => `appubot:chat-tabs:${computer}`;
+export const tabsKey = (computer: string): string => `zuby:chat-tabs:${computer}`;
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
 export function readSaved(store: Store | undefined, computer: string): Saved | null {

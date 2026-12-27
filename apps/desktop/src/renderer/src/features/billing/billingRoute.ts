@@ -1,5 +1,5 @@
-import type { CloudAccountView } from '@appubot/protocol';
-import { serverPlaces } from '@appubot/chat-core';
+import type { CloudAccountView } from '@zuby/protocol';
+import { serverPlaces } from '@zuby/chat-core';
 import { setBillingPlans, type PlansTarget } from '../../lib/store';
 import { useCloud } from '../cloud/cloudAccount';
 import { cloudPhase, extraComputers, hasPersonalPlan, planCard, teamAsView, teamCard } from '../cloud/cloudView';

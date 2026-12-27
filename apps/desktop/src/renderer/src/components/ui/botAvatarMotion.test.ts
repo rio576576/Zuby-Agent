@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BOT_DOTS, BOT_EASE_CSS, BOT_MORPH, BOT_MOTION } from '@appubot/chat-core';
+import { BOT_DOTS, BOT_EASE_CSS, BOT_MORPH, BOT_MOTION } from '@zuby/chat-core';
 import { BOT_MOTION_CSS, botVariety } from './botAvatarMotion';
 
 const rule = (selector: string) => {

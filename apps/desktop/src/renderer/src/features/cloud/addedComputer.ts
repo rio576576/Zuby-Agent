@@ -5,8 +5,8 @@
  * unless a dialog is open over the window by then (the rail has it). Kept for this run only, and not for long: a
  * checkout left open in the browser for the night opens nothing by itself the next day.
  */
-import type { CloudAccountView } from '@appubot/protocol';
-import { computerSlot } from '@appubot/chat-core';
+import type { CloudAccountView } from '@zuby/protocol';
+import { computerSlot } from '@zuby/chat-core';
 import { getState } from '../../lib/store';
 import { useCloud } from './cloudAccount';
 import { switchComputer } from './cloudClient';

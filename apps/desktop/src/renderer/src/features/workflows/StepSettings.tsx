@@ -2,8 +2,8 @@
 // its retries, time limit and what happens if it fails), and what came into it from the steps before, each copyable.
 // Use these settings puts them back on the step.
 import { useRef, useState } from 'react';
-import type { Bot, WorkflowNode, WorkflowRun } from '@appubot/protocol';
-import { feedsOf } from '@appubot/chat-core';
+import type { Bot, WorkflowNode, WorkflowRun } from '@zuby/protocol';
+import { feedsOf } from '@zuby/chat-core';
 import { Copy, SlidersHorizontal } from '../../components/ui/icons';
 import { Icon, Popover, Tooltip } from '../../components/ui';
 import { useT } from '../../lib/i18n';

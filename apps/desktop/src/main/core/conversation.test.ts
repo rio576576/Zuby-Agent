@@ -9,10 +9,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import { ThreadSchema, currentChat, type Bot, type Message, type Thread } from '@appubot/protocol';
-import { memoryTemplate } from '@appubot/chat-core';
-import type { McpServerStdio, PromptBlock } from '@appubot/agent-runtime';
+import { GatewayClient } from '@zuby/client';
+import { ThreadSchema, currentChat, type Bot, type Message, type Thread } from '@zuby/protocol';
+import { memoryTemplate } from '@zuby/chat-core';
+import type { McpServerStdio, PromptBlock } from '@zuby/agent-runtime';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
 import { silentLogger } from './util';
@@ -40,7 +40,7 @@ function connect(token: string, id: string): Promise<GatewayClient> {
 }
 /** The MCP bridge's token of the thread's latest agent session (what its tools call the gateway with). */
 const agentOf = (threadId: string) =>
-  connect((runtime.created.filter((c) => c.env?.APPUBOT_THREAD_ID === threadId).at(-1)!.mcpServers![0]! as McpServerStdio).env.APPUBOT_TOKEN!, `agent-${threadId}`);
+  connect((runtime.created.filter((c) => c.env?.ZUBY_THREAD_ID === threadId).at(-1)!.mcpServers![0]! as McpServerStdio).env.ZUBY_TOKEN!, `agent-${threadId}`);
 
 const sessionOf = async (id: string) => (await owner.call('threads.get', { id })).thread.acpSessionId;
 const memory = () => readFileSync(join(bot.workspace, 'MEMORY.md'), 'utf8');
@@ -78,7 +78,7 @@ function seedThread(id: string, createdAt: number, msgs: [Message['role'], numbe
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-convo-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-convo-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -301,7 +301,7 @@ describe('threads of a bot', () => {
     expect(currentChat(await owner.call('threads.list', { botId: bot.id }), bot.id)?.id).toBe(t.id);
     // its agent starts right away, fresh
     await vi.waitFor(() => expect(runtime.created.length).toBe(created + 1));
-    expect(runtime.created.at(-1)!.env).toMatchObject({ APPUBOT_THREAD_ID: t.id });
+    expect(runtime.created.at(-1)!.env).toMatchObject({ ZUBY_THREAD_ID: t.id });
     expect(runtime.created.at(-1)!.resumeSessionId).toBeUndefined();
 
     // what the left thread lists lands in the memory, once, quietly: nothing of that turn shows, in any thread
@@ -348,7 +348,7 @@ describe('threads of a bot', () => {
     const r = await turn({ botId: bot.id, threadId: older.id }, 'back to the invoices');
     expect(r.threadId).toBe(older.id);
     // its stored session (an older version's) is gone: a fresh one, primed with this thread's own turns
-    expect(runtime.created.filter((c) => c.env?.APPUBOT_THREAD_ID === older.id).at(-1)!.resumeSessionId).toBe('old-session');
+    expect(runtime.created.filter((c) => c.env?.ZUBY_THREAD_ID === older.id).at(-1)!.resumeSessionId).toBe('old-session');
     const convo = r.blocks.map(textOf).find((x) => x.includes('<conversation-so-far>'))!;
     expect(convo).toContain('User: Make an invoice for Acme');
     expect(convo).not.toMatch(/Tidy my Desktop|hi, new thread/);

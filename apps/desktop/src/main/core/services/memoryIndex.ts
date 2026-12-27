@@ -8,7 +8,7 @@
  */
 import { createHash } from 'node:crypto';
 import type { DatabaseSync } from 'node:sqlite';
-import { entryKey, memoryFacts, searchWords, type MemoryFact } from '@appubot/chat-core';
+import { entryKey, memoryFacts, searchWords, type MemoryFact } from '@zuby/chat-core';
 import type { Embedder } from './memoryEmbedder';
 import { loadSqlite } from './usageSqlite';
 import { errMsg, silentLogger, type Logger } from '../util';

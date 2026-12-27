@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import type { CloudAccountView, CloudInterval } from '@appubot/protocol';
-import { computerDisplayName, computerSlot, peopleText } from '@appubot/chat-core';
+import type { CloudAccountView, CloudInterval } from '@zuby/protocol';
+import { computerDisplayName, computerSlot, peopleText } from '@zuby/chat-core';
 import { X } from '../../components/ui/icons';
 import { Button, Dialog, useModalPresence } from '../../components/ui';
 import { useNow } from '../../lib/hooks';

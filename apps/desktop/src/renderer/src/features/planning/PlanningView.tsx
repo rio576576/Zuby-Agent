@@ -2,8 +2,8 @@
 // runs from its schedule, in its own time zone (else the computer's); what already ran and how it went comes from the computer). Each run is a chip: its state, its time, its routine and its bot;
 // a chip opens the routine's editor. Beside the calendar, the next runs to come.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from 'react';
-import type { Bot, Routine, RoutineRun } from '@appubot/protocol';
-import { clockTime, intlLocale, routineScheduleText } from '@appubot/chat-core';
+import type { Bot, Routine, RoutineRun } from '@zuby/protocol';
+import { clockTime, intlLocale, routineScheduleText } from '@zuby/chat-core';
 import { Check, ChevronLeft, ChevronRight, Pause, Plus, X } from '../../components/ui/icons';
 import { BotAvatar, Icon, Tooltip, cn } from '../../components/ui';
 import { escapeClosesPage } from '../../components/layout/pageEscape';

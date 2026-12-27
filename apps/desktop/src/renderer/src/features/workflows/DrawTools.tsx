@@ -3,7 +3,7 @@
 // hovered or on; then Text, which places a piece of text at once. Over the bar, the tool's options: pen, marker or
 // eraser and the ink's colour; a note's tone; a shape's fill and outline.
 import { useId, type CSSProperties, type ReactNode } from 'react';
-import { WORKFLOW_SHAPES, WORKFLOW_TONES, type WorkflowInk, type WorkflowShapeKind, type WorkflowTone } from '@appubot/protocol';
+import { WORKFLOW_SHAPES, WORKFLOW_TONES, type WorkflowInk, type WorkflowShapeKind, type WorkflowTone } from '@zuby/protocol';
 import { ChevronDown, Highlighter, InkEraser, PenTool, TextType } from '../../components/ui/icons';
 import { Icon, Menu } from '../../components/ui';
 import { useT } from '../../lib/i18n';

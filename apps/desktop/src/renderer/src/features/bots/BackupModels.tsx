@@ -6,8 +6,8 @@
  * saves at once. A bot without its own list shows the default one, and changing it gives the bot its own.
  */
 import { useEffect, useMemo, type ReactNode } from 'react';
-import { BACKUP_MODELS_MAX, type BackupModel, type Bot } from '@appubot/protocol';
-import { agentDisplayName, asksFirst, backupSkip, backupsOf, suggestBackups } from '@appubot/chat-core';
+import { BACKUP_MODELS_MAX, type BackupModel, type Bot } from '@zuby/protocol';
+import { agentDisplayName, asksFirst, backupSkip, backupsOf, suggestBackups } from '@zuby/chat-core';
 import { ArrowDown, ArrowUp, Plus, X } from '../../components/ui/icons';
 import { Button, EmptyState, Icon, SETTINGS_ROW, SettingsCard, Switch, cn } from '../../components/ui';
 import { PanelCard, PanelScroll } from '../../components/layout/PanelRows';

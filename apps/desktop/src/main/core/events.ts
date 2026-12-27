@@ -7,7 +7,7 @@
  * Message events carry the message's new `rev` (`trackRevisions`), bumped on the stored message as it changes.
  */
 import { randomUUID } from 'node:crypto';
-import { Events, type EventName, type EventPayload, type Message } from '@appubot/protocol';
+import { Events, type EventName, type EventPayload, type Message } from '@zuby/protocol';
 import type { Logger } from './util';
 import { silentLogger } from './util';
 

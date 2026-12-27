@@ -43,7 +43,7 @@ beforeEach(async () => {
   HTMLInputElement.prototype.click = function (this: HTMLInputElement) {
     if (this.type !== 'file') { realClick.call(this); return; }
     if (picked === null) return;
-    Object.defineProperty(this, 'files', { value: [new File([picked], 'morning.appubot-workflow.json', { type: 'application/json' })] });
+    Object.defineProperty(this, 'files', { value: [new File([picked], 'morning.zuby-workflow.json', { type: 'application/json' })] });
     this.onchange?.(new Event('change'));
   };
   localStorage.clear();
@@ -69,7 +69,7 @@ describe('Export', () => {
     await choose('Export');
     expect(save).toHaveBeenCalledTimes(1);
     const [bytes, name] = save.mock.calls[0]! as [Uint8Array, string];
-    expect(name).toBe('Morning.appubot-workflow.json');
+    expect(name).toBe('Morning.zuby-workflow.json');
     const text = new TextDecoder().decode(bytes);
     expect(text).not.toContain('bot_ada');
     expect(JSON.parse(text).bots).toEqual({ 'bot-1': { kind: 'bot', name: 'Ada' } });
@@ -86,7 +86,7 @@ describe('Export', () => {
 
 describe('Import', () => {
   it('shows the file with each bot matched by name, and creates the copy paused with that bot', async () => {
-    picked = JSON.stringify({ format: 'appubot.workflow', version: 1, minAppVersion: '0.0.1', name: 'Brief', nodes: [{ ...agent('Sum up'), botId: 'bot-1' }], edges: [], groups: [], bots: { 'bot-1': { kind: 'bot', name: 'ada' } }, assets: {} });
+    picked = JSON.stringify({ format: 'zuby.workflow', version: 1, minAppVersion: '0.0.1', name: 'Brief', nodes: [{ ...agent('Sum up'), botId: 'bot-1' }], edges: [], groups: [], bots: { 'bot-1': { kind: 'bot', name: 'ada' } }, assets: {} });
     await choose('Import');
     await settle(20);
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;

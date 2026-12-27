@@ -1,6 +1,6 @@
 /** RPC method table + role gating + hello snapshot. */
 import type { z } from 'zod';
-import { ACP_REGISTRY, HEY_APPU_SETTINGS_DEFAULTS, VOICE_PCM_RATE, computerUseSupported, heyAppuIdle, heyAppuOn, providerBase, stripCitations, type MethodName, type MethodResult, type Methods, type Snapshot, type Thread } from '@appubot/protocol';
+import { ACP_REGISTRY, HEY_ZUBY_SETTINGS_DEFAULTS, VOICE_PCM_RATE, computerUseSupported, heyZubyIdle, heyZubyOn, providerBase, stripCitations, type MethodName, type MethodResult, type Methods, type Snapshot, type Thread } from '@zuby/protocol';
 import type { AgentContext, Role } from './auth';
 import type { CoreCtx } from './context';
 import { checked, personFor, seesChat, seesFile } from './memberAccess';
@@ -9,10 +9,10 @@ import { t } from './i18n';
 import { controlKey, type Watcher } from './services/liveView';
 import { setTheme } from './services/themes';
 import { encodeOggOpus } from './audio/opus';
-import type { HeyAppuSession } from './services/heyAppu/session';
-import { insertLead } from './services/heyAppu/insert';
-import { heyAppuRecordsFor } from './services/heyAppu/records';
-import type { HeyAppuLive } from './services/heyAppu/live/call';
+import type { HeyZubySession } from './services/heyZuby/session';
+import { insertLead } from './services/heyZuby/insert';
+import { heyZubyRecordsFor } from './services/heyZuby/records';
+import type { HeyZubyLive } from './services/heyZuby/live/call';
 
 export interface CallCtx {
   role: Role;
@@ -144,8 +144,8 @@ export function checkRole(method: MethodName, params: unknown, cx: CallCtx): voi
       if (method === 'skills.getShared' || (method === 'bots.export' && Array.isArray((params as { sharedSkills?: unknown[] } | undefined)?.sharedSkills) && (params as { sharedSkills: unknown[] }).sharedSkills.length)) deny();
       // a phone can't switch off or replace the tunnel it may be talking through
       if (method === 'connect.set' || method === 'connect.reset') deny();
-      // Hey Appu acts on this computer for the person in front of it: its own windows only
-      if (method.startsWith('heyAppu.')) deny();
+      // Hey Zuby acts on this computer for the person in front of it: its own windows only
+      if (method.startsWith('heyZuby.')) deny();
       if (method === 'settings.update' && params && typeof params === 'object' && 'gateway' in params) deny();
       // a backup holds every person's work on a team's computer: its owner's call; a file or folder of the computer
       // itself is named from its own window only
@@ -207,20 +207,20 @@ function checkAgentComputer(ctx: CoreCtx, a: AgentContext): void {
   throw new RpcError('forbidden', `${bot?.name ?? 'This bot'} can't use the computer. The user can turn computer use on in the bot's settings.`);
 }
 
-/** what a Hey Appu method answers until its session runs (services/heyAppu/README.md) */
-const heyAppuOff = (): never => { throw new RpcError('unavailable', 'Hey Appu is off on this computer'); };
+/** what a Hey Zuby method answers until its session runs (services/heyZuby/README.md) */
+const heyZubyOff = (): never => { throw new RpcError('unavailable', 'Hey Zuby is off on this computer'); };
 
 export function buildHandlers(ctx: CoreCtx): Handlers {
   const s = ctx.s;
-  /** the running session, or a refusal while Hey Appu is off */
-  const heyAppu = (): HeyAppuSession => {
-    if (!heyAppuOn(s.settings.get().heyAppu) || !s.heyAppu) heyAppuOff();
-    return s.heyAppu!;
+  /** the running session, or a refusal while Hey Zuby is off */
+  const heyZuby = (): HeyZubySession => {
+    if (!heyZubyOn(s.settings.get().heyZuby) || !s.heyZuby) heyZubyOff();
+    return s.heyZuby!;
   };
-  const heyAppuLive = (): HeyAppuLive => {
-    heyAppu();
-    if (!s.heyAppuLive) heyAppuOff();
-    return s.heyAppuLive!;
+  const heyZubyLive = (): HeyZubyLive => {
+    heyZuby();
+    if (!s.heyZubyLive) heyZubyOff();
+    return s.heyZubyLive!;
   };
   /**
    * Which cloud computer a `cloudAccount.*` call is about, in the one word the service takes: a team's id, one more
@@ -483,62 +483,62 @@ export function buildHandlers(ctx: CoreCtx): Handlers {
       const view = cx.conn ? s.screens.watchedBy(cx.conn.id)?.view : undefined;
       return (view ?? s.liveView).input(p, cx.conn?.id, legacy);
     },
-    // Hey Appu (services/heyAppu/): at rest, and refusing while it is off or its session isn't running
-    'heyAppu.get': () => {
-      const h = s.settings.get().heyAppu ?? HEY_APPU_SETTINGS_DEFAULTS;
-      return heyAppuOn(h) && s.heyAppu ? s.heyAppu.get() : heyAppuIdle(heyAppuOn(h), h.mode);
+    // Hey Zuby (services/heyZuby/): at rest, and refusing while it is off or its session isn't running
+    'heyZuby.get': () => {
+      const h = s.settings.get().heyZuby ?? HEY_ZUBY_SETTINGS_DEFAULTS;
+      return heyZubyOn(h) && s.heyZuby ? s.heyZuby.get() : heyZubyIdle(heyZubyOn(h), h.mode);
     },
-    'heyAppu.warm': async () => { await heyAppu().warm(); return { ok: true as const }; },
-    'heyAppu.listen': (p) => { heyAppu().listen(p.phase, p.text); return { ok: true as const }; },
-    'heyAppu.start': (p) => heyAppu().start(p.text, p.origin, p.pointer),
-    'heyAppu.stop': (p) => { heyAppu().stop(p.all); return { ok: true as const }; },
-    'heyAppu.confirm': (p) => { heyAppu().confirm(p.confirmId, p.allow); return { ok: true as const }; },
-    'heyAppu.consent': (p) => { heyAppu().consent(p.company, p.allow); return { ok: true as const }; },
-    'heyAppu.mode': (p) => heyAppu().mode(p.mode),
-    'heyAppu.insert': (p) => {
-      const session = heyAppu();
-      if (session.liveAsking()) throw new RpcError('busy', 'Hey Appu is waiting for your answer.');
+    'heyZuby.warm': async () => { await heyZuby().warm(); return { ok: true as const }; },
+    'heyZuby.listen': (p) => { heyZuby().listen(p.phase, p.text); return { ok: true as const }; },
+    'heyZuby.start': (p) => heyZuby().start(p.text, p.origin, p.pointer),
+    'heyZuby.stop': (p) => { heyZuby().stop(p.all); return { ok: true as const }; },
+    'heyZuby.confirm': (p) => { heyZuby().confirm(p.confirmId, p.allow); return { ok: true as const }; },
+    'heyZuby.consent': (p) => { heyZuby().consent(p.company, p.allow); return { ok: true as const }; },
+    'heyZuby.mode': (p) => heyZuby().mode(p.mode),
+    'heyZuby.insert': (p) => {
+      const session = heyZuby();
+      if (session.liveAsking()) throw new RpcError('busy', 'Hey Zuby is waiting for your answer.');
       const now = session.get();
-      const answer = (now.runId === p.runId ? now.answer?.text : undefined) ?? heyAppuRecordsFor(ctx).history.get(p.runId)?.answer;
+      const answer = (now.runId === p.runId ? now.answer?.text : undefined) ?? heyZubyRecordsFor(ctx).history.get(p.runId)?.answer;
       if (!answer?.trim()) throw new RpcError('not_found', 'There is no answer to insert.');
       const got = session.start('Insert the answer', 'typed', undefined, { lead: insertLead(answer) });
-      if (got.status === 'busy') throw new RpcError('conflict', 'Hey Appu is busy.');
+      if (got.status === 'busy') throw new RpcError('conflict', 'Hey Zuby is busy.');
       return { ok: true as const };
     },
-    'heyAppu.drawn': (p) => { heyAppu().drawn(p); return { ok: true as const }; },
-    // what Hey Appu keeps on this computer (services/heyAppu/records.ts): readable and clearable while it is off too
-    'heyAppu.history': (p) => ({ runs: heyAppuRecordsFor(ctx).history.list(p.query, p.limit) }),
-    'heyAppu.historyRun': (p) => {
-      const run = heyAppuRecordsFor(ctx).history.get(p.runId);
+    'heyZuby.drawn': (p) => { heyZuby().drawn(p); return { ok: true as const }; },
+    // what Hey Zuby keeps on this computer (services/heyZuby/records.ts): readable and clearable while it is off too
+    'heyZuby.history': (p) => ({ runs: heyZubyRecordsFor(ctx).history.list(p.query, p.limit) }),
+    'heyZuby.historyRun': (p) => {
+      const run = heyZubyRecordsFor(ctx).history.get(p.runId);
       if (!run) throw new RpcError('not_found', 'That run is no longer in the history.');
       return run;
     },
-    'heyAppu.historyClear': () => { heyAppuRecordsFor(ctx).history.clear(); return { ok: true as const }; },
-    'heyAppu.replay': (p) => {
-      const run = heyAppuRecordsFor(ctx).history.get(p.runId);
+    'heyZuby.historyClear': () => { heyZubyRecordsFor(ctx).history.clear(); return { ok: true as const }; },
+    'heyZuby.replay': (p) => {
+      const run = heyZubyRecordsFor(ctx).history.get(p.runId);
       if (!run) throw new RpcError('not_found', 'That run is no longer in the history.');
-      return heyAppu().start(run.request.text, 'routine', undefined, { mode: 'dry-run' });
+      return heyZuby().start(run.request.text, 'routine', undefined, { mode: 'dry-run' });
     },
-    'heyAppu.routines': () => ({ routines: heyAppuRecordsFor(ctx).routines.list() }),
-    'heyAppu.routineSave': (p) => heyAppuRecordsFor(ctx).saveRoutine(p.runId, p.name),
-    'heyAppu.routineDelete': (p) => {
-      if (!heyAppuRecordsFor(ctx).routines.delete(p.name)) throw new RpcError('not_found', `No routine called ${p.name}.`);
+    'heyZuby.routines': () => ({ routines: heyZubyRecordsFor(ctx).routines.list() }),
+    'heyZuby.routineSave': (p) => heyZubyRecordsFor(ctx).saveRoutine(p.runId, p.name),
+    'heyZuby.routineDelete': (p) => {
+      if (!heyZubyRecordsFor(ctx).routines.delete(p.name)) throw new RpcError('not_found', `No routine called ${p.name}.`);
       return { ok: true as const };
     },
-    'heyAppu.memory': () => heyAppuRecordsFor(ctx).memory.get(),
-    'heyAppu.memoryClear': () => { heyAppuRecordsFor(ctx).memory.clear(); return { ok: true as const }; },
-    'heyAppu.apps': async () => {
-      const list = await heyAppuRecordsFor(ctx).runningApps?.().catch(() => []) ?? [];
+    'heyZuby.memory': () => heyZubyRecordsFor(ctx).memory.get(),
+    'heyZuby.memoryClear': () => { heyZubyRecordsFor(ctx).memory.clear(); return { ok: true as const }; },
+    'heyZuby.apps': async () => {
+      const list = await heyZubyRecordsFor(ctx).runningApps?.().catch(() => []) ?? [];
       const seen = new Set<string>();
       const apps = list.filter((a) => a.windows > 0 && a.name && !seen.has(a.bundleId ?? a.path ?? a.name) && seen.add(a.bundleId ?? a.path ?? a.name))
         .map((a) => ({ name: a.name.slice(0, 120), ...(a.bundleId ? { bundleId: a.bundleId } : {}), ...(a.path ? { path: a.path } : {}) }))
         .sort((a, b) => a.name.localeCompare(b.name)).slice(0, 200);
       return { apps };
     },
-    'heyAppu.live.start': (p, cx) => heyAppuLive().start(p.sdp, scopeOf(cx)),
-    'heyAppu.live.event': (p) => { heyAppuLive().event(p.callId, p.event); return { ok: true as const }; },
-    'heyAppu.live.next': (p) => heyAppuLive().next(p.callId),
-    'heyAppu.live.stop': async (p) => { await heyAppuLive().stop(p.callId); return { ok: true as const }; },
+    'heyZuby.live.start': (p, cx) => heyZubyLive().start(p.sdp, scopeOf(cx)),
+    'heyZuby.live.event': (p) => { heyZubyLive().event(p.callId, p.event); return { ok: true as const }; },
+    'heyZuby.live.next': (p) => heyZubyLive().next(p.callId),
+    'heyZuby.live.stop': async (p) => { await heyZubyLive().stop(p.callId); return { ok: true as const }; },
     // a bot's own browser (services/browser/botBrowser.ts): its steps, and a device watching it or taking control
     'browser.act': (p, cx) => {
       const threadId = cx.agent?.threadId ?? p.threadId;

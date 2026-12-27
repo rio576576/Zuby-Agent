@@ -2,10 +2,10 @@
  * Settings › Agents › Add: one list of everything that can be added, agents and model providers alike, by brand. A
  * brand with more than one way in is one row (Claude: its agent, or a key; Ollama: on this computer, or its cloud plan),
  * opened to pick the way. The agents come from the ACP registry (the ones that can't run here too, each with why), the
- * built-ins from the agents list, the providers from @appubot/connections' presets.
+ * built-ins from the agents list, the providers from @zuby/connections' presets.
  */
-import { PROVIDER_PRESETS, type ProviderPreset } from '@appubot/connections';
-import type { PlanId, PlanOption, Provider, RegistryAgent, RegistryUnavailableAgent } from '@appubot/protocol';
+import { PROVIDER_PRESETS, type ProviderPreset } from '@zuby/connections';
+import type { PlanId, PlanOption, Provider, RegistryAgent, RegistryUnavailableAgent } from '@zuby/protocol';
 
 /** An agent: one built into Zuby Agent (`provider`), one from the registry to add, or one that can't run here. */
 export interface AgentWay {

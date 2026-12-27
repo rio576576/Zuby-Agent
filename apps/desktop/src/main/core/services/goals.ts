@@ -7,8 +7,8 @@
  * bar above the composer (`threads.goal`); Stop on the chat pauses it too. A message from the user meanwhile runs as
  * usual and the goal carries on after it. Group threads have no goals.
  */
-import { GOAL_TURNS_DEFAULT, type Goal, type Thread } from '@appubot/protocol';
-import { goalPrompt } from '@appubot/chat-core';
+import { GOAL_TURNS_DEFAULT, type Goal, type Thread } from '@zuby/protocol';
+import { goalPrompt } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import type { TurnCompleted } from './chat';
 import { RpcError, errMsg, notFound } from '../util';

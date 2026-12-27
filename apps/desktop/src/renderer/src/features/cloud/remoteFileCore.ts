@@ -8,8 +8,8 @@
  * Previews never wake a sleeping computer (the chat shows its saved copy meanwhile): they wait for it to be connected.
  * Open and Download are the person asking, so they wake it (`Waking…` on the card) per the presence rules.
  */
-import type { FileAttachment } from '@appubot/protocol';
-import { cloudFilesDir, computerSlot } from '@appubot/chat-core';
+import type { FileAttachment } from '@zuby/protocol';
+import { cloudFilesDir, computerSlot } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 
 export interface RemoteRef { computer: string; id: string; name: string; size?: number }

@@ -4,17 +4,17 @@
  * in this window, which holds the gateway's owner token). Opened from the account menu's Support, the quick switcher,
  * Settings › About, the Help menu and the tray.
  */
-import type { SupportUser } from '@appubot/protocol';
+import type { SupportUser } from '@zuby/protocol';
 import { setState } from '../../lib/store';
 import { native } from '../../lib/native';
 import { useCloud } from '../cloud/cloudAccount';
 import { hasPersonalPlan } from '../cloud/cloudView';
 
 /** for those who'd rather write an email */
-export const SUPPORT_EMAIL = 'sarthak@appubot.com';
+export const SUPPORT_EMAIL = 'sarthak@zuby.com';
 
 /** the email left in an older support chat, passed on when no account is signed in so it isn't asked for again */
-const OLD_EMAIL_KEY = 'appubot:supportEmail';
+const OLD_EMAIL_KEY = 'zuby:supportEmail';
 
 /**
  * Who is writing, as far as this app knows: the signed-in account (its id, email and name), else an email left in an

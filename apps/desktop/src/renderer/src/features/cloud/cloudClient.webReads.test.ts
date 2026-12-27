@@ -4,7 +4,7 @@
  * account, the credits and the plan read no more often than they can have changed.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PROTOCOL_VERSION } from '@appubot/protocol';
+import { PROTOCOL_VERSION } from '@zuby/protocol';
 
 const seen = { state: 'visible', focus: true };
 const on: Record<string, Set<() => void>> = {};

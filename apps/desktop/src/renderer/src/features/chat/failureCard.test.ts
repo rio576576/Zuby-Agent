@@ -2,8 +2,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Provider, Thread } from '@appubot/protocol';
-import { turnFailure } from '@appubot/chat-core';
+import type { Provider, Thread } from '@zuby/protocol';
+import { turnFailure } from '@zuby/chat-core';
 
 vi.mock('./ComposerBar', () => ({ ThreadModelPicker: () => createElement('i', { 'data-picker': '' }) }));
 const { FixCard } = await import('./FailureCard');
@@ -21,16 +21,16 @@ const card = (stopReason: string | undefined, ...ids: string[]) => {
 
 describe('the failure card’s model picker', () => {
   it('isn’t on a card that asks for a plan: the title and the button are all of it', () => {
-    const html = card('plan_required', 'appubot-ai', 'claude-code');
+    const html = card('plan_required', 'zuby-ai', 'claude-code');
     expect(html).not.toContain('data-picker');
     expect(html.replace(/<[^>]*>/g, '')).toBe('Join a plan to chat with OliveChoose a plan');
   });
 
   it('is there with a model server of the person’s own, which answers without a plan', () => {
-    expect(card('plan_required', 'appubot-ai', 'endpoint:home')).toContain('data-picker');
+    expect(card('plan_required', 'zuby-ai', 'endpoint:home')).toContain('data-picker');
   });
 
   it('stays on every other failure that another model fixes', () => {
-    expect(card(undefined, 'appubot-ai')).toContain('data-picker');
+    expect(card(undefined, 'zuby-ai')).toContain('data-picker');
   });
 });

@@ -4,7 +4,7 @@
  * only of a cloud whose hello names them (`supported`, `WORK_DEVICES_FEATURE`), which a dropped connection doesn't change.
  */
 import { create } from 'zustand';
-import { WORK_DEVICES_FEATURE, type MethodParams, type SandboxStatus, type WorkDevice, type WorkDevices } from '@appubot/protocol';
+import { WORK_DEVICES_FEATURE, type MethodParams, type SandboxStatus, type WorkDevice, type WorkDevices } from '@zuby/protocol';
 import { GatewayError, type GatewayLike } from '../../lib/gateway';
 
 export const useWorkDevices = create<{ list: WorkDevices | null; supported: boolean; failed: boolean }>()(() => ({ list: null, supported: false, failed: false }));

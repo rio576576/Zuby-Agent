@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 
 const cloudState = vi.hoisted(() => ({ view: null as unknown, supported: true, busy: {} }));
 const link = vi.hoisted(() => ({ computer: 'cloud', team: undefined as string | undefined, switching: false, conn: 'closed' }));

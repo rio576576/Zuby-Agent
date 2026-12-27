@@ -2,7 +2,7 @@
  * The computers a cloud account has now (protocol `sandbox.ts`) in words: whose each is, and its time, credits and size,
  * or what it is doing while it isn't on.
  */
-import { SANDBOX_SIZES, type SandboxComputer, type SandboxPhase, type SandboxStatus } from '@appubot/protocol';
+import { SANDBOX_SIZES, type SandboxComputer, type SandboxPhase, type SandboxStatus } from '@zuby/protocol';
 import { shapeShort } from './cloud';
 import { formatClockDuration } from './format';
 import { t, tn } from './i18n';

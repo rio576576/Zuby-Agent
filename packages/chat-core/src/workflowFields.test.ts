@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WorkflowNodeSchema, readWorkflowNode, type WorkflowEdge, type WorkflowNode } from '@appubot/protocol';
+import { WorkflowNodeSchema, readWorkflowNode, type WorkflowEdge, type WorkflowNode } from '@zuby/protocol';
 import { checkPasses, fieldProblems, fieldTexts, inputProblems, lastJsonObject, parseCheck, parseFieldsText, readAnswer } from './workflowFields';
 import { connectionProblem, dryRunBoard } from './workflows';
 

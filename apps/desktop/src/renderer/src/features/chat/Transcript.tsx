@@ -6,8 +6,8 @@
 // A routine's prompt is one line, and its runs with nothing to say fold into one (chat-core `foldRoutineRuns`).
 // Adapted from Synara (MIT; see THIRD_PARTY_NOTICES.md).
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { unreadMark, type Message } from '@appubot/protocol';
-import { conversationSeparators, foldRoutineRuns, isMemoryNotice, isOldThreadLine, wroteSince, routineOf, waitingSends, type TranscriptItem } from '@appubot/chat-core';
+import { unreadMark, type Message } from '@zuby/protocol';
+import { conversationSeparators, foldRoutineRuns, isMemoryNotice, isOldThreadLine, wroteSince, routineOf, waitingSends, type TranscriptItem } from '@zuby/chat-core';
 import { ArrowDown, ArrowUp } from '../../components/ui/icons';
 import { Button, Icon, Spinner, StatusOrb, cn } from '../../components/ui';
 import { rpc } from '../../lib/gateway';
@@ -33,10 +33,10 @@ export interface FindRequest {
   /** the next older page, drawn with everything loaded: told how many messages came (0: none, or it failed) */
   older?: (count: number) => void;
 }
-export const FIND_EVENT = 'appubot:transcript-find';
+export const FIND_EVENT = 'zuby:transcript-find';
 /** A message to show, from search across every chat (window event `JUMP_EVENT`): drawn and scrolled to. */
 export interface JumpRequest { threadId: string; messageId: string }
-export const JUMP_EVENT = 'appubot:transcript-jump';
+export const JUMP_EVENT = 'zuby:transcript-jump';
 const PAGE = 100;
 /**
  * Older rows drawn per step while scrolling up: small enough that one step (its markdown parsed, its rows laid out)
@@ -440,7 +440,7 @@ export function Transcript({ threadId, botName, cwd, footer }: {
   }, [detach, onScrollGesture, release, resume, showJumpSoon]);
 
   // a saved copy on screen first: its fresh page landing keeps a reader who scrolled up where they are
-  useLayoutEffect(() => { if (follow.current) toBottom(); if (loaded) markOnce('appubot:transcript-painted', true); }, [loaded, toBottom]);
+  useLayoutEffect(() => { if (follow.current) toBottom(); if (loaded) markOnce('zuby:transcript-painted', true); }, [loaded, toBottom]);
 
   // keep the reading position when older messages are prepended; a message you send re-arms following
   useLayoutEffect(() => {

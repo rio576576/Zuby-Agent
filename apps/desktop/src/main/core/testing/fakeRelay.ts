@@ -5,7 +5,7 @@
  */
 import type { AddressInfo } from 'node:net';
 import { WebSocket, WebSocketServer, type RawData } from 'ws';
-import { RelayFrame, challengeMessage, decodeRelayFrame, encodeRelayFrame, roomIdForPublicKey } from '@appubot/protocol';
+import { RelayFrame, challengeMessage, decodeRelayFrame, encodeRelayFrame, roomIdForPublicKey } from '@zuby/protocol';
 
 const toU8 = (d: RawData): Uint8Array => new Uint8Array(Buffer.isBuffer(d) ? d : Array.isArray(d) ? Buffer.concat(d) : Buffer.from(d));
 

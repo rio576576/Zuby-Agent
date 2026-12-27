@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId, type Workflow, type WorkflowNode } from '@appubot/protocol';
+import { newId, type Workflow, type WorkflowNode } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -40,7 +40,7 @@ const notify = (): WorkflowNode => ({ ...at, id: newId('wfn'), kind: 'output', t
 
 /** a computer with one scheduled workflow, made an hour ago, that never ran: then started again on the same folder */
 async function restartedWithMissedRun(cloud: boolean): Promise<{ core: Core; id: string }> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-wf-cloud-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-wf-cloud-'));
   roots.push(root);
   const first = makeCore(root, cloud);
   await first.start();
@@ -59,7 +59,7 @@ const until = async (ok: () => boolean, ms = 10_000) => { const t0 = Date.now();
 
 describe('scheduled workflows on a cloud computer', () => {
   it('name their next run for the heartbeat, and say when it changes', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-wf-cloud-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-wf-cloud-'));
     roots.push(root);
     const core = makeCore(root, true);
     await core.start();

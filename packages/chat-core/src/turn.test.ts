@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 import { capOpenTools, chunkWork, formatTurnHeaderLabel, answerOnly, layoutTurn, liveAnswerParts, segmentFlow, turnHeader, type Chunk } from './turn';
 import { deriveLiteralCommand, thoughtLine, toolMeta, toolSentence, type ToolCallPart } from './toolText';
 

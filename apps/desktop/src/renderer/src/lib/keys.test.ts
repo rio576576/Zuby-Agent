@@ -46,19 +46,19 @@ describe('keys', () => {
     expect(commandKeys('search')).toBe('mod+k');
     setCommandKeys('search', 'mod+shift+f');
     expect(commandKeys('search')).toBe('mod+shift+f');
-    expect(JSON.parse(store.get('appubot:keys')!)).toEqual({ search: 'mod+shift+f' });
+    expect(JSON.parse(store.get('zuby:keys')!)).toEqual({ search: 'mod+shift+f' });
     resetKeysForTest();
     expect(commandKeys('search')).toBe('mod+shift+f');
     expect(commandLabel('search')).toMatch(/F$/);
     setCommandKeys('search', null);
     expect(commandKeys('search')).toBe('mod+k');
-    expect(JSON.parse(store.get('appubot:keys')!)).toEqual({});
+    expect(JSON.parse(store.get('zuby:keys')!)).toEqual({});
   });
 
   it('ignores stored keys that could not work', () => {
-    store.set('appubot:keys', JSON.stringify({ sidebar: 'b' }));
+    store.set('zuby:keys', JSON.stringify({ sidebar: 'b' }));
     expect(commandKeys('sidebar')).toBe('mod+b');
-    store.set('appubot:keys', 'not json');
+    store.set('zuby:keys', 'not json');
     resetKeysForTest();
     expect(commandKeys('sidebar')).toBe('mod+b');
   });

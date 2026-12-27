@@ -11,7 +11,7 @@
  */
 import { useEffect } from 'react';
 import { create } from 'zustand';
-import type { Credits } from '@appubot/protocol';
+import type { Credits } from '@zuby/protocol';
 import type { GatewayLike } from '../../lib/gateway';
 import { IS_WEB } from '../../lib/platform';
 import { cloudCall, useCloud } from '../cloud/cloudAccount';

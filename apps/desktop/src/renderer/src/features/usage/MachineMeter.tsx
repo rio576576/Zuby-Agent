@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { bytes, intlLocale } from '@appubot/chat-core';
-import type { SystemLoad } from '@appubot/protocol';
+import { bytes, intlLocale } from '@zuby/chat-core';
+import type { SystemLoad } from '@zuby/protocol';
 import { ChevronRight, Cpu, HardDrive, MemoryStick, type LucideIcon } from '../../components/ui/icons';
 import { Icon, Popover, cn } from '../../components/ui';
 import { useThisComputer } from '../cloud/thisComputer';

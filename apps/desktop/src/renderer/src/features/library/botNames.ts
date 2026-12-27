@@ -1,7 +1,7 @@
 // How the Library names bots: by name, and where two share one, with a short detail that tells them apart (the bot's
 // title on the team, else the start of its job; a number in list order when it has neither, or shares it).
 import { useMemo } from 'react';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { useStore } from '../../lib/store';
 
 /** a job longer than this is cut at a word, with an ellipsis */

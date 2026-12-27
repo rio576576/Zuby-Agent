@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { PAIRED_DEVICES_MAX } from '@appubot/protocol';
+import { PAIRED_DEVICES_MAX } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -23,7 +23,7 @@ afterAll(async () => {
 const CLOUD: CoreDeps['cloud'] = { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 };
 
 function makeCore(cloud = false): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-devices-limit-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-devices-limit-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

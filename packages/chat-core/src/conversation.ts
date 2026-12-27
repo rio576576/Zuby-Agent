@@ -4,7 +4,7 @@
  * the recent stretch a thread's replacement agent session is primed with when its own can't be resumed (its
  * last answered turns). A bot has many threads; what carries over between them is its memory (`memory.ts`).
  */
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 import { basename, clockTime, truncate } from './format';
 import { intlLocale, t } from './i18n';
 import { splitFileLines } from './message';

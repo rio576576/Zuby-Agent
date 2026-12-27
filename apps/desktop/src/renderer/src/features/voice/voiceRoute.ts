@@ -4,7 +4,7 @@
 // words go to the bot there as text, with the turn's recording), and the reply is read by that computer's voice
 // where it has one, else by this Mac's. So voice mode and dictation work there too (the owner's ask, 2026-11-12:
 // "stt on the device, tts on the server"). Pure here; the gateways and this Mac's status are in macVoice.ts.
-import type { Settings, VoiceStatus } from '@appubot/protocol';
+import type { Settings, VoiceStatus } from '@zuby/protocol';
 import { readiness, voiceModelReady } from './models';
 
 /** `screen`: the computer whose bots are on screen; `mac`: this Mac (the same one unless another is on screen) */

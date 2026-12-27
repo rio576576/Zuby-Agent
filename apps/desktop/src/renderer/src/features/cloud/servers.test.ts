@@ -7,7 +7,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView, CloudServerClaim } from '@appubot/protocol';
+import type { CloudAccountView, CloudServerClaim } from '@zuby/protocol';
 
 const switchComputer = vi.fn(async () => {});
 vi.mock('./cloudClient', async (orig) => ({ ...(await orig<object>()), switchComputer: (...a: unknown[]) => switchComputer(...(a as [])) }));
@@ -85,7 +85,7 @@ describe('the rail', async () => {
 
 describe('keys', async () => {
   const { placeKey } = await import('./cloudClient');
-  const { savedCloudComputer } = await import('@appubot/chat-core');
+  const { savedCloudComputer } = await import('@zuby/chat-core');
   it('gives a server the key server:<id> and reads it back to its slot; the others keep theirs', () => {
     expect(placeKey('cloud', 's:srv_1')).toBe('server:srv_1');
     expect(savedCloudComputer('server:srv_1')).toEqual({ team: 's:srv_1' });
@@ -96,7 +96,7 @@ describe('keys', async () => {
 
 describe('setting one up', async () => {
   const { nextServerStep, CLAIM_POLL_MS } = await import('./AddServer');
-  const claim: CloudServerClaim = { id: 'clm_1', code: 'K7QM-9TDW-X2PH', expiresAt: 10_000, command: 'curl -fsSL https://account.appubot.com/server | sh -s -- K7QM-9TDW-X2PH' };
+  const claim: CloudServerClaim = { id: 'clm_1', code: 'K7QM-9TDW-X2PH', expiresAt: 10_000, command: 'curl -fsSL https://account.zuby.com/server | sh -s -- K7QM-9TDW-X2PH' };
   const server = { id: 'srv_9', hostName: 'hetzner-cx32', specs: SPECS, check: '4821' };
 
   it('waits, then shows the server found, the code run out, or ends once the claim is done', () => {

@@ -1,5 +1,5 @@
 /** A used-up plan limit in words, beside a model in the picker. How much is left of a plan is on the Usage page only. */
-import { modelLimitText, type LimitTone, type ModelLimits } from '@appubot/chat-core';
+import { modelLimitText, type LimitTone, type ModelLimits } from '@zuby/chat-core';
 import { cn } from '../../components/ui';
 
 export const TONE_TEXT: Record<LimitTone, string> = { ok: 'text-muted', low: 'text-attention', out: 'text-danger', extra: 'text-attention' };

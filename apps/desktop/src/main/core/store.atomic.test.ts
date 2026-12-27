@@ -8,7 +8,7 @@ import * as fs from 'node:fs';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ThreadSchema, type Message } from '@appubot/protocol';
+import { ThreadSchema, type Message } from '@zuby/protocol';
 
 const io = vi.hoisted(() => ({ calls: [] as string[], failRename: false }));
 vi.mock('node:fs', async (importOriginal) => {
@@ -27,7 +27,7 @@ vi.mock('node:fs', async (importOriginal) => {
 const { JsonFile, Store, ThreadStore, isStoreSidecar, readJson, sweepStaleTmp, writeFileAtomic } = await import('./store');
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-store-atomic-')); io.calls = []; io.failRename = false; });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-store-atomic-')); io.calls = []; io.failRename = false; });
 afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 const file = (name: string) => join(dir, name);

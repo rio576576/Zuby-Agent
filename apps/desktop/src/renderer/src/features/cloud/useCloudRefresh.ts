@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { repairActive } from '@appubot/chat-core';
+import { repairActive } from '@zuby/chat-core';
 import { loadCloud, useCloud } from './cloudAccount';
 import { cloudPhase, computerAsView, extraComputers } from './cloudView';
 

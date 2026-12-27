@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Provider } from '@appubot/protocol';
+import type { Provider } from '@zuby/protocol';
 import { newBotForm } from './botForm';
 
 const agent = (id: string, more: Partial<Provider> = {}): Provider => ({

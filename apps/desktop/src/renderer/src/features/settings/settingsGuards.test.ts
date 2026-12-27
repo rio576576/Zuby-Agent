@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Palette } from '@appubot/theme';
+import type { Palette } from '@zuby/theme';
 import type { SettingsSection } from '../../lib/store';
 import { keepShortens } from './sections/Storage';
 import { withThemeBack } from './sections/Appearance';

@@ -8,9 +8,9 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient, type ConnectionState } from '@appubot/client';
-import type { McpServerStdio } from '@appubot/agent-runtime';
-import type { Bot, Thread } from '@appubot/protocol';
+import { GatewayClient, type ConnectionState } from '@zuby/client';
+import type { McpServerStdio } from '@zuby/agent-runtime';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -31,7 +31,7 @@ async function turn(text: string): Promise<void> {
 }
 
 const sessionId = () => core.services.threads.require(thread.id).acpSessionId!;
-const bridgeToken = () => (runtime.created.at(-1)!.mcpServers![0]! as McpServerStdio).env.APPUBOT_TOKEN!;
+const bridgeToken = () => (runtime.created.at(-1)!.mcpServers![0]! as McpServerStdio).env.ZUBY_TOKEN!;
 
 function until(c: GatewayClient, want: ConnectionState): Promise<void> {
   return new Promise((resolve) => {
@@ -57,7 +57,7 @@ async function dropBridge(c: GatewayClient): Promise<void> {
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-bridge-lost-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-bridge-lost-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

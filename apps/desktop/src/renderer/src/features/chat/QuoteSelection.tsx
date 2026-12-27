@@ -8,7 +8,7 @@ import { Icon, cn } from '../../components/ui';
 import { useHotkey } from '../../lib/hooks';
 import { t, useT } from '../../lib/i18n';
 
-export const QUOTE_EVENT = 'appubot:quote';
+export const QUOTE_EVENT = 'zuby:quote';
 export interface QuoteRequest { threadId: string; text: string }
 
 /** Longest quote kept (a whole long reply can still be selected; its start is what matters). */

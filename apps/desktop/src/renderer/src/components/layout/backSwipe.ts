@@ -1,6 +1,6 @@
 /**
  * The browser's own Back (its button, a swipe from the edge) in the web app on a phone: it closes what is in front (a
- * dialog or a computer's screen, what a Settings page opened, the page, Settings, the side panel, then the chat or page) down to the list, instead of leaving AppuBot. The
+ * dialog or a computer's screen, what a Settings page opened, the page, Settings, the side panel, then the chat or page) down to the list, instead of leaving Zuby Agent. The
  * browser's history holds one step for each thing in front; closing one in the app takes its step back out.
  */
 import { IS_WEB } from '../../lib/platform';

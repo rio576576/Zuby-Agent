@@ -3,7 +3,7 @@
  * calls, narration, thoughts - folds behind "Worked for 20s"; runs of 2+ tool calls fold into one summary line
  * ("Read 2 files, ran 3 commands"). Questions, files, images, plans and notices never fold.
  */
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 import { formatDuration } from './format';
 import { t, t as tr, tn } from './i18n';
 import { commandReadTargets, diffStat, isMemoryTool, isSendFileTitle, rawCommand, thoughtLine, toolPaths, type ToolCallPart } from './toolText';

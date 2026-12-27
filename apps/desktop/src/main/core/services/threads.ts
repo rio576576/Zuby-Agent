@@ -5,8 +5,8 @@
  * before it had one. `history` still
  * reads all of them as one (older phones, `read_bot_history`). Telegram chats are threads of their own.
  */
-import { ThreadSchema, messagePreview, newId, unreadMark, type Bot, type Message, type MethodParams, type Part, type Thread } from '@appubot/protocol';
-import { NEW_THREAD_TITLE, isDefaultThreadTitle, isGoing } from '@appubot/chat-core';
+import { ThreadSchema, messagePreview, newId, unreadMark, type Bot, type Message, type MethodParams, type Part, type Thread } from '@zuby/protocol';
+import { NEW_THREAD_TITLE, isDefaultThreadTitle, isGoing } from '@zuby/chat-core';
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CoreCtx } from '../context';
@@ -251,7 +251,7 @@ export class ThreadsService {
   /** One thread's messages, a page from the newest backwards (`threads.messages`, for phones on older builds). */
   /**
    * Once per computer: titles the agent made from Zuby Agent's own memory turns before they stopped renaming threads
-   * (`Thread.memoryTurns`), like "Appu Memory Summary". A title about memory that nothing the user wrote in the thread
+   * (`Thread.memoryTurns`), like "zuby Memory Summary". A title about memory that nothing the user wrote in the thread
    * mentions goes back to "New thread", and the thread stops taking the agent's titles, which would bring it back
    * when the chat resumes. No thread is hidden or removed.
    */

@@ -1,6 +1,6 @@
 /**
  * One bot's WhatsApp number, linked the way WhatsApp on a computer is linked to a phone, over the client in
- * \`@appubot/whatsapp\` (loaded when it first connects). It signs in once, by a QR code scanned on the phone or a code
+ * \`@zuby/whatsapp\` (loaded when it first connects). It signs in once, by a QR code scanned on the phone or a code
  * typed on it; the sign-in stays in an owner-only folder.
  *
  * A number is used one of two ways. Dedicated: a number of its own that people message; direct messages and group
@@ -10,14 +10,14 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { WhatsappMode } from '@appubot/protocol';
-import { whatsappChunks } from '@appubot/chat-core';
-import type { AnyMessageContent, ConnectionState, FileAuthState, WAMessage, WAMessageKey, WASocket } from '@appubot/whatsapp';
+import type { WhatsappMode } from '@zuby/protocol';
+import { whatsappChunks } from '@zuby/chat-core';
+import type { AnyMessageContent, ConnectionState, FileAuthState, WAMessage, WAMessageKey, WASocket } from '@zuby/whatsapp';
 import type { Button, MessengerFace, MessengerTransport, OutFile, Place, RemoteFile, TransportDeps } from './messengers';
 import { SignInError } from './messengers';
 import { t } from '../i18n';
 
-type Lib = typeof import('@appubot/whatsapp');
+type Lib = typeof import('@zuby/whatsapp');
 
 export interface WhatsappOptions {
   /** the sign-in's folder */
@@ -63,7 +63,7 @@ export class WhatsappClient implements MessengerTransport {
   private choices = new Map<string, { ref: string; buttons: Button[] }>();
   private typing = new Map<string, ReturnType<typeof setInterval>>();
 
-  constructor(private opts: WhatsappOptions, private deps: TransportDeps, private load: () => Promise<Lib> = () => import('@appubot/whatsapp')) {}
+  constructor(private opts: WhatsappOptions, private deps: TransportDeps, private load: () => Promise<Lib> = () => import('@zuby/whatsapp')) {}
 
   async start(): Promise<MessengerFace> {
     this.stopped = false;

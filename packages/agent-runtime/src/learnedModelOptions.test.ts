@@ -1,4 +1,4 @@
-import { ProviderInstanceId, type ProviderOptionDescriptor, type ServerProviderModel } from "@appubot/protocol";
+import { ProviderInstanceId, type ProviderOptionDescriptor, type ServerProviderModel } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { normalizeAcpRegistryLiveConfiguration, type AcpRegistryLiveConfiguration } from "./acpProbe";

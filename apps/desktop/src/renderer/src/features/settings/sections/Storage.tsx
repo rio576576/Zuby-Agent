@@ -4,8 +4,8 @@
 // A row opens what its part holds in place (`StorageList`), to pick and delete there.
 // The levels past which the computer's processor, memory or disk raise a notification are on Notifications.
 import { Fragment, useEffect, useId, useState } from 'react';
-import { bytes, timeAgo } from '@appubot/chat-core';
-import type { Settings, StorageItem, StorageSummary } from '@appubot/protocol';
+import { bytes, timeAgo } from '@zuby/chat-core';
+import type { Settings, StorageItem, StorageSummary } from '@zuby/protocol';
 import { Button, Icon, Select, Tooltip, cn } from '../../../components/ui';
 import { Bot, ChevronRight, Cloud, Eraser, FolderOpen, Mic, Paperclip, ScrollText, type IconComponent } from '../../../components/ui/icons';
 import { RollingText } from '../../../components/rare/AnimatedCounter';

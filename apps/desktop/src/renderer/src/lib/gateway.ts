@@ -1,8 +1,8 @@
-import { GatewayClient, GatewayError, uploadFile, type CallOptions, type ConnectionState } from '@appubot/client';
-import { safeGatewayPath, type EventName, type FileAttachment, type MethodName, type MethodParams, type MethodResult, type Snapshot } from '@appubot/protocol';
+import { GatewayClient, GatewayError, uploadFile, type CallOptions, type ConnectionState } from '@zuby/client';
+import { safeGatewayPath, type EventName, type FileAttachment, type MethodName, type MethodParams, type MethodResult, type Snapshot } from '@zuby/protocol';
 import { native } from './native';
 import { MACHINE } from './platform';
-import { intlLocale } from '@appubot/chat-core';
+import { intlLocale } from '@zuby/chat-core';
 import { t } from './i18n';
 
 export type { CallOptions, ConnectionState };
@@ -83,10 +83,10 @@ export function initGateway(): Promise<GatewayLike> {
   if (client) return Promise.resolve(client);
   if (pending) return pending;
   pending = (async () => {
-    if (import.meta.env.VITE_APPUBOT_MOCK === '1') {
+    if (import.meta.env.VITE_ZUBY_MOCK === '1') {
       const { createMockGateway } = await import('../dev/MockGateway');
       client = createMockGateway();
-    } else if (import.meta.env.VITE_APPUBOT_WEB === '1') {
+    } else if (import.meta.env.VITE_ZUBY_WEB === '1') {
       // the web build: no Mac of its own, the account and the window's settings in the tab (web/webCore.ts)
       const { createWebCore } = await import('../web/webCore');
       client = createWebCore();

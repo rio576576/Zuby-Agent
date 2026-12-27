@@ -1,4 +1,4 @@
-import { AGENT_IMAGE_TYPES, IMAGE_MAX_BASE64, IMAGE_SOURCE_MAX, base64Length, fitOutputType, fitPlan, fitsAgent, imageSize, isHeic } from '@appubot/chat-core';
+import { AGENT_IMAGE_TYPES, IMAGE_MAX_BASE64, IMAGE_SOURCE_MAX, base64Length, fitOutputType, fitPlan, fitsAgent, imageSize, isHeic } from '@zuby/chat-core';
 import { native } from '../../lib/native';
 import { readImage, type PendingImage } from './attachments';
 

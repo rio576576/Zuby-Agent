@@ -6,7 +6,7 @@
  * shows as it is, so nothing is lost. The computer uses the same rule (`isNothingNewRun`) to keep such a run from
  * notifying, marking the chat unread or becoming the roster's preview.
  */
-import { stripMarkdown, type Message, type Part } from '@appubot/protocol';
+import { stripMarkdown, type Message, type Part } from '@zuby/protocol';
 import { clockTime } from './format';
 import { t, tn } from './i18n';
 import { answerOnly, layoutTurn } from './turn';

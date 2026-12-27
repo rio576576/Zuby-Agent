@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { controlDeadline, serverOfSlot } from '@appubot/chat-core';
-import { parseComputerMessage, type CloudDesktopLink, type ScreenControl, type ViewerToComputer } from '@appubot/protocol';
+import { controlDeadline, serverOfSlot } from '@zuby/chat-core';
+import { parseComputerMessage, type CloudDesktopLink, type ScreenControl, type ViewerToComputer } from '@zuby/protocol';
 import { errorMessage } from '../../lib/gateway';
 import { t } from '../../lib/i18n';
 import { pushToast } from '../../lib/store';

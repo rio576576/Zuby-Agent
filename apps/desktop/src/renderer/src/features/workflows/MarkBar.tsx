@@ -2,7 +2,7 @@
 // alignment, bold and whether its author shows. A shape: its outline and colour. Text: its colour, font, size (the
 // presets, or the px it was scaled to), alignment and bold. Then duplicate, lock and delete.
 import type { ReactNode } from 'react';
-import { WORKFLOW_SHAPES, WORKFLOW_TONES, type WorkflowAnnotation, type WorkflowInk } from '@appubot/protocol';
+import { WORKFLOW_SHAPES, WORKFLOW_TONES, type WorkflowAnnotation, type WorkflowInk } from '@zuby/protocol';
 import { AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, ChevronDown, Copy, Lock, Trash2, Unlock, UserPen } from '../../components/ui/icons';
 import { Icon, Menu, cn, type MenuItems } from '../../components/ui';
 import { IS_MAC } from '../../lib/platform';

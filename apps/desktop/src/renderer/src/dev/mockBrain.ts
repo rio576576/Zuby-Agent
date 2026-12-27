@@ -7,7 +7,7 @@
  * shows its link and code and waits); every one is locked but on `pro`. `&plan=<id>` opens Settings › Agents › Add at one.
  * `&locked=1`: the agents and Zuby Agent AI's Claude models are locked as Free has them (`mockLocked`).
  */
-import { PLAN_REQUIRED, type Bot, type BrainChat, type BrainEntry, type BrainFile, type BrainStatus, type BrainTask, type BrainView, type PlanId, type PlanOption, type PlanSignIn } from '@appubot/protocol';
+import { PLAN_REQUIRED, type Bot, type BrainChat, type BrainEntry, type BrainFile, type BrainStatus, type BrainTask, type BrainView, type PlanId, type PlanOption, type PlanSignIn } from '@zuby/protocol';
 import { GatewayError } from '../lib/gateway';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';

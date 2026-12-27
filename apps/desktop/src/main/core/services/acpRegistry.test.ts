@@ -93,7 +93,7 @@ function serveRegistry(zapper: { version: string; url: string; sha256: string })
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-registry-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-registry-'));
   data = join(root, 'data');
   mkdirSync(data, { recursive: true });
   served.set('https://example.test/zapper.svg', () => new Response(SVG));
@@ -191,7 +191,7 @@ describe('ACP registry', () => {
   });
 
   it('refuses built-ins and a download that fails its checksum', async () => {
-    await expect(registry().add('claude-acp')).rejects.toThrow(/built into AppuBot/);
+    await expect(registry().add('claude-acp')).rejects.toThrow(/built into Zuby Agent/);
     await expect(registry().add('tampered')).rejects.toThrow(/checksum/);
     expect(existsSync(join(data, 'agents', 'tampered'))).toBe(false);
     expect(providers().list().some((x) => x.id === 'tampered')).toBe(false);

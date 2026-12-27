@@ -4,7 +4,7 @@
  * computer), cleared when the computer comes on screen.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView, CloudNotice } from '@appubot/protocol';
+import type { CloudAccountView, CloudNotice } from '@zuby/protocol';
 
 const store = new Map<string, string>();
 (globalThis as { localStorage?: unknown }).localStorage = {

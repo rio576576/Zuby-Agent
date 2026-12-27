@@ -1,12 +1,12 @@
 // The dock (`?view=dock›, main's `electron/dock.ts›): a strip of bots on one edge of the screen, each showing
 // whether it is working or needs you. A click opens a small chat with it beside the strip, toward the middle of the
-// screen: its newest messages, a field to write in (or speak, with the mic) and a way into AppuBot. Esc or a second
+// screen: its newest messages, a field to write in (or speak, with the mic) and a way into Zuby Agent. Esc or a second
 // click closes it; what was typed waits for the bot's next opening.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { foldRoutineRuns, routineOf, type RosterRow, type TranscriptItem } from '@appubot/chat-core';
-import { botAccentVars } from '@appubot/theme';
-import type { Message } from '@appubot/protocol';
+import { foldRoutineRuns, routineOf, type RosterRow, type TranscriptItem } from '@zuby/chat-core';
+import { botAccentVars } from '@zuby/theme';
+import type { Message } from '@zuby/protocol';
 import { ArrowUp, ExternalLink, X } from '../../components/ui/icons';
 import { BotAvatar, Button, Icon, StatusOrb, Tooltip, cn } from '../../components/ui';
 import { useBotFill } from '../../lib/botFill';
@@ -36,7 +36,7 @@ const SHOWN = 30;
 const STRIP_RADIUS = 28;
 const STRIP_INSET = 6;
 /** what's typed to each bot and not sent: kept across closing, switching bots and restarts, apart from the chats' own drafts */
-const dockDrafts = new DraftStore(() => (typeof localStorage === 'undefined' ? null : localStorage), 20, 'appubot:dockDrafts');
+const dockDrafts = new DraftStore(() => (typeof localStorage === 'undefined' ? null : localStorage), 20, 'zuby:dockDrafts');
 if (typeof window !== 'undefined') window.addEventListener('pagehide', () => dockDrafts.flush());
 /** a pinned tile's fills (Sidebar.tsx): a light wash under the pointer, the open one's deeper with a hairline */
 const TILE_HOVER = 'hover:bg-[color-mix(in_srgb,var(--ab-fg)_4%,transparent)] active:bg-[color-mix(in_srgb,var(--ab-fg)_7.5%,transparent)]';
@@ -44,7 +44,7 @@ const TILE_ON = 'bg-[color-mix(in_srgb,var(--ab-fg)_7.5%,transparent)] shadow-[i
 
 const side = (): 'left' | 'right' => (new URLSearchParams(location.search).get('side') === 'left' ? 'left' : 'right');
 /** the browser preview: `?dock=open› opens the first bot's chat, `?dock=loading› or `?dock=failed› shows it in that state */
-const PREVIEW = import.meta.env.VITE_APPUBOT_MOCK === '1' ? new URLSearchParams(location.search).get('dock') : null;
+const PREVIEW = import.meta.env.VITE_ZUBY_MOCK === '1' ? new URLSearchParams(location.search).get('dock') : null;
 
 /** One message as the chat draws it (Transcript's Row): a sent message 14px above what follows, a routine's prompt as its line. */
 function ChatRow({ msg, botName }: { msg: Message; botName: string }) {

@@ -1,7 +1,7 @@
 // The bars over the board: the tools (pick, pan, search, add a step) at the bottom, the zoom bar at the bottom left (zoom, fit,
 // tidy, the minimap) and the minimap; and the run controls in the page's top bar (progress, Paused, history, run).
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { isLiveRun, type WorkflowRun, type WorkflowText } from '@appubot/protocol';
+import { isLiveRun, type WorkflowRun, type WorkflowText } from '@zuby/protocol';
 import { AlertCircle, History, MapIcon, Minus, MousePointer2, OpenHand, PauseCircle, Play, Plus, FitView, Search, Square, Tidy, X } from '../../components/ui/icons';
 import { Icon, Kbd, Menu, Spinner, StatusOrb, Tooltip, cn, type MenuItems } from '../../components/ui';
 import { IS_MAC, shortcut } from '../../lib/platform';

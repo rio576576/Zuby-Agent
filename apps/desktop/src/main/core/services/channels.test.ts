@@ -6,8 +6,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { VOICE_SPEAK_MAX_CHARS, type Bot } from '@appubot/protocol';
-import { botAvatarSvg } from '@appubot/chat-core';
+import { VOICE_SPEAK_MAX_CHARS, type Bot } from '@zuby/protocol';
+import { botAvatarSvg } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -32,7 +32,7 @@ const runner = (id: string) => (core.services.channels as unknown as { runner(id
 const attach = (id: number) => Object.assign(runner(channelId), { tg: { api }, tgId: id });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-channels-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-channels-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -82,7 +82,7 @@ describe('telegram profile sync', () => {
   });
 
   it('describes a bot without a job by its name', () => {
-    expect(telegramAbout({ name: 'Appu', job: '  ' })).toBe('Appu, your AppuBot.');
+    expect(telegramAbout({ name: 'zuby', job: '  ' })).toBe('zuby, your Zuby Agent.');
   });
 });
 
@@ -152,7 +152,7 @@ describe('telegram messages', () => {
   });
 
   it('sends files as what they are', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-tgfiles-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-tgfiles-'));
     const kinds: string[] = [];
     for (const name of ['song.mp3', 'pic.png', 'note.ogg', 'clip.mp4', 'report.pdf']) {
       writeFileSync(join(dir, name), 'x');

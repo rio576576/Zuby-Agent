@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { type PowerStatus, type Settings } from '@appubot/protocol';
+import { type PowerStatus, type Settings } from '@zuby/protocol';
 import { Button, Select, Switch } from '../../../components/ui';
 import { call } from '../../../lib/actions';
 import { getState, macSettingsOf, setState, useStore } from '../../../lib/store';

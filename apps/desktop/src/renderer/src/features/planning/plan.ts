@@ -3,8 +3,8 @@
 // window's days and clock. Each run is its own entry: what already ran comes from the computer's run history, what is
 // still to come from the schedule; a routine that is switched off shows where it would run, once a day.
 import { Cron } from 'croner';
-import type { Routine, RoutineRun } from '@appubot/protocol';
-import { timeValue } from '@appubot/chat-core';
+import type { Routine, RoutineRun } from '@zuby/protocol';
+import { timeValue } from '@zuby/chat-core';
 
 /** what a run shows: still to come, a switched-off routine's place, or (from the history) going, done or failed */
 export type RunStatus = 'scheduled' | 'paused' | 'running' | 'completed' | 'failed';

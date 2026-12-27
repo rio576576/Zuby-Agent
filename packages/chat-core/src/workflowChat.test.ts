@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WorkflowNodeSchema, type WorkflowEdge, type WorkflowNode } from '@appubot/protocol';
+import { WorkflowNodeSchema, type WorkflowEdge, type WorkflowNode } from '@zuby/protocol';
 import { applyWorkflowEdits, changeItems, onBoard, patchBoard, pickChanges, touchedIds, workflowChatPreface } from './workflowChat';
 
 const node = (n: Record<string, unknown>): WorkflowNode => WorkflowNodeSchema.parse(n);

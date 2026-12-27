@@ -12,7 +12,7 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync
 import { dirname, join } from 'node:path';
 import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { voiceModelInfo, type VoiceModelId, type VoiceModelPhase } from '@appubot/protocol';
+import { voiceModelInfo, type VoiceModelId, type VoiceModelPhase } from '@zuby/protocol';
 import { errMsg, silentLogger, type Logger } from '../util';
 import { t } from '../i18n';
 

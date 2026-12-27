@@ -3,8 +3,8 @@
 // and where it's all kept between runs of the app (per computer).
 
 /** where the open tabs and the last workflow on screen are kept, per computer */
-export const tabsKey = (computer: string): string => `appubot:workflow-tabs:${computer}`;
-export const lastKey = (computer: string): string => `appubot:workflow-last:${computer}`;
+export const tabsKey = (computer: string): string => `zuby:workflow-tabs:${computer}`;
+export const lastKey = (computer: string): string => `zuby:workflow-last:${computer}`;
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
 

@@ -3,7 +3,7 @@ import { Icon, Spinner, cn } from '../../components/ui';
 import { useMacName, useThisMacLabel } from '../../lib/macName';
 import { useCloud } from './cloudAccount';
 import { useCloudLink } from './cloudClient';
-import { teamTint, unreadChats } from '@appubot/chat-core';
+import { teamTint, unreadChats } from '@zuby/chat-core';
 import { useMemo } from 'react';
 import { useStore } from '../../lib/store';
 import { useRosters } from './rosters';

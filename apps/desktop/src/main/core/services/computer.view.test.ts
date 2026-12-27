@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -197,7 +197,7 @@ const look = () => core.services.computer.act({ type: 'window', ...at }, chat);
 const waitFor = (until: { label?: string; text?: string; gone?: boolean }, ms = 2000): ComputerAction => ({ type: 'wait', detail: JSON.stringify({ ms, until }) });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-computer-view-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-computer-view-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -308,7 +308,7 @@ describe('what comes back after acting', () => {
     expect(r.text).not.toContain('as you last read them');
   });
 
-  it('leaves Zuby Agent behind when a turn Hey Appu handed over ends, and brings it forward after any other', async () => {
+  it('leaves Zuby Agent behind when a turn Hey Zuby handed over ends, and brings it forward after any other', async () => {
     const deps = (core.services.computer as unknown as { ctx: { deps: { showApp?: (threadId: string) => void } } }).ctx.deps;
     const was = deps.showApp;
     const shown: string[] = [];

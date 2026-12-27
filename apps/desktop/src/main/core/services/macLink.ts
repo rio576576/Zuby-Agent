@@ -29,8 +29,8 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import {
   MAC_FILE_MAX_BYTES, MAC_FIND_MAX, MAC_LINK_FOLDERS_MAX, MAC_LIST_MAX, newId,
   type LinkPut, type MacEntry, type MacFolder, type MacLinkGrant, type MacLinkStatus,
-} from '@appubot/protocol';
-import { bytes } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { bytes } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { JsonFile } from '../store';
 import { errMsg, randomToken, RpcError, sha256 } from '../util';
@@ -380,7 +380,7 @@ export class MacLinkService {
     }
 
     // written beside it, then renamed into place: a half-written file is never what the person finds
-    const temp = join(parent, `.${name}.appubot-${randomBytes(4).toString('hex')}.part`);
+    const temp = join(parent, `.${name}.zuby-${randomBytes(4).toString('hex')}.part`);
     let size = 0;
     const out = await open(temp, 'wx', 0o666).catch((e: unknown) => { throw new RpcError('unavailable', `Couldn’t write in ${parent}: ${errMsg(e)}`); });
     try {

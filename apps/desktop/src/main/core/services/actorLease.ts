@@ -1,7 +1,7 @@
-import type { Actor, ActorLease } from './heyAppu/contracts';
+import type { Actor, ActorLease } from './heyZuby/contracts';
 
 /**
- * Who acts on this computer: Hey Appu or the bots' computer use, never both at once. Hey Appu holds it for a run and
+ * Who acts on this computer: Hey Zuby or the bots' computer use, never both at once. Hey Zuby holds it for a run and
  * lets go when the run ends. Bots take it with each computer call and keep it until their turn ends or they make no
  * call for `idleMs`; any number of bots share it (they already take turns on the screen in computer.ts). Whoever
  * comes second is refused and told who is acting.

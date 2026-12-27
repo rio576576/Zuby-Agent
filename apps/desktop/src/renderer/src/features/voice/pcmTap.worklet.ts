@@ -29,7 +29,7 @@ class PcmTap extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor('appubot-pcm-tap', PcmTap);
+registerProcessor('zuby-pcm-tap', PcmTap);
 
 // a module of its own: the declarations above stay here
 export {};

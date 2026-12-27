@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { APPUBOT_AI_PROVIDER_ID } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID } from '@zuby/protocol';
 import { AgentAuthError, AgentBusyError, createAgentRuntime, type AgentFiles, type AgentRuntime, type ElicitationAnswer, type ElicitationAsk, type Hands, type McpServer, type PermissionAsk, type SessionInfo, type TurnOp } from './index';
 
 const FAKE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../test/fake-agent.mjs');
@@ -35,7 +35,7 @@ describe('runtime against fake ACP agent', () => {
   const logs: string[] = [];
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'appubot-fake-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-fake-'));
   });
   // retried: Windows may hold the folder of a process that just ended for a moment longer
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
@@ -86,12 +86,12 @@ describe('runtime against fake ACP agent', () => {
     runtime.setProviders([
       { id: 'fake', name: 'Fake', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1' } },
       // the user's own claude CLI the adapter drives, so the test needs no Claude Code installed
-      { id: APPUBOT_AI_PROVIDER_ID, name: 'Zuby Agent AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
+      { id: ZUBY_AI_PROVIDER_ID, name: 'Zuby Agent AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
     ]);
     const plain = await runtime.createSession({ providerId: 'fake', cwd: dir });
     expect(plain.models.map((m) => m.id).sort()).toEqual(['claude-fable-5-1', 'claude-sonnet-4-6', 'default', 'haiku', 'opus', 'sonnet']);
     expect(plain.fastAvailable).toBe(true);
-    const credit = await runtime.createSession({ providerId: APPUBOT_AI_PROVIDER_ID, cwd: dir, modelId: 'claude-fable-5-1', fast: true });
+    const credit = await runtime.createSession({ providerId: ZUBY_AI_PROVIDER_ID, cwd: dir, modelId: 'claude-fable-5-1', fast: true });
     expect(credit.models.map((m) => m.id).sort()).toEqual(['claude-sonnet-4-6', 'haiku', 'sonnet']);
     expect(credit.fastAvailable).toBe(false);
     expect(credit.fastEnabled).toBe(false);
@@ -104,8 +104,8 @@ describe('runtime against fake ACP agent', () => {
 
   it('offers one model under the agent’s own name where the spec says so (the launch gift’s "Claude"), sets nothing on the agent, and takes no other', async () => {
     runtime = makeRuntime();
-    runtime.setProviders([{ id: APPUBOT_AI_PROVIDER_ID, name: 'Claude', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', CLAUDE_CODE_EXECUTABLE: process.execPath }, oneModel: { id: 'claude-haiku-5-5', name: 'Claude' } }]);
-    const gift = await runtime.createSession({ providerId: APPUBOT_AI_PROVIDER_ID, cwd: dir, modelId: 'claude-haiku-5-5' });
+    runtime.setProviders([{ id: ZUBY_AI_PROVIDER_ID, name: 'Claude', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', CLAUDE_CODE_EXECUTABLE: process.execPath }, oneModel: { id: 'claude-haiku-5-5', name: 'Claude' } }]);
+    const gift = await runtime.createSession({ providerId: ZUBY_AI_PROVIDER_ID, cwd: dir, modelId: 'claude-haiku-5-5' });
     expect(gift.models).toEqual([{ id: 'claude-haiku-5-5', name: 'Claude' }]);
     expect(gift.currentModelId).toBe('claude-haiku-5-5');
     expect(gift.fastAvailable).toBe(false);
@@ -314,13 +314,13 @@ describe('runtime against fake ACP agent', () => {
       close: () => { closed++; },
     };
     runtime = makeRuntime({ FAKE_MCP_HTTP: '1', PLACE: 'here' }, undefined, hands);
-    const info = await runtime.createSession({ providerId: 'fake', cwd: dir, mcpServers: [{ name: 'appubot', command: 'node', args: [], env: {} }] });
+    const info = await runtime.createSession({ providerId: 'fake', cwd: dir, mcpServers: [{ name: 'zuby', command: 'node', args: [], env: {} }] });
     ops = [];
     await runtime.prompt(info.id, [{ type: 'text', text: 'env:PLACE' }]);
     await runtime.prompt(info.id, [{ type: 'text', text: 'mcp' }]);
     const said = ops.flatMap((o) => (o.op.op === 'delta' ? [o.op.delta] : [])).join('');
     expect(said).toMatch(/^there\[/);
-    expect(JSON.parse(said.slice('there'.length))).toEqual([{ type: 'http', name: 'appubot', url: 'http://127.0.0.1:1/x', headers: [] }]);
+    expect(JSON.parse(said.slice('there'.length))).toEqual([{ type: 'http', name: 'zuby', url: 'http://127.0.0.1:1/x', headers: [] }]);
     expect(logs.some((l) => l.includes('starting agent') && l.endsWith('--there'))).toBe(true);
     expect(closed).toBe(0);
     await runtime.closeSession(info.id);
@@ -566,7 +566,7 @@ describe('runtime against fake ACP agent', () => {
 
   it('hands HTTP MCP servers only to agents that support them', async () => {
     const servers: McpServer[] = [
-      { name: 'appubot', command: 'node', args: ['bridge.mjs'], env: { A: '1' } },
+      { name: 'zuby', command: 'node', args: ['bridge.mjs'], env: { A: '1' } },
       { type: 'http', name: 'composio', url: 'https://mcp.example/s/1', headers: { 'x-api-key': 'k' } },
     ];
     const echoed = async (rt: AgentRuntime): Promise<unknown> => {
@@ -579,14 +579,14 @@ describe('runtime against fake ACP agent', () => {
 
     runtime = makeRuntime({ FAKE_MCP_HTTP: '1' });
     expect(await echoed(runtime)).toEqual([
-      { name: 'appubot', command: 'node', args: ['bridge.mjs'], env: [{ name: 'A', value: '1' }] },
+      { name: 'zuby', command: 'node', args: ['bridge.mjs'], env: [{ name: 'A', value: '1' }] },
       { type: 'http', name: 'composio', url: 'https://mcp.example/s/1', headers: [{ name: 'x-api-key', value: 'k' }] },
     ]);
     await runtime.shutdown();
 
     logs.length = 0;
     runtime = makeRuntime();
-    expect(await echoed(runtime)).toEqual([{ name: 'appubot', command: 'node', args: ['bridge.mjs'], env: [{ name: 'A', value: '1' }] }]);
+    expect(await echoed(runtime)).toEqual([{ name: 'zuby', command: 'node', args: ['bridge.mjs'], env: [{ name: 'A', value: '1' }] }]);
     expect(logs.some((l) => l.includes('skipping "composio"'))).toBe(true);
   }, 30000);
 
@@ -605,7 +605,7 @@ describe.skipIf(process.platform === 'win32')('Google Antigravity (quirks.ts) ag
   let opened: string[];
   let asked: PermissionAsk[];
 
-  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-agy-')); });
+  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-agy-')); });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   afterEach(async () => { await rt?.shutdown(); rt = undefined; });
 
@@ -639,7 +639,7 @@ describe.skipIf(process.platform === 'win32')('Google Antigravity (quirks.ts) ag
     expect(await reply(r, s.id, 'env:GEMINI_HOME')).toBe(join(dir, 'data', 'agent-homes', 'antigravity-acp'));
     expect(await reply(r, s.id, 'env:AGY_ACP_FORCE_FILE_STORAGE')).toBe('1');
     expect(await reply(r, s.id, 'env:TMPDIR')).toBe(join(dir, 'data', 'agent-tmp', 'antigravity-acp'));
-    expect(await reply(r, s.id, 'env:BROWSER')).toContain('__APPUBOT_AUTH_URL__');
+    expect(await reply(r, s.id, 'env:BROWSER')).toContain('__ZUBY_AUTH_URL__');
   }, 30000);
 
   it('opens the sign-in page it catches while the user signs in, and makes that login the one it uses', async () => {

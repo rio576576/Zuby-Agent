@@ -28,7 +28,7 @@ const THEMES = ['light', 'dark'];
 /* ---------- the app's screens ---------- */
 // the chat in the app's own bundled type (it is the system's on a Mac, which other machines don't have); no promo card,
 // and the mock's agent update put off before its notice comes
-const TIDY = `localStorage.setItem('appubot.agentUpdateSnoozed', JSON.stringify({ 'claude-code': { version: '2.1.30', until: Date.now() + 1e9 } }));
+const TIDY = `localStorage.setItem('zuby.agentUpdateSnoozed', JSON.stringify({ 'claude-code': { version: '2.1.30', until: Date.now() + 1e9 } }));
   const s = document.createElement('style'); s.textContent = ':root { --font-chat: "Geist Variable", sans-serif !important; } ::-webkit-scrollbar { display: none !important; }'; document.head.appendChild(s);
   document.querySelector('[aria-label="Hide for a day"]')?.click();
   await new Promise((r) => setTimeout(r, 3500));`;

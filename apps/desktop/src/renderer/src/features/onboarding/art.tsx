@@ -4,21 +4,21 @@
  */
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { BOT_COLORS, type BotShape } from '@appubot/protocol';
-import { botAvatarLook } from '@appubot/chat-core';
+import { BOT_COLORS, type BotShape } from '@zuby/protocol';
+import { botAvatarLook } from '@zuby/chat-core';
 import { BotAvatar } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 
 /** Zuby Agent's own orange (the default bot). */
-export const APPU_ORANGE = BOT_COLORS[1];
+export const zuby_ORANGE = BOT_COLORS[1];
 
 interface CrewMember { shape: BotShape; color: string; size: number }
 
-/** Appu in the middle, four friends of other shapes and colours. */
+/** zuby in the middle, four friends of other shapes and colours. */
 const CREW: CrewMember[] = [
   { shape: 'squircle', color: BOT_COLORS[5], size: 56 },
   { shape: 'drop', color: BOT_COLORS[3], size: 72 },
-  { shape: 'circle', color: APPU_ORANGE, size: 124 },
+  { shape: 'circle', color: zuby_ORANGE, size: 124 },
   { shape: 'hex', color: BOT_COLORS[6], size: 72 },
   { shape: 'cloud', color: BOT_COLORS[7], size: 56 },
 ];

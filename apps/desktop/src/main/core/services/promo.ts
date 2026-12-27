@@ -28,7 +28,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APPUBOT_AI_PROVIDER_ID, PROMO_DEFAULT_MODEL, type Bot, type PromoStatus } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, PROMO_DEFAULT_MODEL, type Bot, type PromoStatus } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
 import { writeFileAtomic } from '../store';
@@ -104,7 +104,7 @@ export class PromoService {
     this.ctx.bus.emit('system.updated', this.ctx.s.system.info());
   }
 
-  /** signed in or out of AppuBot: the card's Start follows (`PromoStatus.signedIn`) */
+  /** signed in or out of Zuby Agent: the card's Start follows (`PromoStatus.signedIn`) */
   accountChanged(): void { this.changed(); }
 
   /** the day is on here: started and not finished */
@@ -116,7 +116,7 @@ export class PromoService {
     if (!p || this.ctx.deps.cloud) return undefined;
     const base = { id: p.id, model: p.model, ...(p.endsAt !== undefined ? { endsAt: p.endsAt } : {}), signedIn: this.ctx.s.cloudAccount.isSignedIn(), ...(p.launchUrl ? { launchUrl: p.launchUrl } : {}), ...(p.postText ? { postText: p.postText } : {}) };
     if (this.job) return { ...base, state: 'starting', ...(this.step ? { step: this.step } : {}) };
-    if (p.startedAt && !p.finishedAt) return { ...base, state: 'on', bots: this.ctx.s.bots.list().filter((b) => b.providerId === APPUBOT_AI_PROVIDER_ID).length };
+    if (p.startedAt && !p.finishedAt) return { ...base, state: 'on', bots: this.ctx.s.bots.list().filter((b) => b.providerId === ZUBY_AI_PROVIDER_ID).length };
     if (p.finishedAt) return p.overSeen ? undefined : { ...base, state: 'over', why: p.why ?? 'ended' };
     if (!p.open || p.dismissed || (p.endsAt !== undefined && Date.now() >= p.endsAt)) return undefined;
     return { ...base, state: 'offer', ...(this.error ? { error: this.error } : {}) };
@@ -243,12 +243,12 @@ export class PromoService {
     // the token: Zuby Agent AI is offered from here on
     s.credit.apply(credit);
     if (!s.credit.active()) throw new RpcError('internal', t('main.promo.setupFailed'));
-    await s.providers.refresh([APPUBOT_AI_PROVIDER_ID]).catch(() => undefined);
+    await s.providers.refresh([ZUBY_AI_PROVIDER_ID]).catch(() => undefined);
 
     // nothing moves by itself: the agent is there to pick, bot by bot (the model picker, or `useBot`). What the
     // agent for new bots was is kept, in case the person makes the gift their default meanwhile
     const settings = s.settings.get();
-    const keptDefault = day.restore && settings.defaultProviderId === APPUBOT_AI_PROVIDER_ID;
+    const keptDefault = day.restore && settings.defaultProviderId === ZUBY_AI_PROVIDER_ID;
     this.save({
       ...day, startedAt: Date.now(),
       restore: {
@@ -270,10 +270,10 @@ export class PromoService {
     const p = this.stored;
     if (!p || !this.active() || prev.providerId === next.providerId) return;
     const bots = { ...(p.restore?.bots ?? {}) };
-    if (next.providerId === APPUBOT_AI_PROVIDER_ID) {
+    if (next.providerId === ZUBY_AI_PROVIDER_ID) {
       if (bots[prev.id]) return;
       bots[prev.id] = { providerId: prev.providerId, ...(prev.modelId ? { modelId: prev.modelId } : {}), ...(prev.fast ? { fast: true } : {}) };
-    } else if (prev.providerId === APPUBOT_AI_PROVIDER_ID) {
+    } else if (prev.providerId === ZUBY_AI_PROVIDER_ID) {
       if (!bots[prev.id]) return;
       delete bots[prev.id];
     } else return;
@@ -287,8 +287,8 @@ export class PromoService {
     const s = this.ctx.s;
     const bot = s.bots.get(botId);
     if (!bot) throw new RpcError('not_found', t('main.promo.botGone'));
-    if (on) return bot.providerId === APPUBOT_AI_PROVIDER_ID ? bot : s.bots.update(botId, { providerId: APPUBOT_AI_PROVIDER_ID, modelId: s.credit.giftModel() });
-    if (bot.providerId !== APPUBOT_AI_PROVIDER_ID) return bot;
+    if (on) return bot.providerId === ZUBY_AI_PROVIDER_ID ? bot : s.bots.update(botId, { providerId: ZUBY_AI_PROVIDER_ID, modelId: s.credit.giftModel() });
+    if (bot.providerId !== ZUBY_AI_PROVIDER_ID) return bot;
     const { providerId, modelId, fast } = this.backTo(bot.id);
     return s.bots.update(botId, { providerId, modelId, ...(fast ? { fast: true } : {}) });
   }
@@ -300,12 +300,12 @@ export class PromoService {
     const known = new Set(s.providers.list().map((x) => x.id));
     const now = s.settings.get();
     // the agent for new bots as it is now, unless that is the gift itself: then as it was when the gift started
-    const dflt = now.defaultProviderId && now.defaultProviderId !== APPUBOT_AI_PROVIDER_ID
+    const dflt = now.defaultProviderId && now.defaultProviderId !== ZUBY_AI_PROVIDER_ID
       ? { providerId: now.defaultProviderId, modelId: now.defaultModelId ?? '' }
       : { providerId: restore.defaultProviderId, modelId: restore.defaultModelId };
-    const fallback = known.has(dflt.providerId) && dflt.providerId !== APPUBOT_AI_PROVIDER_ID ? dflt : { providerId: CLAUDE, modelId: '' };
+    const fallback = known.has(dflt.providerId) && dflt.providerId !== ZUBY_AI_PROVIDER_ID ? dflt : { providerId: CLAUDE, modelId: '' };
     const was = restore.bots?.[botId];
-    return was && known.has(was.providerId) && was.providerId !== APPUBOT_AI_PROVIDER_ID
+    return was && known.has(was.providerId) && was.providerId !== ZUBY_AI_PROVIDER_ID
       ? { providerId: was.providerId, modelId: was.modelId ?? '', fast: !!was.fast }
       : { ...fallback, fast: false };
   }
@@ -350,13 +350,13 @@ export class PromoService {
     const s = this.ctx.s;
     let back = 0;
     for (const b of s.bots.list()) {
-      if (b.providerId !== APPUBOT_AI_PROVIDER_ID) continue;
+      if (b.providerId !== ZUBY_AI_PROVIDER_ID) continue;
       const to = this.backTo(b.id);
       try { s.bots.update(b.id, { providerId: to.providerId, modelId: to.modelId, ...(to.fast ? { fast: true } : {}) }); back += 1; } catch (e) { this.ctx.log.warn(`promo: putting ${b.name} back on ${to.providerId} failed`, errMsg(e)); }
     }
     try {
       for (const g of s.groups.list()) {
-        if (g.providerId !== APPUBOT_AI_PROVIDER_ID) continue;
+        if (g.providerId !== ZUBY_AI_PROVIDER_ID) continue;
         try { s.groups.update(g.id, { providerId: '' }); } catch (e) { this.ctx.log.warn(`promo: putting the group ${g.name} back on its bots’ own agents failed`, errMsg(e)); }
       }
     } catch (e) { this.ctx.log.warn('promo: reading the groups failed', errMsg(e)); }
@@ -373,9 +373,9 @@ export class PromoService {
     const s = this.ctx.s;
     const restore = p.restore ?? { defaultProviderId: CLAUDE, defaultModelId: '', bots: {} };
     // the agent for new bots first, if the person made it the gift: the bots without a past go there
-    if (s.settings.get().defaultProviderId === APPUBOT_AI_PROVIDER_ID) {
+    if (s.settings.get().defaultProviderId === ZUBY_AI_PROVIDER_ID) {
       const known = new Set(s.providers.list().map((x) => x.id));
-      const providerId = known.has(restore.defaultProviderId) && restore.defaultProviderId !== APPUBOT_AI_PROVIDER_ID ? restore.defaultProviderId : CLAUDE;
+      const providerId = known.has(restore.defaultProviderId) && restore.defaultProviderId !== ZUBY_AI_PROVIDER_ID ? restore.defaultProviderId : CLAUDE;
       try { s.settings.update({ defaultProviderId: providerId, defaultModelId: providerId === restore.defaultProviderId ? restore.defaultModelId : '' }); } catch (e) { this.ctx.log.warn('promo: putting the agent for new bots back failed', errMsg(e)); }
     }
     // the moves below are the end's own, not the person's: finished first, so `botMoved` leaves the record alone

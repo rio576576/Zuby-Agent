@@ -20,7 +20,7 @@
  * `parseResetTimestamp`, `formatResetDuration` and the window classification by length are ported from MonoCode
  * (https://github.com/hardbeat920/monocode, MIT, Copyright (c) 2026 Nick), as is the "low" threshold.
  */
-import { LIMIT_LOW_LEFT, type CloudCredit, type LimitSample, type LimitScope, type LimitWindow, type ProviderLimits } from '@appubot/protocol';
+import { LIMIT_LOW_LEFT, type CloudCredit, type LimitSample, type LimitScope, type LimitWindow, type ProviderLimits } from '@zuby/protocol';
 import { clockHours, clockTime, joinList } from './format';
 import { intlLocale, t as tr } from './i18n';
 

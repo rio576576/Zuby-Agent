@@ -14,9 +14,9 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { SSEServerTransport } from '@modelcontextprotocol/sdk/server/sse.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
-import { GatewayClient } from '@appubot/client';
-import type { Connector } from '@appubot/protocol';
-import type { CreateSessionOptions, McpServerStdio } from '@appubot/agent-runtime';
+import { GatewayClient } from '@zuby/client';
+import type { Connector } from '@zuby/protocol';
+import type { CreateSessionOptions, McpServerStdio } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import { checkRole } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -127,11 +127,11 @@ async function agentFor(botId: string): Promise<GatewayClient> {
 }
 
 const file = () => { core.ctx.store.flush(); (core.services.connectors as unknown as { file: { flush(): void } }).file.flush(); return readFileSync(join(root, 'data', 'connectors.json'), 'utf8'); };
-const bridgeConnectors = (o: CreateSessionOptions | undefined): string | undefined => (o?.mcpServers?.find((s) => s.name === 'appubot') as McpServerStdio | undefined)?.env?.APPUBOT_CONNECTORS;
+const bridgeConnectors = (o: CreateSessionOptions | undefined): string | undefined => (o?.mcpServers?.find((s) => s.name === 'zuby') as McpServerStdio | undefined)?.env?.ZUBY_CONNECTORS;
 
 beforeAll(async () => {
   await remote.start();
-  root = mkdtempSync(join(tmpdir(), 'appubot-connectors-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-connectors-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -241,14 +241,14 @@ describe('custom connectors', () => {
     const bot = core.services.bots.list()[0]!;
     const threadId = core.services.threads.chatFor(bot.id).id;
     await owner.call('chat.send', { threadId, text: 'hello' });
-    const first = runtime.created.filter((o) => o.env?.APPUBOT_THREAD_ID === threadId).at(-1);
+    const first = runtime.created.filter((o) => o.env?.ZUBY_THREAD_ID === threadId).at(-1);
     expect(bridgeConnectors(first)).toBe('1');
     // nothing about a connector's values in what the agent is started with
     expect(JSON.stringify(first)).not.toContain('hello from the vault');
     const before = runtime.created.length;
     await owner.call('connectors.setBots', { id: local.id, bots: [] });
     await owner.call('chat.send', { threadId, text: 'again' });
-    const after = runtime.created.filter((o) => o.env?.APPUBOT_THREAD_ID === threadId).at(-1);
+    const after = runtime.created.filter((o) => o.env?.ZUBY_THREAD_ID === threadId).at(-1);
     expect(runtime.created.length).toBeGreaterThan(before);
     expect(bridgeConnectors(after)).toBeUndefined();
     await owner.call('connectors.setBots', { id: local.id, bots: 'all' });
@@ -309,8 +309,8 @@ describe('custom connectors', () => {
     await new Promise<void>((r) => gone.close(() => r()));
     const down = await owner.call('connectors.save', { name: 'Down', transport: 'http', url: `http://127.0.0.1:${port}/mcp` });
     expect(down).toMatchObject({ status: 'error', error: `Nothing answered at 127.0.0.1:${port}.` });
-    const missing = await owner.call('connectors.save', { name: 'Missing', transport: 'stdio', command: 'appubot-no-such-command-x' });
-    expect(missing).toMatchObject({ status: 'error', error: 'Couldn\'t start “appubot-no-such-command-x”: there\'s no such command on this computer.' });
+    const missing = await owner.call('connectors.save', { name: 'Missing', transport: 'stdio', command: 'zuby-no-such-command-x' });
+    expect(missing).toMatchObject({ status: 'error', error: 'Couldn\'t start “zuby-no-such-command-x”: there\'s no such command on this computer.' });
     await expect(owner.call('connectors.save', { name: 'No address', transport: 'http', url: 'mcp.example.com' })).rejects.toThrow('Enter the server’s address');
     await expect(owner.call('connectors.save', { name: 'Twice', transport: 'stdio', command: 'x', env: [{ name: 'A', value: '1' }, { name: 'A', value: '2' }] })).rejects.toThrow('twice');
     await owner.call('connectors.remove', { id: down.id });

@@ -27,12 +27,12 @@ import {
   WORKFLOW_TEXT_MAX, WORKFLOW_AUTO_VERSION_MS, WORKFLOW_VERSIONS_KEPT, WorkflowFoldersSchema, WorkflowVersionSchema, WorkflowPlaceSchema, WorkflowRunSchema, WorkflowSchema, isLiveRun, newId,
   type WorkflowOrigin, type WorkflowPlace, type WorkflowService,
   type MethodParams, type Workflow, type WorkflowFolderAction, type WorkflowFolders, type WorkflowVersion, type WorkflowVersionInfo, type WorkflowVersionKind, type WorkflowNode, type WorkflowRun, type WorkflowStepRun, type WorkflowTokens,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import {
   FolderRefusal, NO_FOLDERS, applyFolderAction, prunedFolders,
   clipInput, connectionProblem, dryRunBoard, edgePasses, feedsOf, fieldProblems, fieldTexts, fieldsFixPrompt, fieldsOf, groupsOn, inputProblems, inputText, parseCheck,
   checkPasses, readAnswer, readYesNo, replyTextOf, runScope, stepFailure, usesModel, answersMessage, listensTo, originProblem, upstreamOf, valueProblemsText, valuesInto, workflowNodeProblem, workflowNodeText, type FieldValues,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { anyoneSees, botsToRunFor, hasTeam, resting, workflowBots } from '../memberAccess';
 import { publicDoor } from '../mode';

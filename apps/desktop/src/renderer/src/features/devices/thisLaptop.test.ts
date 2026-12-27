@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LAPTOP_BOTS } from '@appubot/protocol';
+import { LAPTOP_BOTS } from '@zuby/protocol';
 
 const here = vi.hoisted(() => ({ calls: [] as [string, unknown][], links: [] as { id: string }[], bots: [] as { linkId: string; botId: string; level: string }[], refuse: false }));
 vi.mock('../../lib/platform', async (real) => ({ ...(await real<object>()), IS_WEB: false }));

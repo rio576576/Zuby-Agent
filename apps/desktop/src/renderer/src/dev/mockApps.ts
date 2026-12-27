@@ -6,8 +6,8 @@
  * "finishes" by itself a moment later), `?apps=none` with nothing connected, `?apps=one` with one Gmail, `?apps=many` with fifteen and
  * `?apps=accounts` with two Gmail accounts and three Google Calendars (adding an app that is connected adds an account).
  */
-import { isDirectApp, newId, type AppCategory, type AppConnection, type AppToolkit, type AppsStatus } from '@appubot/protocol';
-import { searchApps } from '@appubot/chat-core';
+import { isDirectApp, newId, type AppCategory, type AppConnection, type AppToolkit, type AppsStatus } from '@zuby/protocol';
+import { searchApps } from '@zuby/chat-core';
 import { GatewayError } from '../lib/gateway';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';
@@ -93,9 +93,9 @@ export function createAppsHandlers(g: MockGateway): Pick<Handlers, 'apps.status'
   const MANY = ['gmail', 'github', 'googlecalendar', 'slack', 'linear', 'googledrive', 'figma', 'stripe', 'hubspot', 'posthog', 'zoom', 'jira', 'dropbox', 'attio'];
   const account = (slug: string, n: number, label: string, status = 'ACTIVE'): AppConnection => ({ slug, connectedAccountId: `ca_${slug}_${n}`, status, label });
   let connections: AppConnection[] = g.opts.appsSeed === 'none' ? [] : g.opts.appsSeed === 'one' ? [account('gmail', 1, 'sarthak@example.com')] : g.opts.appsSeed === 'accounts' ? [
-    account('gmail', 1, 'sarthak@appubot.com'), account('gmail', 2, 'sarthak.personal@gmail.com'),
+    account('gmail', 1, 'sarthak@zuby.com'), account('gmail', 2, 'sarthak.personal@gmail.com'),
     { slug: 'github', connectedAccountId: 'ca_github', status: 'ACTIVE', label: '    rio576576' },
-    account('googlecalendar', 1, 'sarthak@appubot.com'), account('googlecalendar', 2, 'sarthak.personal@gmail.com'), account('googlecalendar', 3, 'family@gmail.com', 'EXPIRED'),
+    account('googlecalendar', 1, 'sarthak@zuby.com'), account('googlecalendar', 2, 'sarthak.personal@gmail.com'), account('googlecalendar', 3, 'family@gmail.com', 'EXPIRED'),
     { slug: 'slack', connectedAccountId: 'ca_slack', status: 'ACTIVE', label: 'Zuby Agent' },
   ] : [
     ...(g.opts.appsSeed === 'many' ? MANY : ['gmail', 'github']).map((slug) => ({ slug, connectedAccountId: `ca_${slug}`, status: 'ACTIVE' })),
@@ -109,7 +109,7 @@ export function createAppsHandlers(g: MockGateway): Pick<Handlers, 'apps.status'
     return first === c ? { ...c, isDefault: true } : c;
   });
 
-  const status = (): AppsStatus => ({ configured: signedIn, account: signedIn ? 'sarthak@appubot.com' : undefined, signingIn, pending: [...pending], direct: true });
+  const status = (): AppsStatus => ({ configured: signedIn, account: signedIn ? 'sarthak@zuby.com' : undefined, signingIn, pending: [...pending], direct: true });
   const emit = () => g.emit('apps.updated', status());
   const need = () => { if (!signedIn) throw new GatewayError('apps_not_configured', 'Sign in once in Apps to connect apps'); };
   const toolkit = (slug: string) => TOOLKITS.find((t) => t.slug === slug);

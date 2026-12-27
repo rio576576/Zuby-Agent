@@ -8,8 +8,8 @@
  * own, so its next threads start on it.
  */
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { CLOUD_VOICE_NAMES, DEFAULT_VOICE_TTS_MODEL, LEVEL_MODE_ID, findVoiceModel, offersFastMode, withModelOption, type BackupModel, type Bot, type BotFollow, type CloudReader, type ReadWith } from '@appubot/protocol';
-import { asksFirst, botLoginsText, canShare, type BotVisibility } from '@appubot/chat-core';
+import { CLOUD_VOICE_NAMES, DEFAULT_VOICE_TTS_MODEL, LEVEL_MODE_ID, findVoiceModel, offersFastMode, withModelOption, type BackupModel, type Bot, type BotFollow, type CloudReader, type ReadWith } from '@zuby/protocol';
+import { asksFirst, botLoginsText, canShare, type BotVisibility } from '@zuby/chat-core';
 import { AlertCircle, Check, ChevronDown, ChevronRight } from '../../components/ui/icons';
 import { EmptyState, Icon, MarkdownEditor, Menu, ROW_DIVIDERS, Select, SettingsSegmented, Switch, cn, type MenuItem } from '../../components/ui';
 import { PanelPage } from '../../components/layout/PanelPage';

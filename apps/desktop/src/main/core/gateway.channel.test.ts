@@ -15,7 +15,7 @@ import { WebSocket } from 'ws';
 import {
   CONNECT_PEER_HEADER, Msg, SECURE_PEER_HEADER, SecureChannel, bytesText, jsonBytes, textBytes,
   type ChannelMessage,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { Auth, MAX_PAIR_FAILURES, MAX_PAIR_FAILURES_TOTAL } from './auth';
 import { createCore, type Core } from './app';
 import type { CoreDeps } from './context';
@@ -36,7 +36,7 @@ afterEach(async () => {
 
 /** `stream`: the phone streams' deadlines (no relay: nothing here pairs, so Connect never dials). */
 function makeCore(stream?: NonNullable<CoreDeps['connect']>['stream']): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-channel-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-channel-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

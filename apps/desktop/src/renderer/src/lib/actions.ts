@@ -1,8 +1,8 @@
 // What the UI does over the gateway. A bot has threads, each its own agent session; the transcript shows one at a
 // time (the bot's pick, else its current thread). "New thread" starts a fresh session that knows only the bot's
 // memory; sending in an older thread makes it the current one again.
-import { BotSchema, type Bot, type FormValue, type Message, type MethodName, type MethodParams, type MethodResult, type Thread } from '@appubot/protocol';
-import { NEW_THREAD_TITLE, TRANSIENT_CODES, chatsToPrefetch, openQuestion } from '@appubot/chat-core';
+import { BotSchema, type Bot, type FormValue, type Message, type MethodName, type MethodParams, type MethodResult, type Thread } from '@zuby/protocol';
+import { NEW_THREAD_TITLE, TRANSIENT_CODES, chatsToPrefetch, openQuestion } from '@zuby/chat-core';
 import { create } from 'zustand';
 import { GatewayError, activeComputer, errorMessage, rpc, type ComputerId } from './gateway';
 import {
@@ -15,7 +15,7 @@ import { forgetBot, leaveBot } from './botRemoval';
 import { t as tr } from './i18n';
 import { drafts } from '../features/chat/attachments';
 import { moveDraft } from '../features/chat/drafts';
-import type { EventProps } from '@appubot/chat-core/analytics';
+import type { EventProps } from '@zuby/chat-core/analytics';
 import { track as trackEvent } from './analytics';
 import { openedPlans } from '../features/billing/Locked';
 import { cloudWords } from '../features/cloud/cloudWords';

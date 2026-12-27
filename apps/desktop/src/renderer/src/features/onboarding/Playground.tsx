@@ -6,17 +6,17 @@
  * the pointer: the page under them stays usable. Reduce motion: the crew stands still in a row.
  */
 import { memo, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
-import { BOT_COLORS, type BotShape } from '@appubot/protocol';
+import { BOT_COLORS, type BotShape } from '@zuby/protocol';
 import { BotAvatar } from '../../components/ui';
-import { APPU_ORANGE, BotCrew } from './art';
+import { zuby_ORANGE, BotCrew } from './art';
 import { useReducedMotion } from './mocks';
 import { BODY, HELD, LEAN, R, TX, TY, VX, VY, WAIT, X, Y, atRest, clampSpeed, startBodies, stepBodies, type PlayBox } from './playPhysics';
 
 interface PlayBot { shape: BotShape; color: string; /** how wide its body is drawn before the room's scale */ d: number }
 
-/** Appu first (the biggest, dropping in the middle), then friends of other shapes and colours, down to the little ones. */
+/** zuby first (the biggest, dropping in the middle), then friends of other shapes and colours, down to the little ones. */
 const BOTS: PlayBot[] = [
-  { shape: 'circle', color: APPU_ORANGE, d: 132 },
+  { shape: 'circle', color: zuby_ORANGE, d: 132 },
   { shape: 'squircle', color: BOT_COLORS[5], d: 100 },
   { shape: 'hex', color: BOT_COLORS[6], d: 96 },
   { shape: 'drop', color: BOT_COLORS[3], d: 92 },
@@ -90,7 +90,7 @@ const Body = memo(function Body({ i, bot, d, world, onGrab, roomRef }: {
   const grab = useRef<{ ox: number; oy: number; moved: number; x0: number; y0: number; trail: { x: number; y: number; t: number }[] } | null>(null);
   world.current.offs[i] = { x: (size * body.cx) / 100, y: (size * body.cy) / 100 };
 
-  // Appu cheers once the crew has landed
+  // zuby cheers once the crew has landed
   useEffect(() => {
     if (i !== 0) return;
     const t = setTimeout(() => setCheer((n) => n + 1), 3000);

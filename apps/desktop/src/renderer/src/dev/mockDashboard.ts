@@ -6,7 +6,7 @@
  * Allow) and a linked picture waiting for its Allow. An interactive card's page is drawn here as the gateway draws it
  * (`dashboardPageHtml`, framed by mockDocuments.ts).
  */
-import { dashboardSourceKey, defaultSize, moveInOrder, nearestSize, sizeFits, type Dashboard, type DashboardCard } from '@appubot/protocol';
+import { dashboardSourceKey, defaultSize, moveInOrder, nearestSize, sizeFits, type Dashboard, type DashboardCard } from '@zuby/protocol';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';
 import { GatewayError } from '../lib/gateway';
@@ -15,7 +15,7 @@ import { IDS, ago } from './mockIds';
 type DashboardHandlers = Pick<Handlers, 'dashboard.get' | 'dashboard.move' | 'dashboard.resize' | 'dashboard.remove' | 'dashboard.restore' | 'dashboard.refresh' | 'dashboard.allow' | 'dashboard.deny' | 'dashboard.allowNetwork' | 'dashboard.denyNetwork' | 'agent.dashboard.list' | 'agent.dashboard.set' | 'agent.dashboard.remove'>;
 
 const MIN = 60_000;
-const at = { updatedAt: ago(20 * MIN), botId: IDS.appu };
+const at = { updatedAt: ago(20 * MIN), botId: IDS.zuby };
 
 /** a card as the mocks write it: a place and a size on 12 columns of 64px rows */
 type Placed = DashboardCard extends infer C ? (C extends DashboardCard ? Omit<C, 'w' | 'h'> & { x: number; y: number; w: number; h: number } : never) : never;
@@ -33,7 +33,7 @@ function sample(): DashboardCard[] {
     { ...at, id: 'revenue', title: 'Revenue this month', kind: 'number', x: 0, y: 0, w: 3, h: 2, data: { value: '$12.4K', change: '+8.1%', trend: 'up', spark: [6.1, 6.8, 7.2, 7.0, 8.4, 9.1, 9.6, 10.2, 11.0, 11.4, 12.4] } },
     { ...at, id: 'users', title: 'Active users', kind: 'number', x: 3, y: 0, w: 3, h: 2, data: { value: 1284, change: '+6%', trend: 'up', spark: [910, 980, 1010, 1002, 1090, 1150, 1170, 1230, 1284] } },
     { ...at, id: 'issues', title: 'Open issues', kind: 'number', x: 6, y: 0, w: 3, h: 2, data: { value: 23, change: '−4 today', trend: 'down', spark: [31, 30, 29, 30, 28, 27, 27, 23] } },
-    { ...at, id: 'uptime', title: 'Uptime', kind: 'number', x: 9, y: 0, w: 3, h: 2, data: { value: '99.98', unit: '%', change: '30 days', trend: 'flat' }, source: { kind: 'url', target: 'https://status.appu.bot/api/uptime.json', everyS: 300, pick: 'month', allowed: true }, refreshedAt: ago(2 * MIN) },
+    { ...at, id: 'uptime', title: 'Uptime', kind: 'number', x: 9, y: 0, w: 3, h: 2, data: { value: '99.98', unit: '%', change: '30 days', trend: 'flat' }, source: { kind: 'url', target: 'https://status.zuby.bot/api/uptime.json', everyS: 300, pick: 'month', allowed: true }, refreshedAt: ago(2 * MIN) },
     { ...at, id: 'signups', title: 'Signups', kind: 'chart', x: 0, y: 2, w: 6, h: 4, data: { type: 'area', stacked: true, labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], series: [{ name: 'Desktop', values: [42, 51, 48, 63, 70, 38, 35] }, { name: 'Phone', values: [18, 22, 25, 24, 31, 27, 22] }] } },
     { ...at, botId: IDS.ledger, id: 'agents', title: 'Tokens by agent', kind: 'chart', x: 6, y: 2, w: 3, h: 4, data: { type: 'pie', labels: ['Claude Code', 'Codex', 'OpenCode'], series: [{ name: 'Tokens', values: [612_000, 288_000, 94_000] }] } },
     { ...at, id: 'goals', title: 'This week', kind: 'progress', x: 9, y: 2, w: 3, h: 4, data: { items: [{ label: 'Release 1210', value: 72 }, { label: 'Docs', value: 40 }, { label: 'Invoices sent', value: 9, max: 12, tone: 'ok' }, { label: 'Support inbox', value: 85, tone: 'warn' }] } },

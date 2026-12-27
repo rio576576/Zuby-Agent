@@ -5,7 +5,7 @@
  * install's, kept across restarts and shared by its windows.
  */
 import { create } from 'zustand';
-import type { MessageKey } from '@appubot/chat-core';
+import type { MessageKey } from '@zuby/chat-core';
 import { AlarmClock, LayoutDashboard, Library, Store, Waypoints, type LucideIcon } from '../ui/icons';
 import type { MainPage } from '../../lib/store';
 
@@ -31,7 +31,7 @@ export const isRailPage = (p: MainPage | null): p is RailPage => RAIL_PAGES.some
 /** the person's own choice per page: pinned, unpinned, or (missing) the page's rule */
 export type RailPins = Partial<Record<RailPage, boolean>>;
 
-const KEY = 'appubot.railPins';
+const KEY = 'zuby.railPins';
 
 function load(): RailPins {
   try {

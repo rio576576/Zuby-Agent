@@ -1,7 +1,7 @@
 /**
  * Zuby Agent Connect — the shared contract for the relay that lets a paired phone reach its computer from anywhere.
  *
- * Both the Mac and the phone dial out to one relay (connect.appubot.com, and connect.appu.bot once the move's switch is
+ * Both the Mac and the phone dial out to one relay (connect.zuby.com, and connect.zuby.bot once the move's switch is
  * on); the relay pairs them by a *room* and copies bytes it cannot read. This module is the part both ends (and the
  * relay) must agree on: the relay address, how a room id is derived from the Mac's key, and the end-to-end encryption
  * that keeps the relay (which terminates TLS) from reading the gateway traffic — including the device token.
@@ -27,17 +27,17 @@ import { sha256 } from '@noble/hashes/sha2';
 import { expand, extract } from '@noble/hashes/hkdf';
 import { CHANNEL_NONCE, CHANNEL_TAG, localChannelCipher, type ChannelCipher, type CipherResult, type SyncChannelCipher } from './channelCipher';
 
-/** The relay's first address, served for good: every app before the move to appu.bot dials it. */
-export const LEGACY_CONNECT_RELAY_URL = 'wss://connect.appubot.com';
-/** The same relay on appu.bot: one process answers both names, so a computer and a phone meet whichever each dials. */
-export const APPU_BOT_CONNECT_RELAY_URL = 'wss://connect.appu.bot';
+/** The relay's first address, served for good: every app before the move to zuby.bot dials it. */
+export const LEGACY_CONNECT_RELAY_URL = 'wss://connect.zuby.com';
+/** The same relay on zuby.bot: one process answers both names, so a computer and a phone meet whichever each dials. */
+export const zuby_BOT_CONNECT_RELAY_URL = 'wss://connect.zuby.bot';
 /**
- * The move's switch: off, apps dial connect.appubot.com alone; on, they dial connect.appu.bot first and fall back to
- * connect.appubot.com. Turned on only once connect.appu.bot has its DNS record and the relay serves its certificate.
+ * The move's switch: off, apps dial connect.zuby.com alone; on, they dial connect.zuby.bot first and fall back to
+ * connect.zuby.com. Turned on only once connect.zuby.bot has its DNS record and the relay serves its certificate.
  */
-export const CONNECT_RELAY_PREFERS_APPU_BOT = false;
+export const CONNECT_RELAY_PREFERS_zuby_BOT = false;
 /** The relay's addresses, the one to dial first first. */
-export const CONNECT_RELAY_URLS: readonly string[] = CONNECT_RELAY_PREFERS_APPU_BOT ? [APPU_BOT_CONNECT_RELAY_URL, LEGACY_CONNECT_RELAY_URL] : [LEGACY_CONNECT_RELAY_URL];
+export const CONNECT_RELAY_URLS: readonly string[] = CONNECT_RELAY_PREFERS_zuby_BOT ? [zuby_BOT_CONNECT_RELAY_URL, LEGACY_CONNECT_RELAY_URL] : [LEGACY_CONNECT_RELAY_URL];
 /** The relay everyone dials first. Override in dev with a wss:// URL. */
 export const CONNECT_RELAY_URL = CONNECT_RELAY_URLS[0]!;
 
@@ -168,7 +168,7 @@ const EMPTY = new Uint8Array(0);
  * What the Mac signs to claim its room: this context, then the relay's nonce. The context keeps the signature from
  * meaning anything anywhere else (the relay verifies exactly these bytes).
  */
-export const HOST_CHALLENGE_CONTEXT = 'appubot-connect-host-v1\n';
+export const HOST_CHALLENGE_CONTEXT = 'zuby-connect-host-v1\n';
 const CHALLENGE_PREFIX = enc.encode(HOST_CHALLENGE_CONTEXT);
 
 /** The bytes signed for a relay challenge: HOST_CHALLENGE_CONTEXT (UTF-8) followed by the nonce. */
@@ -261,9 +261,9 @@ export interface ChannelMessage { kind: MsgKind; id: number; payload: Uint8Array
 
 export interface SessionKeys { send: Uint8Array; recv: Uint8Array }
 
-const PROTOCOL = enc.encode('appubot-connect-v3');
-const P2M = enc.encode('appubot-connect-v3 phone-to-mac');
-const M2P = enc.encode('appubot-connect-v3 mac-to-phone');
+const PROTOCOL = enc.encode('zuby-connect-v3');
+const P2M = enc.encode('zuby-connect-v3 phone-to-mac');
+const M2P = enc.encode('zuby-connect-v3 mac-to-phone');
 /** a sealed message's own bytes: kind, id, the GCM tag */
 const HEAD = 5;
 const TAG = CHANNEL_TAG;
@@ -604,7 +604,7 @@ export function decodeRelayFrame(buf: Uint8Array): { type: RelayFrameType; strea
  * Connect (value: the phone's address as the relay saw it). It only ever demotes a loopback peer from route `local` to
  * the stricter `connect`, so a local process that sets it gains nothing.
  */
-export const CONNECT_PEER_HEADER = 'x-appubot-connect';
+export const CONNECT_PEER_HEADER = 'x-zuby-connect';
 
 /**
  * The gateway's WebSocket for the channel without the relay (the same Wi-Fi): each socket is one phone stream, the
@@ -618,4 +618,4 @@ export const SECURE_PATH = '/secure';
  * Tailscale) as if the phone had come straight in, and knows it came through the channel. Like CONNECT_PEER_HEADER it is
  * taken from loopback peers only and only ever demotes them, so a local process that sets it gains nothing.
  */
-export const SECURE_PEER_HEADER = 'x-appubot-secure';
+export const SECURE_PEER_HEADER = 'x-zuby-secure';

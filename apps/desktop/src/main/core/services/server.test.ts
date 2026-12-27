@@ -8,7 +8,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { roomIdForPublicKey } from '@appubot/protocol';
+import { roomIdForPublicKey } from '@zuby/protocol';
 import type { Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRelay } from '../testing/fakeRelay';
@@ -26,7 +26,7 @@ afterAll(async () => {
 });
 
 function make(kind: Kind, extra: Partial<CoreDeps> = {}): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-server-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-server-'));
   roots.push(root);
   const core = coreOf(kind, root, extra);
   cores.push(core);

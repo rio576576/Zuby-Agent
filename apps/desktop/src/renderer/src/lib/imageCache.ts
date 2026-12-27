@@ -35,7 +35,7 @@ export type Shape = [number, number];
 const isShape = (v: unknown): v is Shape => Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && n > 0 && n < 100_000);
 
 /** each picture's or clip's width and height, by `<computer|local>:<file id>` */
-export const mediaShapes = new LruStore<Shape>('appubot.mediaShapes', 1500, isShape);
+export const mediaShapes = new LruStore<Shape>('zuby.mediaShapes', 1500, isShape);
 
 /** A shape as a CSS aspect-ratio ('16 / 9'), or the fallback. */
 export const aspectOf = (shape: Shape | undefined, fallback: string): string => (shape ? `${shape[0]} / ${shape[1]}` : fallback);

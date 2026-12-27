@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { hostname, tmpdir } from 'node:os';
 import { join, win32 } from 'node:path';
-import { BUILTIN_PROVIDERS, builtinAccountLogin, builtinInstallHint, cmdShimTarget, launchSpec } from '@appubot/agent-runtime';
+import { BUILTIN_PROVIDERS, builtinAccountLogin, builtinInstallHint, cmdShimTarget, launchSpec } from '@zuby/agent-runtime';
 import { agentBuild, cmdShim, installNativeAgent, installRoute, linkFor, packageUrl, programIn, removeNativeAgent, tarCommand, muslInMaps, muslLinux } from './nativeInstall';
 
 const roots: string[] = [];
@@ -74,7 +74,7 @@ describe('every built-in agent installs and signs in without Node', () => {
 
 /** a registry with Codex's build for one platform: `program` copied in as the codex binary */
 function registry(tag: string, triple: string, program: { file?: string; script?: string }, version = '0.172.0'): { fetch: typeof fetch; hits: string[] } {
-  const src = mkdtempSync(join(tmpdir(), 'appubot-codex-src-'));
+  const src = mkdtempSync(join(tmpdir(), 'zuby-codex-src-'));
   roots.push(src);
   const binDir = join(src, 'package', 'vendor', triple, 'bin');
   mkdirSync(binDir, { recursive: true });
@@ -101,7 +101,7 @@ function registry(tag: string, triple: string, program: { file?: string; script?
 
 const place = () => {
   // a space in the path, as in "C:\Users\Ana Lima\…"
-  const root = mkdtempSync(join(tmpdir(), 'appubot agent '));
+  const root = mkdtempSync(join(tmpdir(), 'zuby agent '));
   roots.push(root);
   return { dir: join(root, 'App Data', 'agents', 'codex'), home: join(root, 'home dir') };
 };
@@ -196,7 +196,7 @@ describe('musl Linux', () => {
 
 describe('removing a download', () => {
   it.skipIf(process.platform === 'win32')('removes the folder and its link of ours, and leaves the person’s own link alone', () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-native-rm-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-native-rm-'));
     roots.push(root);
     const home = join(root, 'home');
     const dir = join(root, 'agents', 'codex');

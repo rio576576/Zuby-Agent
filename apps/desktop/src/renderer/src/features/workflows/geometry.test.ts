@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { WorkflowNode } from '@appubot/protocol';
+import type { WorkflowNode } from '@zuby/protocol';
 import { boundsOf, dotPitch, fitBox, freeSpot, portAt, snap, tidy, toBoard, toScreen, wheelZoom, zoomAt } from './geometry';
 
 const node = (id: string, x: number, y: number, kind: WorkflowNode['kind'] = 'agent'): WorkflowNode => ({ id, x, y, kind, retries: 0, onFail: 'stop', task: '' } as WorkflowNode);

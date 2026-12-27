@@ -1,6 +1,6 @@
 /** Shared types for the core: injected dependencies and the service registry. */
-import type { AgentRuntime, RuntimeHooks } from '@appubot/agent-runtime';
-import type { NotificationAccess } from '@appubot/protocol';
+import type { AgentRuntime, RuntimeHooks } from '@zuby/agent-runtime';
+import type { NotificationAccess } from '@zuby/protocol';
 import type { Store } from './store';
 import type { EventBus } from './events';
 import type { Auth } from './auth';
@@ -13,10 +13,10 @@ import type { ProvidersService } from './services/providers';
 import type { AcpRegistryService, PackageRunner } from './services/acpRegistry';
 import type { ProviderUpdatesService, UpdateIo } from './services/providerUpdates';
 import type { ComputerService, ComputerBackend } from './services/computer';
-import type { HeyAppuSession } from './services/heyAppu/session';
-import type { HeyAppuLive } from './services/heyAppu/live/call';
-import type { FrameImages } from './services/heyAppu/frames';
-import type { DesktopHost } from './services/heyAppu/desktop/ports';
+import type { HeyZubySession } from './services/heyZuby/session';
+import type { HeyZubyLive } from './services/heyZuby/live/call';
+import type { FrameImages } from './services/heyZuby/frames';
+import type { DesktopHost } from './services/heyZuby/desktop/ports';
 import type { BotScreenHost, BotScreens } from './services/botScreens';
 import type { LiveViewService } from './services/liveView';
 import type { BotBrowsers } from './services/browser/botBrowser';
@@ -107,7 +107,7 @@ export interface CloudDeps {
   publicUrl: string;
   /** what the backend must send the control API (`Authorization: Bearer`), from the instance's env */
   controlToken: string;
-  /** the Zuby Agent Cloud backend (`https://appu.bot/app`, or the old `https://account.appubot.com`) and what this computer sends it */
+  /** the Zuby Agent Cloud backend (`https://zuby.bot/app`, or the old `https://account.zuby.com`) and what this computer sends it */
   backendUrl: string;
   backendToken: string;
   /** agent sessions kept up at once across every bot (the 4 GB computer's measured room: V2) */
@@ -153,7 +153,7 @@ export interface CorePaths {
   logsDir: string;
   /** absolute path of packages/mcp-bridge/dist/bridge.mjs (dev) or resources/bridge/bridge.mjs (prod) */
   bridgePath: string;
-  /** absolute path of the Swift appubot-helper binary (may not exist) */
+  /** absolute path of the Swift zuby-helper binary (may not exist) */
   helperPath?: string;
   /** absolute path of the voice host script (out/main/voiceHost.js): the process that runs the speech models (absent in tests) */
   voiceHostPath?: string;
@@ -293,10 +293,10 @@ export interface CoreDeps {
   computerStartAfter?: Promise<unknown>;
   /** Draws the bot's pointer on the Mac's screen while it uses the computer (Electron overlay; absent in tests). */
   agentCursor?: AgentCursorHost;
-  /** Hey Appu's crops of a frame for `inspect` and `copy` (Electron's nativeImage; absent in tests) */
-  heyAppuImages?: FrameImages;
-  /** Hey Appu on Windows and Linux: the screens, frames and global hooks it needs (Electron + uiohook-napi; absent on macOS and in tests) */
-  heyAppuDesktop?: DesktopHost;
+  /** Hey Zuby's crops of a frame for `inspect` and `copy` (Electron's nativeImage; absent in tests) */
+  heyZubyImages?: FrameImages;
+  /** Hey Zuby on Windows and Linux: the screens, frames and global hooks it needs (Electron + uiohook-napi; absent on macOS and in tests) */
+  heyZubyDesktop?: DesktopHost;
   /** the bar shown while a bot on another of the person's computers uses this one, with Stop (`services/desktopControl.ts`) */
   controlBar?: ControlBarHost;
   /**
@@ -412,14 +412,14 @@ export interface CoreDeps {
   /** this is an Zuby Agent Cloud computer (see `CloudDeps`); absent everywhere else */
   cloud?: CloudDeps;
   /**
-   * The Zuby Agent Cloud backend the Mac's `cloudAccount` service talks to (default `https://appu.bot/app`; a staging
+   * The Zuby Agent Cloud backend the Mac's `cloudAccount` service talks to (default `https://zuby.bot/app`; a staging
    * backend, or a fake in tests). Only read on the user's own computer, never on the cloud one.
    */
   cloudBackendUrl?: string;
   /** fetch for the Zuby Agent Cloud backend alone (a staging backend's, a test's fake); default `fetch` */
   cloudFetch?: typeof fetch;
   /**
-   * A fake Zuby Agent Cloud backend in this process (`services/cloudFake.ts`; dev only: `APPUBOT_CLOUD_FAKE=<state>`):
+   * A fake Zuby Agent Cloud backend in this process (`services/cloudFake.ts`; dev only: `ZUBY_CLOUD_FAKE=<state>`):
    * `state` to start in, `file` to watch for changes (default `<dataDir>/cloud-fake.json`). Never on a cloud computer.
    */
   cloudFake?: { state?: string; file?: string };
@@ -438,10 +438,10 @@ export interface Services {
   acpRegistry: AcpRegistryService;
   providerUpdates: ProviderUpdatesService;
   computer: ComputerService;
-  /** Hey Appu's session (`services/heyAppu/session.ts`): absent until its parts run on this computer */
-  heyAppu?: HeyAppuSession;
-  /** Hey Appu's Live mode call (`services/heyAppu/live/call.ts`): with the session */
-  heyAppuLive?: HeyAppuLive;
+  /** Hey Zuby's session (`services/heyZuby/session.ts`): absent until its parts run on this computer */
+  heyZuby?: HeyZubySession;
+  /** Hey Zuby's Live mode call (`services/heyZuby/live/call.ts`): with the session */
+  heyZubyLive?: HeyZubyLive;
   /** which screen a bot's computer use goes to: its own (your Zuby Agent computer), else `computer` */
   screens: BotScreens;
   liveView: LiveViewService;

@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { buildHandlers, checkRole, type CallCtx } from '../handlers';
@@ -30,7 +30,7 @@ async function pairMember(id: string, email: string, role: 'owner' | 'full', dev
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-logins-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-logins-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -69,8 +69,8 @@ describe('each person uses their own logins', () => {
     if (process.platform !== 'win32') expect((statSync(s.logins.dirOf(memberScope('acc_ada'))).mode & 0o777)).toBe(0o700);
     // a turn: the agent starts with the person's home and scope, and their keys
     const r = s.chat.send({ botId: adaBot.id, text: 'hi', attachments: [], images: [] });
-    await until(() => runtime.created.some((c) => c.env?.APPUBOT_BOT_ID === adaBot.id));
-    const opened = runtime.created.find((c) => c.env?.APPUBOT_BOT_ID === adaBot.id)!;
+    await until(() => runtime.created.some((c) => c.env?.ZUBY_BOT_ID === adaBot.id));
+    const opened = runtime.created.find((c) => c.env?.ZUBY_BOT_ID === adaBot.id)!;
     expect(opened.loginHome).toBe(join(dataDir, 'members', 'acc_ada', 'home'));
     expect(opened.loginScope).toBe('member:acc_ada');
     expect(existsSync(opened.loginHome!)).toBe(true);
@@ -104,14 +104,14 @@ describe('each person uses their own logins', () => {
   it('switching to shared moves every bot onto the team’s logins with its conversation resumed, and back loses nothing', async () => {
     const s = core.services;
     const adaBot = s.bots.list().find((b) => b.name === 'Ada bot')!;
-    const before = runtime.created.filter((c) => c.env?.APPUBOT_BOT_ID === adaBot.id).length;
+    const before = runtime.created.filter((c) => c.env?.ZUBY_BOT_ID === adaBot.id).length;
     s.system.setCloudState({ state: 'ok', logins: 'shared' });
     expect(s.logins.own()).toBe(false);
     expect(s.logins.botLoginsLine(adaBot)).toBe('Uses the team’s logins');
     expect(s.logins.scopeOfBot(adaBot)).toBe('');
     const r = s.chat.send({ botId: adaBot.id, text: 'again', attachments: [], images: [] });
-    await until(() => runtime.created.filter((c) => c.env?.APPUBOT_BOT_ID === adaBot.id).length > before);
-    const reopened = runtime.created.filter((c) => c.env?.APPUBOT_BOT_ID === adaBot.id).at(-1)!;
+    await until(() => runtime.created.filter((c) => c.env?.ZUBY_BOT_ID === adaBot.id).length > before);
+    const reopened = runtime.created.filter((c) => c.env?.ZUBY_BOT_ID === adaBot.id).at(-1)!;
     expect(reopened.loginHome).toBeUndefined();
     expect(reopened.loginScope).toBeUndefined();
     expect(reopened.resumeSessionId).toBeTruthy();

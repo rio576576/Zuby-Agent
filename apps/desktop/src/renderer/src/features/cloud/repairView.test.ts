@@ -5,8 +5,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudComputer, CloudRepair } from '@appubot/protocol';
-import { fixOffer, repairCard, unreachableFixes, updateLine } from '@appubot/chat-core';
+import type { CloudComputer, CloudRepair } from '@zuby/protocol';
+import { fixOffer, repairCard, unreachableFixes, updateLine } from '@zuby/chat-core';
 import { FixComputerGroup, RepairProgress } from './FixComputer';
 
 const NOW = Date.parse('2026-11-05T15:00:00');
@@ -62,7 +62,7 @@ describe('repairCard', () => {
     const c = repairCard(repair({ kind: 'reset', state: 'failed', message: 'The copy you picked is no longer kept, so your files weren’t touched' }), NOW);
     expect(c.headline).toBe('Reset didn’t finish');
     expect(c.tone).toBe('failed');
-    expect(c.result).toBe('The copy you picked is no longer kept, so your files weren’t touched. Your saved copies are all still there, so you can try again. If it still won’t work, write to sarthak@appubot.com.');
+    expect(c.result).toBe('The copy you picked is no longer kept, so your files weren’t touched. Your saved copies are all still there, so you can try again. If it still won’t work, write to sarthak@zuby.com.');
   });
 
   it('notes from the backend come through as they are', () => {

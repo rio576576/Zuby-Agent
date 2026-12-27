@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LOCALES } from '@appubot/chat-core';
+import { LOCALES } from '@zuby/chat-core';
 
 const toasts = vi.hoisted(() => [] as { id?: string; sticky?: boolean; title: string; actions?: { onClick: () => void }[] }[]);
 vi.mock('../lib/store', () => ({ pushToast: (t: (typeof toasts)[number]) => { toasts.push(t); return ''; } }));
@@ -11,7 +11,7 @@ vi.mock('../lib/i18n', () => ({ t: (k: string) => k }));
 const { watchMissingParts } = await import('./missingPart');
 
 const SCRIPT = readFileSync(join(import.meta.dirname, 'recover-v2.js'), 'utf8');
-const ORIGIN = 'https://appu.bot';
+const ORIGIN = 'https://zuby.bot';
 const store = new Map<string, string>();
 const storage = {
   getItem: (k: string) => store.get(k) ?? null,
@@ -132,15 +132,15 @@ describe('a page left blank', () => {
     expect(said()).not.toBeNull();
     said()!.querySelector('button')!.click();
     await wait(0);
-    expect([store.has('appubot:recover'), reload.mock.calls.length]).toEqual([false, 6]);
+    expect([store.has('zuby:recover'), reload.mock.calls.length]).toEqual([false, 6]);
   });
 
   it('counts from the start once the app has stood for a minute, not before', async () => {
     load(); scriptFails(); await wait(2000);
     load(); drawn(); await wait(59_000);
-    expect(store.get('appubot:recover')).toBe('1');
+    expect(store.get('zuby:recover')).toBe('1');
     await wait(1000);
-    expect(store.has('appubot:recover')).toBe(false);
+    expect(store.has('zuby:recover')).toBe(false);
   });
 
   it('never reloads offline, or where nothing can be counted', async () => {
@@ -168,7 +168,7 @@ describe('a page left blank', () => {
     languages = ['pt-PT', 'en'];
     load(); scriptFails(); await wait(2000);
     expect(said()?.lang).toBe('pt-BR');
-    store.set('appubot:language', 'ar');
+    store.set('zuby:language', 'ar');
     load(); scriptFails(); await wait(2000);
     expect(said()?.dir).toBe('rtl');
   });
@@ -192,7 +192,7 @@ describe('an open tab with a part that doesn’t load', () => {
     expect(reload).toHaveBeenCalledTimes(1);
     // with the page's recovery there, that asks for the files first
     const again = vi.fn();
-    vi.stubGlobal('appubotReload', again);
+    vi.stubGlobal('zubyReload', again);
     toasts[0]!.actions![0]!.onClick();
     expect([again.mock.calls.length, reload.mock.calls.length]).toEqual([1, 1]);
   });

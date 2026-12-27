@@ -4,7 +4,7 @@
 // what the computer last said, and a toast says so. Moves and deletes say so in a toast with Undo. The side panel, the
 // tiles and the files' menus reach all this through FoldersContext.
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { LIBRARY_MOVE_MAX, changeFolders, newId, type LibraryFolderChange, type LibraryFolders, type LibraryItem, type MethodResult } from '@appubot/protocol';
+import { LIBRARY_MOVE_MAX, changeFolders, newId, type LibraryFolderChange, type LibraryFolders, type LibraryItem, type MethodResult } from '@zuby/protocol';
 import { errorMessage, rpc } from '../../lib/gateway';
 import { onLibraryFolders } from '../../lib/events';
 import { pushToast, useStore } from '../../lib/store';

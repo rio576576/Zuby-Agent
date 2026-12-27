@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useT } from '../../lib/i18n';
-import { cloudText, countBadge, type ServerSignal } from '@appubot/chat-core';
+import { cloudText, countBadge, type ServerSignal } from '@zuby/chat-core';
 import { CreditCard, MonitorSmartphone, Pencil, Plus, Settings, Smartphone, Sun } from '../ui/icons';
 import { Icon, Menu, Spinner, StatusDot, Tooltip, cn, type MenuItem } from '../ui';
 import { ui, useStore } from '../../lib/store';

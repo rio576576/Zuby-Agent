@@ -5,8 +5,8 @@
 // the + menu, a paste or a drop. Escape minimises it.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
-import { WORKFLOW_CHAT_RUN, catalogProviderModels, type Bot, type Workflow, type WorkflowChatStep, type WorkflowNode } from '@appubot/protocol';
-import { onBoard, type WorkflowChangeItem } from '@appubot/chat-core';
+import { WORKFLOW_CHAT_RUN, catalogProviderModels, type Bot, type Workflow, type WorkflowChatStep, type WorkflowNode } from '@zuby/protocol';
+import { onBoard, type WorkflowChangeItem } from '@zuby/chat-core';
 import { ArrowUp, Check, ChevronDown, ChevronUp, Paperclip, Plus, Redo2, Undo2, X } from '../../components/ui/icons';
 import { Icon, Menu, Spinner, StatusOrb, Tooltip, cn } from '../../components/ui';
 import { pushToast, useStore } from '../../lib/store';

@@ -1,7 +1,7 @@
 // What the drawing tools put down next: the draw tool's pen, marker or eraser and its ink, a new note's tone, a new
 // shape and its fill. Shared by the tool bar (where it's picked) and the board (where it's used); kept while the app runs.
 import { useSyncExternalStore } from 'react';
-import type { WorkflowInk, WorkflowShapeKind, WorkflowTone } from '@appubot/protocol';
+import type { WorkflowInk, WorkflowShapeKind, WorkflowTone } from '@zuby/protocol';
 import { TOOL_KEYS, type DrawMode } from './annotations';
 import type { Tool } from './Board';
 

@@ -3,7 +3,7 @@
  * before, put on screen once it can work, unless a dialog is open by then or the checkout was left too long.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 
 const switchComputer = vi.fn(async () => {});
 vi.mock('./cloudClient', async (orig) => ({ ...(await orig<object>()), switchComputer: (...a: unknown[]) => switchComputer(...(a as [])) }));

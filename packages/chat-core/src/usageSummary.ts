@@ -7,7 +7,7 @@
  *
  * Adapted from T3 Code (MIT; see THIRD_PARTY_NOTICES.md).
  */
-import { MODEL_PRICES, PRICES_AS_OF, normalizeModel, priceOf, USAGE_WORKFLOWS_DIR, type UsageAgentRow, type UsageBucket, type UsageModelRow, type UsageRange, type UsageScope, type UsageSummary, type UsageTotals } from '@appubot/protocol';
+import { MODEL_PRICES, PRICES_AS_OF, normalizeModel, priceOf, USAGE_WORKFLOWS_DIR, type UsageAgentRow, type UsageBucket, type UsageModelRow, type UsageRange, type UsageScope, type UsageSummary, type UsageTotals } from '@zuby/protocol';
 
 /** One model request, as read from a log. */
 export interface UsageRecord {

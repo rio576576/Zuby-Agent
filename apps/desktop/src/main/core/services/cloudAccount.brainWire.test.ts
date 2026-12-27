@@ -75,7 +75,7 @@ const until = async (test: () => boolean, ms = 5_000): Promise<void> => {
 };
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-brain-wire-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-brain-wire-'));
   fake = new CloudFakeBackend({ state: 'no-plan', pairing: async () => { throw new Error('no computer'); }, publicUrl: () => 'http://127.0.0.1:1' });
   mac = createCore(base(join(root, 'mac'), { cloudBackendUrl: 'https://cloud.test/', cloudFetch: backend, windowHidden: () => true }));
   await mac.start();
@@ -124,7 +124,7 @@ describe('the brain’s gateway on the Mac’s account', () => {
     const v = await mac.services.cloudAccount.refresh();
     expect(v.brainWire).toBe(true);
     expect(mac.services.cloudAccount.brain.wired).toBe(true);
-    // this core's own link to the gateway (the menu bar's and Hey Appu's cloud bots) is held too
+    // this core's own link to the gateway (the menu bar's and Hey Zuby's cloud bots) is held too
     expect(mac.services.cloudAccount.link.on).toBe(true);
   });
 

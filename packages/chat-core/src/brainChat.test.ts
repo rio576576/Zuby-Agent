@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BrainEntry, BrainTask } from '@appubot/protocol';
+import type { BrainEntry, BrainTask } from '@zuby/protocol';
 import { brainMessages, brainPreview, brainReplyId, brainThread } from './brainChat';
 
 let seq = 0;

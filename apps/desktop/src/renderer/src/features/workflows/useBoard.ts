@@ -3,7 +3,7 @@
 // chat's bot) is put together with what's unsaved here, and the undo steps keep it: undo takes back only what was
 // done here.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Workflow } from '@appubot/protocol';
+import type { Workflow } from '@zuby/protocol';
 import { boardSync, letGo, type SaveState } from './boardSync';
 import { rebaseHistory, sameBoard } from './boardMerge';
 import type { BoardDoc } from './boardOps';

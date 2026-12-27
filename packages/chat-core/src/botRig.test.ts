@@ -3,7 +3,7 @@ import { BOT_BODY, botAvatarLook } from './botAvatar';
 import {
   BOT_BEATS, BOT_BLINK_MS, BOT_FACE_REST, BOT_LEAD, BotRig, beatAt, botBlink, botBoxPath, botFace, botFaceGeo, botPose, botRigState, botRigStep, botTicker,
 } from './botRig';
-import type { BotShape } from '@appubot/protocol';
+import type { BotShape } from '@zuby/protocol';
 
 const SHAPES = Object.keys(BOT_BODY) as BotShape[];
 const run = (rig: BotRig, from: number, to: number, each?: (t: number) => void) => {

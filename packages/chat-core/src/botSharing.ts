@@ -3,7 +3,7 @@
  * who reaches what): a bot is its maker's alone unless they share it with the team. The choice shows where the
  * computer has a team, on the bots that are this device's person's own.
  */
-import type { Bot, SystemInfo } from '@appubot/protocol';
+import type { Bot, SystemInfo } from '@zuby/protocol';
 
 export type BotVisibility = 'personal' | 'shared';
 

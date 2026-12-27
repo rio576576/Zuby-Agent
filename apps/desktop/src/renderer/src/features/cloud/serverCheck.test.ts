@@ -3,7 +3,7 @@
  * where they were and a toast says so with Try again. What it measured is kept for the server's dot.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 
 (globalThis as { document?: unknown }).document ??= { visibilityState: 'visible', hasFocus: () => true, addEventListener() {}, removeEventListener() {} };
 

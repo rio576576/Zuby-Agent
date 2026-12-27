@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, PushMessage, Thread, WorkflowNode } from '@appubot/protocol';
+import type { Bot, PushMessage, Thread, WorkflowNode } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import type { CoreDeps } from './context';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -63,7 +63,7 @@ async function pair(id: string, device: string, as: Parameters<Core['services'][
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-members-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-members-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -150,8 +150,8 @@ describe('a team member reaches only their own bots and shared ones', () => {
     expect((await cy.call('threads.messages', { id: boThread })).ok).toBe(true);
     const before = runtime.created.length;
     expect((await cy.call('chat.send', { botId: boBot.id, text: 'hello from Cy', attachments: [], images: [] })).ok).toBe(true);
-    await until(() => runtime.created.length > before || runtime.created.some((c) => c.env?.APPUBOT_BOT_ID === boBot.id));
-    for (const c of runtime.created.filter((x) => x.env?.APPUBOT_BOT_ID === boBot.id)) expect(c.loginScope).toBe('member:acc_bo');
+    await until(() => runtime.created.length > before || runtime.created.some((c) => c.env?.ZUBY_BOT_ID === boBot.id));
+    for (const c of runtime.created.filter((x) => x.env?.ZUBY_BOT_ID === boBot.id)) expect(c.loginScope).toBe('member:acc_bo');
     expect((await cy.call('bots.update', { id: boBot.id, patch: { instructions: 'x' } })).error?.code).toBe('forbidden');
     expect((await cy.call('bots.update', { id: boBot.id, patch: { shared: false } })).error?.code).toBe('forbidden');
     expect((await cy.call('bots.delete', { id: boBot.id })).error?.code).toBe('forbidden');

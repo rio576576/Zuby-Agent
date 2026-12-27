@@ -3,8 +3,8 @@ import {
   CLOUD_ENDED_KEEP_DAYS, keepDaysText, profilePhoto,
   cloudText, teamLoginsOptions, peopleText, priceText, seatDropOffer, shortDate,
   computerDisplayName, contactPill, planSeatsText, teamRoleNote, workPrice,
-} from '@appubot/chat-core';
-import { CLOUD_SEATS_MAX, CLOUD_TEAM_MEMBERS, type CloudAccountView, type CloudInviteForMe, type CloudPlanChangePreview, type CloudTeamLogins, type CloudTeamRole, type CloudTeamView } from '@appubot/protocol';
+} from '@zuby/chat-core';
+import { CLOUD_SEATS_MAX, CLOUD_TEAM_MEMBERS, type CloudAccountView, type CloudInviteForMe, type CloudPlanChangePreview, type CloudTeamLogins, type CloudTeamRole, type CloudTeamView } from '@zuby/protocol';
 import { AlertTriangle, ChevronDown, Copy, KeyRound, LogOut, Minus, MoreHorizontal, Pencil, Plus, RefreshCw, Search, Trash2, User, UserPlus, X } from '../../components/ui/icons';
 import { Badge, Button, CachedImg, Dialog, Icon, Input, Menu, SettingsSegmented, Spinner, Switch, cn, type MenuItem } from '../../components/ui';
 import { useNow } from '../../lib/hooks';

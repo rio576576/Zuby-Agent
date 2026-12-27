@@ -9,8 +9,8 @@ import { tmpdir } from 'node:os';
 import { request } from 'node:http';
 import { basename, join } from 'node:path';
 import { WebSocket } from 'ws';
-import { GatewayClient } from '@appubot/client';
-import { MAC_FILE_MAX_BYTES } from '@appubot/protocol';
+import { GatewayClient } from '@zuby/client';
+import { MAC_FILE_MAX_BYTES } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRelay } from '../testing/fakeRelay';
@@ -23,7 +23,7 @@ const cores: Core[] = [];
 const relays: FakeRelay[] = [];
 const roots: string[] = [];
 /** by real path as the lending computer reads it (`/private/var` on a Mac, long names for Windows' `RUNNER~1`) */
-const newRoot = (name: string) => { const r = realpathSync.native(mkdtempSync(join(tmpdir(), `appubot-${name}-`))); roots.push(r); return r; };
+const newRoot = (name: string) => { const r = realpathSync.native(mkdtempSync(join(tmpdir(), `zuby-${name}-`))); roots.push(r); return r; };
 afterEach(async () => {
   for (const c of cores.splice(0)) await c.stop();
   for (const r of relays.splice(0)) await r.close();
@@ -91,7 +91,7 @@ async function linkUp(mac: Core, cloud: Core, relay: FakeRelay): Promise<string>
 describe('what is lent', () => {
   it('is only inside a lent folder, never what holds sign-ins, and not the home folder’s own Library or dot-folders', () => {
     const home = '/Users/ada';
-    const rules = { home, folders: [home], never: ['/Users/ada/.appubot'] };
+    const rules = { home, folders: [home], never: ['/Users/ada/.zuby'] };
     expect(inside('/Users/ada/Documents/a', '/Users/ada')).toBe(true);
     expect(inside('/Users/adam', '/Users/ada')).toBe(false);
     expect(refusal('/Users/ada/Documents/a.txt', rules)).toBeNull();
@@ -99,7 +99,7 @@ describe('what is lent', () => {
     expect(refusal('/Users/bob/a.txt', rules)).toMatch(/outside/);
     expect(refusal('/Users/ada/.ssh/id_ed25519', rules)).toMatch(/never lent/);
     expect(refusal('/Users/ada/Library/Keychains/login.keychain-db', rules)).toMatch(/never lent/);
-    expect(refusal('/Users/ada/.appubot/vault.json', rules)).toMatch(/never lent/);
+    expect(refusal('/Users/ada/.zuby/vault.json', rules)).toMatch(/never lent/);
     expect(refusal('/Users/ada/Library/Application Support/Google/Chrome/Default/Cookies', rules)).toMatch(/isn’t lent/);
     expect(refusal('/Users/ada/.config/app/settings.json', rules)).toMatch(/isn’t lent/);
     // picked by name, a folder in there is lent; what holds sign-ins still never is
@@ -254,7 +254,7 @@ describe('saving back to a computer’s folders', () => {
     expect(readFileSync(join(trash.dir, 'plan.md'), 'utf8')).toBe('# The plan\n');
     // relative to the bot's own folder works too, and nothing half written is left beside it
     await files.agentPut(ctx, { path: plan, from: join('inbox', 'mac', basename(fetched.path)) });
-    expect(readdirSync(docs).filter((n) => n.includes('.appubot-'))).toEqual([]);
+    expect(readdirSync(docs).filter((n) => n.includes('.zuby-'))).toEqual([]);
 
     // what the person sees: when a bot last saved, and which file
     const l = mac.services.macLink.status().links[0]!;
@@ -321,7 +321,7 @@ describe('saving back to a computer’s folders', () => {
     await expect(put(join(home, 'Documents', '.git', 'hooks', 'post-checkout'))).rejects.toThrow(/Hidden files/);
     await expect(put(join(home, 'Documents', '.env'))).rejects.toThrow(/Hidden files/);
     await expect(put(join(mac.ctx.paths.dataDir, 'mac-link.json'))).rejects.toThrow(/outside|never lent/);
-    await expect(put('/etc/hosts-appubot')).rejects.toThrow(/outside/);
+    await expect(put('/etc/hosts-zuby')).rejects.toThrow(/outside/);
     await expect(put(join(home, 'Documents'))).rejects.toThrow(/is a folder/);
     await expect(put('Documents/plan.md')).rejects.toThrow(/full path/);
     expect(existsSync(join(home, 'Documents', '.env'))).toBe(false);

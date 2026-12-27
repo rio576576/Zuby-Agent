@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FormFieldSchema, FormVaultKind, VaultKind, type Message } from '@appubot/protocol';
+import { FormFieldSchema, FormVaultKind, VaultKind, type Message } from '@zuby/protocol';
 import {
   appCardState, appCardText, botCardDoneText, botCardFields, botCardSetup, cleanFormValues, fieldProblem, fileValue, fileValueId, fileValueName, formAnswerRows, formAnswerText, formChangeRows, formDeclinedText, formDeclineLabel, formEyebrow,
   formProblems, formSubmitLabel, formTitle, initialFormValues, openQuestion, routineFormCron, routineFormFields, routineFormSpec, TELEGRAM_FORM_FIELDS, vaultFormFields, withoutSecrets,

@@ -9,7 +9,7 @@
  */
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { PowerStatus, Settings } from '@appubot/protocol';
+import type { PowerStatus, Settings } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { Mutex, RpcError, errMsg } from '../util';
 import { machineParams, t } from '../i18n';
@@ -52,14 +52,14 @@ export const LOW_BATTERY_PCT = 15;
 export const RESUME_BATTERY_PCT = 20;
 const BATTERY_POLL_MS = 60_000;
 /** the single, Mac-wide rule file of earlier builds (it names one user) */
-export const LEGACY_LID_RULE_PATH = '/etc/sudoers.d/appubot_pmset';
-export const RECOVERY_LABEL = 'ai.appubot.desktop.power-recovery';
+export const LEGACY_LID_RULE_PATH = '/etc/sudoers.d/zuby_pmset';
+export const RECOVERY_LABEL = 'ai.zuby.desktop.power-recovery';
 /** `power-lid-<pid>.json`, one per run (and the single `power-lid.json` of earlier builds) */
 const MARKER_RE = /^power-lid(?:-\d+)?\.json$/;
 
 /** One rule file per user, so one user's install or removal never touches another's (no dot, or sudo skips it). */
 export function lidRulePath(user: string): string {
-  return `/etc/sudoers.d/appubot_pmset_${user.replace(/[^A-Za-z0-9_-]/g, '_')}`;
+  return `/etc/sudoers.d/zuby_pmset_${user.replace(/[^A-Za-z0-9_-]/g, '_')}`;
 }
 
 /** The sudoers rule: exactly these two commands, for this user only (no alias, which two users' files would both define). */

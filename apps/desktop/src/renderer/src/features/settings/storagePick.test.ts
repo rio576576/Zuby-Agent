@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { StorageEntry } from '@appubot/protocol';
+import type { StorageEntry } from '@zuby/protocol';
 import { firstOrder, keepPicked, matchEntries, orderEntries, pickState, pickedOf, toggleAll, togglePick } from './storagePick';
 
 const e = (id: string, bytes: number, at: number, more: Partial<StorageEntry> = {}): StorageEntry => ({ id, name: `${id}.pdf`, bytes, at, ...more });

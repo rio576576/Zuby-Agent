@@ -1,5 +1,5 @@
 /** Small readers over messages shared by the desktop and phone transcripts. */
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 
 /** The desktop composer appends attached paths as "Files: /path" lines; the transcripts show them as chips instead. */
 export function splitFileLines(text: string): { body: string; paths: string[] } {

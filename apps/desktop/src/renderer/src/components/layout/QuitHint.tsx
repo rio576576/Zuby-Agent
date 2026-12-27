@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { BotAvatar } from '../ui/BotAvatar';
 import { cn } from '../ui';
 import { native } from '../../lib/native';

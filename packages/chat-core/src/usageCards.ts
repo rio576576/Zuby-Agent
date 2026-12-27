@@ -2,7 +2,7 @@
  * The Usage page as cards: a limit's name, what is left of it and when it starts over, how much is used, and, once it
  * runs low or out, a sentence on what to do. Words and numbers only: each app draws them.
  */
-import type { BrainStatus, Credits, LimitWindow, ProviderLimits } from '@appubot/protocol';
+import type { BrainStatus, Credits, LimitWindow, ProviderLimits } from '@zuby/protocol';
 import { brainMeters, type BrainMeter } from './brainUsage';
 import { bytes } from './format';
 import { t, tn } from './i18n';

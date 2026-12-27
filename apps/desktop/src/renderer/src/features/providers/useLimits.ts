@@ -5,8 +5,8 @@
  * (`limitsSupported` false) is never asked.
  */
 import { useEffect, useRef, useState } from 'react';
-import { LIMIT_HISTORY_KEEP_MS } from '@appubot/chat-core';
-import type { LimitSample, ProviderLimits } from '@appubot/protocol';
+import { LIMIT_HISTORY_KEEP_MS } from '@zuby/chat-core';
+import type { LimitSample, ProviderLimits } from '@zuby/protocol';
 import { rpc } from '../../lib/gateway';
 import { call } from '../../lib/actions';
 import { getState, setState, useStore } from '../../lib/store';

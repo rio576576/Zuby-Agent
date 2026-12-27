@@ -1,5 +1,5 @@
 /**
- * Phone notifications: the computer asks the Zuby Agent Connect relay (`POST /push` on connect.appubot.com) to send them
+ * Phone notifications: the computer asks the Zuby Agent Connect relay (`POST /push` on connect.zuby.com) to send them
  * through Firebase Cloud Messaging, so they reach a phone whose app is closed. The relay takes a request only from the
  * room's owner: the computer signs PUSH_CONTEXT, the relay's single-use nonce and SHA-256 of the body with the Ed25519
  * key its Connect room is named after (Connect on or off: only the identity is needed). `GET /push` hands out a nonce
@@ -20,7 +20,7 @@ export const PRESENCE_EVERY_MS = 20_000;
 export const PRESENCE_TTL_MS = 45_000;
 
 /** What the computer signs for the relay: this context (UTF-8), the nonce's bytes, then SHA-256 of the body. */
-export const PUSH_CONTEXT = 'appubot-push-v1\n';
+export const PUSH_CONTEXT = 'zuby-push-v1\n';
 /** the request's proof, base64url each: the Ed25519 public key, the relay's nonce, the signature */
 export const PUSH_HEADER = { key: 'x-push-key', nonce: 'x-push-nonce', sig: 'x-push-sig' } as const;
 /** what the relay takes in one request (bigger is refused, longer texts are cut) */

@@ -209,7 +209,7 @@ describe('VoiceHostCore', () => {
     const texts: string[] = [];
     const gen = f.addon.offlineTtsGenerateAsyncWithConfig;
     f.addon.offlineTtsGenerateAsyncWithConfig = (t, g) => { texts.push((g as { text: string }).text); return gen(t, g); };
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-kokoro-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-kokoro-'));
     writeFileSync(join(dir, 'lexicon-gb-en.txt'), 'git ɡ ˈ ɪ t\nhub h ˈ ʌ b\non ɑ n\n');
     writeFileSync(join(dir, 'lexicon-us-en.txt'), 'hi h ˈ I\n');
     try {

@@ -11,19 +11,19 @@
 // `ActivityRow`, `ActivityThinkingRow`, `ActivityNoteRow`, `ActivityToolRow`, `ToolCallSummary`, `ToolCallStatusIcon`,
 // `InitialThinking`, `LiveFoldTitle`) and src/features/sessions/model/transcriptActivity.ts (`nestedScrollAbsorbsWheel`).
 //
-// Changed for AppuBot: the status line wears the bot's own avatar (MonoCode: the agent's logo) and says "Waiting for
+// Changed for Zuby Agent: the status line wears the bot's own avatar (MonoCode: the agent's logo) and says "Waiting for
 // you" while an approval waits (they stay docked above the composer); a run's header counts its failures in red; any
 // row with something to show opens onto it (a command's output, a diff, the screen after a computer step: the chat's
 // own ToolDetails), not only a failed one, and a failure's explaining line shows under its row unopened; edits open
 // their diff inline rather than in a hover popover; there are no subagent rows or background tasks; the tab-visibility
 // context is left out (Zuby Agent keeps one transcript); Reduce motion turns every move off (workTrail.css).
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import {
   activityStillRunning, editedFiles, failedCount, failureInfo, foldableWork, formatTurnHeaderLabel, hasMoreThanSummary,
   initialThinkingIndex, needsApproval, proseSummary, toolMeta, toolState, trailItems, trailSentence, turnHeader, workKind,
   workSummaryLine, type ToolCallPart, type TrailItem, type TrailOptions, type TrailStep, type WorkGroupKind,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { BotAvatar, Icon, cn } from '../../components/ui';
 import {
   Bot, ChevronRight, ComputerUse, File, GlobeSimple, Hammer, MessageSquare, Minus, PenLine, Plug, Search, Send, SquareTerminal, X,

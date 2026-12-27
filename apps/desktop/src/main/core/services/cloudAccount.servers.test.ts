@@ -12,9 +12,9 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WS from 'ws';
-import { relayFetch, relaySession } from '@appubot/client';
-import { fromBase64Url, makePairGrant, pairGrantPublicKey, roomIdForPublicKey, verifyPairGrant, type CloudWorkspace } from '@appubot/protocol';
-import { extraComputers, ownServers, workingClouds } from '@appubot/chat-core';
+import { relayFetch, relaySession } from '@zuby/client';
+import { fromBase64Url, makePairGrant, pairGrantPublicKey, roomIdForPublicKey, verifyPairGrant, type CloudWorkspace } from '@zuby/protocol';
+import { extraComputers, ownServers, workingClouds } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { buildHandlers } from '../handlers';
@@ -69,7 +69,7 @@ const backend: typeof fetch = async (input, init) => {
   if (!st.on) return refuse(404, 'not_found', 'No such route.');
   if (path === '/servers/claims' && method === 'POST') {
     if (st.list.length >= st.slots) return refuse(409, 'plan_limit', 'No place left.');
-    return json(200, { id: 'clm_1', code: 'K7QM-9TDW-X2PH', expiresAt: Date.now() + 600_000, command: 'curl -fsSL https://account.appubot.com/server | sh -s -- K7QM-9TDW-X2PH' });
+    return json(200, { id: 'clm_1', code: 'K7QM-9TDW-X2PH', expiresAt: Date.now() + 600_000, command: 'curl -fsSL https://account.zuby.com/server | sh -s -- K7QM-9TDW-X2PH' });
   }
   if (path === '/servers/claims/clm_1' && method === 'GET') {
     return json(200, { state: st.claim, ...(st.claim === 'found' ? { server: { id: SERVER_ID, hostName: 'hetzner-box', specs: { cpu: 4, memoryMb: 8192, diskGb: 80, os: 'Debian 12' }, check: '4821' } } : {}) });
@@ -112,7 +112,7 @@ const until = async (test: () => boolean, ms = 15_000): Promise<void> => {
 };
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-cloud-servers-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cloud-servers-'));
   relay = new FakeRelay();
   await relay.listening;
   // the stand-in server: a core holding its own room on the relay, whose /api/pair also takes a grant, checked with

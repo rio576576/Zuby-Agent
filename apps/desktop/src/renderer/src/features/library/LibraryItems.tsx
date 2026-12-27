@@ -4,8 +4,8 @@
 // a clip or a document the viewer, a file on the web the browser. In select mode (or with Mod or Shift) a click picks a
 // file the computer keeps instead, which then shows a check mark and an accent edge.
 import { createContext, useContext, useEffect, useLayoutEffect, useReducer, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
-import { ANY_BOT, LIBRARY_FOLDERS_MAX, type LibraryItem, type LibraryType } from '@appubot/protocol';
-import { bytes, clockTime, fileExtLabel, fileTitle, libraryType } from '@appubot/chat-core';
+import { ANY_BOT, LIBRARY_FOLDERS_MAX, type LibraryItem, type LibraryType } from '@zuby/protocol';
+import { bytes, clockTime, fileExtLabel, fileTitle, libraryType } from '@zuby/chat-core';
 import { Check, Download, ExternalLink, Folder, FolderInput, FolderOpen, FolderPlus, MessageCircle, MoreHorizontal, Play, Trash2, Waypoints, X } from '../../components/ui/icons';
 import { BotAvatar, Icon, Menu, RevealImg, cn, type MenuItem, type MenuItems } from '../../components/ui';
 import { ROW_HOVER } from '../../components/layout/PanelChrome';

@@ -8,8 +8,8 @@
  * `brain.wire` is off, 403 while the account's brain is), at most every CHECK_EVERY_MS and again when the account's
  * brain is seen on; a failure to ask keeps what was known.
  */
-import { brainGatewayBase, brainGatewaySocketUrl, brainPathFor } from '@appubot/client';
-import { safeGatewayPath } from '@appubot/protocol';
+import { brainGatewayBase, brainGatewaySocketUrl, brainPathFor } from '@zuby/client';
+import { safeGatewayPath } from '@zuby/protocol';
 import { RpcError, errMsg } from '../util';
 
 /** how long an answer from the gateway's health holds */

@@ -9,8 +9,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { APPUBOT_AI_PROVIDER_ID, type CloudCreditSettings, type CloudPromo } from '@appubot/protocol';
-import { agentDisplayName } from '@appubot/chat-core';
+import { ZUBY_AI_PROVIDER_ID, type CloudCreditSettings, type CloudPromo } from '@zuby/protocol';
+import { agentDisplayName } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import type { CloudDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -23,7 +23,7 @@ interface World { core: Core; root: string; runtime: FakeRuntime; backend: { day
 const worlds: World[] = [];
 
 function make(o: { signedIn?: boolean; cloud?: CloudDeps; day?: Partial<CloudPromo>; installFails?: boolean } = {}): World {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-promo-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-promo-'));
   const dataDir = join(root, 'data');
   mkdirSync(dataDir, { recursive: true });
   if (o.signedIn !== false) writeFileSync(join(dataDir, 'cloud-account.json'), JSON.stringify({ token: 'cs_test', sealed: false, email: 'you@example.com', signedInAt: 0 }));
@@ -83,7 +83,7 @@ describe('the free Claude day on a Mac', () => {
     expect(promoOf(w)).toBeUndefined();
     // nothing was started: no token asked for, no agent
     expect(w.backend.calls).not.toContain('POST /v1/promo/start');
-    expect(w.core.services.providers.list().some((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+    expect(w.core.services.providers.list().some((p) => p.id === ZUBY_AI_PROVIDER_ID)).toBe(false);
   });
 
   it('needs the sign-in to start', async () => {
@@ -118,16 +118,16 @@ describe('the free Claude day on a Mac', () => {
     expect(readFileSync(file, 'utf8')).toContain('cp_day_token');
     if (process.platform !== 'win32') expect(statSync(file).mode & 0o777).toBe(0o600);
     expect(JSON.stringify(s.system.info())).not.toContain('cp_day_token');
-    expect(w.runtime.hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toMatchObject({ ANTHROPIC_BASE_URL: 'https://cloud.test/v1/ai', ANTHROPIC_AUTH_TOKEN: 'cp_day_token', ANTHROPIC_MODEL: MODEL });
-    const gift = s.providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)!;
+    expect(w.runtime.hooks.secretEnv?.(ZUBY_AI_PROVIDER_ID)).toMatchObject({ ANTHROPIC_BASE_URL: 'https://cloud.test/v1/ai', ANTHROPIC_AUTH_TOKEN: 'cp_day_token', ANTHROPIC_MODEL: MODEL });
+    const gift = s.providers.list().find((p) => p.id === ZUBY_AI_PROVIDER_ID)!;
     // "Claude" under the profile "Zuby Agent Launch Gift"; its one model is "Claude" too, and no alias of Claude Code's runs another
     expect(gift).toMatchObject({ name: 'Claude', authStatus: 'authenticated', auth: { account: 'Zuby Agent Launch Gift' }, profile: { of: 'claude-code', name: 'Zuby Agent Launch Gift', source: 'credit' } });
     expect(agentDisplayName(gift, s.providers.list())).toBe('Claude · Zuby Agent Launch Gift');
-    expect(w.runtime.getProviders().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)!.oneModel).toEqual({ id: MODEL, name: 'Claude' });
-    expect(w.runtime.hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toMatchObject({ ANTHROPIC_DEFAULT_SONNET_MODEL: MODEL, ANTHROPIC_DEFAULT_OPUS_MODEL: MODEL, ANTHROPIC_DEFAULT_FABLE_MODEL: MODEL, CLAUDE_CODE_SUBAGENT_MODEL: MODEL });
+    expect(w.runtime.getProviders().find((p) => p.id === ZUBY_AI_PROVIDER_ID)!.oneModel).toEqual({ id: MODEL, name: 'Claude' });
+    expect(w.runtime.hooks.secretEnv?.(ZUBY_AI_PROVIDER_ID)).toMatchObject({ ANTHROPIC_DEFAULT_SONNET_MODEL: MODEL, ANTHROPIC_DEFAULT_OPUS_MODEL: MODEL, ANTHROPIC_DEFAULT_FABLE_MODEL: MODEL, CLAUDE_CODE_SUBAGENT_MODEL: MODEL });
     expect(JSON.stringify(gift)).not.toMatch(/haiku/i);
     // the person's pick on the gift's last page: that bot alone, on the gift's model
-    expect(s.promo.useBot(first.id, true)).toMatchObject({ providerId: APPUBOT_AI_PROVIDER_ID, modelId: MODEL, fast: false });
+    expect(s.promo.useBot(first.id, true)).toMatchObject({ providerId: ZUBY_AI_PROVIDER_ID, modelId: MODEL, fast: false });
     expect(promoOf(w)).toMatchObject({ state: 'on', bots: 1 });
     expect(s.bots.get(codex.id)!.providerId).toBe('codex');
     expect(() => s.bots.update(first.id, { modelId: 'claude-sonnet-5-5' })).toThrow(/its own Claude model only/);
@@ -140,27 +140,27 @@ describe('the free Claude day on a Mac', () => {
 
     // picked in a bot's model picker (`bots.update`) is remembered the same way; one moved off by hand stays where it was put
     const picked = s.bots.create({ name: 'Picked in the picker', providerId: 'codex' } as never);
-    s.bots.update(picked.id, { providerId: APPUBOT_AI_PROVIDER_ID, modelId: MODEL });
-    s.bots.update(codex.id, { providerId: APPUBOT_AI_PROVIDER_ID, modelId: MODEL });
+    s.bots.update(picked.id, { providerId: ZUBY_AI_PROVIDER_ID, modelId: MODEL });
+    s.bots.update(codex.id, { providerId: ZUBY_AI_PROVIDER_ID, modelId: MODEL });
     s.bots.update(codex.id, { providerId: 'claude-code' });
     // a bot made on the gift has nothing of its own to go back to
-    const made = s.bots.create({ name: 'Made today', providerId: APPUBOT_AI_PROVIDER_ID } as never);
-    expect(made.providerId).toBe(APPUBOT_AI_PROVIDER_ID);
+    const made = s.bots.create({ name: 'Made today', providerId: ZUBY_AI_PROVIDER_ID } as never);
+    expect(made.providerId).toBe(ZUBY_AI_PROVIDER_ID);
     expect(promoOf(w)).toMatchObject({ bots: 3 });
 
     s.promo.finish('ended');
     expect(promoOf(w)).toMatchObject({ state: 'over', why: 'ended' });
     expect(s.credit.active()).toBe(false);
     expect(existsSync(file)).toBe(false);
-    expect(s.providers.list().some((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toBe(false);
-    expect(w.runtime.hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toBeUndefined();
+    expect(s.providers.list().some((p) => p.id === ZUBY_AI_PROVIDER_ID)).toBe(false);
+    expect(w.runtime.hooks.secretEnv?.(ZUBY_AI_PROVIDER_ID)).toBeUndefined();
     const after = s.bots.list();
     expect(after.find((b) => b.id === first.id)).toMatchObject(before[first.id]!);
     expect(after.find((b) => b.id === picked.id)!.providerId).toBe('codex');
     // moved by hand: left where the user put it
     expect(after.find((b) => b.id === codex.id)!.providerId).toBe('claude-code');
     expect(after.find((b) => b.id === made.id)!.providerId).toBe(defaults.defaultProviderId);
-    expect(after.some((b) => b.providerId === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+    expect(after.some((b) => b.providerId === ZUBY_AI_PROVIDER_ID)).toBe(false);
     expect(s.settings.get().defaultProviderId).toBe(defaults.defaultProviderId);
     expect(s.settings.get().defaultModelId ?? '').toBe(defaults.defaultModelId ?? '');
     // said once (the day is over at the backend too: one still open there would be offered again)
@@ -213,7 +213,7 @@ describe('the free Claude day on a Mac', () => {
     closed.backend.day = { ...closed.backend.day, open: false };
     await closed.core.services.promo.check();
     expect(promoOf(closed)).toMatchObject({ state: 'over', why: 'ended' });
-    expect(closed.core.services.bots.list().some((b) => b.providerId === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+    expect(closed.core.services.bots.list().some((b) => b.providerId === ZUBY_AI_PROVIDER_ID)).toBe(false);
 
     // Zuby Agent closed over the day's end: the next launch puts everything back before anything else
     const late = make();
@@ -226,7 +226,7 @@ describe('the free Claude day on a Mac', () => {
     const again = new (late.core.services.promo.constructor as new (ctx: unknown) => typeof late.core.services.promo)((late.core.services.promo as unknown as { ctx: unknown }).ctx);
     again.start();
     again.stop();
-    expect(late.core.services.bots.list().some((b) => b.providerId === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+    expect(late.core.services.bots.list().some((b) => b.providerId === ZUBY_AI_PROVIDER_ID)).toBe(false);
     expect(late.core.services.credit.active()).toBe(false);
   });
 
@@ -240,7 +240,7 @@ describe('the free Claude day on a Mac', () => {
     const was = bot.providerId;
     s.promo.useBot(bot.id, true);
     const group = s.groups.create({ name: 'Crew', botIds: [bot.id] } as never);
-    s.groups.update(group.id, { providerId: APPUBOT_AI_PROVIDER_ID } as never);
+    s.groups.update(group.id, { providerId: ZUBY_AI_PROVIDER_ID } as never);
 
     // switched off (or its pool spent): over here, the bot and the group off the gift's agent
     w.backend.day = { ...w.backend.day, open: false };
@@ -290,8 +290,8 @@ describe('the free Claude day on a Mac', () => {
     again.start();
     again.stop();
     expect(s.credit.active()).toBe(false);
-    expect(s.bots.get(bot.id)!.providerId).toBe(was === APPUBOT_AI_PROVIDER_ID ? 'claude-code' : was);
-    expect(s.providers.list().some((x) => x.id === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+    expect(s.bots.get(bot.id)!.providerId).toBe(was === ZUBY_AI_PROVIDER_ID ? 'claude-code' : was);
+    expect(s.providers.list().some((x) => x.id === ZUBY_AI_PROVIDER_ID)).toBe(false);
   });
 });
 

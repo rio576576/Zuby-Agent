@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { Store } from './store';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-store-voice-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-store-voice-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 const load = (voice: unknown) => {

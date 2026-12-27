@@ -25,14 +25,14 @@
  */
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import type { AgentCatalog, CatalogModel, Provider, ProviderOptionDescriptor, ProviderOptionSelection, ServerProviderModel } from '@appubot/protocol';
-import { AGENT_DEFAULT_EFFORT, DEFAULT_VARIANT_CHOICE_ID, FAST_MODE_OPTION_IDS, ProviderInstanceId, catalogCapabilities, catalogProviderModels, claudeCatalogHasModel, fastModeSwitch, findProviderModel, modelDisplayName, offeredModels, optionRowId, pickSelections, providerBase, reasoningSelect, rowSelections, startRowId, withModelOption } from '@appubot/protocol';
+import type { AgentCatalog, CatalogModel, Provider, ProviderOptionDescriptor, ProviderOptionSelection, ServerProviderModel } from '@zuby/protocol';
+import { AGENT_DEFAULT_EFFORT, DEFAULT_VARIANT_CHOICE_ID, FAST_MODE_OPTION_IDS, ProviderInstanceId, catalogCapabilities, catalogProviderModels, claudeCatalogHasModel, fastModeSwitch, findProviderModel, modelDisplayName, offeredModels, optionRowId, pickSelections, providerBase, reasoningSelect, rowSelections, startRowId, withModelOption } from '@zuby/protocol';
 import {
   DEFAULT_MODEL_PICKER_SETTINGS, adjacentModelPickerProvider, agentDisplayName, agentInstanceEntries, buildModelPickerList, columnControls, describeComposerEffort, describeModelPickerSidebarItem,
   effortText, getAppModelOptionsForInstance, getDisplayModelName, getTraitsSelection, getTriggerDisplayModelName, giftModelName, resolveModelPickerInitialState,
   selectableProviderOptionChoices, splitSpeed, toggleModelPickerSection, agentOutText, resetText, limitsForModel, modelLimitText, modelMarkId, offeredInCloud, plansToConnect, providerInitials, providerLogin, providerMark, formatTokens,
   type MessageResolver, type ModelLimits, type ModelPickerInput, type ModelPickerRow, type ModelPickerTab, type ModelPickerViewState, type TraitsSelectionInput,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { Check, ChevronDown, ChevronRight, Plus, RefreshCw, RotateCcw, Search, Star, Workflow, Zap } from '../../components/ui/icons';
 import { FIELD_CLASS, Icon, Popover, ROW_ON, ROW_PRESS, Skeleton, Spinner, cn } from '../../components/ui';
 import { SEGMENT, SEGMENT_SIZE, SEGMENT_TRACK, SegmentChip } from '../../components/ui/Tabs';
@@ -147,7 +147,7 @@ function useAgents(current: string, all: boolean): Agent[] {
 
 /* ---------- favourites ---------- */
 
-const FAV_KEY = 'appubot.modelFavorites';
+const FAV_KEY = 'zuby.modelFavorites';
 const favKey = (providerId: string, modelId: string) => `${providerId}::${modelId}`;
 const readFavs = (): string[] => {
   try {

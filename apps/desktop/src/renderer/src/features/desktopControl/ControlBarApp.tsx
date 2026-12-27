@@ -2,7 +2,7 @@
 // electron/controlBar.ts; core services/desktopControl.ts): which bot, doing what, and Stop. It talks to this
 // computer's own gateway only, never the store the main window keeps, so it changes nothing of that window's.
 import { useEffect, useState } from 'react';
-import { BOT_COLORS, type BotShape, type MacControlStatus } from '@appubot/protocol';
+import { BOT_COLORS, type BotShape, type MacControlStatus } from '@zuby/protocol';
 import { BotAvatar, Button, cn } from '../../components/ui';
 import { Stop } from '../../components/ui/icons';
 import { initGateway } from '../../lib/gateway';

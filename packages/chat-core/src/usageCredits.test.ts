@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CreditEntry, Credits } from '@appubot/protocol';
+import type { CreditEntry, Credits } from '@zuby/protocol';
 import { shortDate } from './cloud';
 import { creditEntryText, creditMeters, creditsChange, creditsLeftOf, creditsNumber, creditsOutText, creditsRenewal } from './usageCredits';
 

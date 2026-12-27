@@ -4,8 +4,8 @@
 // the wait is asked again on every tick, so a transcript that comes in late ends a long-quiet turn at once. A turn (or
 // segment) far fainter than your own voice is never heard at all, and what Whisper writes for silence ("you",
 // "Thank you.", one word over and over) is dropped when the audio was quiet. Pure, so it runs in tests.
-import type { Settings } from '@appubot/protocol';
-import { VOICE_PCM_RATE, findVoiceModel } from '@appubot/protocol';
+import type { Settings } from '@zuby/protocol';
+import { VOICE_PCM_RATE, findVoiceModel } from '@zuby/protocol';
 import { isNoise, speechWords } from './bargeIn';
 
 /** quiet that ends a turn after a finished sentence, and after one left open (or nothing heard yet) */

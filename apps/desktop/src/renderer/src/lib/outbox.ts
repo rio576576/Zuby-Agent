@@ -13,9 +13,9 @@
  * (`<dataDir>/sent-ids.json` there), so nothing arrives twice.
  */
 import { create } from 'zustand';
-import { CLOUD_READY_TIMEOUT_MS } from '@appubot/client';
-import { LOCAL_PREFIX, TRANSIENT_CODES, isLocalId, localMessages, localTime, newLocalId, type LocalFile } from '@appubot/chat-core';
-import type { Message } from '@appubot/protocol';
+import { CLOUD_READY_TIMEOUT_MS } from '@zuby/client';
+import { LOCAL_PREFIX, TRANSIENT_CODES, isLocalId, localMessages, localTime, newLocalId, type LocalFile } from '@zuby/chat-core';
+import type { Message } from '@zuby/protocol';
 import { GatewayError, errorMessage, uploadTo, type GatewayLike } from './gateway';
 import { t } from './i18n';
 

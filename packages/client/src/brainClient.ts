@@ -16,7 +16,7 @@ import {
   BrainServerFrameSchema, BrainStatusSchema, BrainTasksSchema, BrainTicketSchema, CLOUD_API_URL,
   type Bot, type BrainBots, type BrainChat, type BrainChats, type BrainClientFrame, type BrainEntries, type BrainEntry, type BrainFiles, type BrainNotice,
   type BrainServerFrame, type BrainStatus, type BrainTask, type BrainTasks, type BrainTicket, type BrainTurnState,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { z } from 'zod';
 import type { WebSocketLike } from './relaySession';
 

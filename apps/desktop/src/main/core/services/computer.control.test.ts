@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -52,7 +52,7 @@ describe('Take control on a Mac', () => {
   const grab = () => core.services.computer.takeControl({ key: 'conn:7', name: 'Sam’s iPhone', via: 'live' });
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-control-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-control-'));
     core = makeCore(root, backend(log, (a) => { if (a.type === 'type' && a.text === 'grab') grab(); }), false);
     await core.start();
     core.services.computer.settleMs = 0;
@@ -159,7 +159,7 @@ describe('the bots’ own screen (your Zuby Agent computer)', () => {
   const log: { a: ComputerAction; o?: ActOptions }[] = [];
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-control-cloud-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-control-cloud-'));
     core = makeCore(root, backend(log), true);
     await core.start();
     core.services.computer.settleMs = 0;
@@ -203,7 +203,7 @@ describe('the bots’ own screen (your Zuby Agent computer)', () => {
 
 describe('the screen of a computer that is one bot’s', () => {
   it('takes no turns between that bot’s chats, and all of them wait while a person has control', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-control-one-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-control-one-'));
     const log: { a: ComputerAction; o?: ActOptions }[] = [];
     const core = makeCore(root, backend(log), true, true);
     try {

@@ -1,7 +1,7 @@
 // A shape on the board: rectangle, circle, diamond, triangle (either way up), oval or star, filled with a light wash of
 // its colour and outlined in it, with text centred inside.
 import type { PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent } from 'react';
-import type { WorkflowInk, WorkflowShape, WorkflowShapeKind } from '@appubot/protocol';
+import type { WorkflowInk, WorkflowShape, WorkflowShapeKind } from '@zuby/protocol';
 import { useT } from '../../lib/i18n';
 import { roundedPath, shapePath } from './annotations';
 import { inkColor } from './tones';

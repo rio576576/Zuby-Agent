@@ -216,8 +216,8 @@ describe('the client', () => {
   });
 
   it('names the web app\'s localStorage keys, which the site reads for the signed-in account', () => {
-    expect(webAnalyticsKey('account')).toBe('appubot:analytics:account');
-    expect(webAnalyticsKey('id')).toBe('appubot:analytics:id');
+    expect(webAnalyticsKey('account')).toBe('zuby:analytics:account');
+    expect(webAnalyticsKey('id')).toBe('zuby:analytics:id');
   });
 
   it('keeps events through a failed send', async () => {
@@ -459,9 +459,9 @@ describe('no personal data', () => {
     for (const event of Object.keys(ANALYTICS_EVENTS)) client.track(event as never, sneaky as never);
     client.identify('acc_1', { traits: sneaky as never });
     client.setTraits({ heard_from: 'friend', ...sneaky } as never);
-    client.identify('acc_1', { traits: { email: 'sarthak@appubot.com' } as never });
-    client.countUsage({ model: 'sarthak@appubot.com', agent: 'codex', messages: 1 });
-    client.captureException(new Error('failed to read /Users/sarthak/Documents/taxes.pdf for sarthak@appubot.com: "please send the invoice to my boss"'));
+    client.identify('acc_1', { traits: { email: 'sarthak@zuby.com' } as never });
+    client.countUsage({ model: 'sarthak@zuby.com', agent: 'codex', messages: 1 });
+    client.captureException(new Error('failed to read /Users/sarthak/Documents/taxes.pdf for sarthak@zuby.com: "please send the invoice to my boss"'));
     await client.flush();
     assertOnlyCatalog(events());
     const json = JSON.stringify(sent);
@@ -472,9 +472,9 @@ describe('no personal data', () => {
     expect(scrubMessage('ENOENT: open \'/home/ann/notes/plan.md\' failed')).toBe("ENOENT: open '<path>' failed");
     expect(scrubMessage('fetch https://x.com/a?b=c failed for ann@x.io')).toBe('fetch <url> failed for <email>');
     expect(scrubMessage('Cannot read properties of undefined (reading \'id\')')).toBe("Cannot read properties of undefined (reading 'id')");
-    expect(scrubFilename('/Users/ann/Applications/AppuBot.app/Contents/Resources/app.asar/out/main/index.js')).toBe('app.asar/out/main/index.js');
+    expect(scrubFilename('/Users/ann/Applications/Zuby Agent.app/Contents/Resources/app.asar/out/main/index.js')).toBe('app.asar/out/main/index.js');
     expect(scrubFilename('C:\\Users\\Ann\\AppData\\Local\\Programs\\Zuby Agent\\resources\\app.asar\\out\\renderer\\x.js')).toBe('app.asar/out/renderer/x.js');
-    expect(scrubFilename('https://appu.bot/_next/static/chunks/12.js?v=1')).toBe('_next/static/chunks/12.js');
+    expect(scrubFilename('https://zuby.bot/_next/static/chunks/12.js?v=1')).toBe('_next/static/chunks/12.js');
     expect(scrubFilename('/home/ann/secret/thing.js')).toBe('thing.js');
     const err = new TypeError('x is not a function', { cause: new Error('at /home/ann/x/y.txt') });
     err.stack = 'TypeError: x is not a function\n    at send (/Users/ann/app.asar/out/main/index.js:10:5)\n    at async run (node:internal/process:1:1)';
@@ -490,9 +490,9 @@ describe('no personal data', () => {
 
 describe('first touch and the visit', () => {
   it('reads the referrer site, UTM tags and landing page, never our own site', () => {
-    expect(firstTouch('https://appu.bot/compare?utm_source=x&utm_medium=social&utm_campaign=launch&email=a@b.c', 'https://www.google.com/search?q=private'))
+    expect(firstTouch('https://zuby.bot/compare?utm_source=x&utm_medium=social&utm_campaign=launch&email=a@b.c', 'https://www.google.com/search?q=private'))
       .toEqual({ landing_path: '/compare', utm_source: 'x', utm_medium: 'social', utm_campaign: 'launch', ref_domain: 'google.com' });
-    expect(firstTouch('https://appu.bot/', 'https://appu.bot/pricing')).toEqual({ landing_path: '/' });
+    expect(firstTouch('https://zuby.bot/', 'https://zuby.bot/pricing')).toEqual({ landing_path: '/' });
   });
 
   it('goes through checkout metadata and back', () => {

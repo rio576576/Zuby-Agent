@@ -1,11 +1,11 @@
 /**
- * Hey Appu's drawings on the screen (renderer `features/floating/draw/DrawApp.tsx`): one see-through, frameless window
+ * Hey Zuby's drawings on the screen (renderer `features/floating/draw/DrawApp.tsx`): one see-through, frameless window
  * over each whole display, above ordinary windows at the agent cursor's level, never taking the keyboard and kept out
  * of screen captures (content protection), so a frame the planner reads never shows its own drawings. Clicks go
  * through it everywhere but a drawing's line and its words: the page hit-tests them and says when the pointer is on
- * one (`appubot:drawHit`); Linux forwards no pointer moves to a click-through window, so main reads the pointer for
- * it instead (`appubot:drawPointer`). A page shows its window only while it has drawings (`appubot:floatShow`).
- * The windows exist only while `settings.heyAppu.enabled` is on.
+ * one (`zuby:drawHit`); Linux forwards no pointer moves to a click-through window, so main reads the pointer for
+ * it instead (`zuby:drawPointer`). A page shows its window only while it has drawings (`zuby:floatShow`).
+ * The windows exist only while `settings.heyZuby.enabled` is on.
  */
 import { ipcMain, screen, type BrowserWindow, type Display } from 'electron';
 import { t } from '../core/i18n';
@@ -56,7 +56,7 @@ function sync(): void {
 function registerIpc(): void {
   if (ipcReady) return;
   ipcReady = true;
-  ipcMain.on('appubot:drawHit', (e, hit: boolean) => {
+  ipcMain.on('zuby:drawHit', (e, hit: boolean) => {
     const w = layerOf(e);
     if (!w) return;
     if (hit) w.setIgnoreMouseEvents(false);
@@ -75,7 +75,7 @@ function start(): void {
       for (const w of layers.values()) {
         if (w.isDestroyed() || !w.isVisible()) continue;
         const b = w.getBounds();
-        w.webContents.send('appubot:drawPointer', { x: p.x - b.x, y: p.y - b.y });
+        w.webContents.send('zuby:drawPointer', { x: p.x - b.x, y: p.y - b.y });
       }
     }, POINTER_MS);
   }
@@ -91,7 +91,7 @@ function stop(): void {
   layers.clear();
 }
 
-/** Puts the drawing windows up while Hey Appu is on, and takes them down when it goes off. */
+/** Puts the drawing windows up while Hey Zuby is on, and takes them down when it goes off. */
 export function applyDrawLayer(enabled: boolean): void {
   if (enabled === on) return;
   on = enabled;

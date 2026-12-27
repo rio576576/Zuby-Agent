@@ -1,7 +1,7 @@
 // The colours of what is drawn on the board (notes, ink, text and shapes): seven tones, each a shade for the dark
 // theme and one for the light, plus ink (the board's own text colour). A note is paper tinted with its tone, written in
 // the paper's text colour or in a tone mixed into it. workflows.css carries the same values as CSS variables.
-import { WORKFLOW_TONES, type WorkflowInk, type WorkflowTone } from '@appubot/protocol';
+import { WORKFLOW_TONES, type WorkflowInk, type WorkflowTone } from '@zuby/protocol';
 
 export const TONES: Record<WorkflowTone, { dark: string; light: string }> = {
   yellow: { dark: '#ff9412', light: '#9c5200' },

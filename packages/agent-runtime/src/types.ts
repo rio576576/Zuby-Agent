@@ -1,8 +1,8 @@
 /**
- * Public contract of @appubot/agent-runtime.
+ * Public contract of @zuby/agent-runtime.
  * The desktop gateway depends ONLY on these types + `createAgentRuntime()`.
  */
-import type { Part, ProviderAuth, ProviderOptionDescriptor, SessionMode, SessionModel, SlashCommand, PermissionOptionSchema, ToolContent } from '@appubot/protocol';
+import type { Part, ProviderAuth, ProviderOptionDescriptor, SessionMode, SessionModel, SlashCommand, PermissionOptionSchema, ToolContent } from '@zuby/protocol';
 import type { z } from 'zod';
 import type { AuthMethodInfo } from './errors';
 import type { ElicitationAnswer, ElicitationAsk } from './elicitation';
@@ -33,7 +33,7 @@ export interface ProviderSpec {
    * A profile of a built-in (protocol ProviderProfileSchema): it runs `of`'s command with `home` as its config folder
    * (`PROFILE_HOME_ENV`); its id is `<of>@<slug>`.
    */
-  profile?: { of: string; name: string; home: string; source?: 'appubot' | 'synara' | 'folder' | 'credit' };
+  profile?: { of: string; name: string; home: string; source?: 'zuby' | 'synara' | 'folder' | 'credit' };
   /** a built-in that has profiles: the name of its default one (the user's; absent = "Default") */
   profileName?: string;
   /**
@@ -361,7 +361,7 @@ export interface RuntimeOptions {
   /** absolute path of the node executable to use for "$node" providers; default: process.execPath (with ELECTRON_RUN_AS_NODE=1 when running under Electron) */
   nodeExecutable?: string;
   /**
-   * macOS: how a session with `apart` starts. `launcher` (the helper's `appubot-spawn`) starts a program as one of its
+   * macOS: how a session with `apart` starts. `launcher` (the helper's `zuby-spawn`) starts a program as one of its
    * own in macOS's eyes, so it doesn't share this app's privacy permissions (`apartSpec`).
    */
   apart?: { launcher: string };

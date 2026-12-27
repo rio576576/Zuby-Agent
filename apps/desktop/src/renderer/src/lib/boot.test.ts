@@ -3,7 +3,7 @@
  * click comes back here before opening the chat; one about nothing to open stays away, as before.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { EventPayload } from '@appubot/protocol';
+import type { EventPayload } from '@zuby/protocol';
 
 (globalThis as { window?: unknown }).window ??= { addEventListener() {}, removeEventListener() {}, location: { search: '' } };
 

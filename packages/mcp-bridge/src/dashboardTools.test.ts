@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { DashboardCardKind } from '@appubot/protocol';
+import { DashboardCardKind } from '@zuby/protocol';
 import { addDashboardTools } from './dashboardTools';
 
 async function connect(answer: (method: string, params: Record<string, unknown>) => unknown) {
-  const server = new McpServer({ name: 'appubot', version: '0' });
+  const server = new McpServer({ name: 'zuby', version: '0' });
   const calls: { method: string; params: Record<string, unknown> }[] = [];
   const names = addDashboardTools(server, async (method, params) => { calls.push({ method, params }); return answer(method, params); });
   const [a, b] = InMemoryTransport.createLinkedPair();

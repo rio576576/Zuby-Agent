@@ -1,6 +1,6 @@
 #!/usr/bin/env -S npx tsx
 /**
- * Voice mode's latency, stage by stage, against a dev app (launched with APPUBOT_DEV_INFO=<file>): plays a WAV
+ * Voice mode's latency, stage by stage, against a dev app (launched with ZUBY_DEV_INFO=<file>): plays a WAV
  * utterance through the server calls voice mode makes, sends what was heard to the first bot as a spoken message and
  * times everything from the moment the speaker stops talking: hearing it, `chat.send`, the agent's first words, its
  * first speakable piece, and that piece's audio ready to play.
@@ -12,7 +12,7 @@
  */
 import { readFileSync } from 'node:fs';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
+import { GatewayClient } from '@zuby/client';
 import { speechChunks, speechLanguage } from '../packages/chat-core/src/index.ts';
 import { FIRST_CLAUSE_MIN, speakableEnd, speakablePiece } from '../apps/desktop/src/renderer/src/features/voice/speakable.ts';
 
@@ -21,7 +21,7 @@ if (!args.devinfo) { console.error('usage: voice-latency.mjs --devinfo <file> [-
 const { url, token } = JSON.parse(readFileSync(String(args.devinfo), 'utf8'));
 const runs = Number(args.runs ?? 3);
 const pipeline = String(args.pipeline ?? 'live');
-const audioPaths = String(args.audio ?? '/tmp/appubot-voice-e2e/q1.wav,/tmp/appubot-voice-e2e/q2.wav,/tmp/appubot-voice-e2e/q3.wav').split(',');
+const audioPaths = String(args.audio ?? '/tmp/zuby-voice-e2e/q1.wav,/tmp/zuby-voice-e2e/q2.wav,/tmp/zuby-voice-e2e/q3.wav').split(',');
 /** how long a reply may take to say something */
 const REPLY_WAIT_MS = 120_000;
 const RATE = 16_000;

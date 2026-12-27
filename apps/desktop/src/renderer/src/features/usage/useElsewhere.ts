@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { UsageRange, UsageSummary } from '@appubot/protocol';
+import type { UsageRange, UsageSummary } from '@zuby/protocol';
 import { rememberedOn } from '../cloud/cloudClient';
 import { useComputers } from '../cloud/ComputerMenu';
 import { shownFilter, useComputerFilter } from '../cloud/computerFilter';

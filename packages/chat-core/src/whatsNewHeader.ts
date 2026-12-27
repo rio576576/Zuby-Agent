@@ -1,5 +1,5 @@
 // The update dialog's header picture, the parts the desktop and the phone share: its size, its file budget, and the
-// stand-in a release without a picture of its own gets. Every header sits on the appu.bot landing hero's ground: the
+// stand-in a release without a picture of its own gets. Every header sits on the zuby.bot landing hero's ground: the
 // four colours of its glow (purple, pink, orange, amber), the warm ribbon of light across it and film grain over both,
 // on near-black in the dark scheme and near-white in the light one (the desktop's scripts/whats-new-headers/theme.css
 // draws the same for the pictures).

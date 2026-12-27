@@ -2,7 +2,7 @@
  * Dev-only: the account's Usage Credits for the mock, with the cloud brain on (`&brain=<state>`): the plan's month (with
  * what a free week left, which isn't shown; or Free's one credit) and what used it. `&credits=low|empty|new|bought|off` for the other states.
  */
-import type { CreditEntry, Credits, CreditsHistory } from '@appubot/protocol';
+import type { CreditEntry, Credits, CreditsHistory } from '@zuby/protocol';
 import { mockBrainState } from './mockBrain';
 
 const MIN = 60_000;

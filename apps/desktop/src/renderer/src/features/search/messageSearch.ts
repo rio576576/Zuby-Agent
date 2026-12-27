@@ -3,7 +3,7 @@
  * computer, grouped by bot and then by chat, and opening one at its message (older pages are read until it is in,
  * then the transcript scrolls to it: `JUMP_EVENT`). A computer from before search asks nothing (`null`).
  */
-import type { MessageSearchHit } from '@appubot/protocol';
+import type { MessageSearchHit } from '@zuby/protocol';
 import { rpc } from '../../lib/gateway';
 import { featureUsed } from '../../lib/analytics';
 import { loadConversation, openThread } from '../../lib/actions';

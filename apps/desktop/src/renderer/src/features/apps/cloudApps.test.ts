@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppsStatus } from '@appubot/protocol';
+import type { AppsStatus } from '@zuby/protocol';
 
 /* The window's two gateways as cloudApps sees them: `rpc` goes to the computer on screen, the cloud's client is its own. */
 const h = vi.hoisted(() => {
@@ -68,7 +68,7 @@ describe('Apps on the cloud computer, from this window', () => {
   it('signs in with this app’s own link and opens the page in this computer’s browser', async () => {
     h.rpc.mockResolvedValueOnce({ ...status({ signingIn: true }), url: 'https://connect.composio.dev/oauth/authorize?state=s1' });
     await startCloudSignIn();
-    expect(h.rpc).toHaveBeenCalledWith('apps.signIn', { redirectUri: 'appubot://apps/signed-in' });
+    expect(h.rpc).toHaveBeenCalledWith('apps.signIn', { redirectUri: 'zuby://apps/signed-in' });
     expect(h.opened).toEqual(['https://connect.composio.dev/oauth/authorize?state=s1']);
     expect(h.store.getState().apps).toEqual(status({ signingIn: true }));
     // the way back is listened for

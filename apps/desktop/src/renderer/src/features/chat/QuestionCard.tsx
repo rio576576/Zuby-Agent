@@ -5,10 +5,10 @@
 // Adapted from Akeru Bot (MIT; see THIRD_PARTY_NOTICES.md).
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { Copy, PenLine } from '../../components/ui/icons';
 import { Icon, Kbd, contextMenu } from '../../components/ui';
-import { answeredQuestion } from '@appubot/chat-core';
+import { answeredQuestion } from '@zuby/chat-core';
 import { answerQuestion, clearPendingAnswer, usePendingAnswers } from '../../lib/actions';
 import { useT } from '../../lib/i18n';
 import { copyText } from './copyImage';

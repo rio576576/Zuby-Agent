@@ -13,16 +13,16 @@
 import {
   CHATWOOT, chatwootChatUrl, chatwootMessage, chatwootSetup, chatwootToken, isChatwootReply, readChatwootMessage, signedSupportUser,
   type SupportUser,
-} from '@appubot/protocol';
-import type { AppuBotDesktopApi } from '../../../preload/api';
+} from '@zuby/protocol';
+import type { ZubyAgentDesktopApi } from '../../../preload/api';
 import { t } from '../lib/i18n';
 import { supportIdentity } from './webCore';
 
-type Panel = Parameters<AppuBotDesktopApi['supportPanel']>[0];
+type Panel = Parameters<ZubyAgentDesktopApi['supportPanel']>[0];
 
 const SITE = new URL(CHATWOOT.baseUrl).origin;
 const LOAD_MS = 20_000;
-const tokenKey = (user: SupportUser): string => `appubot:web:support:${user.id ?? ''}`;
+const tokenKey = (user: SupportUser): string => `zuby:web:support:${user.id ?? ''}`;
 
 /** What the panel hears back (`onSupportToggle`, `onSupportUnread`, `onSupportFailed`). */
 export interface SupportTold { close: () => void; unread: (count: number) => void; failed: (failed: boolean) => void }

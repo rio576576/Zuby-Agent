@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowUp, Info } from '../../components/ui/icons';
 import { BotAvatar, Icon, cn } from '../../components/ui';
 import { machineParams, useT } from '../../lib/i18n';
-import { APPU_ORANGE } from './art';
+import { zuby_ORANGE } from './art';
 import { MockReply, MockScreen, MockSent, MockStatus } from './mocks';
 import { DEMO_ACK_MS, DEMO_BOT_NAME, DEMO_TYPED_REPLY, demoGreeting, demoJobFor, demoTimeline, jobsLeft, type DemoJob } from './demoScript';
 import { Cta, TopBar } from './ui';
@@ -82,7 +82,7 @@ export function DemoStep({ onNext, onBack }: { onNext: () => void; onBack: () =>
       <TopBar onBack={onBack} />
       <div className="mx-auto flex min-h-0 w-full max-w-[720px] flex-1 flex-col px-6">
         <div className="flex items-center gap-3 border-b border-border-subtle pb-3">
-          <BotAvatar shape="circle" color={APPU_ORANGE} size={40} mood={busy ? 'working' : 'rest'} compact />
+          <BotAvatar shape="circle" color={zuby_ORANGE} size={40} mood={busy ? 'working' : 'rest'} compact />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="text-[17px] leading-[22px] font-semibold text-fg">{DEMO_BOT_NAME}</span>

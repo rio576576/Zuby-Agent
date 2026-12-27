@@ -4,8 +4,8 @@
 // (components/ui) and theme tokens. Settings: the voice (with a sample), the bot's reasoning effort, the language
 // Whisper hears and the microphone. Hanging up ends voice mode, then the window closes (`onEnd`).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { findVoiceModel, voiceFor, type Bot, type Settings, type Thread } from '@appubot/protocol';
-import { getLocale, languageChoices, pickedModel, shownLanguage } from '@appubot/chat-core';
+import { findVoiceModel, voiceFor, type Bot, type Settings, type Thread } from '@zuby/protocol';
+import { getLocale, languageChoices, pickedModel, shownLanguage } from '@zuby/chat-core';
 import { BotAvatar, Button, FIELD_LABEL, Select, SettingsSegmented, cn } from '../../../components/ui';
 import { Mic, MicOff, PhoneOff, Play, ScrollText, Settings as SettingsIcon, Stop } from '../../../components/ui/icons';
 import { setThreadEffort, updateSettings, useThreadChoices } from '../../../lib/choices';

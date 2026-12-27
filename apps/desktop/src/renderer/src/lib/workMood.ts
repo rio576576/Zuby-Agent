@@ -3,8 +3,8 @@
  * `listening` until its turn holds anything, then `thinking`, `tool` or `typing`. Undefined while none of its chats
  * runs. `threadId` reads that chat; else the bot's running one.
  */
-import { botWorkKind, botWorkMood, type BotMood, type BotWork } from '@appubot/chat-core';
-import type { Message } from '@appubot/protocol';
+import { botWorkKind, botWorkMood, type BotMood, type BotWork } from '@zuby/chat-core';
+import type { Message } from '@zuby/protocol';
 import { useStore, type AppState } from './store';
 
 /** The newest message of the bot's running chat (`threadId`'s, else its running one's), or null while none runs. */

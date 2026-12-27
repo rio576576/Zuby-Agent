@@ -3,9 +3,9 @@
 //
 //   mac_target target|user X Y WIDTH HEIGHT        (X and Y from the top-left of the main display)
 //
-// and one more role, for Hey Appu's tests:
+// and one more role, for Hey Zuby's tests:
 //
-//   mac_target heyappu X Y WIDTH HEIGHT
+//   mac_target heyZuby X Y WIDTH HEIGHT
 //
 // a window of everyday controls: Search (search, search_submit), Message (text), Send with a confirmation sheet
 // (send_asked, sent, send_cancelled), Archive (archived), More with Rename, Duplicate and Delete… (menu_open,
@@ -53,7 +53,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
     var lastPointer = CGPoint(x: -1, y: -1)
     var screenHeight: CGFloat { NSScreen.screens.first?.frame.height ?? 0 }
 
-    // the heyappu role's controls
+    // the heyZuby role's controls
     let search = NSSearchField(frame: .zero)
     let archiveCount = NSTextField(labelWithString: "Archived 0")
     let more = NSButton(title: "More", target: nil, action: nil)
@@ -74,7 +74,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
         let frame = NSRect(x: place.minX, y: screenHeight - place.minY - place.height, width: place.width, height: place.height)
         window = NSWindow(contentRect: frame, styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
         window.setFrame(frame, display: false)
-        window.title = role == "target" ? "Bench Target" : role == "heyappu" ? "Bench Hey Appu" : "Bench User"
+        window.title = role == "target" ? "Bench Target" : role == "heyZuby" ? "Bench Hey Zuby" : "Bench User"
         window.delegate = self
         window.isReleasedWhenClosed = false
         let content = TopDown(frame: NSRect(x: 0, y: 0, width: place.width, height: place.height))
@@ -83,7 +83,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
 
         let band = NSView(frame: NSRect(x: 0, y: 0, width: width, height: 28))
         band.wantsLayer = true
-        band.layer?.backgroundColor = (role == "target" ? NSColor(srgbRed: 1, green: 0, blue: 1, alpha: 1) : role == "heyappu" ? NSColor(srgbRed: 0.2, green: 0.4, blue: 1, alpha: 1) : NSColor(srgbRed: 0, green: 0.75, blue: 0.25, alpha: 1)).cgColor
+        band.layer?.backgroundColor = (role == "target" ? NSColor(srgbRed: 1, green: 0, blue: 1, alpha: 1) : role == "heyZuby" ? NSColor(srgbRed: 0.2, green: 0.4, blue: 1, alpha: 1) : NSColor(srgbRed: 0, green: 0.75, blue: 0.25, alpha: 1)).cgColor
         band.autoresizingMask = [.width]
         content.addSubview(band)
 
@@ -118,8 +118,8 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
                 return event
             }
             window.orderFrontRegardless()
-        } else if role == "heyappu" {
-            buildHeyAppu(content)
+        } else if role == "heyZuby" {
+            buildHeyZuby(content)
             window.orderFrontRegardless()
         } else {
             // the person's window: nothing the bot sends may land here
@@ -153,7 +153,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
         let text = field.currentEditor()?.string ?? field.stringValue
         if text != lastText {
             lastText = text
-            if role == "target" || role == "heyappu" { say("text", ["value": text]) } else if !text.isEmpty { say("stray", ["what": "text", "value": text]) }
+            if role == "target" || role == "heyZuby" { say("text", ["value": text]) } else if !text.isEmpty { say("stray", ["what": "text", "value": text]) }
         }
         guard role == "user" else {
             let focused = field.currentEditor() != nil
@@ -161,7 +161,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
                 fieldFocused = focused
                 say("field", ["on": focused])
             }
-            if role == "heyappu" { heyAppuTick() }
+            if role == "heyZuby" { heyZubyTick() }
             return
         }
         let at = NSEvent.mouseLocation
@@ -177,7 +177,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
         switch name {
         case "reset":
             window.makeFirstResponder(nil)
-            if role == "heyappu" { resetHeyAppu() }
+            if role == "heyZuby" { resetHeyZuby() }
             field.stringValue = ""
             lastText = ""
             scroller.contentView.scroll(to: .zero)
@@ -204,28 +204,28 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
                 CGWarpMouseCursorPosition(CGPoint(x: x, y: y))
                 lastPointer = CGPoint(x: x.rounded(), y: y.rounded())
             }
-        case "open_popover" where role == "heyappu":
+        case "open_popover" where role == "heyZuby":
             if !popover.isShown { popover.show(relativeTo: signInOpen.bounds, of: signInOpen, preferredEdge: .maxY) }
-        case "open_menu" where role == "heyappu":
+        case "open_menu" where role == "heyZuby":
             // from the run loop, not this queue: the menu's tracking loop must leave the queue free for later commands
             if !menuOpen { perform(#selector(popMore), with: nil, afterDelay: 0) }
-        case "frame" where role == "heyappu":
+        case "frame" where role == "heyZuby":
             sayFrame()
-        case "focus_password" where role == "heyappu":
+        case "focus_password" where role == "heyZuby":
             // the popover open and its password field holding the focus, with a few characters in it
             if !popover.isShown { popover.show(relativeTo: signInOpen.bounds, of: signInOpen, preferredEdge: .maxY) }
             password.stringValue = "hunter2"
             password.window?.makeKeyAndOrderFront(nil)
             password.window?.makeFirstResponder(password)
             say("password_focused")
-        case "relabel" where role == "heyappu":
+        case "relabel" where role == "heyZuby":
             // Archive is renamed under a table that listed it: a press written against that table is stale
             if let archive = labelled.first(where: { $0.0 == "archive" })?.1 as? NSButton {
                 archive.title = "Archive all"
                 archive.setAccessibilityLabel("Archive all")
             }
             say("relabelled")
-        case "hang" where role == "heyappu":
+        case "hang" where role == "heyZuby":
             // the app stops answering (its main thread is busy) for this many seconds
             let seconds = words.count > 1 ? Double(words[1]) ?? 1 : 1
             say("hanging", ["s": seconds])
@@ -256,7 +256,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
     func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
         if selector == #selector(NSResponder.insertNewline(_:)) {
             // the search field says so from its action, which a key and an accessibility confirm both send
-            if !(role == "heyappu" && control === search) { say("enter") }
+            if !(role == "heyZuby" && control === search) { say("enter") }
         }
         return false
     }
@@ -265,7 +265,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
         say("search_submit", ["value": search.stringValue])
     }
 
-    func buildHeyAppu(_ content: NSView) {
+    func buildHeyZuby(_ content: NSView) {
         let width = content.bounds.width
         search.frame = NSRect(x: 16, y: 40, width: min(300, width - 32), height: 24)
         search.placeholderString = "Search"
@@ -338,7 +338,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
     }
 
     /// The search text however it got there, and whether the password field holds the focus.
-    func heyAppuTick() {
+    func heyZubyTick() {
         let query = search.currentEditor()?.string ?? search.stringValue
         if query != lastSearch {
             lastSearch = query
@@ -351,7 +351,7 @@ final class Bench: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextFiel
         }
     }
 
-    func resetHeyAppu() {
+    func resetHeyZuby() {
         // sheets closed here are not answers: their handlers see the alert gone and report nothing
         sendAlert = nil
         deleteAlert = nil

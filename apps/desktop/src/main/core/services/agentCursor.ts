@@ -9,8 +9,8 @@
  * goes to app windows in the background, so the user's own mouse never moves: this cursor is how they see where the
  * bot is working.
  */
-import { botFigure, characterKey, motionSeed, type BotFigure, type BotMood } from '@appubot/chat-core';
-import type { BotAccessory, ComputerAction, EventPayload, HeyAppuCursorState } from '@appubot/protocol';
+import { botFigure, characterKey, motionSeed, type BotFigure, type BotMood } from '@zuby/chat-core';
+import type { BotAccessory, ComputerAction, EventPayload, HeyZubyCursorState } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg } from '../util';
 
@@ -61,8 +61,8 @@ export interface AgentCursorHost {
   activity(kind: 'typing' | null): void;
   /** The avatar's mood: `rest` while it acts, `tool` while it thinks, `needs-you` while it waits for you. */
   mood(mood: BotMood): void;
-  /** Hey Appu's state around the tip (heyAppu/cursor.ts): voice rings, thinking dots, waiting, paused, error, done. */
-  heyAppu?(state: HeyAppuCursorState): void;
+  /** Hey Zuby's state around the tip (heyZuby/cursor.ts): voice rings, thinking dots, waiting, paused, error, done. */
+  heyZuby?(state: HeyZubyCursorState): void;
   /** the voice level while listening, 0..1 */
   level?(level: number): void;
   /** A dashed mark where a step will land (global screen points) while the gate decides; `unpreview` takes it away. */

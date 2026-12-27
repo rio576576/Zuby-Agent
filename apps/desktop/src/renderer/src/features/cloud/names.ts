@@ -5,7 +5,7 @@
  * lib/macName.ts), described in sentences as "Acme's Zuby Agent computer". Internal code names (`cloud*`,
  * `cloudAccount.*`) stay. The desktop's own words live here; the ones both apps show are in chat-core's `cloud.ts`.
  */
-import { CLOUD_ENDED_KEEP_DAYS, CLOUD_KEEP_DAYS, keepDaysText, shortDate } from '@appubot/chat-core';
+import { CLOUD_ENDED_KEEP_DAYS, CLOUD_KEEP_DAYS, keepDaysText, shortDate } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 
 /** "your Zuby Agent computer" mid-sentence */

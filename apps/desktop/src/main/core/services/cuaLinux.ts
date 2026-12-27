@@ -19,7 +19,7 @@
  * Real keystrokes only go out once the window list shows the window on top; where the stacking order can't be read
  * the step is left to Cua's own delivery.
  */
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { errMsg, sleep, type Logger } from '../util';
 import type { ActOptions } from './computerBackend';
 import { cuaModifier, isTextField, parseDetail } from './computerHelpers';

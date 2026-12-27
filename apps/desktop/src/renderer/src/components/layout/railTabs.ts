@@ -3,7 +3,7 @@
  * tab is one more entry here and its view in the sidebar. The tab picked is kept while the app runs.
  */
 import { create } from 'zustand';
-import type { MessageKey } from '@appubot/chat-core';
+import type { MessageKey } from '@zuby/chat-core';
 import { Bot, type LucideIcon } from '../ui/icons';
 
 export type RailTab = 'bots';

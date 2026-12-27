@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { WORKFLOW_TONES } from '@appubot/protocol';
+import { WORKFLOW_TONES } from '@zuby/protocol';
 import { INKS, PAPER, PAPER_TEXT, TONES, mixHex, noteTextHex } from './tones';
 
 describe('tones', () => {

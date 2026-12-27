@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { CHAT_BACKGROUNDS, DIM_DEFAULT, DIM_MAX, DIM_MIN, setClockStyle, type ChatBackground, type ClockStyle } from '@appubot/chat-core';
-import { paletteCss, paletteOf, type Palette } from '@appubot/theme';
+import { CHAT_BACKGROUNDS, DIM_DEFAULT, DIM_MAX, DIM_MIN, setClockStyle, type ChatBackground, type ClockStyle } from '@zuby/chat-core';
+import { paletteCss, paletteOf, type Palette } from '@zuby/theme';
 import { native } from './native';
 import { IS_MAC } from './platform';
 
@@ -29,26 +29,26 @@ import { IS_MAC } from './platform';
  * useThemeSync (lib/theme.ts) sets data-glass on boot from the platform; useAppearance runs after it and only
  * forces "off" when the user or the system asked for it, so the platform default still wins otherwise.
  */
-const OPACITY_KEY = 'appubot:glass-opacity';
-const SIDEBAR_GLASS_KEY = 'appubot:translucent-sidebar';
+const OPACITY_KEY = 'zuby:glass-opacity';
+const SIDEBAR_GLASS_KEY = 'zuby:translucent-sidebar';
 /** "Reduce transparency" from before the translucent sidebar's switch, which was on unless turned off: forgotten */
-const OLD_OFF_KEY = 'appubot:glass-off';
-const SOLID_KEY = 'appubot:surface-solid';
-const MATH_KEY = 'appubot:math';
-const SEND_KEY = 'appubot:send-key';
-const CLOCK_KEY = 'appubot:clock';
-const ANIMATED_BACKGROUND_KEY = 'appubot:ascii-background';
-const TOOLTIPS_KEY = 'appubot:tooltips';
-const SOUNDS_KEY = 'appubot:sounds';
-const WORK_KEY = 'appubot:chat-work';
-const THEME_KEY = 'appubot:app-theme';
+const OLD_OFF_KEY = 'zuby:glass-off';
+const SOLID_KEY = 'zuby:surface-solid';
+const MATH_KEY = 'zuby:math';
+const SEND_KEY = 'zuby:send-key';
+const CLOCK_KEY = 'zuby:clock';
+const ANIMATED_BACKGROUND_KEY = 'zuby:ascii-background';
+const TOOLTIPS_KEY = 'zuby:tooltips';
+const SOUNDS_KEY = 'zuby:sounds';
+const WORK_KEY = 'zuby:chat-work';
+const THEME_KEY = 'zuby:app-theme';
 /** the Background picker's choice from before themes: moved into `settings.palette` once (lib/theme.ts) */
-const BACKGROUND_KEY = 'appubot:background';
-const PALETTE_CSS_KEY = 'appubot:palette-css';
-const SHAPE_KEY = 'appubot:shape';
-const CHAT_BACKGROUND_KEY = 'appubot:chat-background';
-const CHAT_BACKGROUND_DIM_KEY = 'appubot:chat-background-dim';
-const CHAT_BACKGROUND_DITHER_KEY = 'appubot:chat-background-dither';
+const BACKGROUND_KEY = 'zuby:background';
+const PALETTE_CSS_KEY = 'zuby:palette-css';
+const SHAPE_KEY = 'zuby:shape';
+const CHAT_BACKGROUND_KEY = 'zuby:chat-background';
+const CHAT_BACKGROUND_DIM_KEY = 'zuby:chat-background-dim';
+const CHAT_BACKGROUND_DITHER_KEY = 'zuby:chat-background-dither';
 /**
  * How buttons, one-line fields, chips, one-line rows (a menu's, Settings' list) and icon tiles are cut: `round` (the
  * default) makes them pills, and circles where they are square; `squircle` keeps the rounded squares they were until

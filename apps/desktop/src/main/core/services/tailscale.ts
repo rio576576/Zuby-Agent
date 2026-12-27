@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { delimiter, join } from 'node:path';
-import { isPrivateLanAddress, type HostKind } from '@appubot/protocol';
+import { isPrivateLanAddress, type HostKind } from '@zuby/protocol';
 
 export interface TailscaleStatus { installed: boolean; running: boolean; ips: string[]; dnsName?: string; tailnet?: string; loginName?: string }
 export interface HostEntry { host: string; kind: HostKind }

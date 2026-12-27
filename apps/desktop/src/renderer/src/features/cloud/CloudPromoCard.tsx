@@ -7,13 +7,13 @@
  * and the chosen background; they bob, the stars twinkle, and the bots cheer when the pointer comes onto the card). Under
  * it the roster's type and the offer as a small filled pill. It opens Billing's plan cards ("Try 3 days for
  * $1" while a first plan starts with the trial, "Try free for 3 days" where it is free). It comes back for them (the owner's calls, 2026-11-17): its ✕
- * (under the pointer) puts it away for a day, `CLOUD_PROMO_SNOOZE_MS` (localStorage `appubot.cloudPromoSnoozedUntil`),
- * and a dismissal for good saved by an older version (`appubot.cloudPromoDismissed`) is ignored. Mock:
+ * (under the pointer) puts it away for a day, `CLOUD_PROMO_SNOOZE_MS` (localStorage `zuby.cloudPromoSnoozedUntil`),
+ * and a dismissal for good saved by an older version (`zuby.cloudPromoDismissed`) is ignored. Mock:
  * `?cloud=signed-out` (or any state without a plan of one's own).
  */
 import { useRef } from 'react';
 import { useOffscreenPause } from '../../lib/away';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { BotAvatar } from '../../components/ui';
 import { useStore } from '../../lib/store';
 import './cloudPromo.css';

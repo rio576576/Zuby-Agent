@@ -4,8 +4,8 @@
  * and group carries its own folder's name on its own computer, so a row under All is filed where it lives
  * (features/cloud/awayActions.ts). Which folders are folded is this window's alone.
  */
-import type { Bot, Group, MethodName } from '@appubot/protocol';
-import { cleanFolderName, keptFolders, sameFolder } from '@appubot/chat-core';
+import type { Bot, Group, MethodName } from '@zuby/protocol';
+import { cleanFolderName, keptFolders, sameFolder } from '@zuby/chat-core';
 import { updateBot } from '../../lib/actions';
 import { updateSettings } from '../../lib/choices';
 import { getState, pushToast } from '../../lib/store';
@@ -88,7 +88,7 @@ export function inFolder(row: FiledRow, name: string): boolean {
   return !!f && sameFolder(cleanFolderName(f), name);
 }
 
-const FOLDED_KEY = 'appubot.foldedFolders';
+const FOLDED_KEY = 'zuby.foldedFolders';
 
 /** the folders folded away in this window, kept across restarts */
 export function loadFolded(): ReadonlySet<string> {

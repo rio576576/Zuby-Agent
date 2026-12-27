@@ -5,7 +5,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { BotSchema, type Group } from '@appubot/protocol';
+import { BotSchema, type Group } from '@zuby/protocol';
 import type { ComputerEntry } from '../../features/cloud/computers';
 
 const shown = vi.hoisted(() => ({ computers: [] as ComputerEntry[], folded: false }));

@@ -5,13 +5,13 @@
  * Feedback & Support (the support chat widget, email, What's New, the site), Restart to Update once one is downloaded and Quit
  * (asks only while a bot is working). Shortcuts are shown, not registered (the app menu owns ⌘Q). On macOS the icon is the logo's bot as a template glyph
  * (`trayGlyph.ts`); elsewhere it is the app icon, which a dark or light taskbar both show (a black template glyph would
- * vanish on a dark one). While a Hey Appu run sends the screen out, the status says to which company.
+ * vanish on a dark one). While a Hey Zuby run sends the screen out, the status says to which company.
  */
 import { Menu, Tray, app, nativeImage, shell, type MenuItemConstructorOptions, type NativeImage } from 'electron';
-import { onLocaleChange, t, tn } from '@appubot/chat-core';
-import { SITE_URL, computerUseSupported, type EventName, type HeyAppuState, type PowerStatus } from '@appubot/protocol';
+import { onLocaleChange, t, tn } from '@zuby/chat-core';
+import { SITE_URL, computerUseSupported, type EventName, type HeyZubyState, type PowerStatus } from '@zuby/protocol';
 import type { Core } from '../core/app';
-import { screenGoesTo } from '../core/services/heyAppu/indicator';
+import { screenGoesTo } from '../core/services/heyZuby/indicator';
 import { drawGlyph } from './trayGlyph';
 import { appIconPath, mainWindow, showMainWindow } from './window';
 import { closeVoiceBar, onVoiceBarChange, openVoiceBar, voiceBarBot } from './voiceBar';
@@ -49,11 +49,11 @@ const header = (label: string): MenuItemConstructorOptions =>
 /** Opens the window on a place in it (Settings, a bot). */
 function go(to: { to: 'settings' | 'bot'; id?: string }): void {
   const w = showMainWindow();
-  const send = () => mainWindow()?.webContents.send('appubot:navigate', to);
+  const send = () => mainWindow()?.webContents.send('zuby:navigate', to);
   if (w.webContents.isLoading()) w.webContents.once('did-finish-load', send); else send();
 }
 
-const REBUILD_ON = new Set<EventName>(['heyAppu.state', 'computer.status', 'thread.updated', 'thread.deleted', 'settings.updated', 'system.updated', 'bot.updated', 'bot.deleted', 'cloudAccount.updated']);
+const REBUILD_ON = new Set<EventName>(['heyZuby.state', 'computer.status', 'thread.updated', 'thread.deleted', 'settings.updated', 'system.updated', 'bot.updated', 'bot.deleted', 'cloudAccount.updated']);
 
 const LID_LINE: Record<PowerStatus['lidClosed'], string> = {
   on: 'tray.lid.on',
@@ -69,7 +69,7 @@ const KEEP_AWAKE = process.platform === 'darwin' ? 'tray.keepAwake.mac' : proces
 export function createTray(core: Core, quit: () => void): Tray {
   const tray = new Tray(trayIcon());
   tray.setToolTip('Zuby Agent');
-  let heyAppu: HeyAppuState | null = null;
+  let heyZuby: HeyZubyState | null = null;
   const rebuild = (): void => {
     const cs = core.services.computer.status();
     const running = core.services.threads.list({ limit: 200 }).filter((t) => t.status !== 'idle').length;
@@ -118,10 +118,10 @@ export function createTray(core: Core, quit: () => void): Tray {
         click: () => { core.services.settings.update({ power: { ...power, keepAwake: !power.keepAwake } }); },
       }] : []),
     ];
-    const screenTo = screenGoesTo(heyAppu);
-    tray.setToolTip(screenTo ? `Zuby Agent · ${t('heyAppu.screenTo', { company: screenTo })}` : 'Zuby Agent');
+    const screenTo = screenGoesTo(heyZuby);
+    tray.setToolTip(screenTo ? `Zuby Agent · ${t('heyZuby.screenTo', { company: screenTo })}` : 'Zuby Agent');
     const notes = [
-      ...(screenTo ? [t('heyAppu.screenTo', { company: screenTo })] : []),
+      ...(screenTo ? [t('heyZuby.screenTo', { company: screenTo })] : []),
       ...(update.required ? [t('tray.updateRequired')] : []),
       ...(lid ? [lid] : []),
       // background mode: a bot's step that needs its window in front waits for the user to pause
@@ -141,10 +141,10 @@ export function createTray(core: Core, quit: () => void): Tray {
         label: t('tray.feedback'),
         submenu: [
           { label: t('menu.chatWithSarthak'), click: () => { openSupportChat(); } },
-          { label: t('menu.email', { address: 'sarthak@appubot.com' }), click: () => void shell.openExternal('mailto:sarthak@appubot.com') },
+          { label: t('menu.email', { address: 'sarthak@zuby.com' }), click: () => void shell.openExternal('mailto:sarthak@zuby.com') },
           { type: 'separator' },
           { label: t('tray.whatsNew'), click: () => go({ to: 'settings', id: 'whats-new' }) },
-          { label: 'appu.bot', click: () => void shell.openExternal(SITE_URL) },
+          { label: 'zuby.bot', click: () => void shell.openExternal(SITE_URL) },
         ],
       },
       { type: 'separator' },
@@ -162,11 +162,11 @@ export function createTray(core: Core, quit: () => void): Tray {
   core.services.cloudAccount.link.onChange(() => { if (!tray.isDestroyed()) rebuild(); });
   core.ctx.bus.on(({ event, payload }) => {
     if (!REBUILD_ON.has(event)) return;
-    if (event === 'heyAppu.state') {
-      const was = screenGoesTo(heyAppu);
-      heyAppu = payload as HeyAppuState;
+    if (event === 'heyZuby.state') {
+      const was = screenGoesTo(heyZuby);
+      heyZuby = payload as HeyZubyState;
       // the state comes whole on every step: the menu changes only when where the screen goes does
-      if (screenGoesTo(heyAppu) === was) return;
+      if (screenGoesTo(heyZuby) === was) return;
     }
     if (!timer) timer = setTimeout(() => { timer = null; if (!tray.isDestroyed()) rebuild(); }, 250);
   });

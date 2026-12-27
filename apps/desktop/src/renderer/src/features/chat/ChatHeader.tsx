@@ -3,7 +3,7 @@
 // settings, Rename, Pin, Find in chat, Copy bot ID), and a dot on the disc marks a reply unread in another thread.
 import { useEffect, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { BotAvatar, Icon, Tooltip, claimContextMenu, openContextMenu } from '../../components/ui';
 import { useWorkKind, useWorkMood } from '../../lib/workMood';
 import './chatIdentity.css';

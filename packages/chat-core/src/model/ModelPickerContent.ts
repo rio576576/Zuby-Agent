@@ -8,7 +8,7 @@ import {
   type ProviderDriverKind,
   type ProviderInstanceId,
   resolveSelectableModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import { fillMessage, identityMessage, type MessageResolver } from "./messages";
 import { ANTIGRAVITY_DEFAULT_MODEL, MODEL_PICKER_JUMP_COUNT } from "./modelDefaults";

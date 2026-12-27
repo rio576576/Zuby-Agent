@@ -23,12 +23,12 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { realpath, stat } from 'node:fs/promises';
 import { isAbsolute, join, extname, resolve } from 'node:path';
 import { WebSocket } from 'ws';
-import { GatewayError, relaySession, type RelayResponse, type RelayTransportCtor } from '@appubot/client';
+import { GatewayError, relaySession, type RelayResponse, type RelayTransportCtor } from '@zuby/client';
 import {
   CONTROL_RUN_DEFAULT_SEC, LINK_CONTROL_PATH, LINK_FILE_PATH, LINK_FIND_PATH, LINK_LIST_PATH, LINK_PUT_PATH, LINK_ROOTS_PATH, LinkControlResultSchema, LinkEntriesSchema, LinkPutSchema, LinkRootsSchema, MAC_FILE_MAX_BYTES, fromBase64Url,
   type ControlOp, type MacFilesStatus, type MethodParams, type MethodResult,
-} from '@appubot/protocol';
-import { bytes } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { bytes } from '@zuby/chat-core';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
@@ -132,7 +132,7 @@ export class MacFilesService {
     if (res.status !== 200) throw this.refused(res, link);
     if (res.body.length > MAC_FILE_MAX_BYTES) throw new RpcError('too_large', `That file is larger than the ${bytes(MAC_FILE_MAX_BYTES)} a bot may bring over at once.`);
     const dir = join(bot.workspace, 'inbox', 'mac');
-    const name = safeName(decodeName(res.headers['x-appubot-name']) || path.split(/[\\/]/).pop() || 'file');
+    const name = safeName(decodeName(res.headers['x-zuby-name']) || path.split(/[\\/]/).pop() || 'file');
     try {
       mkdirSync(dir, { recursive: true });
       const file = freeName(dir, name);
@@ -237,7 +237,7 @@ export class MacFilesService {
     const l = this.require();
     const key = fromBase64Url(l.connectKey);
     if (!key) throw new RpcError('unavailable', `The link to ${l.name} can’t be read. The user can link it again in Settings › Transfer.`);
-    const relayUrl = this.ctx.deps.connect?.relayUrl ?? process.env.APPUBOT_CONNECT_URL;
+    const relayUrl = this.ctx.deps.connect?.relayUrl ?? process.env.ZUBY_CONNECT_URL;
     const qs = new URLSearchParams(query).toString();
     try {
       const session = relaySession({ connectId: l.connectId, macKey: key, WebSocketImpl: ws, idleMs: 20_000, ...(relayUrl ? { relayUrl } : {}) });

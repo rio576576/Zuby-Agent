@@ -11,7 +11,7 @@
  * for the bot decides, and asks the user's "Allow" in the chat itself when it says so), the tools for the user's own devices
  * (`use_device`: Zuby Agent Cloud decides by the device's setting and the bot's level, and asks the same way), and, while a new bot sets itself up (its first, quiet turn), saving a skill too (`SETUP_TOOLS`).
  */
-import type { PermissionRequest } from '@appubot/protocol';
+import type { PermissionRequest } from '@zuby/protocol';
 
 type Option = PermissionRequest['options'][number];
 
@@ -35,12 +35,12 @@ export const pickAllowOnce = (options: Option[]): string | undefined => pickOpti
 const OWN_TOOLS = new Set(['apps_search', 'apps_tool_schemas', 'ask_user', 'ask_form', 'vault_request', 'apps_request', 'telegram_request', 'send_message', 'show_page', 'create_document', 'query_data', 'show_dashboard', 'dashboard_list_cards', 'dashboard_set_card', 'dashboard_remove_card', 'set_theme', 'send_voice', 'transcribe_audio', 'react', 'remember', 'update_memory', 'forget', 'read_memory', 'library_folders', 'library_organize', 'recall', 'list_bots', 'get_bot', 'update_bot', 'create_bot', 'read_bot_history', 'list_routines', 'create_routine', 'update_routine', 'delete_routine', 'list_workflows', 'get_workflow', 'create_workflow', 'update_workflow', 'edit_workflow', 'run_workflow', 'list_workflow_runs', 'message_bot', 'message_bots', 'list_groups', 'post_to_group', 'create_group', 'start_goal', 'finish_goal', 'vault_list', 'vault_fill', 'vault_key', 'desktop_run', 'desktop_screenshot', 'desktop_open', 'desktop_window', 'desktop_list_windows', 'desktop_batch', 'list_devices', 'use_device']);
 const SETUP_TOOLS = new Set([...OWN_TOOLS, 'save_skill']);
 
-/** The bridge tool a permission request is for (`mcp__appubot__ask_user`, `mcp.appubot.ask_user`, `appubot.ask_user`, OpenCode's `appubot_ask_user`, Cursor's `appubot-ask_user: ask_user`…), if it is one. */
+/** The bridge tool a permission request is for (`mcp__zuby__ask_user`, `mcp.zuby.ask_user`, `zuby.ask_user`, OpenCode's `zuby_ask_user`, Cursor's `zuby-ask_user: ask_user`…), if it is one. */
 export function bridgeTool(title: string): string | undefined {
-  return /^(?:mcp(?:__|[./:_-]))?(?:appubot__|appubot[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec(title.trim())?.[1];
+  return /^(?:mcp(?:__|[./:_-]))?(?:zuby__|zuby[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec(title.trim())?.[1];
 }
 
-/** `tool`: the bridge tool's own name (`ask_user`, PermissionAsk.bridgeTool) or a raw tool title (`mcp__appubot__ask_user`). */
+/** `tool`: the bridge tool's own name (`ask_user`, PermissionAsk.bridgeTool) or a raw tool title (`mcp__zuby__ask_user`). */
 export const isSetupTool = (tool: string): boolean => SETUP_TOOLS.has(bridgeTool(tool) ?? tool);
 /** Zuby Agent's own conversational and bot-managing tools, approved without asking (see above). */
 export const isOwnTool = (tool: string): boolean => OWN_TOOLS.has(bridgeTool(tool) ?? tool);

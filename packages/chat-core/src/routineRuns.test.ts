@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 import { endsNothingNewRun, foldRoutineRuns, isNothingNewReply, isNothingNewRun, isNothingNewText, routineFoldText, routineOf, routinePromptText, type RoutineFold } from './routineRuns';
 
 const PROMPT = 'Check my Asana notifications. If nothing is new, answer only ✓.';

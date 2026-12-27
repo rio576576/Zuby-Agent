@@ -3,7 +3,7 @@
  * every bot on the computer, so a copy that would leave the disk nearly full isn't begun.
  */
 import { stat, statfs } from 'node:fs/promises';
-import { bytes } from '@appubot/chat-core';
+import { bytes } from '@zuby/chat-core';
 import { RpcError } from '../util';
 import { t } from '../i18n';
 

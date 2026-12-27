@@ -1,7 +1,7 @@
 /**
  * Dev-only: scripted agent runs for the mock gateway (streaming replies, permission follow-ups).
  */
-import { messagePreview, newId, type Message, type Part, type PermissionRequest } from '@appubot/protocol';
+import { messagePreview, newId, type Message, type Part, type PermissionRequest } from '@zuby/protocol';
 import type { MockGateway } from './MockGateway';
 import { MOCK_FOLLOW_UPS } from './mockMessages';
 

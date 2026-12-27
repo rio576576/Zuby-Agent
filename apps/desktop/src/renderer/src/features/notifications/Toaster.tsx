@@ -177,7 +177,7 @@ function ToastCard({ t, index, y, expanded, frontHeight, paused, onHeight }: Car
 
 /** the mock shows a deck of examples: `?toasts=1` */
 // in the dev app and in a mock build (bench/shots.mjs shoots it)
-const PREVIEW = (import.meta.env.DEV || import.meta.env.VITE_APPUBOT_MOCK === '1') && typeof location !== 'undefined' && new URLSearchParams(location.search).get('toasts') === '1';
+const PREVIEW = (import.meta.env.DEV || import.meta.env.VITE_ZUBY_MOCK === '1') && typeof location !== 'undefined' && new URLSearchParams(location.search).get('toasts') === '1';
 
 /** The in-app notices (notification events, errors, confirmations), top right under the header. */
 export function Toaster() {
@@ -237,15 +237,15 @@ function usePreview(): void {
     Object.assign(LIFE_MS, { info: life, success: life, warning: life, error: life });
     const kind = new URLSearchParams(location.search).get('toastKind');
     if (kind === 'more') {
-      pushToast({ title: 'Moving Appu to the cloud', level: 'info', busy: true });
+      pushToast({ title: 'Moving zuby to the cloud', level: 'info', busy: true });
       if (agent) pushToast({ title: 'An update is ready', body: 'Version 2.4 is out.', level: 'info', agentId: agent, sticky: true, actions: [{ label: 'Update', primary: true, onClick: () => undefined }, { label: 'Not now', onClick: () => undefined }] });
       pushToast({ title: 'Copied the link', level: 'info' });
       pushToast({ title: 'The cloud is slow to answer', body: 'Messages will send once it catches up.', level: 'warning' });
-      pushToast({ title: 'Appu could not finish', body: 'The reply stopped before it was done.', level: 'error', threadId: thread });
+      pushToast({ title: 'zuby could not finish', body: 'The reply stopped before it was done.', level: 'error', threadId: thread });
       return;
     }
     pushToast({ title: 'Saved Codex’s key', level: 'success' });
     pushToast({ title: 'Could not load earlier messages', body: 'The gateway closed the connection before the page arrived.', level: 'error' });
-    pushToast({ title: 'Appu has a question', body: 'Should I send the invoice to the whole team or only to Priya?', level: 'info', threadId: thread });
+    pushToast({ title: 'zuby has a question', body: 'Should I send the invoice to the whole team or only to Priya?', level: 'info', threadId: thread });
   }, [thread, agent]);
 }

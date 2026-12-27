@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BotSchema, MessageSchema, SettingsSchema, ThreadSchema, currentChat, type Thread } from '@appubot/protocol';
+import { BotSchema, MessageSchema, SettingsSchema, ThreadSchema, currentChat, type Thread } from '@zuby/protocol';
 import { buildRoster } from './roster';
 import { todayItems } from './today';
 import { isOldThreadLine, listedThreads, threadGroups } from './threadList';

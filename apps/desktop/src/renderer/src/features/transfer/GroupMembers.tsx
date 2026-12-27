@@ -4,7 +4,7 @@
  * sidebar's turning `GroupTile` can't be used here: the sidebar reaches the cloud client, which reaches these screens.)
  * An empty group shows the people icon.
  */
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { BotAvatar, Icon } from '../../components/ui';
 import { Users } from '../../components/ui/icons';
 

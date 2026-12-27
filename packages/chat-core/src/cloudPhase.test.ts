@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CloudAccountView, CloudComputer, CloudSubscription, CloudTeamView, CloudWorkspaceView } from '@appubot/protocol';
+import type { CloudAccountView, CloudComputer, CloudSubscription, CloudTeamView, CloudWorkspaceView } from '@zuby/protocol';
 import {
   EXTRA_COMPUTERS_MAX, cloudPhase, computerAsView, extraComputers, firstComputerName, hasComputer, heldComputers, launchCloud, launchComputer, mayAddComputer, onBrain, ownCloudPaused, ownCloudState, planAlone, planPaused,
   savedCloudComputer, teamAsView, viewOfSlot, workingClouds,

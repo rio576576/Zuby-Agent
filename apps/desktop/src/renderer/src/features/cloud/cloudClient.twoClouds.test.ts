@@ -4,7 +4,7 @@
  * not (a bot moved there), and when opening it fails.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Snapshot } from '@appubot/protocol';
+import type { Snapshot } from '@zuby/protocol';
 
 // the window as the hold rules see it (no DOM here)
 (globalThis as { document?: unknown }).document ??= { visibilityState: 'visible', hasFocus: () => true, addEventListener() {}, removeEventListener() {} };

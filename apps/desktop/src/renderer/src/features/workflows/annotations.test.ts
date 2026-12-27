@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WORKFLOW_STROKE_POINTS_MAX, WorkflowSchema, type WorkflowStroke } from '@appubot/protocol';
+import { WORKFLOW_STROKE_POINTS_MAX, WorkflowSchema, type WorkflowStroke } from '@zuby/protocol';
 import {
   SHAPE_SIZE, openSpot, addMark, addPoint, canAddStroke, drawnBox, duplicateMarks, moveMarks, newNote, newShape, newText, removeMarks, reorderMarks, resizeMark, shapePath, strokePath, strokesHit,
   toggleMarkLock,

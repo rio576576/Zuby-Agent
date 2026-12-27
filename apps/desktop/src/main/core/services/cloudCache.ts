@@ -12,8 +12,8 @@
  */
 import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { CLOUD_CACHE_MAX_CHARS, type CloudAccountView } from '@appubot/protocol';
-import { cacheKeyOfFilesDir, cloudCacheKey, cloudFilesDir, lostCloudCaches, ownCloudState, teamOfCacheKey } from '@appubot/chat-core';
+import { CLOUD_CACHE_MAX_CHARS, type CloudAccountView } from '@zuby/protocol';
+import { cacheKeyOfFilesDir, cloudCacheKey, cloudFilesDir, lostCloudCaches, ownCloudState, teamOfCacheKey } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { writeFileAtomic } from '../store';
 import { errMsg } from '../util';

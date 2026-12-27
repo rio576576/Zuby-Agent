@@ -1,8 +1,8 @@
 /**
- * A backup file (`.appubot-backup`): a short head anyone can read (when it was made, on which computer, how the key is
+ * A backup file (`.zuby-backup`): a short head anyone can read (when it was made, on which computer, how the key is
  * made), then the backup itself sealed with a key made from the person's password.
  *
- *   "APPUBAK1" · u32 head length · head (JSON) · frames
+ *   "zubyBAK1" · u32 head length · head (JSON) · frames
  *   frame: u32 length · AES-256-GCM ciphertext of up to `chunk` bytes with its 16-byte tag
  *
  * The key is scrypt(password, salt) with the head's costs. Each frame's nonce is the head's 7 random bytes, the frame's
@@ -18,7 +18,7 @@ import { closeSync, mkdirSync, openSync, readSync, writeSync } from 'node:fs';
 import { dirname, join, normalize, sep } from 'node:path';
 import { Transform, Writable, type TransformCallback } from 'node:stream';
 
-export const MAGIC = Buffer.from('APPUBAK1', 'ascii');
+export const MAGIC = Buffer.from('zubyBAK1', 'ascii');
 /** plaintext bytes per frame */
 export const CHUNK = 1024 * 1024;
 const TAG = 16;

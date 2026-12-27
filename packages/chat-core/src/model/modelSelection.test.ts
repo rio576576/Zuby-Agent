@@ -1,6 +1,6 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@appubot/protocol";
+import { ProviderDriverKind, ProviderInstanceId } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
-import { createModelSelection } from "@appubot/protocol";
+import { createModelSelection } from "@zuby/protocol";
 import { deriveEffectiveComposerModelState } from "./composerModelState";
 import { getComposerProviderState } from "./composerProviderState";
 import { resolveComposerProviderSelection } from "./composerProviderSelection";

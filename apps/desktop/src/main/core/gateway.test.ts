@@ -3,9 +3,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient, type ConnectionState } from '@appubot/client';
-import { MIN_PROTOCOL_VERSION, PROTOCOL_VERSION, SnapshotSchema, type Bot, type EventName, type EventPayload, type Message } from '@appubot/protocol';
-import type { McpServerStdio } from '@appubot/agent-runtime';
+import { GatewayClient, type ConnectionState } from '@zuby/client';
+import { MIN_PROTOCOL_VERSION, PROTOCOL_VERSION, SnapshotSchema, type Bot, type EventName, type EventPayload, type Message } from '@zuby/protocol';
+import type { McpServerStdio } from '@zuby/agent-runtime';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
 import { silentLogger } from './util';
@@ -49,7 +49,7 @@ function waitEvent<E extends EventName>(c: GatewayClient, event: E, pred: (p: Ev
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-gw-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-gw-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -94,9 +94,9 @@ describe('gateway', () => {
     expect(() => SnapshotSchema.parse(owner.snapshot)).not.toThrow();
     const bots = await owner.call('bots.list');
     expect(bots.map((b) => b.name)).toContain('Zuby');
-    const appu = bots.find((b) => b.name === 'Zuby')!;
-    expect(readFileSync(join(appu.workspace, 'CLAUDE.md'), 'utf8')).toContain('Zuby');
-    expect(readFileSync(join(appu.workspace, 'MEMORY.md'), 'utf8')).toContain('Memory');
+    const zuby = bots.find((b) => b.name === 'Zuby')!;
+    expect(readFileSync(join(zuby.workspace, 'CLAUDE.md'), 'utf8')).toContain('Zuby');
+    expect(readFileSync(join(zuby.workspace, 'MEMORY.md'), 'utf8')).toContain('Memory');
   });
 
   it('rejects a bad token', async () => {
@@ -151,8 +151,8 @@ describe('gateway', () => {
     // bridge env handed to the agent
     const mcp = runtime.created[0]!.mcpServers![0]! as McpServerStdio;
     expect(mcp.args).toEqual(['/nonexistent/bridge.mjs']);
-    expect(mcp.env.APPUBOT_GATEWAY_URL).toBe(base);
-    expect(mcp.env.APPUBOT_THREAD_ID).toBe(threadId);
+    expect(mcp.env.ZUBY_GATEWAY_URL).toBe(base);
+    expect(mcp.env.ZUBY_THREAD_ID).toBe(threadId);
     expect(notified.some((t) => t.startsWith('Approval needed'))).toBe(true);
   });
 
@@ -295,7 +295,7 @@ describe('gateway', () => {
   });
 
   it('lets the agent bridge token call agent.* only', async () => {
-    const token = (runtime.created[0]!.mcpServers![0]! as McpServerStdio).env.APPUBOT_TOKEN!;
+    const token = (runtime.created[0]!.mcpServers![0]! as McpServerStdio).env.ZUBY_TOKEN!;
     const agent = client(token, 'agent-bridge');
     await connected(agent);
     expect(agent.role).toBe('agent');
@@ -447,7 +447,7 @@ describe('gateway', () => {
     return { threadId: perm.threadId, botId: perm.botId, status: (await done).status };
   }
   const settle = () => new Promise((r) => setTimeout(r, 100));
-  const agentTokenOf = (botId: string) => (runtime.created.filter((c) => c.env?.APPUBOT_BOT_ID === botId).at(-1)!.mcpServers![0]! as McpServerStdio).env.APPUBOT_TOKEN!;
+  const agentTokenOf = (botId: string) => (runtime.created.filter((c) => c.env?.ZUBY_BOT_ID === botId).at(-1)!.mcpServers![0]! as McpServerStdio).env.ZUBY_TOKEN!;
 
   let helper: Bot;
   it('lets a new bot greet you first: an agent message with no user message, and no notification', async () => {
@@ -499,8 +499,8 @@ describe('gateway', () => {
 
     const list = await agent.call('agent.bots.list');
     expect(list.find((b) => b.id === helper.id)).toMatchObject({ name: 'Helper', isYou: true, status: 'idle' });
-    const appu = list.find((b) => b.name === 'Zuby')!;
-    expect(appu.isYou).toBe(false);
+    const zuby = list.find((b) => b.name === 'Zuby')!;
+    expect(zuby.isYou).toBe(false);
     const me = await agent.call('agent.bots.get', {});
     expect(me).toMatchObject({ isYou: true, bot: { id: helper.id }, models: [{ id: 'm1' }] });
     expect('autoApprove' in me.bot).toBe(false);
@@ -613,15 +613,15 @@ describe('gateway', () => {
     expect(core.services.threads.findMessage(reply.threadId, reply.id)?.reactions).toEqual([]);
 
     // history: text only, a page at a time
-    const p1 = await agent.call('agent.bots.history', { id: appu.id, limit: 2 });
+    const p1 = await agent.call('agent.bots.history', { id: zuby.id, limit: 2 });
     expect(p1.messages).toHaveLength(2);
     expect(p1.hasMore).toBe(true);
     for (const m of p1.messages) expect(Object.keys(m).sort()).toEqual(['createdAt', 'id', 'role', 'text', 'via']);
     const oldest = p1.messages[0]!;
-    const p2 = await agent.call('agent.bots.history', { id: appu.id, limit: 2, before: { id: oldest.id, createdAt: oldest.createdAt, role: oldest.role } });
+    const p2 = await agent.call('agent.bots.history', { id: zuby.id, limit: 2, before: { id: oldest.id, createdAt: oldest.createdAt, role: oldest.role } });
     expect(p2.messages).toHaveLength(2);
     expect(p2.messages.every((m) => m.createdAt <= oldest.createdAt && !p1.messages.some((x) => x.id === m.id))).toBe(true);
-    const all = await agent.call('agent.bots.history', { id: appu.id, limit: 100 });
+    const all = await agent.call('agent.bots.history', { id: zuby.id, limit: 100 });
     expect(all.messages.some((m) => m.text.includes('list my files please'))).toBe(true);
     expect(all.messages.some((m) => m.text === 'Hello world\n  · Ran Run ls\nDone.')).toBe(true);
     const mine = await agent.call('agent.bots.history', {});
@@ -635,7 +635,7 @@ describe('gateway', () => {
   it('brings generated instructions up to date on launch, but never a file the user made their own', () => {
     const claude = join(helper.workspace, 'CLAUDE.md');
     const agents = join(helper.workspace, 'AGENTS.md');
-    writeFileSync(claude, '<!-- Generated by AppuBot. old -->\n# Helper\n');
+    writeFileSync(claude, '<!-- Generated by Zuby Agent. old -->\n# Helper\n');
     writeFileSync(agents, '# My own notes\n');
     core.services.bots.ensureDefault();
     expect(readFileSync(claude, 'utf8')).toContain('`update_bot`');
@@ -650,12 +650,12 @@ describe('gateway', () => {
 
   it('restarts a bot whose profile changed on its next turn, resuming its conversation', async () => {
     const before = runtime.created.length;
-    const prev = runtime.created.filter((c) => c.env?.APPUBOT_BOT_ID === helper.id).length;
+    const prev = runtime.created.filter((c) => c.env?.ZUBY_BOT_ID === helper.id).length;
     const turn = allowNextTurn();
     await owner.call('chat.send', { botId: helper.id, text: 'hi again' });
     expect(await turn).toMatchObject({ botId: helper.id, status: 'complete' });
     expect(runtime.created.length).toBe(before + 1);
-    const mine = runtime.created.filter((c) => c.env?.APPUBOT_BOT_ID === helper.id);
+    const mine = runtime.created.filter((c) => c.env?.ZUBY_BOT_ID === helper.id);
     expect(mine).toHaveLength(prev + 1);
     expect(mine.at(-1)!.resumeSessionId).toBeTruthy();
     // and keeps it while nothing changes

@@ -2,7 +2,7 @@
  * Backup models (`Bot.backups`): the ones offered to a bot that has none yet, from the agents this computer can run
  * now. Pure.
  */
-import { BACKUP_MODELS_MAX, isFreeAgent, providerBase, type BackupModel, type Bot, type Provider, type ProviderLimits, type Settings } from '@appubot/protocol';
+import { BACKUP_MODELS_MAX, isFreeAgent, providerBase, type BackupModel, type Bot, type Provider, type ProviderLimits, type Settings } from '@zuby/protocol';
 import { limitsForModel } from './limits';
 
 /** the backups a bot's turns go to: its own list when it has one, else the default list in Settings */

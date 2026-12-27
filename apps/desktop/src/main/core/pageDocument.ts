@@ -103,7 +103,7 @@ function bootstrap(id: string, theme: PageTheme, still: boolean, beat: boolean):
     addEventListener('load', () => st(freeze, 1200));
     st(freeze, 4000);
   }
-  const post = (m) => parent.postMessage(Object.assign({ appubotPage: tag }, m), '*');
+  const post = (m) => parent.postMessage(Object.assign({ zubyPage: tag }, m), '*');
   let last = 0;
   const size = () => { const h = Math.ceil(document.documentElement.scrollHeight); if (h !== last) { last = h; post({ height: h }); } };
   // the document's own measure never goes under the frame's height, so a page shorter than its frame (a few lines,
@@ -137,7 +137,7 @@ function bootstrap(id: string, theme: PageTheme, still: boolean, beat: boolean):
     // a frame not laid out yet has no width to judge by: the next look (once loaded) finds one
     if (laid || !document.body || innerWidth < 80) return;
     // a document's preview draws its own paper: nothing of it is laid flat
-    if (document.body.hasAttribute('data-appubot-keep')) { laid = true; return; }
+    if (document.body.hasAttribute('data-zuby-keep')) { laid = true; return; }
     try {
       for (const el of [document.documentElement, document.body]) {
         const cs = getComputedStyle(el), c = fill(cs);
@@ -155,7 +155,7 @@ function bootstrap(id: string, theme: PageTheme, still: boolean, beat: boolean):
           laid = true;
           if (!plain(getComputedStyle(k)) || k.offsetWidth < box.clientWidth * 0.8) return;
           for (const p of [['background', 'none'], ['border', '0'], ['box-shadow', 'none'], ['border-radius', '0'], ['backdrop-filter', 'none'], ['padding', '0'], ['margin', '0'], ['max-width', 'none']]) k.style.setProperty(p[0], p[1], 'important');
-          k.setAttribute('data-appubot-flat', '');
+          k.setAttribute('data-zuby-flat', '');
           fit();
           return;
         }

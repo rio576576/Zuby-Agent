@@ -1,13 +1,13 @@
 /**
- * The `appubot://cloud/*` deep links, for `electron/deeplinks.ts` to hand over:
- *  - `appubot://cloud/signed-in?code=…&state=…` (or `?error=…`): the browser sign-in came back; the core swaps the
+ * The `zuby://cloud/*` deep links, for `electron/deeplinks.ts` to hand over:
+ *  - `zuby://cloud/signed-in?code=…&state=…` (or `?error=…`): the browser sign-in came back; the core swaps the
  *    code for a session (`cloudAccount.finishSignIn`) and the window hears `cloudAccount.updated`.
- *  - `appubot://cloud/checkout-done?status=…`: Dodo's return page; the core reads the account again.
- *  - `appubot://cloud/invite?token=…`: a team invite's link; the core reads the account again (the invite shows there).
+ *  - `zuby://cloud/checkout-done?status=…`: Dodo's return page; the core reads the account again.
+ *  - `zuby://cloud/invite?token=…`: a team invite's link; the core reads the account again (the invite shows there).
  * A link that arrives before the core is up waits for it (`setCore`). Returns whether the link was a cloud one.
  */
-import { CLOUD_CHECKOUT_DONE_LINK, CLOUD_SIGNED_IN_LINK } from '@appubot/protocol';
-import { parseSignedInLink } from '@appubot/client';
+import { CLOUD_CHECKOUT_DONE_LINK, CLOUD_SIGNED_IN_LINK } from '@zuby/protocol';
+import { parseSignedInLink } from '@zuby/client';
 import type { Core } from '../core/app';
 import { t } from '../core/i18n';
 
@@ -27,7 +27,7 @@ export function handleCloudLink(url: string, log: (m: string) => void = () => un
   const isSignedIn = url.startsWith(CLOUD_SIGNED_IN_LINK);
   const isCheckout = url.startsWith(CLOUD_CHECKOUT_DONE_LINK);
   // a team invite (§6.11): read the account again; the window lists it with Join / Decline (never joined by the link alone)
-  const isInvite = url.startsWith('appubot://cloud/invite');
+  const isInvite = url.startsWith('zuby://cloud/invite');
   if (!isSignedIn && !isCheckout && !isInvite) return false;
   if (!core) { waiting.push(url); return true; }
   const acc = core.services.cloudAccount;

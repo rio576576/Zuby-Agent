@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { bundledDirectoryIndex, bundledSkillsIndex } from '@appubot/protocol';
+import { bundledDirectoryIndex, bundledSkillsIndex } from '@zuby/protocol';
 import { appLook, artVars, botLooks, interleave, skillLooks } from './cardLook';
 import looks from './appLooks.json';
 
 describe("the Marketplace cards' pictures", () => {
-  it("gives each bot the gradient its card has on appu.bot, spread over the whole list", () => {
+  it("gives each bot the gradient its card has on zuby.bot, spread over the whole list", () => {
     const all = botLooks(bundledDirectoryIndex().bots);
     expect(all.size).toBe(bundledDirectoryIndex().bots.length);
     expect(all.get('bill-reminder')?.colors).toEqual(['2bfa3f', '2feebb', 'b7eb8e']);
@@ -14,14 +14,14 @@ describe("the Marketplace cards' pictures", () => {
     expect(botLooks([...bundledDirectoryIndex().bots].reverse())).toEqual(all);
   });
 
-  it("gives each skill a gradient white type reads on, the same as on appu.bot", () => {
+  it("gives each skill a gradient white type reads on, the same as on zuby.bot", () => {
     const all = skillLooks(bundledSkillsIndex().skills);
     expect(all.get('grill-me')?.colors).toEqual(['e61e41', 'd812b3', 'ba5921']);
     expect(all.get('caveman')?.colors).toEqual(['07883f', '25880b', '17827e']);
     expect(all.get('design-taste-frontend')?.colors).toEqual(['8b27db', '2f3eee', 'cb24bb']);
   });
 
-  it("places an app's colours as appu.bot does, by its page's slug", () => {
+  it("places an app's colours as zuby.bot does, by its page's slug", () => {
     const { look, seed } = appLook('googlecalendar', (looks as Record<string, string>).googlecalendar);
     expect(seed).toBe('google-calendar');
     expect(artVars(seed, look)).toEqual({ '--m1': '#fa42ea', '--m2': '#ee2f64', '--m3': '#c28eeb', '--m4': '#4c0b35', '--p1': '48% 62%', '--p3': '40% 69%', '--p4': '61% 27%', '--turn': '356deg' });

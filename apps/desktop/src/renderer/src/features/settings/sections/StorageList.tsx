@@ -2,8 +2,8 @@
 // check; Select all, and Delete selected, asked first with how many and how much (and what is in use). The core
 // deletes them the way their own pages do (`storage.remove`), and the summary above it updates with the answer.
 import { useEffect, useMemo, useState } from 'react';
-import { bytes, shortDate } from '@appubot/chat-core';
-import type { StorageEntry, StoragePartId } from '@appubot/protocol';
+import { bytes, shortDate } from '@zuby/chat-core';
+import type { StorageEntry, StoragePartId } from '@zuby/protocol';
 import { Button, Checkbox, Icon, Input, Select, Skeleton, cn } from '../../../components/ui';
 import { Search, Trash2 } from '../../../components/ui/icons';
 import { confirm } from '../../../lib/actions';

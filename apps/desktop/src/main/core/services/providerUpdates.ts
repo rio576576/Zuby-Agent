@@ -11,8 +11,8 @@
 import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join } from 'node:path';
-import { directExecutable, getPathString, killTree, probeVersion, resolveExecutable, spawnCommand, withPath, type ProviderSpec } from '@appubot/agent-runtime';
-import type { Provider, ProviderUpdate } from '@appubot/protocol';
+import { directExecutable, getPathString, killTree, probeVersion, resolveExecutable, spawnCommand, withPath, type ProviderSpec } from '@zuby/agent-runtime';
+import type { Provider, ProviderUpdate } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg, notFound, RpcError } from '../util';
 import { t } from '../i18n';
@@ -149,7 +149,7 @@ export const defaultUpdateIo: UpdateIo = {
     // detached, its output to a file rather than a pipe: an app restart midway (or a dev reload) would otherwise
     // kill the install (brew writing to a closed pipe dies), leaving it half done. The install finishes on its own
     // and the next check reads the new version.
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-update-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-update-'));
     const log = join(dir, 'output.log');
     const fd = openSync(log, 'w');
     const read = () => { try { return tail(readFileSync(log, 'utf8')); } catch { return ''; } };

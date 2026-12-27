@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { Routine } from '@appubot/protocol';
+import type { Routine } from '@zuby/protocol';
 import { Button, CardRow, Dialog, FIELD_LABEL, Field, Input, Select, SettingsCard, Switch, Textarea } from '../../components/ui';
 import { call } from '../../lib/actions';
 import { byId, getState, pushToast, setState, upsertBy, useStore } from '../../lib/store';

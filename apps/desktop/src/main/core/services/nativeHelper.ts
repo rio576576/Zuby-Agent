@@ -1,4 +1,4 @@
-/** JSON-lines transport to the Swift `appubot-helper` binary ({id,cmd,params} → {id,ok,result|error}). */
+/** JSON-lines transport to the Swift `zuby-helper` binary ({id,cmd,params} → {id,ok,result|error}). */
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import type { Logger } from '../util';

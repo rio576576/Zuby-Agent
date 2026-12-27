@@ -9,7 +9,7 @@
 // again (it keeps the processor busy), is paused until the person reloads it.
 import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
-import type { DashboardCard } from '@appubot/protocol';
+import type { DashboardCard } from '@zuby/protocol';
 import { Globe, RotateCw } from '../../components/ui/icons';
 import { Button, Icon, cn } from '../../components/ui';
 import { pageFrameUrl } from '../../lib/gateway';
@@ -93,8 +93,8 @@ function Frame({ src, title, tag, watch, onPause, className }: { src: string; ti
     let lastOpen = 0;
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.contentWindow) return;
-      const d = e.data as { appubotPage?: string; beat?: number; open?: string } | null;
-      if (!d || d.appubotPage !== tag) return;
+      const d = e.data as { zubyPage?: string; beat?: number; open?: string } | null;
+      if (!d || d.zubyPage !== tag) return;
       if (typeof d.beat === 'number') {
         lastBeat = Date.now();
         late = d.beat > LATE_MS ? late + 1 : 0;

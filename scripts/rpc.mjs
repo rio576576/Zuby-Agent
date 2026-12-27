@@ -1,11 +1,11 @@
 #!/usr/bin/env -S npx tsx
 /**
- * Call one gateway method as the owner of a dev app (launched with APPUBOT_DEV_INFO=<file>).
+ * Call one gateway method as the owner of a dev app (launched with ZUBY_DEV_INFO=<file>).
  * Usage: npx tsx scripts/rpc.mjs <devinfo.json> <method> ['<json params>']
  */
 import { readFileSync } from 'node:fs';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
+import { GatewayClient } from '@zuby/client';
 
 const [infoPath, method, raw] = process.argv.slice(2);
 if (!infoPath || !method) { console.error('usage: rpc.mjs <devinfo.json> <method> [json]'); process.exit(1); }

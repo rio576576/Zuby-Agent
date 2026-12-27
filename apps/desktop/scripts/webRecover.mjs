@@ -14,7 +14,7 @@ export function webRecover() {
   let base = '/';
   let dir = '';
   return {
-    name: 'appubot-web-recover',
+    name: 'zuby-web-recover',
     apply: 'build',
     configResolved(c) { base = c.base; dir = c.build.assetsDir; },
     generateBundle() {

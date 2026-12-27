@@ -7,7 +7,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import type { Bot, Workflow } from '@appubot/protocol';
+import type { Bot, Workflow } from '@zuby/protocol';
 
 vi.mock('./workflowsClient', () => ({ saveWorkflow: vi.fn(), saveBoard: vi.fn(async () => ({ ok: false, why: 'refused' })), keepWorkflow: vi.fn() }));
 

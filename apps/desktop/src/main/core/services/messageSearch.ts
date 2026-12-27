@@ -10,8 +10,8 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import type { DatabaseSync, StatementSync } from 'node:sqlite';
-import { fileKind, libraryType, messageRawText } from '@appubot/chat-core';
-import { ANY_BOT, stripMarkdown, WORKFLOW_CHAT_RUN, type FileAttachment, type LibraryItem, type LibraryFilter, type LibraryKind, type LibraryType, type Message, type MessageSearchHit, type Thread } from '@appubot/protocol';
+import { fileKind, libraryType, messageRawText } from '@zuby/chat-core';
+import { ANY_BOT, stripMarkdown, WORKFLOW_CHAT_RUN, type FileAttachment, type LibraryItem, type LibraryFilter, type LibraryKind, type LibraryType, type Message, type MessageSearchHit, type Thread } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { FileRecord } from '../store';
 import type { LiveFolders } from './libraryFolders';

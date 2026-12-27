@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Skill } from '@appubot/protocol';
+import type { Skill } from '@zuby/protocol';
 import { Trash2 } from '../../components/ui/icons';
 import { Badge, Button, Dialog, Field, Input, MarkdownEditor, StatusOrb } from '../../components/ui';
 import { call } from '../../lib/actions';

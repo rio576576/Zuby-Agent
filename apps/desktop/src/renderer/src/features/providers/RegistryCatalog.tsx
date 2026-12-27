@@ -3,7 +3,7 @@
 // provider (`AddDialog`); an added one shows in the agents list with an Update button when the registry has a newer
 // version.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ACP_REGISTRY, type RegistryAgent, type RegistryUnavailableAgent } from '@appubot/protocol';
+import { ACP_REGISTRY, type RegistryAgent, type RegistryUnavailableAgent } from '@zuby/protocol';
 import { call } from '../../lib/actions';
 import { t } from '../../lib/i18n';
 import { byId, setState, upsertBy } from '../../lib/store';

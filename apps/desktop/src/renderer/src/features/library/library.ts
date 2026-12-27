@@ -1,8 +1,8 @@
 // The Library's pieces outside its page: where a shared file came from (`ChatRef`), going back to its message from
 // the page, the gallery or the file viewer, the pictures kept in messages (read once, then kept a while), and the
 // day headings.
-import type { LibraryItem } from '@appubot/protocol';
-import { intlLocale } from '@appubot/chat-core';
+import type { LibraryItem } from '@zuby/protocol';
+import { intlLocale } from '@zuby/chat-core';
 import { activeComputer, rpc } from '../../lib/gateway';
 import { getState, upsertThreads } from '../../lib/store';
 import { t } from '../../lib/i18n';

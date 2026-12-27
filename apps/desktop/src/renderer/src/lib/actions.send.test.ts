@@ -3,7 +3,7 @@
  * a button's message never answers a question, and a chat whose history can't be had says so.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 
 const calls: { method: string; params: unknown }[] = [];
 let answer: (method: string) => Promise<unknown> = async () => ({});

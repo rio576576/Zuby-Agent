@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { resendOf } from './resend';
 
 const file = (id: string, name: string, mimeType = 'application/pdf') => ({ type: 'file', file: { id, name, mimeType, size: 12, url: `/files/${id}` } }) as Part;

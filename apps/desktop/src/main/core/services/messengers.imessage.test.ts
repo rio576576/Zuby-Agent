@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { IMESSAGE_SIGNED_IN_LINK, type Bot, type Messenger } from '@appubot/protocol';
+import { IMESSAGE_SIGNED_IN_LINK, type Bot, type Messenger } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { FAKE_PROJECT, PhotonFake } from '../testing/photonFake';
@@ -38,7 +38,7 @@ const transport = (id: string) => (core.services.messengers as unknown as { live
 
 beforeAll(async () => {
   await photon.listen();
-  root = mkdtempSync(join(tmpdir(), 'appubot-imessage-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-imessage-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -71,9 +71,9 @@ describe('handles and return addresses', () => {
 
   it('accepts only its own return addresses from a device', () => {
     expect(isImessageReturn(IMESSAGE_SIGNED_IN_LINK)).toBe(true);
-    expect(isImessageReturn('https://appu.bot/app/imessage/signed-in')).toBe(true);
+    expect(isImessageReturn('https://zuby.bot/app/imessage/signed-in')).toBe(true);
     expect(isImessageReturn('http://localhost:5199/app/imessage/signed-in')).toBe(true);
-    for (const bad of ['http://evil.example/imessage/signed-in', 'https://appu.bot/app/apps/signed-in', 'appubot://apps/signed-in', 'https://appu.bot/app/imessage/signed-in?x=1', 'javascript:alert(1)']) expect(isImessageReturn(bad), bad).toBe(false);
+    for (const bad of ['http://evil.example/imessage/signed-in', 'https://zuby.bot/app/apps/signed-in', 'zuby://apps/signed-in', 'https://zuby.bot/app/imessage/signed-in?x=1', 'javascript:alert(1)']) expect(isImessageReturn(bad), bad).toBe(false);
   });
 });
 
@@ -210,7 +210,7 @@ describe('connecting with one click', () => {
 
 describe('a copy of the bot on another computer', () => {
   it('gets a project and line of its own, never the first computer’s found by its name', async () => {
-    const root2 = mkdtempSync(join(tmpdir(), 'appubot-imessage-2-'));
+    const root2 = mkdtempSync(join(tmpdir(), 'zuby-imessage-2-'));
     const opened2: string[] = [];
     const other = createCore({
       paths: { dataDir: join(root2, 'data'), botsRoot: join(root2, 'bots'), filesDir: join(root2, 'data', 'files'), logsDir: join(root2, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

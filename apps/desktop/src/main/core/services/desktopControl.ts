@@ -29,7 +29,7 @@ import { isAbsolute, join, resolve, win32 } from 'node:path';
 import {
   CONTROL_BOTS_MAX, CONTROL_OUTPUT_MAX, CONTROL_RUN_DEFAULT_SEC, CONTROL_RUN_MAX_SEC, FLOOR_TEXT, neverAllowed,
   type ComputerAction, type ControlActivity, type ControlLevel, type LinkControlRequest, type LinkControlResult, type MacControlStatus,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { JsonFile } from '../store';
 import { errMsg, RpcError, truncate } from '../util';
@@ -64,10 +64,10 @@ export function shellFor(platform: string, command: string, env: NodeJS.ProcessE
   return { file: sh, args: ['-lc', command] };
 }
 
-/** Zuby Agent's own variables stay with AppuBot: a command gets the rest of this computer's environment. */
+/** Zuby Agent's own variables stay with Zuby Agent: a command gets the rest of this computer's environment. */
 export function commandEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   const out: NodeJS.ProcessEnv = {};
-  for (const [k, v] of Object.entries(env)) if (!/^(APPUBOT_|ELECTRON_)/i.test(k)) out[k] = v;
+  for (const [k, v] of Object.entries(env)) if (!/^(ZUBY_|ELECTRON_)/i.test(k)) out[k] = v;
   return out;
 }
 

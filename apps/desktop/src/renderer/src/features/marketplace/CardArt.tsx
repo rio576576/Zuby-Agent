@@ -1,7 +1,7 @@
 // A Marketplace item's picture (cardLook.ts): its gradient with the item's mark in the middle, on a card and, small,
 // at the top of its sheet.
 import { useState, type ReactNode } from 'react';
-import type { AppToolkit, DirectoryIndex, SkillsIndex } from '@appubot/protocol';
+import type { AppToolkit, DirectoryIndex, SkillsIndex } from '@zuby/protocol';
 import { cn } from '../../components/ui';
 import { useDirectory, useSkillsIndex } from '../../lib/directory';
 import { appLook, artVars, botLooks, lookFrom, markOn, skillLooks, skillSeed, type Look } from './cardLook';

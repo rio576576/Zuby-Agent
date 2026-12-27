@@ -2,7 +2,7 @@
  * Speech services' brand marks (ElevenLabs' and Deepgram's from simple-icons, Cartesia's from its own site, OpenAI's
  * the agents' Codex one), in the text colour so they flip with the theme.
  */
-import type { CloudVoiceProvider, HearWith } from '@appubot/protocol';
+import type { CloudVoiceProvider, HearWith } from '@zuby/protocol';
 import { Icon, cn } from '../../components/ui';
 import { Laptop } from '../../components/ui/icons';
 import { ProviderLogo } from '../providers/providerLogos';

@@ -2,7 +2,7 @@
 // at the end of a finished line (a paragraph, list item or heading) or after a sentence's end inside the line being
 // written, never inside a code block (it is skipped when read anyway), a table row, or a list's number. A reply's
 // first piece may also end at a clause break once it is long enough, so the voice starts before the sentence ends.
-import { speechText } from '@appubot/chat-core';
+import { speechText } from '@zuby/chat-core';
 
 const FENCE = /^\s*(```+|~~~+)/;
 /** a sentence's end followed by space; closing quotes, brackets and emphasis go with it */

@@ -6,9 +6,9 @@
  * bot's browser runs as Bo, listens on no port, and Ada can't look into it. What each had from before (their sign-ins
  * in the data folder, their bots' folders in the bots' folder) moves to them once the computer sorts logins by person.
  *
- * Needs the users made for it, and this process run as `node` of them: `APPUBOT_TEST_MEMBER_USERS` is
+ * Needs the users made for it, and this process run as `node` of them: `ZUBY_TEST_MEMBER_USERS` is
  * `{"ada":{"uid":…,"gid":…,"home":"…"},"bo":{…},"node":{…},"systemDir":"…"}`, each person's home theirs (2770), the
- * system folder root's and the system group's (0770); `APPUBOT_TEST_NODE` a node binary without capabilities, for
+ * system folder root's and the system group's (0770); `ZUBY_TEST_NODE` a node binary without capabilities, for
  * the agents. Skipped everywhere else.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -16,8 +16,8 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Bot } from '@appubot/protocol';
-import { createAgentRuntime, type AgentRuntime, type RunAs } from '@appubot/agent-runtime';
+import type { Bot } from '@zuby/protocol';
+import { createAgentRuntime, type AgentRuntime, type RunAs } from '@zuby/agent-runtime';
 import { createCore, type Core } from './app';
 import type { CoreDeps, MemberUser } from './context';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -26,7 +26,7 @@ import { memberScope } from './services/logins';
 import { browserCandidates } from './services/browser/chromium';
 
 type Users = { ada: MemberUser; bo: MemberUser; node: MemberUser; systemDir: string };
-const users = process.env.APPUBOT_TEST_MEMBER_USERS ? JSON.parse(process.env.APPUBOT_TEST_MEMBER_USERS) as Users : null;
+const users = process.env.ZUBY_TEST_MEMBER_USERS ? JSON.parse(process.env.ZUBY_TEST_MEMBER_USERS) as Users : null;
 const FAKE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../../../packages/agent-runtime/test/fake-agent.mjs');
 const CLOUD: CoreDeps['cloud'] = { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 6 };
 
@@ -57,7 +57,7 @@ describe.skipIf(!users || process.geteuid?.() !== users.node.uid)('each person a
   beforeAll(async () => {
     // the gateway's umask on the computer: what it makes in a person's folders is theirs to use through the group
     process.umask(0o007);
-    root = mkdtempSync(join(tmpdir(), 'appubot-users-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-users-'));
     chmodSync(root, 0o711);
     const dataDir = join(root, 'data');
     const homes: Record<string, MemberUser> = { [scope.ada]: users!.ada, [scope.bo]: users!.bo };
@@ -103,7 +103,7 @@ describe.skipIf(!users || process.geteuid?.() !== users.node.uid)('each person a
         log: () => undefined,
       },
     });
-    runtime.setProviders([{ id: 'fake', name: 'Fake', command: process.env.APPUBOT_TEST_NODE || '$node', args: [FAKE], env: {} }]);
+    runtime.setProviders([{ id: 'fake', name: 'Fake', command: process.env.ZUBY_TEST_NODE || '$node', args: [FAKE], env: {} }]);
   }, 60_000);
 
   afterAll(async () => {
@@ -158,7 +158,7 @@ describe.skipIf(!users || process.geteuid?.() !== users.node.uid)('each person a
     denied(r);
   }, 60_000);
 
-  const chrome = process.env.APPUBOT_TEST_BROWSER || browserCandidates()[0];
+  const chrome = process.env.ZUBY_TEST_BROWSER || browserCandidates()[0];
   it.skipIf(!chrome)('a bot’s browser runs as its person, listens on no port, and the other person can’t look into it', async () => {
     const svc = core.services.browsers;
     svc.binaryPath = chrome!;

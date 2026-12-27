@@ -14,9 +14,9 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { LIVE_CALL_MIN_CODEX, LiveVoice, PROFILE_HOME_ENV, type LiveCallEvent, type LiveCallStatus } from '@appubot/protocol';
-import { adapterCli, applyLoginHome, getPathString, killTree, launchSpec, mergeEnv, withPath } from '@appubot/agent-runtime';
-import { compareVersions } from '@appubot/chat-core';
+import { LIVE_CALL_MIN_CODEX, LiveVoice, PROFILE_HOME_ENV, type LiveCallEvent, type LiveCallStatus } from '@zuby/protocol';
+import { adapterCli, applyLoginHome, getPathString, killTree, launchSpec, mergeEnv, withPath } from '@zuby/agent-runtime';
+import { compareVersions } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { RpcError, errMsg } from '../util';
 import { t } from '../i18n';
@@ -117,7 +117,7 @@ interface Call {
   threadId: string;
   ended: boolean;
   timer: NodeJS.Timeout;
-  /** where its events go instead of the event stream (Hey Appu's Live call) */
+  /** where its events go instead of the event stream (Hey Zuby's Live call) */
   on?: (e: LiveCallEvent) => void;
 }
 
@@ -160,11 +160,11 @@ export class LiveCallService {
   }
 
   /**
-   * Starts Hey Appu's Live call: no bot, the voice gets `prompt` and its tools come over the caller's data channel.
+   * Starts Hey Zuby's Live call: no bot, the voice gets `prompt` and its tools come over the caller's data channel.
    * Its words and its end go to `on` alone, never to the event stream.
    */
-  async startHeyAppu(p: { sdp: string; prompt: string; on: (e: LiveCallEvent) => void }, scope = ''): Promise<{ callId: string; sdp: string }> {
-    return this.open({ sdp: p.sdp, prompt: p.prompt, name: 'Hey Appu', on: p.on }, scope);
+  async startHeyZuby(p: { sdp: string; prompt: string; on: (e: LiveCallEvent) => void }, scope = ''): Promise<{ callId: string; sdp: string }> {
+    return this.open({ sdp: p.sdp, prompt: p.prompt, name: 'Hey Zuby', on: p.on }, scope);
   }
 
   private async open(p: { sdp: string; prompt: string; name: string; on?: (e: LiveCallEvent) => void }, scope: string): Promise<{ callId: string; sdp: string }> {
@@ -236,7 +236,7 @@ export class LiveCallService {
     });
     this.call = call;
     try {
-      await call.rpc.ask('initialize', { clientInfo: { name: 'appubot', title: 'Zuby Agent', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } });
+      await call.rpc.ask('initialize', { clientInfo: { name: 'zuby', title: 'Zuby Agent', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } });
       call.rpc.write({ method: 'initialized' });
       const account = await call.rpc.ask<{ account?: unknown; requiresOpenaiAuth?: boolean }>('account/read', { refreshToken: false });
       if (!account?.account && account?.requiresOpenaiAuth !== false) throw new RpcError('unavailable', t('main.liveCall.signedOut'));
@@ -346,7 +346,7 @@ export class LiveCallService {
     child.on('error', () => undefined);
     const rpc = new Rpc(child, () => undefined);
     try {
-      await rpc.ask('initialize', { clientInfo: { name: 'appubot', title: 'Zuby Agent', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } }, 8000);
+      await rpc.ask('initialize', { clientInfo: { name: 'zuby', title: 'Zuby Agent', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } }, 8000);
       rpc.write({ method: 'initialized' });
       const read = await rpc.ask<{ account?: { planType?: unknown } | null; requiresOpenaiAuth?: boolean }>('account/read', { refreshToken: false }, 8000).catch(() => undefined);
       const account = !read ? undefined

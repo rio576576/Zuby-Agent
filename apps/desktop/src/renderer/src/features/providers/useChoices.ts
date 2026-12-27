@@ -5,7 +5,7 @@
  * `providers.catalog` events. A chat's own lists (what its running agent reports) still win for that chat.
  */
 import { useEffect } from 'react';
-import { catalogModel, offeredModels, type AgentCatalog, type SessionModel } from '@appubot/protocol';
+import { catalogModel, offeredModels, type AgentCatalog, type SessionModel } from '@zuby/protocol';
 import { call } from '../../lib/actions';
 import { getState, setState, useStore } from '../../lib/store';
 import { t } from '../../lib/i18n';

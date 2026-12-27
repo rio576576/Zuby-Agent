@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Provider } from '@appubot/protocol';
+import type { Provider } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { checkRole } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -70,11 +70,11 @@ describe('how a CLI updates', () => {
   });
 
   it('knows a CLI Zuby Agent downloaded, and reads its newest version from its platform package', () => {
-    const appDirs = ['/home/me/.config/AppuBot/agents', 'C:\\Users\\Ana Lima\\AppData\\Roaming\\Zuby Agent\\agents'];
-    expect(installKind('/home/me/.config/AppuBot/agents/codex/0.172.0-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex', appDirs)).toBe('app');
+    const appDirs = ['/home/me/.config/Zuby Agent/agents', 'C:\\Users\\Ana Lima\\AppData\\Roaming\\Zuby Agent\\agents'];
+    expect(installKind('/home/me/.config/Zuby Agent/agents/codex/0.172.0-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex', appDirs)).toBe('app');
     // Windows paths compare without case (the shim's target as the runtime reads it)
-    expect(installKind('c:\\users\\ana lima\\appdata\\roaming\\appubot\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', appDirs)).toBe('app');
-    expect(installKind('/home/me/.config/AppuBot/agents-old/codex', appDirs)).toBe('other');
+    expect(installKind('c:\\users\\ana lima\\appdata\\roaming\\zuby\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', appDirs)).toBe('app');
+    expect(installKind('/home/me/.config/Zuby Agent/agents-old/codex', appDirs)).toBe('other');
     expect(updateCommand(codex, 'app', '/home/me/.local/bin/codex')).toBeUndefined();
     const src = latestSource(codex, 'app', 'codex');
     expect(src.url).toBe(packageUrl('@openai/codex', agentBuild('codex')!.tag));
@@ -99,7 +99,7 @@ describe('checking and updating', () => {
   const find = (list: Provider[], id: string) => list.find((p) => p.id === id)!;
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-updates-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-updates-'));
     const data = join(root, 'data');
     mkdirSync(data, { recursive: true });
     serveRegistry('1.0.0');

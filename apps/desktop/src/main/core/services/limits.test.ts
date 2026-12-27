@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
-import { ProviderLimitsSchema } from '@appubot/protocol';
+import { ProviderLimitsSchema } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { checkRole } from '../handlers';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -34,7 +34,7 @@ describe('LimitsService', () => {
   // needs to be installed
   const pathBefore = process.env.PATH;
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-limits-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-limits-'));
     const bin = join(root, 'bin');
     mkdirSync(bin);
     for (const cli of ['claude', 'codex']) {
@@ -275,7 +275,7 @@ describe('LimitsService', () => {
 
 describe('LimitsService on a person’s own server', () => {
   const service = (cloud?: CloudDeps) => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-limits-use-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-limits-use-'));
     const ctx = { deps: { cloud }, paths: { dataDir: dir }, log: silentLogger, bus: { emit: () => undefined }, s: { providers: { list: () => [] } } } as unknown as CoreCtx;
     return { limits: new LimitsService(ctx), dir };
   };
@@ -314,11 +314,11 @@ describe('LimitsService at launch', () => {
     ({ id, name: id, installed: true, enabled: true, ...(state ? { auth: { state, checkedAt: NOW } } : {}), ...extra });
   const providers = [
     agent('codex', 'logged_in'), agent('claude-code', 'logged_in'), agent('grok', 'logged_out'), agent('cursor', 'unknown'), agent('kimi'),
-    agent('opencode', 'logged_in', { enabled: false }), agent('antigravity-acp', 'logged_in', { installed: false }), agent('claude-code@appubot-ai'),
+    agent('opencode', 'logged_in', { enabled: false }), agent('antigravity-acp', 'logged_in', { installed: false }), agent('claude-code@zuby-ai'),
     agent('my-agent', 'logged_in'),
   ];
   const service = (cloud?: CloudDeps) => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-limits-launch-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-limits-launch-'));
     const ctx = { deps: { cloud, isAppFocused: () => true }, paths: { dataDir: dir }, log: silentLogger, bus: { emit: () => undefined }, s: { providers: { list: () => providers } } } as unknown as CoreCtx;
     const limits = new LimitsService(ctx);
     const read = vi.spyOn(limits as unknown as { refreshOne: (scope: string, id: string, force: boolean) => Promise<void> }, 'refreshOne').mockResolvedValue(undefined);
@@ -330,7 +330,7 @@ describe('LimitsService at launch', () => {
     try {
       limits.start();
       await limits.readSignedIn();
-      expect(read.mock.calls.map((c) => c[1]).sort()).toEqual(['claude-code', 'claude-code@appubot-ai', 'codex']);
+      expect(read.mock.calls.map((c) => c[1]).sort()).toEqual(['claude-code', 'claude-code@zuby-ai', 'codex']);
       expect(read.mock.calls.every((c) => c[0] === '' && c[2] === false)).toBe(true);
     } finally {
       limits.stop();

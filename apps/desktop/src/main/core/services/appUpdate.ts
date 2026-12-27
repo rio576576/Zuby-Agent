@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { STOPPED_MESSAGE, compareVersions, stoppedMessage, parseVersionPolicy, phoneStoppedBy, stoppedBy, type VersionPolicy } from '@appubot/chat-core';
-import type { AppUpdateStatus, DeviceIdentity } from '@appubot/protocol';
+import { STOPPED_MESSAGE, compareVersions, stoppedMessage, parseVersionPolicy, phoneStoppedBy, stoppedBy, type VersionPolicy } from '@zuby/chat-core';
+import type { AppUpdateStatus, DeviceIdentity } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
 import { RpcError, errMsg } from '../util';

@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { PromptBlock } from '@appubot/agent-runtime';
+import type { PromptBlock } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -37,7 +37,7 @@ const watch = new FakeWatch();
 const textOf = (blocks: PromptBlock[]) => blocks.map((b) => (b.type === 'text' ? b.text : '')).join('\n');
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-teach-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-teach-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

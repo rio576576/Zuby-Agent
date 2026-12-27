@@ -36,5 +36,5 @@ export async function installIdFor(dataDir: string, readMachineId: () => Promise
       try { writeFileAtomic(file, JSON.stringify({ id: source }), 0o600); } catch { /* a new one next time */ }
     }
   }
-  return createHash('sha256').update(`appubot-install:v1:${source}`).digest('base64url');
+  return createHash('sha256').update(`zuby-install:v1:${source}`).digest('base64url');
 }

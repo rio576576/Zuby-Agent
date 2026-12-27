@@ -3,7 +3,7 @@
  * and closed again on coming back. Opening a thread of the same bot keeps it open.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { Bot, Snapshot, Thread } from '@appubot/protocol';
+import type { Bot, Snapshot, Thread } from '@zuby/protocol';
 import { getState, hydrate, setState, ui } from './store';
 import { applyEvent } from './events';
 

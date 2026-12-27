@@ -9,7 +9,7 @@ import { fork } from 'node:child_process';
 import type { EventEmitter } from 'node:events';
 import { createInterface } from 'node:readline';
 import type { Readable } from 'node:stream';
-import { KOKORO_VOICES, SPEECH_VOICES, voiceFor, type SpeechLanguage, type SpeechVoice, type VoiceSttModelId, type VoiceTtsModelId } from '@appubot/protocol';
+import { KOKORO_VOICES, SPEECH_VOICES, voiceFor, type SpeechLanguage, type SpeechVoice, type VoiceSttModelId, type VoiceTtsModelId } from '@zuby/protocol';
 import { errMsg, silentLogger, type Logger } from '../util';
 import type { VoiceEngine } from './voice';
 import type { HostErrorCode, HostRequest, HostResponse, SttEngine, TtsEngine } from './voiceHostCore';

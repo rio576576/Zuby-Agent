@@ -3,7 +3,7 @@
  * `RelaySocket` it gives GatewayClient, and their limits and helpers. connect.ts tells the whole story, keeps one
  * session per room and turns a session into a fetch.
  */
-import { CONNECT_SIGN_IN_TEXT, CHANNEL_ACK_EVERY, CHANNEL_CHUNK, CHANNEL_MESSAGE_MAX, CHANNEL_VERSION, CHANNEL_WINDOW, Msg, RelayAddresses, SECURE_PATH, SecureChannel, ackPayload, bytesText, channelCipher, jsonBytes, parseAck, parseJsonBytes, phoneHandshake, textBytes, type ChannelMessage, type HttpRequestHead, type HttpResponseHead, type MsgKind, type PhoneHandshake, type WsCloseInfo } from '@appubot/protocol';
+import { CONNECT_SIGN_IN_TEXT, CHANNEL_ACK_EVERY, CHANNEL_CHUNK, CHANNEL_MESSAGE_MAX, CHANNEL_VERSION, CHANNEL_WINDOW, Msg, RelayAddresses, SECURE_PATH, SecureChannel, ackPayload, bytesText, channelCipher, jsonBytes, parseAck, parseJsonBytes, phoneHandshake, textBytes, type ChannelMessage, type HttpRequestHead, type HttpResponseHead, type MsgKind, type PhoneHandshake, type WsCloseInfo } from '@zuby/protocol';
 import { GatewayError } from './errors';
 
 /** The relay's addresses (protocol `CONNECT_RELAY_URLS`), shared by every session that wasn't given its own `relayUrl`. */
@@ -47,7 +47,7 @@ const RELAY_REASONS: Record<string, string> = {
 };
 
 /**
- * Whether this app may use Zuby Agent Connect right now: only while signed in to AppuBot. The app says (the phone: its
+ * Whether this app may use Zuby Agent Connect right now: only while signed in to Zuby Agent. The app says (the phone: its
  * account session); a relay session dialled meanwhile fails with `sign_in_required`. Allowed until set.
  */
 let relayAllowed: () => boolean = () => true;
@@ -546,8 +546,8 @@ export class RelaySession {
       hs.abandon();
       const update = reply[0]! > CHANNEL_VERSION ? 'client' : 'server';
       this.fail(new GatewayError('incompatible', update === 'client'
-        ? `Your computer runs a newer AppuBot. Update this app to connect ${this.words.via}.`
-        : `Your computer runs an older AppuBot. Update it to connect ${this.words.via}.`, { update }));
+        ? `Your computer runs a newer Zuby Agent. Update this app to connect ${this.words.via}.`
+        : `Your computer runs an older Zuby Agent. Update it to connect ${this.words.via}.`, { update }));
       return;
     }
     const ch = hs.finish(reply);

@@ -14,7 +14,7 @@
 // chat opened again shows its pages as they were, with no spinner, reload or jump.
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { create } from 'zustand';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { StatusOrb } from '../../components/ui';
 import { pageFrameUrl, rpc } from '../../lib/gateway';
 import { LruStore } from '../../lib/lruStore';
@@ -45,7 +45,7 @@ const POOL_MAX = 8;
 const usePageSrcs = create<Record<string, { path: string; tag: string }>>()(() => ({}));
 
 /** each page's own height as it last reported it, kept across launches (a measurement only, never content) */
-const pageHeights = new LruStore<number>('appubot.pageHeights', 600, (v): v is number => typeof v === 'number' && v > 0 && v < 1_000_000);
+const pageHeights = new LruStore<number>('zuby.pageHeights', 600, (v): v is number => typeof v === 'number' && v > 0 && v < 1_000_000);
 
 const fitHeight = (natural: number, max = MAX_H): number => Math.max(MIN_H, Math.min(max, natural));
 
@@ -154,8 +154,8 @@ function PageFrame({ src, title, fileId, heightKey, max = MAX_H }: { src: string
     if (!frame) return;
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.contentWindow) return;
-      const d = e.data as { appubotPage?: string; height?: number; open?: string } | null;
-      if (!d || d.appubotPage !== fileId) return;
+      const d = e.data as { zubyPage?: string; height?: number; open?: string } | null;
+      if (!d || d.zubyPage !== fileId) return;
       // +2: the page's own measure rounds down a fraction, which would leave a scrollbar for nothing
       if (typeof d.height === 'number' && d.height > 0) {
         const n = Math.ceil(d.height) + 2;

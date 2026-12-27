@@ -13,7 +13,7 @@
 import { t, tn } from './i18n';
 
 /** the launch's page, unless the backend names another (`PromoStatus.launchUrl`) */
-export const LAUNCH_URL = 'https://www.producthunt.com/products/appubot';
+export const LAUNCH_URL = 'https://www.producthunt.com/products/zuby';
 /**
  * The posts the card writes, one picked at random for each person (so X doesn't fill with the same words), unless
  * the backend sends its own (`PromoStatus.postText`). Each says the same true things in its own way: Zuby Agent is
@@ -21,26 +21,26 @@ export const LAUNCH_URL = 'https://www.producthunt.com/products/appubot';
  * experience the person may not have had. With X's 23-character link each fits a post (a test counts).
  */
 export const LAUNCH_POSTS: readonly string[] = [
-  'Zuby Agent is live on Product Hunt today 🚀\n\nAI bots that work on your own computer, and for launch day everyone gets unlimited Claude, free for 24 hours.\n\n@appudotbot',
-  '@appudotbot just launched on Product Hunt.\n\nYou give a bot a job and it does it on your computer. Today only: unlimited Claude for every user, free for 24 hours.',
-  'Launch day for @appudotbot on Product Hunt 🎉\n\nBots that click, type and get work done on your Mac or PC. They’re giving everyone 24 hours of unlimited Claude to celebrate.',
-  'Free unlimited Claude for 24 hours? @appudotbot is doing it for their Product Hunt launch.\n\nIt’s an app where AI bots do jobs on your own computer.',
-  'If you’ve wanted an AI that actually uses your computer for you, @appudotbot launched on Product Hunt today.\n\nLaunch gift: unlimited Claude, free for 24 hours.',
-  '@appudotbot is on Product Hunt today.\n\n• AI bots with their own jobs\n• They work in the apps on your computer\n• Unlimited Claude, free for 24 hours\n\nWorth a look 👇',
-  'Today on Product Hunt: @appudotbot 🤖\n\nA crew of AI bots that work on your computer while you do something else. Every user gets unlimited Claude free for the next 24 hours.',
-  'The @appudotbot team launched on Product Hunt today and unlocked unlimited Claude for everyone for 24 hours.\n\nGive a bot a job, it gets it done on your computer.',
-  'Trying out @appudotbot on its Product Hunt launch day.\n\nAI bots that run on my own computer, plus 24 hours of unlimited Claude for free. Good day to try it.',
-  'PSA: @appudotbot is giving every user unlimited Claude, free, for 24 hours.\n\nIt’s their Product Hunt launch day. The app puts AI bots to work on your own computer.',
-  '@appudotbot went live on Product Hunt 🚀\n\nBots you can message from your phone that do the work on your computer at home. Unlimited Claude is free for 24 hours for launch.',
-  'New on Product Hunt today: @appudotbot\n\nGive each bot a job, a schedule and the apps it needs, and it works on your computer. Launch day gift: 24 hours of unlimited Claude.',
-  'Big day for @appudotbot: live on Product Hunt 🎉\n\nAI bots that work on your Mac, Windows or Linux computer. For the next 24 hours, everyone gets unlimited Claude for free.',
-  'Launch gift alert 🎁\n\n@appudotbot is live on Product Hunt and every user gets unlimited Claude, free for 24 hours. AI bots that do real work on your own computer.',
-  '@appudotbot is live on Product Hunt today.\n\nThink of it as a team of AI bots that live on your computer. To celebrate, everyone gets unlimited Claude, free for 24 hours.',
-  'One for the AI agent crowd: @appudotbot launched on Product Hunt today.\n\nBots that use your computer the way you do. Unlimited Claude, free for 24 hours while the launch is on.',
-  'It’s launch day for @appudotbot 🚀\n\nLive on Product Hunt now, with unlimited Claude free for every user for 24 hours. AI bots that get jobs done on your own computer.',
-  '@appudotbot on Product Hunt today 👀\n\nYour own AI bots, working on your own computer, reachable from your phone. Launch day comes with 24 hours of unlimited Claude, free.',
-  '24 hours of unlimited Claude, free, from @appudotbot.\n\nThey’re live on Product Hunt today. AI bots that take a job and do it on your computer.',
-  'Go check out @appudotbot on Product Hunt today.\n\nAI bots that work on your computer for you, and unlimited Claude free for 24 hours as a launch gift 🎁',
+  'Zuby Agent is live on Product Hunt today 🚀\n\nAI bots that work on your own computer, and for launch day everyone gets unlimited Claude, free for 24 hours.\n\n@zubydotbot',
+  '@zubydotbot just launched on Product Hunt.\n\nYou give a bot a job and it does it on your computer. Today only: unlimited Claude for every user, free for 24 hours.',
+  'Launch day for @zubydotbot on Product Hunt 🎉\n\nBots that click, type and get work done on your Mac or PC. They’re giving everyone 24 hours of unlimited Claude to celebrate.',
+  'Free unlimited Claude for 24 hours? @zubydotbot is doing it for their Product Hunt launch.\n\nIt’s an app where AI bots do jobs on your own computer.',
+  'If you’ve wanted an AI that actually uses your computer for you, @zubydotbot launched on Product Hunt today.\n\nLaunch gift: unlimited Claude, free for 24 hours.',
+  '@zubydotbot is on Product Hunt today.\n\n• AI bots with their own jobs\n• They work in the apps on your computer\n• Unlimited Claude, free for 24 hours\n\nWorth a look 👇',
+  'Today on Product Hunt: @zubydotbot 🤖\n\nA crew of AI bots that work on your computer while you do something else. Every user gets unlimited Claude free for the next 24 hours.',
+  'The @zubydotbot team launched on Product Hunt today and unlocked unlimited Claude for everyone for 24 hours.\n\nGive a bot a job, it gets it done on your computer.',
+  'Trying out @zubydotbot on its Product Hunt launch day.\n\nAI bots that run on my own computer, plus 24 hours of unlimited Claude for free. Good day to try it.',
+  'PSA: @zubydotbot is giving every user unlimited Claude, free, for 24 hours.\n\nIt’s their Product Hunt launch day. The app puts AI bots to work on your own computer.',
+  '@zubydotbot went live on Product Hunt 🚀\n\nBots you can message from your phone that do the work on your computer at home. Unlimited Claude is free for 24 hours for launch.',
+  'New on Product Hunt today: @zubydotbot\n\nGive each bot a job, a schedule and the apps it needs, and it works on your computer. Launch day gift: 24 hours of unlimited Claude.',
+  'Big day for @zubydotbot: live on Product Hunt 🎉\n\nAI bots that work on your Mac, Windows or Linux computer. For the next 24 hours, everyone gets unlimited Claude for free.',
+  'Launch gift alert 🎁\n\n@zubydotbot is live on Product Hunt and every user gets unlimited Claude, free for 24 hours. AI bots that do real work on your own computer.',
+  '@zubydotbot is live on Product Hunt today.\n\nThink of it as a team of AI bots that live on your computer. To celebrate, everyone gets unlimited Claude, free for 24 hours.',
+  'One for the AI agent crowd: @zubydotbot launched on Product Hunt today.\n\nBots that use your computer the way you do. Unlimited Claude, free for 24 hours while the launch is on.',
+  'It’s launch day for @zubydotbot 🚀\n\nLive on Product Hunt now, with unlimited Claude free for every user for 24 hours. AI bots that get jobs done on your own computer.',
+  '@zubydotbot on Product Hunt today 👀\n\nYour own AI bots, working on your own computer, reachable from your phone. Launch day comes with 24 hours of unlimited Claude, free.',
+  '24 hours of unlimited Claude, free, from @zubydotbot.\n\nThey’re live on Product Hunt today. AI bots that take a job and do it on your computer.',
+  'Go check out @zubydotbot on Product Hunt today.\n\nAI bots that work on your computer for you, and unlimited Claude free for 24 hours as a launch gift 🎁',
 ];
 /** the first of them: what shows where no pick was made */
 export const LAUNCH_POST_TEXT = LAUNCH_POSTS[0]!;

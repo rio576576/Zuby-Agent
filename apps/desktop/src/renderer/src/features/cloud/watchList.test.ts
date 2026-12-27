@@ -4,7 +4,7 @@
  * never waking a computer (no connection on a stale or sleeping read, no reconnect after a drop).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { WATCH_FEATURE, type Bot, type CloudAccountView, type EventName, type Snapshot } from '@appubot/protocol';
+import { WATCH_FEATURE, type Bot, type CloudAccountView, type EventName, type Snapshot } from '@zuby/protocol';
 
 // the window's visibility (no DOM here; set once the modules are loaded, as they read none at load)
 const doc = { visibilityState: 'visible' as 'visible' | 'hidden', hasFocus: () => true, listeners: [] as (() => void)[], addEventListener(_: string, f: () => void) { doc.listeners.push(f); }, removeEventListener() {} };

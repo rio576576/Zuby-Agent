@@ -4,7 +4,7 @@
  */
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { LIBRARY_FOLDER_NAME_MAX, LIBRARY_MOVE_MAX, type MethodName } from '@appubot/protocol';
+import { LIBRARY_FOLDER_NAME_MAX, LIBRARY_MOVE_MAX, type MethodName } from '@zuby/protocol';
 
 const PATH = 'A folder path from your top level, names joined by "/" ("Trips/Goa")';
 

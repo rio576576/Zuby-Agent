@@ -5,7 +5,7 @@
  */
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import type { MethodResult } from '@appubot/protocol';
+import type { MethodResult } from '@zuby/protocol';
 
 type ConnectorTool = MethodResult<'agent.connectors.tools'>['tools'][number];
 type CallResult = MethodResult<'agent.connectors.call'>;

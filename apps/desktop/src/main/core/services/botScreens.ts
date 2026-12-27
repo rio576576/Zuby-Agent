@@ -21,7 +21,7 @@
  *
  * Without a host (a Mac, a PC) every bot uses `s.computer`, as before.
  */
-import type { BotScreen } from '@appubot/protocol';
+import type { BotScreen } from '@zuby/protocol';
 import type { CoreCtx, CoreDeps } from '../context';
 import { RpcError, errMsg } from '../util';
 import { t } from '../i18n';

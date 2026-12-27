@@ -1,6 +1,6 @@
 // A message of yours sent once more (a failed reply's Try again, Send again under one the bot never read): its words,
 // its pictures and the files it carried, as it went the first time.
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 import type { Attached } from '../../lib/actions';
 
 /** a picture kept on the computer: `/files/<id>` */

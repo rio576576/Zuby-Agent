@@ -6,7 +6,7 @@
  * The bot reads what it was sent (read receipts) and shows it's typing while it works.
  */
 import { readFile } from 'node:fs/promises';
-import { imessageChunks } from '@appubot/chat-core';
+import { imessageChunks } from '@zuby/chat-core';
 import type { Button, MessengerFace, MessengerTransport, OutFile, Place, RemoteFile, TransportDeps } from './messengers';
 import { SignInError } from './messengers';
 import { PhotonApi, PhotonError, signedOut, type PhotonAuth, type PhotonSend } from './photon';

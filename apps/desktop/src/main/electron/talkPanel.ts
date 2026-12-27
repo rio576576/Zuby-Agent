@@ -6,7 +6,7 @@
  * use so the next press opens it at once, and closed after a while unused.
  */
 import { globalShortcut, ipcMain, screen, type BrowserWindow } from 'electron';
-import type { Settings } from '@appubot/protocol';
+import type { Settings } from '@zuby/protocol';
 import { t } from '../core/i18n';
 import { anchored, createFloatingWindow, floatingFrom } from './floating';
 import { talkShortcutChoices as choicesFor, talkShortcutFor as shortcutFor } from './floatingGeometry';
@@ -33,7 +33,7 @@ const live = (): BrowserWindow | null => (panel && !panel.isDestroyed() ? panel 
 
 function press(): void {
   const open = live();
-  if (open?.isVisible()) { open.webContents.send('appubot:talkKey', { fresh: false }); return; }
+  if (open?.isVisible()) { open.webContents.send('zuby:talkKey', { fresh: false }); return; }
   show();
 }
 
@@ -60,7 +60,7 @@ function show(): void {
       if (made.isDestroyed()) return;
       made.show();
       made.focus();
-      made.webContents.send('appubot:talkKey', { fresh: true });
+      made.webContents.send('zuby:talkKey', { fresh: true });
     });
     return;
   }
@@ -68,7 +68,7 @@ function show(): void {
   w.setBounds(anchored('bottom', at, b.width, b.height));
   w.show();
   w.focus();
-  if (ready) w.webContents.send('appubot:talkKey', { fresh: true });
+  if (ready) w.webContents.send('zuby:talkKey', { fresh: true });
 }
 
 function hide(w: BrowserWindow): void {
@@ -100,7 +100,7 @@ export function talkStatus(): { shortcut: string | null; registered: boolean; ch
 }
 
 export function registerTalkIpc(): void {
-  ipcMain.on('appubot:talkHide', (e) => {
+  ipcMain.on('zuby:talkHide', (e) => {
     const w = floatingFrom(e);
     if (w && w === live()) hide(w);
   });

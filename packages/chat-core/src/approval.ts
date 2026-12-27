@@ -1,5 +1,5 @@
 /** What an approval request says, on any client: "<bot> wants to run a command" and the tool's arguments. */
-import type { PermissionRequest } from '@appubot/protocol';
+import type { PermissionRequest } from '@zuby/protocol';
 import { basename, joinList } from './format';
 import { t } from './i18n';
 import { bridgeTool, rawPath, rawToolWords } from './toolText';
@@ -19,7 +19,7 @@ function rawToolAction(title: string, rawInput: unknown): string | undefined {
 
 /**
  * A request's title as a person reads it (its notification, the row that needs you): a tool's raw id
- * (`mcp__appubot__apps_execute`, `mcp.appubot.mac_files_get`, `mcp__linear__create_issue`) in words ("Use Gmail",
+ * (`mcp__zuby__apps_execute`, `mcp.zuby.mac_files_get`, `mcp__linear__create_issue`) in words ("Use Gmail",
  * "Use a tool"); any other title as it is.
  */
 export function approvalTitle(title: string, rawInput?: unknown): string {

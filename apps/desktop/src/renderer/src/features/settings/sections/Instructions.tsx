@@ -4,7 +4,7 @@
 // Drawn in the code view's card like every Markdown field (components/ui MarkdownEditor), the count and the buttons
 // in the card's footer row.
 import { useEffect, useRef, useState } from 'react';
-import { GLOBAL_INSTRUCTIONS_MAX } from '@appubot/protocol';
+import { GLOBAL_INSTRUCTIONS_MAX } from '@zuby/protocol';
 import { Button, MarkdownEditor } from '../../../components/ui';
 import { useStore } from '../../../lib/store';
 import { useT } from '../../../lib/i18n';

@@ -9,7 +9,7 @@
  * computer's to say (`SystemInfo.transfer`, `transferLimit`); its groups part shows only where it has groups.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { groupChats, transferLimit, type Exportable, type ExportableBot, type Group, type GroupMessage, type SharedSkillText } from '@appubot/protocol';
+import { groupChats, transferLimit, type Exportable, type ExportableBot, type Group, type GroupMessage, type SharedSkillText } from '@zuby/protocol';
 import { errorMessage, localGateway, type GatewayLike } from '../../lib/gateway';
 import { useStore } from '../../lib/store';
 import { t } from '../../lib/i18n';

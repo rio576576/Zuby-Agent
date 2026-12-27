@@ -1,6 +1,6 @@
 // What a new, empty workflow offers on its board: a few workflows to start from, each shown as a small picture of its
 // steps, and a blank board. With other workflows about, the last one seen is a click away too.
-import { TEMPLATE_THUMB, templateSummary, templateThumb, templateTitle, type WorkflowTemplate } from '@appubot/chat-core';
+import { TEMPLATE_THUMB, templateSummary, templateThumb, templateTitle, type WorkflowTemplate } from '@zuby/chat-core';
 import { Plus } from '../../components/ui/icons';
 import { Icon } from '../../components/ui';
 import { useT } from '../../lib/i18n';

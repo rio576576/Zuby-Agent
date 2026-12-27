@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { QUIET_TURN_MS, quietFor } from './AgentTurn';
 
 const text: Part = { type: 'text', text: 'Looking into it' };

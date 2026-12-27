@@ -14,7 +14,7 @@ type Req =
 const refusal = (e: unknown) => ({ error: { code: e instanceof RpcError ? e.code : 'internal', message: errMsg(e) } });
 
 export function registerBrainWireIpc(core: CloudAccountService): void {
-  ipcMain.handle('appubot:brainWire', async (_e, req: Req) => {
+  ipcMain.handle('zuby:brainWire', async (_e, req: Req) => {
     try {
       const account = typeof req?.account === 'string' && req.account ? req.account.slice(0, 100) : undefined;
       switch (req?.op) {

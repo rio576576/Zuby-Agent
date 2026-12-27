@@ -28,7 +28,7 @@ out.machine = process.platform === 'darwin'
   ? execFileSync('sysctl', ['-n', 'machdep.cpu.brand_string'], { encoding: 'utf8' }).trim()
   : `${cpus()[0]?.model ?? 'unknown'} ×${cpus().length} (${process.platform})`;
 
-const tmp = join(tmpdir(), `appubot-bench-${process.pid}.json`);
+const tmp = join(tmpdir(), `zuby-bench-${process.pid}.json`);
 const step = (name, script, extra) => {
   if (!only.has(name)) return;
   console.log(`\n=== ${name} ===`);

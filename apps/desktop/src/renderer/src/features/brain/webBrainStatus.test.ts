@@ -3,8 +3,8 @@
  * a gateway; read through the page's own reader; a failed read keeps what was read.
  */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { BrainStatus } from '@appubot/protocol';
-import { brainMeters } from '@appubot/chat-core';
+import type { BrainStatus } from '@zuby/protocol';
+import { brainMeters } from '@zuby/chat-core';
 import { loadWebBrainStatus, setWebBrainStatusSource, useWebBrainStatus, webBrainShown } from './webBrainStatus';
 
 const NOW = 1_800_000_000_000;

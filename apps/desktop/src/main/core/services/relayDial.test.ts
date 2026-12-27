@@ -8,8 +8,8 @@ import { createServer, type AddressInfo, type Server, type Socket } from 'node:n
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket } from 'ws';
-import { RelaySession, closeRelaySessions, type RelaySessionOptions, type RelayTransportCtor } from '@appubot/client';
-import { toBase64Url } from '@appubot/protocol';
+import { RelaySession, closeRelaySessions, type RelaySessionOptions, type RelayTransportCtor } from '@zuby/client';
+import { toBase64Url } from '@zuby/protocol';
 import { createCore } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -68,7 +68,7 @@ describe('a dial nothing answers', () => {
   });
 
   it('is an answer to a bot reading a linked computer’s files, not the end of the app', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-dial-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-dial-'));
     const core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => new FakeRuntime(hooks),

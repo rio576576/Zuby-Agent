@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { agentDisplayName, agentProfileLabel } from './providers';
 import {
-  botLoginsText, cloudNoticeTitle, cloudStateText, cloudStateTitle, formatHours, intervalText, moneyText, planGivesText, planTitle, priceText, scheduledChangeText, shapeShort, shapeText, shortDate, skippedRoutinesText, seatDropOffer, teamLoginsText, TEAM_LOGINS_OPTIONS, creditAmount, creditFraction, creditLine, creditNotice, isAppubotAi, teamTint, TEAM_TINTS, computerDisplayName, possessive, firstName, macDisplayName, ADD_COMPUTER_LABEL, computerNameSteps } from './cloud';
+  botLoginsText, cloudNoticeTitle, cloudStateText, cloudStateTitle, formatHours, intervalText, moneyText, planGivesText, planTitle, priceText, scheduledChangeText, shapeShort, shapeText, shortDate, skippedRoutinesText, seatDropOffer, teamLoginsText, TEAM_LOGINS_OPTIONS, creditAmount, creditFraction, creditLine, creditNotice, isZubyAi, teamTint, TEAM_TINTS, computerDisplayName, possessive, firstName, macDisplayName, ADD_COMPUTER_LABEL, computerNameSteps } from './cloud';
 import { APP_MARK, appMarkEyes } from './appMark';
 
 const H = 3600;
@@ -152,9 +152,9 @@ describe('included Claude credit (§6.13)', () => {
     expect(creditNotice(ended, now, 'en-US').title).toBe('Included Claude has ended');
   });
   it('names the Zuby Agent AI agent as its own, not a Claude Code profile', () => {
-    expect(isAppubotAi('claude-code@appubot-ai')).toBe(true);
-    expect(isAppubotAi('claude-code')).toBe(false);
-    const ai = { id: 'claude-code@appubot-ai', name: 'Zuby Agent AI', profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/x', source: 'credit' as const } };
+    expect(isZubyAi('claude-code@zuby-ai')).toBe(true);
+    expect(isZubyAi('claude-code')).toBe(false);
+    const ai = { id: 'claude-code@zuby-ai', name: 'Zuby Agent AI', profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/x', source: 'credit' as const } };
     const claude = { id: 'claude-code', name: 'Claude Code' };
     expect(agentDisplayName(ai, [ai, claude])).toBe('Zuby Agent AI');
     expect(agentProfileLabel(ai, [ai, claude])).toBe('');

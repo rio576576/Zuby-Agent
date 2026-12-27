@@ -1,13 +1,13 @@
 #!/usr/bin/env -S npx tsx
 /**
- * Computer-use benchmark against a RUNNING dev instance (launched with APPUBOT_DEV_INFO=<file>).
+ * Computer-use benchmark against a RUNNING dev instance (launched with ZUBY_DEV_INFO=<file>).
  * Usage: npx tsx scripts/cu-bench.mjs --devinfo <file> [--bot Name] [--task calc|textedit|<prompt>] [--expect <substring>] [--timeout <s>]
  * Sends one task to the bot (in a new chat), waits for the turn, then prints the wall time, the number of computer
  * tool calls, the time spent inside tools vs. in the model, and the reply.
  */
 import { readFileSync } from 'node:fs';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
+import { GatewayClient } from '@zuby/client';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => (a.startsWith('--') ? [a.slice(2), arr[i + 1]] : [])).filter((x) => x.length));
 const devinfo = JSON.parse(readFileSync(args.devinfo, 'utf8'));

@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { request } from 'node:http';
 import { WebSocket } from 'ws';
-import { CONNECT_PEER_HEADER, SECURE_PEER_HEADER, type Settings } from '@appubot/protocol';
+import { CONNECT_PEER_HEADER, SECURE_PEER_HEADER, type Settings } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import type { CoreDeps } from './context';
 import { connectionRole, forwardedAddress, hostAllowed, peerPolicy, plainCloud } from './gateway';
@@ -31,7 +31,7 @@ afterAll(async () => {
 const CLOUD: CoreDeps['cloud'] = { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 };
 
 function makeCore(extra: Partial<CoreDeps> = {}): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-cloud-gw-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-cloud-gw-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

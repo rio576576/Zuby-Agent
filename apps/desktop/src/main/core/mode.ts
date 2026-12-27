@@ -20,7 +20,7 @@ export function headless(deps: Deps): boolean {
   return !!deps.cloud;
 }
 
-/** Hosted by AppuBot: reached at its public address, and driven by the backend's control API. */
+/** Hosted by Zuby Agent: reached at its public address, and driven by the backend's control API. */
 export function publicDoor(deps: Deps): boolean {
   return !!deps.cloud && deps.cloud.host !== 'self';
 }

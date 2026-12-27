@@ -17,8 +17,8 @@
  * one computer-use chat of several megabytes (80 messages of snapshots ran to 8 M characters, twice the whole copy's
  * budget, and stopped every chat from being saved: every bot then opened to a spinner) never keeps the rest out.
  */
-import type { ComputerStatus, Message, Part, ToolContent, Thread } from '@appubot/protocol';
-import type { ToolCallPart } from '@appubot/chat-core';
+import type { ComputerStatus, Message, Part, ToolContent, Thread } from '@zuby/protocol';
+import type { ToolCallPart } from '@zuby/chat-core';
 import type { AppState, Conversation } from '../../lib/store';
 import { t } from '../../lib/i18n';
 import { LOCAL_PREFIX, isLocalId, type QueuedSend } from '../../lib/outbox';

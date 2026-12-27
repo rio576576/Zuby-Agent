@@ -1,6 +1,6 @@
 /** The Usage page's cards that come from neither the credits nor a plan's windows: the Claude included with a cloud plan, and what a custom agent answered to its usage command. */
-import type { CloudAccountView, CloudCredit, Provider, ProviderLimits } from '@appubot/protocol';
-import { computerDisplayName, type UsageCard } from '@appubot/chat-core';
+import type { CloudAccountView, CloudCredit, Provider, ProviderLimits } from '@zuby/protocol';
+import { computerDisplayName, type UsageCard } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 import { cloudPhase, computerAsView, creditFact, extraComputers, teamAsView, type CloudPhase } from '../cloud/cloudView';
 

@@ -24,7 +24,7 @@ afterAll(async () => {
 const CLOUD: CoreDeps['cloud'] = { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 };
 
 function makeCore(cloud = true): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-devices-repair-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-devices-repair-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

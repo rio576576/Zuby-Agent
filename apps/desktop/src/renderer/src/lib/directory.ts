@@ -1,15 +1,15 @@
 /**
- * The Marketplace's lists at appu.bot: its bots (the directory) and its skills, and one bot's file by its slug, fetched
+ * The Marketplace's lists at zuby.bot: its bots (the directory) and its skills, and one bot's file by its slug, fetched
  * by main on the desktop (`electron/directory.ts`) and from this host on the web (`web/webNative.ts`). Each list is
  * kept here, so the page shows the last one at once and reads it again each time it opens; the bots and skills start
  * from the lists shipped with the app. In the browser preview (no
  * main) the dev fixture stands in.
  */
 import { create } from 'zustand';
-import { bundledBotFile, newerDirectoryIndex, newerSkillsIndex, parseBotFile, parseDirectoryIndex, parseSkillsIndex, type BotFile, type DirectoryIndex, type SkillsIndex } from '@appubot/protocol';
+import { bundledBotFile, newerDirectoryIndex, newerSkillsIndex, parseBotFile, parseDirectoryIndex, parseSkillsIndex, type BotFile, type DirectoryIndex, type SkillsIndex } from '@zuby/protocol';
 import { native } from './native';
 
-const MOCK = import.meta.env.VITE_APPUBOT_MOCK === '1';
+const MOCK = import.meta.env.VITE_ZUBY_MOCK === '1';
 
 async function mockDirectory(): Promise<typeof import('../dev/mockDirectory')> {
   return import('../dev/mockDirectory');
@@ -53,13 +53,13 @@ function list<T>(key: string, parse: (raw: unknown) => T, ask: () => Promise<T |
 }
 
 // the bots shipped with the app until (or without) the site's list, the same way
-const bots = list<DirectoryIndex>('appubot.directory.index', parseDirectoryIndex, async () => {
+const bots = list<DirectoryIndex>('zuby.directory.index', parseDirectoryIndex, async () => {
   const ask = native().directory;
   if (ask) return ask({ kind: 'index' });
   return MOCK ? parseDirectoryIndex((await mockDirectory()).MOCK_DIRECTORY_INDEX) : null;
 }, MOCK ? undefined : newerDirectoryIndex);
 // the skills shipped with the app until (or without) the site's list: Skills never waits on the network
-const skills = list<SkillsIndex>('appubot.marketplace.skills', parseSkillsIndex, async () => {
+const skills = list<SkillsIndex>('zuby.marketplace.skills', parseSkillsIndex, async () => {
   const ask = native().directory;
   if (ask) return ask({ kind: 'skills' });
   return MOCK ? parseSkillsIndex((await mockDirectory()).MOCK_SKILLS_INDEX) : null;

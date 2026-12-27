@@ -4,7 +4,7 @@
 // (the bot back at work). Nova is always at work (reading a file);
 // `working` puts Rivet to work on a command too, `group` has Juno ask in the Trip planning room while Scout works there.
 import { useEffect, useMemo, useState } from 'react';
-import type { Bot, Group, Message, PermissionRequest, Thread } from '@appubot/protocol';
+import type { Bot, Group, Message, PermissionRequest, Thread } from '@zuby/protocol';
 import { getState, setState, useStore, type Conversation } from '../lib/store';
 import { newThreadFor } from './mockData';
 
@@ -106,7 +106,7 @@ function apply(state: GlanceDemoState, answer: GlanceDemo['answer']): void {
 /** The preview's state from the address, set into the store once it is up; null outside the preview. */
 export function useGlanceDemo(): GlanceDemo | null {
   const demo = useMemo<GlanceDemo | null>(() => {
-    if (import.meta.env.VITE_APPUBOT_MOCK !== '1') return null;
+    if (import.meta.env.VITE_ZUBY_MOCK !== '1') return null;
     const q = new URLSearchParams(location.search);
     const state = q.get('notch') as GlanceDemoState | null;
     if (!state) return null;

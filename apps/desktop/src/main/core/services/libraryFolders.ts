@@ -6,7 +6,7 @@
  * and dropped with files gone from the Library the next time the folders are read. Every change tells the devices
  * (`library.folders`).
  */
-import { changeFolders, FolderChangeRefused, tidyFolders, type LibraryFolderChange, type LibraryFolders, type LibraryPlacement, type MethodResult } from '@appubot/protocol';
+import { changeFolders, FolderChangeRefused, tidyFolders, type LibraryFolderChange, type LibraryFolders, type LibraryPlacement, type MethodResult } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { RpcError } from '../util';
 

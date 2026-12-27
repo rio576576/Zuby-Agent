@@ -6,8 +6,8 @@
  * and the look picker under a bot's avatar.
  */
 import type { ButtonHTMLAttributes } from 'react';
-import type { BotAccessory } from '@appubot/protocol';
-import type { BotFigure } from '@appubot/chat-core';
+import type { BotAccessory } from '@zuby/protocol';
+import type { BotFigure } from '@zuby/chat-core';
 import { BotAvatar, cn } from '../../components/ui';
 
 export function LookTile({ figure, color, accessory, selected, size = 36, label, className, ...rest }: {

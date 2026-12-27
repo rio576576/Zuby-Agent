@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { NotificationAccess } from '@appubot/protocol';
+import type { NotificationAccess } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -28,7 +28,7 @@ function makeCore(root: string, extra: Partial<CoreDeps>): Core {
   return core;
 }
 
-const newRoot = () => { const r = mkdtempSync(join(tmpdir(), 'appubot-access-')); roots.push(r); return r; };
+const newRoot = () => { const r = mkdtempSync(join(tmpdir(), 'zuby-access-')); roots.push(r); return r; };
 
 afterEach(async () => {
   for (const c of cores.splice(0)) await c.stop();

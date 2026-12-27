@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { Message, Part } from '@appubot/protocol';
+import type { Message, Part } from '@zuby/protocol';
 import {
   SESSION_GAP_MS, compareMessages, conversationPreface, conversationSeparators, conversationTurns, historyPage,
   selectRecentTurns, separatorLabel, transcriptText,
@@ -146,20 +146,20 @@ describe('priming a fresh session', () => {
       msg('user', at(2026, 10, 12, 18, 30), [text('Thanks!')]),
       msg('agent', at(2026, 10, 12, 18, 31), [], { status: 'cancelled' }),
     ];
-    const p = conversationPreface(list, { botName: 'Appu' })!;
+    const p = conversationPreface(list, { botName: 'zuby' })!;
     expect(p).toContain('<conversation-so-far>');
     expect(p).toContain('last 2 turns');
-    expect(p).toContain('[Sun 2026-10-11 09:02] User: Make an invoice for Acme\nAppu:\n  · Ran python3 make_invoice.py\nDone: INV-0042.');
-    expect(p).toContain('[Mon 2026-10-12 18:30] User: Thanks!\nAppu: [stopped by the user]');
+    expect(p).toContain('[Sun 2026-10-11 09:02] User: Make an invoice for Acme\nzuby:\n  · Ran python3 make_invoice.py\nDone: INV-0042.');
+    expect(p).toContain('[Mon 2026-10-12 18:30] User: Thanks!\nzuby: [stopped by the user]');
     expect(p.endsWith('The user’s new message:')).toBe(true);
-    expect(conversationPreface([], { botName: 'Appu' })).toBeNull();
+    expect(conversationPreface([], { botName: 'zuby' })).toBeNull();
   });
 
   it('gives each file its id where the agent can open one by it', () => {
     const file = (id: string, name: string): Part => ({ type: 'file', file: { id, name, mimeType: 'text/plain', size: 1, url: `/files/${id}` } });
     const list = [msg('user', 1, [text('Read this'), file('file_a', 'a.txt')]), msg('agent', 2, [text('Here.'), file('file_b', 'b.txt')])];
-    expect(conversationPreface(list, { botName: 'Appu', fileIds: true })).toMatch(/\[attached: a\.txt, id file_a\][^]*\[sent file: b\.txt, id file_b\]/);
-    expect(conversationPreface(list, { botName: 'Appu' })).not.toContain('file_a');
+    expect(conversationPreface(list, { botName: 'zuby', fileIds: true })).toMatch(/\[attached: a\.txt, id file_a\][^]*\[sent file: b\.txt, id file_b\]/);
+    expect(conversationPreface(list, { botName: 'zuby' })).not.toContain('file_a');
   });
 });
 

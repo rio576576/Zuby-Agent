@@ -4,8 +4,8 @@
  * for the person's Allow in the bot's chat: a new workflow, new steps, connections or schedules, turning one on, and a
  * real run. A new name, pausing one and a dry run don't. A bot answering as a workflow's step can't make, change or run one.
  */
-import { AgentWorkflowNodeSchema, WORKFLOW_NODE_SIZE, WORKFLOW_OUTPUT_MAX, newId, type MethodParams, type MethodResult, type Workflow, type WorkflowEdge, type WorkflowNode, type WorkflowRun } from '@appubot/protocol';
-import { cronToHuman, feedsOf, workflowNodeProblem } from '@appubot/chat-core';
+import { AgentWorkflowNodeSchema, WORKFLOW_NODE_SIZE, WORKFLOW_OUTPUT_MAX, newId, type MethodParams, type MethodResult, type Workflow, type WorkflowEdge, type WorkflowNode, type WorkflowRun } from '@zuby/protocol';
+import { cronToHuman, feedsOf, workflowNodeProblem } from '@zuby/chat-core';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { botMayReach, callerOfBot, seesRun, seesWorkflow } from '../memberAccess';

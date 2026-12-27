@@ -4,10 +4,10 @@
  * app, or turn one on for the bot, from the card's own buttons), `telegram_request` (a Telegram bot's token, typed in
  * on the computer), the routine cards `create_routine` / `update_routine` show (the schedule as fields the user can
  * adjust before allowing it; a change's rows) and the bot cards `create_bot` / `update_bot` show (the bot's look and
- * setup, or each change as a row, allowed or not). The fields of each AppuBot-made card, checking what was typed, and
+ * setup, or each change as a row, allowed or not). The fields of each Zuby Agent-made card, checking what was typed, and
  * the words an answered card reads back, shared by the computer and both apps.
  */
-import { ENV_NAME, FORM_FILE_PREFIX, type FormChange, type FormField, type FormValue, type QuestionForm } from '@appubot/protocol';
+import { ENV_NAME, FORM_FILE_PREFIX, type FormChange, type FormField, type FormValue, type QuestionForm } from '@zuby/protocol';
 import { en, t } from './i18n';
 import { cronToSpec, SHORT_DAYS, shortDayName, specToCron, timeValue, type ScheduleSpec } from './schedule';
 

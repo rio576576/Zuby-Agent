@@ -1,6 +1,6 @@
 /**
  * Zuby Agent Cloud: the contract between the apps (desktop, phone), the Mac's `cloudAccount` service, the cloud
- * gateway and the backend (https://appu.bot/app, `ACCOUNT_URL`; the old account.appubot.com still answers),
+ * gateway and the backend (https://zuby.bot/app, `ACCOUNT_URL`; the old account.zuby.com still answers),
  * §5.7, §5.8, §6.2, §6.3, §6.5, §6.6, §6.7. Three kinds of shape live here:
  *
  * - the backend's HTTP API (`/v1/...`), typed for `packages/client/src/cloudApi.ts` and the Worker's handlers;
@@ -19,7 +19,7 @@ import { ROOM_ID_RE } from './connect';
 import { PAIR_GRANT_MAX } from './pairGrant';
 import { ACCOUNT_URL } from './hosts';
 
-/** the backend's public origin (staging: account-staging.appubot.com) */
+/** the backend's public origin (staging: account-staging.zuby.com) */
 export const CLOUD_API_URL = ACCOUNT_URL;
 /** the version prefix of every backend route */
 export const CLOUD_API_PREFIX = '/v1';
@@ -27,11 +27,11 @@ export const CLOUD_API_PREFIX = '/v1';
  * The apps send their device's IANA time zone on every account request; the backend keeps the owner's and tells
  * their Zuby Agent computer (bootstrap, `POST /control/locale`), so its routines and clock run on the owner's day.
  */
-export const TIME_ZONE_HEADER = 'x-appubot-time-zone';
+export const TIME_ZONE_HEADER = 'x-zuby-time-zone';
 /** where the apps' browser sign-in returns to (deep link; §6.5); the phone in Expo Go uses its own `exp://…/--/cloud/signed-in` */
-export const CLOUD_SIGNED_IN_LINK = 'appubot://cloud/signed-in';
+export const CLOUD_SIGNED_IN_LINK = 'zuby://cloud/signed-in';
 /** where Dodo's return page sends the user back to the app (§6.6) */
-export const CLOUD_CHECKOUT_DONE_LINK = 'appubot://cloud/checkout-done';
+export const CLOUD_CHECKOUT_DONE_LINK = 'zuby://cloud/checkout-done';
 /** how long a desktop link (signed noVNC URL) lives: the shortest the flow tolerates (§5.7, V8) */
 export const CLOUD_DESKTOP_LINK_TTL_S = 60;
 /** the computer sends a heartbeat this often while awake (§5.8 item 3) */
@@ -63,12 +63,12 @@ export const CLOUD_CREDIT_BOOST = 2;
 /** the Claude credit a monthly price comes with as production gives it, in whole US dollars (Starter $19 → $10, Pro $49 → $24, Ultra $109 → $54) */
 export const cloudCreditIncludedUsd = (monthlyUsd: number, boost = CLOUD_CREDIT_BOOST): number => Math.round(cloudCreditUsd(monthlyUsd) * boost);
 /** the agent that runs on the included credit: a Claude Code profile of Zuby Agent's own (`providerBase` = `claude-code`) */
-export const APPUBOT_AI_PROVIDER_ID = 'claude-code@appubot-ai';
-export const APPUBOT_AI_NAME = 'Zuby Agent AI';
+export const ZUBY_AI_PROVIDER_ID = 'claude-code@zuby-ai';
+export const ZUBY_AI_NAME = 'Zuby Agent AI';
 /** the model a new subscriber's bots start on: Haiku, so the credit lasts (Sonnet can be picked too) */
-export const APPUBOT_AI_DEFAULT_MODEL = 'claude-haiku-5-5';
+export const ZUBY_AI_DEFAULT_MODEL = 'claude-haiku-5-5';
 /** the Sonnet Zuby Agent AI runs where Claude Code asks for a bigger model (its `opus`/`fable` aliases, a subagent's pick) */
-export const APPUBOT_AI_BIG_MODEL = 'claude-sonnet-5-5';
+export const ZUBY_AI_BIG_MODEL = 'claude-sonnet-5-5';
 /** the model families the launch bonus pays for (Fable, Opus and anything else are refused) */
 export const CREDIT_MODEL_FAMILIES = ['sonnet', 'haiku'] as const;
 /** what the refusals and pickers say about it */
@@ -95,10 +95,10 @@ export function creditModelAllowed(model: string | null | undefined): boolean {
  * as they are, less the free models OpenCode's server has retired (a list a chat kept from before still names them)
  */
 export function offeredModels<T extends { id: string }>(providerId: string | undefined, models: readonly T[]): T[] {
-  return providerId === APPUBOT_AI_PROVIDER_ID ? models.filter((m) => creditModelAllowed(m.id)) : withoutRetired([...models]);
+  return providerId === ZUBY_AI_PROVIDER_ID ? models.filter((m) => creditModelAllowed(m.id)) : withoutRetired([...models]);
 }
 /** whether an agent has a fast mode to offer: Claude Code and its profiles, except Zuby Agent AI (the launch bonus pays for the standard speed only) */
-export const offersFastMode = (providerId: string | undefined): boolean => !!providerId && providerId !== APPUBOT_AI_PROVIDER_ID && (providerId === 'claude-code' || providerId.startsWith('claude-code@'));
+export const offersFastMode = (providerId: string | undefined): boolean => !!providerId && providerId !== ZUBY_AI_PROVIDER_ID && (providerId === 'claude-code' || providerId.startsWith('claude-code@'));
 /** the pass-through's path on the backend: Claude Code's `ANTHROPIC_BASE_URL` is `<backend>${CLOUD_AI_PATH}` and it posts to `<base>/v1/messages` */
 export const CLOUD_AI_PATH = '/v1/ai';
 
@@ -322,7 +322,7 @@ export type CloudAuthTokenResponse = z.infer<typeof CloudAuthTokenResponseSchema
 export const CloudAuthFirebaseRequestSchema = z.object({ idToken: z.string().min(20).max(8192), device: CloudDeviceSchema });
 /**
  * `POST /v1/auth/token`: an app finishes the browser sign-in with PKCE. The page at `/sign-in` signed in with
- * Firebase, swapped the ID token for a one-time grant and returned to `appubot://cloud/signed-in?code=…&state=…`
+ * Firebase, swapped the ID token for a one-time grant and returned to `zuby://cloud/signed-in?code=…&state=…`
  * (or the phone's own return link); the app swaps the `code` with its verifier.
  */
 /**
@@ -625,7 +625,7 @@ export const CloudPairResponseSchema = z.object({
   code: z.string(), hosts: z.array(z.string()), port: z.number().int(), hostName: z.string(),
   /** the computer's X25519 public key (base64url), pinned by the client */
   key: z.string(),
-  /** the same as an `appubot://pair?…` link (`buildPairUrl`), for clients that take one */
+  /** the same as an `zuby://pair?…` link (`buildPairUrl`), for clients that take one */
   url: z.string(),
   role: z.enum(['owner', 'full']),
   expiresAt: Ms,
@@ -1206,9 +1206,9 @@ const ok = z.object({ ok: z.literal(true) });
 export const CloudGatewayMethods = {
   /** the view as last read (and a fresh read when `refresh`) */
   'cloudAccount.status': { params: z.object({ refresh: z.boolean().optional() }), result: CloudAccountViewSchema },
-  /** starts the browser sign-in (PKCE): opens `appu.bot/app/sign-in` and waits for the deep link */
+  /** starts the browser sign-in (PKCE): opens `zuby.bot/app/sign-in` and waits for the deep link */
   'cloudAccount.signIn': { params: z.object({ signup: z.boolean().optional() }).default({}), result: z.object({ url: z.string().url(), state: z.string() }) },
-  /** the deep link came back (`appubot://cloud/signed-in?code&state`); main calls this itself */
+  /** the deep link came back (`zuby://cloud/signed-in?code&state`); main calls this itself */
   'cloudAccount.finishSignIn': { params: z.object({ code: z.string(), state: z.string() }), result: CloudAccountViewSchema },
   'cloudAccount.signOut': { params: z.object({}), result: ok },
   /** the account deleted for good (`POST /v1/account/delete`), then signed out here; only where the account says `canDelete` */
@@ -1224,7 +1224,7 @@ export const CloudGatewayMethods = {
   'cloudAccount.renameComputer': { params: CloudComputerRenameRequestSchema.extend({ computer: z.string().min(1).max(80) }), result: CloudWorkspaceSchema },
   /** a Dodo customer-portal link (a team's: admins only) */
   'cloudAccount.portal': { params: z.object(Target), result: CloudPortalResponseSchema },
-  /** the web account page (`appu.bot/app/account`, or a team's page), opened in the browser */
+  /** the web account page (`zuby.bot/app/account`, or a team's page), opened in the browser */
   'cloudAccount.accountPage': { params: z.object(Target), result: z.object({ url: z.string().url() }) },
   /** what a plan change would do (charge now, when it applies, the shape; a team's seats too) */
   'cloudAccount.previewPlanChange': { params: CloudPlanChangeRequestSchema.extend(Target), result: CloudPlanChangePreviewSchema },

@@ -6,7 +6,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { CHIEF_BADGE } from '@appubot/chat-core';
+import { CHIEF_BADGE } from '@zuby/chat-core';
 import { BotAvatar } from './BotAvatar';
 
 const draw = (props: Parameters<typeof BotAvatar>[0]) => renderToStaticMarkup(createElement(BotAvatar, props));

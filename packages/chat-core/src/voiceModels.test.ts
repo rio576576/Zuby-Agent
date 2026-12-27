@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { VOICE_MODELS, voiceModelInfo, type Settings, type VoiceModelStatus } from '@appubot/protocol';
+import { VOICE_MODELS, voiceModelInfo, type Settings, type VoiceModelStatus } from '@zuby/protocol';
 import { languageChoices, othersLabel, pickVoiceModel, pickedModel, voiceModelFacts, voiceModelRows, voiceModelSize } from './voiceModels';
 
 const status = (phase: VoiceModelStatus['phase'] = 'missing'): VoiceModelStatus[] =>

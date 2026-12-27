@@ -80,9 +80,9 @@ import { DesktopControlService } from './services/desktopControl';
 import { CloudAccountService } from './services/cloudAccount';
 import { DeviceLoginService } from './services/deviceLogin';
 import { createHelperTransport } from './services/nativeHelper';
-import { runHeyAppu } from './services/heyAppu';
-import { heyAppuModelsFor } from './services/heyAppu/models/fromCore';
-import { heyAppuRecordsFor } from './services/heyAppu/records';
+import { runHeyZuby } from './services/heyZuby';
+import { heyZubyModelsFor } from './services/heyZuby/models/fromCore';
+import { heyZubyRecordsFor } from './services/heyZuby/records';
 import { traceMark } from './startupTrace';
 
 export interface Core {
@@ -206,7 +206,7 @@ export function createCore(deps: CoreDeps): Core {
 
   let started = false;
   let offWake: (() => void) | null = null;
-  let offHeyAppu: (() => void) | null = null;
+  let offHeyZuby: (() => void) | null = null;
   const core: Core = {
     ctx, gateway, services: s, ownerToken: auth.ownerToken,
 
@@ -256,8 +256,8 @@ export function createCore(deps: CoreDeps): Core {
       s.workflows.start();
       s.chat.restoreHolds();
       s.workflowChat.start();
-      // Hey Appu: only on a Mac with the helper, while it's on in Settings
-      offHeyAppu = runHeyAppu(ctx, () => heyAppuModelsFor(ctx), () => heyAppuRecordsFor(ctx));
+      // Hey Zuby: only on a Mac with the helper, while it's on in Settings
+      offHeyZuby = runHeyZuby(ctx, () => heyZubyModelsFor(ctx), () => heyZubyRecordsFor(ctx));
       traceMark('core:voice-routines');
       // Zuby Agent Connect runs only while a phone is paired (a no-op otherwise)
       void s.connect.start('launch');
@@ -303,8 +303,8 @@ export function createCore(deps: CoreDeps): Core {
       await step('power', () => s.power.stop());
       offWake?.();
       offWake = null;
-      offHeyAppu?.();
-      offHeyAppu = null;
+      offHeyZuby?.();
+      offHeyZuby = null;
       await step('connect', () => s.connect.stop('shutdown'));
       s.push.stop();
       s.cloudAccount.shutdown();

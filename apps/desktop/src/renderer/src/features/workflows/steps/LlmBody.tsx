@@ -1,6 +1,6 @@
 // An LLM step's card: the prompt (with the placeholder menu), the model it runs on, and an optional system prompt.
 import { useRef } from 'react';
-import type { WorkflowEdge, WorkflowNode } from '@appubot/protocol';
+import type { WorkflowEdge, WorkflowNode } from '@zuby/protocol';
 import { useT } from '../../../lib/i18n';
 import { InsertMenu, insertAt } from './InsertMenu';
 import { StepModel } from './StepModel';

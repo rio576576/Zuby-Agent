@@ -8,7 +8,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { HANDOFF_HOPS_MAX, type Bot, type Message } from '@appubot/protocol';
+import { HANDOFF_HOPS_MAX, type Bot, type Message } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -30,7 +30,7 @@ const idle = (threadId: string) => !core.services.chat.hasWork(threadId) && !msg
 const send = (threadId: string, text: string) => core.services.chat.send({ threadId, text, attachments: [], images: [] }, 'desktop');
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-handoff-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-handoff-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

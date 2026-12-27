@@ -1,7 +1,7 @@
 // The arithmetic of the bots at the top of the screen (GlanceApp.tsx), kept free of React so it can be tested: what
 // the island wakes for and in which order, each bot's one word, and the island's size, corners and ears in every state.
 import type { GlanceShape } from '../../../../preload/api';
-import type { Message } from '@appubot/protocol';
+import type { Message } from '@zuby/protocol';
 
 /** Why the island came out of the notch, most urgent first. */
 export type Reason = 'question' | 'approval' | 'signin' | 'ask' | 'failed' | 'finished' | 'routine' | 'replied';
@@ -117,18 +117,18 @@ export function gridScrolls(tiles: number, width: number): boolean {
 }
 
 /**
- * `none`: nothing to show (no bots, Hey Appu off), nothing drawn; `rest`: nothing to say (in the housing); `awake`: out
- * of it; `open`: the panel; `session`: a Hey Appu run, its steps, confirm pill and answer, the panel's size.
+ * `none`: nothing to show (no bots, Hey Zuby off), nothing drawn; `rest`: nothing to say (in the housing); `awake`: out
+ * of it; `open`: the panel; `session`: a Hey Zuby run, its steps, confirm pill and answer, the panel's size.
  */
 export type IslandState = 'none' | 'rest' | 'awake' | 'open' | 'session';
 
 /**
- * The island's state. A Hey Appu run outranks everything: it shows whatever bots ask meanwhile (they wait their turn
- * and come out when the run is over). With Hey Appu on and no bots the island still rests in the housing, to open.
+ * The island's state. A Hey Zuby run outranks everything: it shows whatever bots ask meanwhile (they wait their turn
+ * and come out when the run is over). With Hey Zuby on and no bots the island still rests in the housing, to open.
  */
-export function islandState(o: { bots: boolean; heyAppu: boolean; session: boolean; open: boolean; awake: boolean }): IslandState {
+export function islandState(o: { bots: boolean; heyZuby: boolean; session: boolean; open: boolean; awake: boolean }): IslandState {
   if (o.session) return 'session';
-  if (!o.bots && !o.heyAppu) return 'none';
+  if (!o.bots && !o.heyZuby) return 'none';
   return o.open ? 'open' : o.awake ? 'awake' : 'rest';
 }
 

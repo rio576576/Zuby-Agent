@@ -3,8 +3,8 @@
 // Import, then this one's actions: Version history, Rename, Move to folder, Pause or Resume, Duplicate, Export, Dry run
 // and Delete workflow. A rename here, and naming a new folder, happen in place of the button.
 import { useEffect, useRef, useState } from 'react';
-import { newId, type Workflow, type WorkflowRun, type WorkflowVersionInfo } from '@appubot/protocol';
-import { NO_FOLDERS, folderOf } from '@appubot/chat-core';
+import { newId, type Workflow, type WorkflowRun, type WorkflowVersionInfo } from '@zuby/protocol';
+import { NO_FOLDERS, folderOf } from '@zuby/chat-core';
 import { Check, ChevronDown, Copy, Download, FlaskConical, Folder, FolderInput, FolderOpen, FolderPlus, History, LayoutGrid, Pause, Pencil, PenLine, Play, Plus, Trash2, Upload } from '../../components/ui/icons';
 import { Icon, Menu, type MenuItem, type MenuItems } from '../../components/ui';
 import { dismissToast, pushToast } from '../../lib/store';

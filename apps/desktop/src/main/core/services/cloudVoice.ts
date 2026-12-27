@@ -8,7 +8,7 @@
 import {
   CLOUD_VOICE_KEY_ENV, CLOUD_VOICE_NAMES, VOICE_PCM_RATE,
   type CloudReader, type CloudVoice, type CloudVoiceProvider, type SpeechLanguage,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { RpcError, errMsg } from '../util';
 import { t } from '../i18n';

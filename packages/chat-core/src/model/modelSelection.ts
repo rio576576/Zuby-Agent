@@ -3,14 +3,14 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import {
   type CustomModelDefinition,
   createModelSelection,
   normalizeCustomModelSlug,
   readCustomModelEntries,
   resolveSelectableModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import { getComposerProviderState } from "./composerProviderState";
 import {

@@ -5,7 +5,7 @@
  * delete). The browser does the paying and signing in; the app only opens the links the Mac's core hands it.
  */
 import { create } from 'zustand';
-import type { CloudAccountView, CloudBackupList, CloudConnection, CloudServerClaim, CloudServerClaimStatus, CloudServerConnection, CloudRepairKind, CloudRepairResponse, CloudDesktopLink, CloudGatewayMethods, SandboxAccountMethods, CloudInterval, CloudPlanChangePreview, CloudPlanChangeResponse, CloudPlanId, CloudTeam, CloudTeamLogins, CloudTeamRole, CloudWorkspace, MethodParams, MethodResult } from '@appubot/protocol';
+import type { CloudAccountView, CloudBackupList, CloudConnection, CloudServerClaim, CloudServerClaimStatus, CloudServerConnection, CloudRepairKind, CloudRepairResponse, CloudDesktopLink, CloudGatewayMethods, SandboxAccountMethods, CloudInterval, CloudPlanChangePreview, CloudPlanChangeResponse, CloudPlanId, CloudTeam, CloudTeamLogins, CloudTeamRole, CloudWorkspace, MethodParams, MethodResult } from '@zuby/protocol';
 import { GatewayError, errorMessage, localGateway, type CallOptions } from '../../lib/gateway';
 import { native } from '../../lib/native';
 import { pushToast, ui } from '../../lib/store';
@@ -13,10 +13,10 @@ import { hasPersonalPlan } from './cloudView';
 import { madeRoomNotice } from './devicesFull';
 import { t } from '../../lib/i18n';
 import { teamComputerLong, yourComputerCap } from './names';
-import { PAIRED_DEVICES_MAX, type CloudPairedDevice } from '@appubot/protocol';
-import { computerOfSlot, heldComputers, serverOfSlot, slotTarget, teamOfSlot } from '@appubot/chat-core';
+import { PAIRED_DEVICES_MAX, type CloudPairedDevice } from '@zuby/protocol';
+import { computerOfSlot, heldComputers, serverOfSlot, slotTarget, teamOfSlot } from '@zuby/chat-core';
 import { track } from '../../lib/analytics';
-import { SANDBOX_READY_WAIT_MS } from '@appubot/client';
+import { SANDBOX_READY_WAIT_MS } from '@zuby/client';
 import { brainComputerView, loadSandbox, sandboxLink, sandboxStopped, startSandbox } from '../brain/brainSandbox';
 
 export type CloudMethod = keyof typeof CloudGatewayMethods | keyof typeof SandboxAccountMethods;
@@ -112,7 +112,7 @@ async function act<T>(key: string, errorTitle: string, fn: () => Promise<T>): Pr
   }
 }
 
-/** The browser sign-in (PKCE), on its Create account side with `signup`: the Mac opens the page; main finishes it when the browser comes back (`appubot://cloud/signed-in`, electron/cloudLinks.ts). */
+/** The browser sign-in (PKCE), on its Create account side with `signup`: the Mac opens the page; main finishes it when the browser comes back (`zuby://cloud/signed-in`, electron/cloudLinks.ts). */
 export function signInToCloud(opts: { signup?: boolean } = {}): Promise<unknown> {
   return act('signIn', t('cloud.account.err.signIn'), () => cloudCall('cloudAccount.signIn', opts.signup ? { signup: true } : {}));
 }
@@ -137,7 +137,7 @@ export async function deleteCloudAccount(): Promise<boolean> {
 }
 
 /**
- * Opens Dodo's checkout for a plan in the browser; the return link (`appubot://cloud/checkout-done`) reads the view
+ * Opens Dodo's checkout for a plan in the browser; the return link (`zuby://cloud/checkout-done`) reads the view
  * again. A Work plan takes the team's size (`members`): the buyer becomes the team's first admin.
  */
 export async function buyCloud(plan: CloudPlanId, interval: CloudInterval, members?: number): Promise<void> {

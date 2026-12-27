@@ -1,10 +1,10 @@
-import type { AppuBotDesktopApi } from '../../../preload/api';
+import type { ZubyAgentDesktopApi } from '../../../preload/api';
 
 /** the browser preview's microphone: not asked until a Request (onboarding's Permissions step shows both) */
 let previewMic: 'granted' | 'not-asked' = 'not-asked';
 
 /** Fallback used when the preload bridge is absent (browser preview / mock mode). */
-const fallback: AppuBotDesktopApi = {
+const fallback: ZubyAgentDesktopApi = {
   getGateway: () => Promise.reject(new Error('Preload bridge unavailable')),
   // a browser preview can look like another OS: ?platform=win32 or ?platform=linux
   platform: (['win32', 'linux'] as const).find((p) => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('platform') === p) ?? 'darwin',
@@ -66,25 +66,25 @@ const fallback: AppuBotDesktopApi = {
     const choices = mac ? ['Alt+Space', 'Control+Alt+Space', 'Command+Shift+Space', 'Control+Shift+Space'] : ['Control+Alt+Space', 'Control+Shift+Space', 'Alt+Shift+Space'];
     return { shortcut: choices[0]!, registered: true, choices };
   },
-  // the browser preview: the mock's settings, resolved as main does (floatingGeometry.ts `heyAppuKeys`)
-  heyAppuKeys: async () => {
+  // the browser preview: the mock's settings, resolved as main does (floatingGeometry.ts `heyZubyKeys`)
+  heyZubyKeys: async () => {
     const { choices, shortcut } = await fallback.talkStatus();
     const { getState, macSettingsOf } = await import('./store');
     const s = macSettingsOf(getState());
     const pushToTalk = s?.floating.talk === false ? null : shortcut;
     const pick = (want: string, taken: (string | null)[]) => (choices.includes(want) && !taken.includes(want) ? want : choices.find((c) => !taken.includes(c)) ?? null);
-    const talk = pick(s?.heyAppu.talkShortcut ?? '', [pushToTalk]);
-    return { talk, open: pick(s?.heyAppu.openShortcut ?? '', [pushToTalk, talk]), choices, pushToTalk, openRegistered: true };
+    const talk = pick(s?.heyZuby.talkShortcut ?? '', [pushToTalk]);
+    return { talk, open: pick(s?.heyZuby.openShortcut ?? '', [pushToTalk, talk]), choices, pushToTalk, openRegistered: true };
   },
   onGlanceShape: () => () => undefined,
   glanceHit: () => undefined,
   glanceActive: () => undefined,
   onGlancePointer: () => () => undefined,
-  onHeyAppuOpen: () => () => undefined,
-  onHeyAppuTalk: () => () => undefined,
-  heyAppuTalking: () => undefined,
-  heyAppuPointer: async () => ({ x: 0, y: 0 }),
-  onHeyAppuVoice: () => () => undefined,
+  onHeyZubyOpen: () => () => undefined,
+  onHeyZubyTalk: () => () => undefined,
+  heyZubyTalking: () => undefined,
+  heyZubyPointer: async () => ({ x: 0, y: 0 }),
+  onHeyZubyVoice: () => () => undefined,
   drawHit: () => undefined,
   onDrawPointer: () => () => undefined,
   onEndVoice: () => () => undefined,
@@ -95,7 +95,7 @@ const fallback: AppuBotDesktopApi = {
 };
 
 /** Access the Electron preload API (or a harmless fallback). */
-export function native(): AppuBotDesktopApi {
+export function native(): ZubyAgentDesktopApi {
   // no window at all in unit tests (Node)
-  return (typeof window === 'undefined' ? undefined : (window as Partial<Window>).appubot) ?? fallback;
+  return (typeof window === 'undefined' ? undefined : (window as Partial<Window>).zuby) ?? fallback;
 }

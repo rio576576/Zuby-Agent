@@ -7,8 +7,8 @@
 // one that never finishes playing is let go. `duck` lowers the voice while voice mode checks whether you cut in.
 // `useReading` tells what is being read now and how loud it is, for the voice panel's waveform.
 import { create } from 'zustand';
-import { SPEECH_FIRST_PART_MAX, SPEECH_PART_GROWTH, SPEECH_PART_MAX, speechChunks, speechLanguage, speechText } from '@appubot/chat-core';
-import { SPEECH_LANGUAGES, isCloudReader, type SpeechLanguage, type SpeechVoice } from '@appubot/protocol';
+import { SPEECH_FIRST_PART_MAX, SPEECH_PART_GROWTH, SPEECH_PART_MAX, speechChunks, speechLanguage, speechText } from '@zuby/chat-core';
+import { SPEECH_LANGUAGES, isCloudReader, type SpeechLanguage, type SpeechVoice } from '@zuby/protocol';
 import { errorMessage, rpc } from '../../lib/gateway';
 import { getState } from '../../lib/store';
 import { LEVEL_INTERVAL_MS } from './levels';

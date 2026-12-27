@@ -11,13 +11,13 @@
 // takes the shape it had last time (`mediaShapes`), so nothing below it jumps when it loads. A picture not shown yet
 // this run arrives as a grid of cells that take its colours (RevealImg, Rare UI's GridReveal).
 // Adapted from Akeru Bot (MIT; see THIRD_PARTY_NOTICES.md).
-import type { FileAttachment, Part } from '@appubot/protocol';
+import type { FileAttachment, Part } from '@zuby/protocol';
 import { Download, ExternalLink, File, FileText, FolderOpen, ImageIcon, Music, Video } from '../../components/ui/icons';
 import { Button, Icon, RevealImg, Spinner, addContextMenu, cn, contextMenu } from '../../components/ui';
 import { fileMenuItems, pictureMenuItems } from './chatMenus';
 import { copyImageOrSay, copyText } from './copyImage';
 import { mediaShapes } from '../../lib/imageCache';
-import { basename, bytes } from '@appubot/chat-core';
+import { basename, bytes } from '@zuby/chat-core';
 import { native } from '../../lib/native';
 import { call } from '../../lib/actions';
 import { openInApp } from '../files/FileViewer';

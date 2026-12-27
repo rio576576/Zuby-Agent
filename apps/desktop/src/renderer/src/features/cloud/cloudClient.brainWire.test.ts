@@ -6,14 +6,14 @@
  * the gateway, the brain's own frames go on as before and no ticket is asked for.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PROTOCOL_VERSION } from '@appubot/protocol';
+import { PROTOCOL_VERSION } from '@zuby/protocol';
 
 (globalThis as { document?: unknown }).document ??= { visibilityState: 'visible', hasFocus: () => true, addEventListener() {}, removeEventListener() {} };
 
 const localCalls: { method: string; params: unknown }[] = [];
 const wireAsks: Record<string, unknown>[] = [];
 const loads: boolean[] = [];
-let ticketAnswer: Record<string, unknown> = { url: 'wss://appu.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 1, deviceId: 'dev_mac1' };
+let ticketAnswer: Record<string, unknown> = { url: 'wss://zuby.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 1, deviceId: 'dev_mac1' };
 
 vi.mock('../../lib/native', () => ({
   native: () => ({
@@ -65,7 +65,7 @@ class FakeSocket {
   hello() {
     this.onmessage?.({ data: JSON.stringify({
       type: 'hello', ok: true, serverVersion: 'cloud', protocolVersion: PROTOCOL_VERSION, deviceId: 'dev_mac1', role: 'owner', seq: 3, bootId: 'b', features: ['batch', 'brain'],
-      snapshot: { bots: [{ id: 'b1', name: 'Ada', providerId: 'appubot', shape: 'circle', color: '#000', workspace: '', effort: 'medium', fast: false, computerUse: false, pinned: false, appsOff: [], autoApprove: false }], threads: [], providers: [], pendingPermissions: [], computer: { backend: 'none', available: false, permissions: { accessibility: false, screenRecording: false } }, settings: {}, system: { version: 'cloud', hostName: 'Zuby Agent Cloud' }, devices: [], routines: [], channels: [], skills: [] },
+      snapshot: { bots: [{ id: 'b1', name: 'Ada', providerId: 'zuby', shape: 'circle', color: '#000', workspace: '', effort: 'medium', fast: false, computerUse: false, pinned: false, appsOff: [], autoApprove: false }], threads: [], providers: [], pendingPermissions: [], computer: { backend: 'none', available: false, permissions: { accessibility: false, screenRecording: false } }, settings: {}, system: { version: 'cloud', hostName: 'Zuby Agent Cloud' }, devices: [], routines: [], channels: [], skills: [] },
     }) });
   }
 }
@@ -96,7 +96,7 @@ describe('the brain over its gateway as the window’s cloud computer', () => {
     await tick();
     expect(wireAsks[0]).toEqual({ op: 'ticket' });
     const ws = FakeSocket.all.at(-1)!;
-    expect(ws.url).toBe('wss://appu.bot/app/v1/brain/gw/ws?ticket=bt1.a.b');
+    expect(ws.url).toBe('wss://zuby.bot/app/v1/brain/gw/ws?ticket=bt1.a.b');
     // the id the core pairs this Mac as, this computer's name, and the app's version
     expect(ws.sent[0]).toMatchObject({ type: 'connect', device: { id: 'dev_mac1', name: 'Test Mac', platform: 'desktop', appVersion: '9.9.9' } });
     ws.hello();
@@ -153,7 +153,7 @@ describe('the brain over its gateway as the window’s cloud computer', () => {
     expect(useCloudLink.getState().conn).toBe('unauthorized');
     expect(useCloudLink.getState().error).toBe('Choose a plan to keep your bots running in the cloud.');
     expect(FakeSocket.all).toHaveLength(0);
-    ticketAnswer = { url: 'wss://appu.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 1, deviceId: 'dev_mac1' };
+    ticketAnswer = { url: 'wss://zuby.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 1, deviceId: 'dev_mac1' };
   });
 
   it('its payment on hold: it still comes on screen, asks once, and connects by itself when the plan is back', async () => {
@@ -165,7 +165,7 @@ describe('the brain over its gateway as the window’s cloud computer', () => {
     await tick(); await tick();
     expect(useCloudLink.getState()).toMatchObject({ conn: 'unauthorized', ready: false });
     expect(wireAsks.filter((a) => a.op === 'ticket')).toHaveLength(1);
-    ticketAnswer = { url: 'wss://appu.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 1, deviceId: 'dev_mac1' };
+    ticketAnswer = { url: 'wss://zuby.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 1, deviceId: 'dev_mac1' };
     useCloud.setState({ view: { signedIn: true, paired: false, readAt: 2, account: account('active'), computer: { state: 'none', noticeSeq: 0 }, brain: true, brainWire: true } as never });
     await tick(); await tick();
     FakeSocket.all.at(-1)!.hello();

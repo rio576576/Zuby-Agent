@@ -4,7 +4,7 @@
  * doesn't come back for that version; Settings › About still has it.
  */
 import { useEffect } from 'react';
-import type { SystemInfo } from '@appubot/protocol';
+import type { SystemInfo } from '@zuby/protocol';
 import { dismissToast, pushToast } from '../../lib/store';
 import { useAppUpdate } from '../../lib/thisMac';
 import { t } from '../../lib/i18n';

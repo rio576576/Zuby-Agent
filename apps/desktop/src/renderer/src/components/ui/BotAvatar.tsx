@@ -27,11 +27,11 @@
  * a star's points move on their own. All of it only on screen (data-seen), and none with Reduce motion.
  */
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import type { Bot, BotAccessory, BotShape, Character } from '@appubot/protocol';
+import type { Bot, BotAccessory, BotShape, Character } from '@zuby/protocol';
 import {
   BOT_ACTS, BOT_BLINK_MS, BOT_CLICK_ACTS, BOT_GAZE, BOT_GLANCE_BEATS, BOT_IDLE, BOT_MOMENTS, BOT_MOTION, CHIEF_BADGE, BotRig, botAvatarLook, botFace, botFaceDraw, botFaceGeo, botFilterDefs, botFinish, botHandoff, botMood, botPose, botShown, botTicker,
   characterKey, chiefBadgeSvg, motionSeed, type BotAct, type BotFaceSink, type BotFaceView, type BotFigure, type BotMood, type BotWork,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { useStore } from '../../lib/store';
 import { isAway } from '../../lib/away';
 import { LATE_ACT_MS, useBotActs } from '../../lib/botActs';

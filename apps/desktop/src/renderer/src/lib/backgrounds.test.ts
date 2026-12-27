@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BACKGROUNDS, DEFAULT_BACKGROUND, backgroundOf, dark, isBackgroundId, light, withBackground } from '@appubot/theme';
+import { BACKGROUNDS, DEFAULT_BACKGROUND, backgroundOf, dark, isBackgroundId, light, withBackground } from '@zuby/theme';
 
 const channel = (v: number): number => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const rgb = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];

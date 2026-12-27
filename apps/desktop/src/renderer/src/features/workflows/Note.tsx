@@ -1,7 +1,7 @@
 // A paper note on the board: paper tinted with the note's tone, a text area in the paper's text colour (or a tone mixed
 // into it) at one of four sizes, sans or mono, bold, aligned; and the name of who wrote it at its foot unless hidden.
 import type { PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent } from 'react';
-import type { WorkflowNote } from '@appubot/protocol';
+import type { WorkflowNote } from '@zuby/protocol';
 import { useT } from '../../lib/i18n';
 import { NOTE_PX } from './annotations';
 import { noteTextColor } from './tones';

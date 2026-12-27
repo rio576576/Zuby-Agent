@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { CloudAgentSetup } from '@appubot/protocol';
+import type { CloudAgentSetup } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -33,7 +33,7 @@ interface Rig {
 const rigs: Rig[] = [];
 
 async function rig(o: { cloud?: boolean; missing?: boolean; results?: Rig['results']; gated?: boolean } = {}): Promise<Rig & { open: () => void }> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-agent-setup-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-agent-setup-'));
   let open = () => {};
   const r = {
     ran: [] as string[], results: o.results ?? [{ ok: true, output: 'Claude Code installed' }], setups: [] as (CloudAgentSetup | undefined)[], root,

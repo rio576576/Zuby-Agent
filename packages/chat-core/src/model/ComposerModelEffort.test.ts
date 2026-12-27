@@ -5,7 +5,7 @@ import {
   type ProviderOptionDescriptor,
   type ProviderOptionSelection,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { columnControls, describeComposerEffort, splitSpeed } from "./ComposerModelEffort";

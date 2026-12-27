@@ -6,8 +6,8 @@
  * the brain. Opened on the first of those calls; closed a little after the last bot browser stops being watched. An
  * account with several computers has a socket to each bot's own.
  */
-import { GatewayClient, GatewayError, TicketRefused, ticketSocket } from '@appubot/client';
-import type { EventName, MethodName } from '@appubot/protocol';
+import { GatewayClient, GatewayError, TicketRefused, ticketSocket } from '@zuby/client';
+import type { EventName, MethodName } from '@zuby/protocol';
 import type { GatewayLike } from '../../lib/gateway';
 
 /** what the live socket carries for the bot browser (`browser.status` goes through the brain: an open socket holds the computer) */

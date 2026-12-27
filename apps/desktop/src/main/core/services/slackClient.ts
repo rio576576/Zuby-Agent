@@ -6,7 +6,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import WebSocket from 'ws';
-import { slackChunks, slackMrkdwn } from '@appubot/chat-core';
+import { slackChunks, slackMrkdwn } from '@zuby/chat-core';
 import type { Button, MessengerFace, MessengerTransport, OutFile, Place, TransportDeps } from './messengers';
 import { SignInError } from './messengers';
 import { t } from '../i18n';

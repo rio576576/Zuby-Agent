@@ -12,10 +12,10 @@
  * Nothing here wakes a computer: a page with no copy yet waits for it to be connected.
  *
  * A core from before kept pages (an older main until it restarts) answers `unknown_method`: then the page is kept as
- * one of this Mac's chat files, as before (localStorage `appubot.remotePages` maps `<computer>:<id>` to it).
+ * one of this Mac's chat files, as before (localStorage `zuby.remotePages` maps `<computer>:<id>` to it).
  */
-import { slotTarget } from '@appubot/chat-core';
-import { GatewayClient, GatewayError, uploadFile } from '@appubot/client';
+import { slotTarget } from '@zuby/chat-core';
+import { GatewayClient, GatewayError, uploadFile } from '@zuby/client';
 import { cloudGateway, localGateway } from '../../lib/gateway';
 import { t } from '../../lib/i18n';
 import { cloudFileBlob } from './cloudClient';
@@ -93,7 +93,7 @@ export async function remotePagePath(
 
 /* ---------- an older core: a chat file of this Mac's ---------- */
 
-const STORE_KEY = 'appubot.remotePages';
+const STORE_KEY = 'zuby.remotePages';
 const REMEMBER_MAX = 300;
 type Known = Record<string, string>;
 

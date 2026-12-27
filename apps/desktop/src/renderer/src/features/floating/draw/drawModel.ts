@@ -1,19 +1,19 @@
 /**
  * The draw layer's rules, apart from React (DrawApp.tsx draws what this keeps). A drawing from the session
- * (protocol `HeyAppuDrawEvent`) is checked before it shows: drawn text never asks for a password, PIN or code, links in
+ * (protocol `HeyZubyDrawEvent`) is checked before it shows: drawn text never asks for a password, PIN or code, links in
  * it become plain text, nearly invisible colours and system logos are refused, nothing goes over a password field, and
- * the budgets hold (`HEY_APPU_LIMITS`: drawings a turn and every 10 s, drawings kept, answer cards a turn). A turn is the
+ * the budgets hold (`HEY_ZUBY_LIMITS`: drawings a turn and every 10 s, drawings kept, answer cards a turn). A turn is the
  * planner turn the event names (`turn`), or its whole run when it names none. The geometry the page draws with (arrows, smoothed strokes, ink,
  * where a label sits) lives here too, so the hit test reads the same shapes: an outline takes clicks only on its line
  * (with a little slack), words take them on their whole body.
  */
-import { HEY_APPU_LIMITS, type HeyAppuDrawEvent, type HeyAppuDrawing } from '@appubot/protocol';
+import { HEY_ZUBY_LIMITS, type HeyZubyDrawEvent, type HeyZubyDrawing } from '@zuby/protocol';
 
 export interface Point { x: number; y: number }
 export interface Rect { x: number; y: number; w: number; h: number }
 
 /** what stays on screen: every drawing but the two that remove */
-export type Drawable = Exclude<HeyAppuDrawing, { shape: 'erase' } | { shape: 'clear' }>;
+export type Drawable = Exclude<HeyZubyDrawing, { shape: 'erase' } | { shape: 'clear' }>;
 
 export type DrawRefusal =
   /** placed on an element the session didn't turn into a place */
@@ -134,7 +134,7 @@ const POSSESSIVES = [
 ];
 
 /** a key's name, which asks for nothing ("press Enter") */
-const KEY_NAMES = /\b(?:press|hit|tap|the|drucke|druck|appuyez sur|appuie sur|pulsa|presiona|pressione|aperte)\s+enter\b|\benter\s+(?:key|taste|touche)\b/g;
+const KEY_NAMES = /\b(?:press|hit|tap|the|drucke|druck|zubyyez sur|zubyie sur|pulsa|presiona|pressione|aperte)\s+enter\b|\benter\s+(?:key|taste|touche)\b/g;
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const alt = (words: string[]) => words.map((w) => esc(w).replace(/ /g, '[\\s-]+')).sort((a, b) => b.length - a.length).join('|');
@@ -442,14 +442,14 @@ export function boundsOf(d: Drawable): Rect | null {
 }
 
 /** Would this drawing cover any of these password fields? */
-export function refusedOver(d: HeyAppuDrawing, secureRects: readonly Rect[]): boolean {
+export function refusedOver(d: HeyZubyDrawing, secureRects: readonly Rect[]): boolean {
   if (d.shape === 'erase' || d.shape === 'clear' || !secureRects.length) return false;
   const b = boundsOf(d);
   return !!b && secureRects.some((r) => intersects(grow(b, 2), r));
 }
 
 /** A drawing moved by (dx, dy): main's screen points to the page's (ink moves are relative and stay). */
-export function shiftDrawing<D extends HeyAppuDrawing>(d: D, dx: number, dy: number): D {
+export function shiftDrawing<D extends HeyZubyDrawing>(d: D, dx: number, dy: number): D {
   if (!dx && !dy) return d;
   const p = <T extends Point>(q: T): T => ({ ...q, x: q.x + dx, y: q.y + dy });
   const at = (a: unknown): unknown => {
@@ -502,7 +502,7 @@ function without(state: DrawState, gone: (item: DrawItem) => boolean): DrawResul
  * One event from the session: `add` checks and draws (or erases, or clears), `remove` takes ids away, `clear` takes
  * all. `secure`: the password fields on this display, which nothing may cover (with the event's own, in the same points).
  */
-export function drawEvent(state: DrawState, ev: HeyAppuDrawEvent, ctx: { now: number; secure?: readonly Rect[] }): DrawResult {
+export function drawEvent(state: DrawState, ev: HeyZubyDrawEvent, ctx: { now: number; secure?: readonly Rect[] }): DrawResult {
   if (ev.op === 'clear') return without(state, () => true);
   if (ev.op === 'remove') { const ids = new Set(ev.ids); return without(state, (i) => ids.has(i.id)); }
   const d = ev.drawing;
@@ -527,7 +527,7 @@ export function drawEvent(state: DrawState, ev: HeyAppuDrawEvent, ctx: { now: nu
     s = { ...s, turnNo: ev.turn, turn: 0, answers: 0 };
   }
   const recent = s.recent.filter((t) => ctx.now - t < DRAW_RATE_MS);
-  const L = HEY_APPU_LIMITS;
+  const L = HEY_ZUBY_LIMITS;
   const refuse = (reason: DrawRefusal): DrawResult => ({ state: { ...s, recent }, refused: reason, removed });
   if (s.turn >= L.drawPerTurn) return refuse('turn');
   if (recent.length >= L.drawPer10s) return refuse('rate');

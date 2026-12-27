@@ -1,8 +1,8 @@
 // What the board's commands do to it, as plain functions over the board (its steps, connections and groups): remove,
 // duplicate, copy and paste, group and ungroup, lock, stacking order, reset size, a step put into a connection, tidy
 // up, the alignment guides of a drag, and search. The board wires them to keys, menus and the tool bar.
-import { WORKFLOW_GRID, WORKFLOW_NODE_BOUNDS, WORKFLOW_PORTS, newId, type WorkflowAnnotation, type WorkflowEdge, type WorkflowGroup, type WorkflowNode, type WorkflowStroke } from '@appubot/protocol';
-import { groupsOn, nodeSize } from '@appubot/chat-core';
+import { WORKFLOW_GRID, WORKFLOW_NODE_BOUNDS, WORKFLOW_PORTS, newId, type WorkflowAnnotation, type WorkflowEdge, type WorkflowGroup, type WorkflowNode, type WorkflowStroke } from '@zuby/protocol';
+import { groupsOn, nodeSize } from '@zuby/chat-core';
 import { TIDY_COLUMN_GAP, snap, type Box, type Point } from './geometry';
 
 export interface BoardDoc { nodes: WorkflowNode[]; edges: WorkflowEdge[]; groups: WorkflowGroup[]; annotations: WorkflowAnnotation[]; strokes: WorkflowStroke[] }
@@ -43,7 +43,7 @@ export function duplicate(d: BoardDoc, ids: readonly string[], rename: (name: st
 
 /* ------------------------------------------------------------- clipboard */
 
-const CLIP = 'appubot/workflow-steps@1';
+const CLIP = 'zuby/workflow-steps@1';
 export interface Clip { nodes: WorkflowNode[]; edges: WorkflowEdge[] }
 /** the steps as text for the clipboard: the steps and the connections among them */
 export function copyText(d: BoardDoc, ids: readonly string[]): string {

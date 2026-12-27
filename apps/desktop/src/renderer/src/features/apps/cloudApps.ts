@@ -4,7 +4,7 @@
  * it (CLAUDE.md "Apps"):
  *
  * - sign-in: `apps.signIn {redirectUri: APPS_SIGNED_IN_LINK}` on the cloud, which keeps the PKCE state and answers the
- *   page to open (`url`); the browser comes back to `appubot://apps/signed-in`, main checks the link
+ *   page to open (`url`); the browser comes back to `zuby://apps/signed-in`, main checks the link
  *   (`electron/deeplinks.ts` `parseAppsLink`) and hands it here (`onAppsSignedIn`), and it goes to the cloud's client
  *   with `apps.finishSignIn`, never this Mac's;
  * - connecting one app: `apps.connect {open: 'caller'}`; its link page opens here while the cloud watches the account
@@ -13,7 +13,7 @@
  * The tokens stay on the cloud computer (its bots use them). This Mac's own Apps (local) keep the loopback sign-in and
  * the computer opening its own browser, unchanged.
  */
-import { APPS_SIGNED_IN_LINK, type AppToolkit } from '@appubot/protocol';
+import { APPS_SIGNED_IN_LINK, type AppToolkit } from '@zuby/protocol';
 import { activeComputer, cloudGateway, errorMessage, rpc, type GatewayLike } from '../../lib/gateway';
 import { native } from '../../lib/native';
 import { pushToast, setState, useStore } from '../../lib/store';
@@ -37,7 +37,7 @@ export function signInEnded(prev: readonly string[] | undefined, next: readonly 
 
 let listening = false;
 
-/** Takes the Composio sign-ins that come back to `appubot://apps/signed-in` (once per window). */
+/** Takes the Composio sign-ins that come back to `zuby://apps/signed-in` (once per window). */
 export function listenForAppsSignIn(): void {
   if (listening) return;
   listening = true;

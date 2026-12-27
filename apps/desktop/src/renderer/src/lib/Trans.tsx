@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { tParts, type MessageKey } from '@appubot/chat-core';
+import { tParts, type MessageKey } from '@zuby/chat-core';
 import { useLocale } from './i18n';
 
 /**

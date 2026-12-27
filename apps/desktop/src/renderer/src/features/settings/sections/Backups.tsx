@@ -2,8 +2,8 @@
 // `BackupService`): when the last one ran and Back up now, the password, the schedule, how many to keep, the folder
 // (this Mac only), the saved backups, and restoring one (from the list or a file).
 import { useRef, useState, type ReactNode } from 'react';
-import { BACKUP_EXT, BACKUP_KEEP_CHOICES, BACKUP_PASSWORD_MIN, type BackupEvery, type BackupFile, type BackupStatus } from '@appubot/protocol';
-import { bytes, clockHours, intlLocale, timeAgo } from '@appubot/chat-core';
+import { BACKUP_EXT, BACKUP_KEEP_CHOICES, BACKUP_PASSWORD_MIN, type BackupEvery, type BackupFile, type BackupStatus } from '@zuby/protocol';
+import { bytes, clockHours, intlLocale, timeAgo } from '@zuby/chat-core';
 import { Button, Dialog, Field, Icon, Input, Menu, Select, cn } from '../../../components/ui';
 import { Download, FolderOpen, HardDrive, KeyRound, LockKeyhole, MoreHorizontal, RotateCcw, Trash2, Upload, type IconComponent } from '../../../components/ui/icons';
 import { call, confirm, toastCallError } from '../../../lib/actions';
@@ -20,7 +20,7 @@ const EVERY: BackupEvery[] = ['off', 'day', 'week'];
 const when = (at: number): string => new Date(at).toLocaleString(intlLocale(), { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', ...clockHours() });
 const inFolder = (folder: string, name: string): string => `${folder}${folder.includes('\\') && !folder.includes('/') ? '\\' : '/'}${name}`;
 
-/** a folder by its last two names ("AppuBot/backups"); the whole path shows on hover */
+/** a folder by its last two names ("Zuby Agent/backups"); the whole path shows on hover */
 const shortPath = (p: string): string => p.split(/[\\/]/).filter(Boolean).slice(-2).join('/');
 
 /** what Restore works on: a backup in the folder, a file on this Mac, or one picked to send to the computer on screen */

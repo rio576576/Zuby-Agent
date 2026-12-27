@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { ONE_ACCOUNT_FEATURE } from '@appubot/protocol';
+import { ONE_ACCOUNT_FEATURE } from '@zuby/protocol';
 import { setActiveComputer, setCloudGateway, type GatewayLike } from '../../lib/gateway';
 import { takesProfiles } from './profiles';
 

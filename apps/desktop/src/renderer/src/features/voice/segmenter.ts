@@ -4,7 +4,7 @@
 // least `PAUSE_MS` without speech. Speech is what the VAD says (`vad.ts`: samples pushed with its probability, so a fan
 // or typing is a pause like silence); samples pushed without one are judged by loudness (20 ms frames against an
 // adaptive noise floor and a decaying speech peak). Pure, so it runs in tests and the latency script.
-import { VOICE_PCM_RATE } from '@appubot/protocol';
+import { VOICE_PCM_RATE } from '@zuby/protocol';
 import { SPEECH_OFF, SPEECH_ON } from './vad';
 
 /** 20 ms frames */

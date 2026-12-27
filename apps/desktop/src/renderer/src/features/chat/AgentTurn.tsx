@@ -8,7 +8,7 @@
 // reads as a trail above it (WorkTrail.tsx), and the reply under the trail stays exactly the same.
 // Adapted from Synara (MIT; see THIRD_PARTY_NOTICES.md).
 import { createContext, memo, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ownThread, stripCitations, stripMarkdown, unreadMark, type Bot, type Message, type Part } from '@appubot/protocol';
+import { ownThread, stripCitations, stripMarkdown, unreadMark, type Bot, type Message, type Part } from '@zuby/protocol';
 import { BotAvatar, cn, contextMenu } from '../../components/ui';
 import { replyMenuItems } from './chatMenus';
 import { canDeleteMessages, deletable, deleteChatMessage } from './deleteMessage';
@@ -33,7 +33,7 @@ import { ThinkingRow, ThoughtRow, ToolGroupRow, ToolRow } from './ToolRow';
 import {
   capOpenTools, chunkWork, answerOnly, formatTurnHeaderLabel, layoutTurn, liveAnswerParts, segmentFlow, turnFileChanges, turnHeader, type Chunk, type Indexed,
   botWorkKind, botWorkMood, formatDuration, isMemoryNoticePart, linkMentions, liveStepLabel, reactionBy, type BotMood, type BotWork,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 import { useStore } from '../../lib/store';
 import { call } from '../../lib/actions';
 import { isLocalId } from '../../lib/outbox';

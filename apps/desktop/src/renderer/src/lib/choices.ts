@@ -4,8 +4,8 @@
 // what the computer reports meanwhile (an older state's event, an agent's late config update) can't flip the picker
 // back. Only a refused request puts the picker back, with a small error.
 import { useSyncExternalStore } from 'react';
-import { withModelOption, type Bot, type ProviderOptionSelection, type Settings, type Thread } from '@appubot/protocol';
-import { ChoiceSync, type ChoiceChange } from '@appubot/chat-core';
+import { withModelOption, type Bot, type ProviderOptionSelection, type Settings, type Thread } from '@zuby/protocol';
+import { ChoiceSync, type ChoiceChange } from '@zuby/chat-core';
 import { toastCallError } from './actions';
 import { rpc } from './gateway';
 import { byId, getState, setState, upsertBy } from './store';

@@ -5,15 +5,15 @@ import { dirname, join } from 'node:path';
 import {
   SKILLS_INDEX_BYTES_MAX, SKILLS_INDEX_URL, SKILL_INSTALL_BYTES_MAX, SKILL_SLUG, bundledSkillsIndex, newerSkillsIndex, parseSkillsIndex, skillFilesOf, slugify,
   type Bot, type MarketSkill, type Skill, type SkillsIndex,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { notFound, RpcError } from '../util';
 import { userFilesOf, type UserFiles } from '../userFiles';
 import { writeFileAtomic } from '../store';
 
-const TAUGHT_MARKER = '.appubot-taught';
+const TAUGHT_MARKER = '.zuby-taught';
 /** in a skill added from the Marketplace: which one it is (its slug, repository and commit) */
-const MARKETPLACE_MARKER = '.appubot-marketplace';
+const MARKETPLACE_MARKER = '.zuby-marketplace';
 
 let shippedByFolder: Map<string, MarketSkill> | null = null;
 /**
@@ -133,7 +133,7 @@ export class SkillsService {
   }
 
   /**
-   * A Marketplace skill (`skills.install`): its entry in appu.bot's list (or the one shipped with the app), then its folder at the pinned commit from
+   * A Marketplace skill (`skills.install`): its entry in zuby.bot's list (or the one shipped with the app), then its folder at the pinned commit from
    * GitHub (the tree, then each file), written beside the bot's other skills under a temporary name and swapped in
    * whole, so a failure leaves what was there. A licence kept outside the folder comes along as LICENSE, with its notice.
    */

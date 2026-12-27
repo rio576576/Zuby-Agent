@@ -3,7 +3,7 @@
  * old, `?live=free`: on the free ChatGPT plan, `?live=voices`: one that can be given a voice). A call is answered by a second peer connection in this same window, so the WebRTC side runs for real; then the
  * mock "hears" a question a moment later, and whatever the window asks the voice to say comes back as its words.
  */
-import { newId, type LiveCallStatus } from '@appubot/protocol';
+import { newId, type LiveCallStatus } from '@zuby/protocol';
 import { GatewayError } from '../lib/gateway';
 import type { Handlers } from './mockHandlers';
 import type { MockGateway } from './MockGateway';

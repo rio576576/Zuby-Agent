@@ -12,14 +12,14 @@ import { ghConfigDir } from './login';
 import { resolveAdapterBin } from './providers';
 import { terminalLaunch } from './terminals';
 
-const tmp = mkdtempSync(join(tmpdir(), 'appubot-spawn-'));
+const tmp = mkdtempSync(join(tmpdir(), 'zuby-spawn-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 describe('env merging', () => {
   it('drops the variables an agent must not inherit (a cloud computer’s tokens), case-insensitively on Windows', () => {
-    expect(withoutEnv({ APPUBOT_CONTROL_TOKEN: 'x', APPUBOT_BACKEND_TOKEN: 'y', PATH: '/a' }, ['APPUBOT_CONTROL_TOKEN', 'APPUBOT_BACKEND_TOKEN'], 'linux')).toEqual({ PATH: '/a' });
-    expect(withoutEnv({ appubot_control_token: 'x', PATH: '/a' }, ['APPUBOT_CONTROL_TOKEN'], 'linux')).toEqual({ appubot_control_token: 'x', PATH: '/a' });
-    expect(withoutEnv({ appubot_control_token: 'x', Path: 'C:\\a' }, ['APPUBOT_CONTROL_TOKEN'], 'win32')).toEqual({ Path: 'C:\\a' });
+    expect(withoutEnv({ ZUBY_CONTROL_TOKEN: 'x', ZUBY_BACKEND_TOKEN: 'y', PATH: '/a' }, ['ZUBY_CONTROL_TOKEN', 'ZUBY_BACKEND_TOKEN'], 'linux')).toEqual({ PATH: '/a' });
+    expect(withoutEnv({ zuby_control_token: 'x', PATH: '/a' }, ['ZUBY_CONTROL_TOKEN'], 'linux')).toEqual({ zuby_control_token: 'x', PATH: '/a' });
+    expect(withoutEnv({ zuby_control_token: 'x', Path: 'C:\\a' }, ['ZUBY_CONTROL_TOKEN'], 'win32')).toEqual({ Path: 'C:\\a' });
     expect(withoutEnv({ A: '1' }, [], 'linux')).toEqual({ A: '1' });
   });
   it('keeps POSIX env as a plain spread', () => {
@@ -123,8 +123,8 @@ describe('cmd.exe quoting', () => {
     expect(cmdLaunch('x.bat', [], { SystemRoot: 'D:\\Win' }).command).toBe('D:\\Win\\System32\\cmd.exe');
   });
   it('writes a line for a cmd.exe console', () => {
-    expect(cmdLine({ command: 'C:\\Program Files\\Zuby Agent\\AppuBot.exe', args: ['C:\\a b\\index.js', '--cli', 'auth', 'login'], env: { ELECTRON_RUN_AS_NODE: '1' } }))
-      .toBe('set "ELECTRON_RUN_AS_NODE=1" && "C:\\Program Files\\Zuby Agent\\AppuBot.exe" "C:\\a b\\index.js" --cli auth login');
+    expect(cmdLine({ command: 'C:\\Program Files\\Zuby Agent\\Zuby Agent.exe', args: ['C:\\a b\\index.js', '--cli', 'auth', 'login'], env: { ELECTRON_RUN_AS_NODE: '1' } }))
+      .toBe('set "ELECTRON_RUN_AS_NODE=1" && "C:\\Program Files\\Zuby Agent\\Zuby Agent.exe" "C:\\a b\\index.js" --cli auth login');
     expect(cmdLine({ command: 'C:\\x\\claude.cmd', args: ['say "hi"'] })).toBe('C:\\x\\claude.cmd "say ""hi"""');
   });
 });
@@ -203,14 +203,14 @@ describe('userEnv', () => {
     const env = userEnv({
       HOME: '/home/node', USER: 'node', LOGNAME: 'node', XDG_RUNTIME_DIR: '/run/user/1000', XDG_CONFIG_HOME: '/home/node/.config',
       DBUS_SESSION_BUS_ADDRESS: 'unix:path=/run/user/1000/bus', NPM_CONFIG_PREFIX: '/home/node/.local', LANG: 'C.UTF-8',
-      CODEX_HOME: '/home/node/.appubot-members/m2001/.codex', PATH: '/home/node/.local/bin:/home/node/.appubot-members/m2001/.local/bin:/usr/bin',
-    }, '/home/node/.appubot-members/m2001');
+      CODEX_HOME: '/home/node/.zuby-members/m2001/.codex', PATH: '/home/node/.local/bin:/home/node/.zuby-members/m2001/.local/bin:/usr/bin',
+    }, '/home/node/.zuby-members/m2001');
     expect(env).toEqual({
-      NPM_CONFIG_PREFIX: '/home/node/.local', LANG: 'C.UTF-8', CODEX_HOME: '/home/node/.appubot-members/m2001/.codex',
-      PATH: '/home/node/.local/bin:/home/node/.appubot-members/m2001/.local/bin:/usr/bin',
-      HOME: '/home/node/.appubot-members/m2001', XDG_CONFIG_HOME: '/home/node/.appubot-members/m2001/.config',
-      XDG_DATA_HOME: '/home/node/.appubot-members/m2001/.local/share', XDG_STATE_HOME: '/home/node/.appubot-members/m2001/.local/state',
-      XDG_CACHE_HOME: '/home/node/.appubot-members/m2001/.cache',
+      NPM_CONFIG_PREFIX: '/home/node/.local', LANG: 'C.UTF-8', CODEX_HOME: '/home/node/.zuby-members/m2001/.codex',
+      PATH: '/home/node/.local/bin:/home/node/.zuby-members/m2001/.local/bin:/usr/bin',
+      HOME: '/home/node/.zuby-members/m2001', XDG_CONFIG_HOME: '/home/node/.zuby-members/m2001/.config',
+      XDG_DATA_HOME: '/home/node/.zuby-members/m2001/.local/share', XDG_STATE_HOME: '/home/node/.zuby-members/m2001/.local/state',
+      XDG_CACHE_HOME: '/home/node/.zuby-members/m2001/.cache',
     });
   });
 });

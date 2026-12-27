@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@appubot/protocol";
+import { ProviderDriverKind, ProviderInstanceId } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { resolveComposerProviderSelection } from "./composerProviderSelection";
@@ -131,7 +131,7 @@ describe("resolveComposerProviderSelection for an unlocked composer", () => {
     const work = entryFor("claudeAgent", "claude-code@work");
     const selection = resolveComposerProviderSelection({
       entries: [codex, work],
-      candidateInstanceIds: [null, ProviderInstanceId.make("appubot_no_provider"), work.instanceId],
+      candidateInstanceIds: [null, ProviderInstanceId.make("zuby_no_provider"), work.instanceId],
       lockedProvider: null,
       lockedInstanceId: undefined,
     });

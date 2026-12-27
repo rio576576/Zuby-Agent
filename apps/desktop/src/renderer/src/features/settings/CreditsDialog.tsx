@@ -3,7 +3,7 @@
 // The same list feeds the notices file every build writes, which the button at the foot opens: every package the app
 // carries with its licence's text.
 import { useMemo, useState } from 'react';
-import { creditByline, creditGroups, creditLinkText, type Credit } from '@appubot/chat-core';
+import { creditByline, creditGroups, creditLinkText, type Credit } from '@zuby/chat-core';
 import { Button, Dialog } from '../../components/ui';
 import { ExternalLink, FileText } from '../../components/ui/icons';
 import { SettingsCard, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE } from '../../components/ui/SettingsCard';

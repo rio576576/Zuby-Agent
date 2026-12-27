@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BotShape, type Part } from '@appubot/protocol';
+import { BotShape, type Part } from '@zuby/protocol';
 import {
   BOT_ACT_NAMES, BOT_ACTS, BOT_BREATH, BOT_CLICK_ACTS, BOT_DOZE, BOT_IDLE, BOT_PART_LOOPS, BOT_WORK_MOTION, BOT_WORKS, botWorkKind,
   BOT_BASE, BOT_CHEER, BOT_DOT_LOOP, BOT_DOTS, BOT_EASE_CSS, BOT_GAZE, BOT_LOOPS, BOT_MIDDLE, BOT_MORPH, BOT_MOTION, BOT_POSES, BOT_WORK_MOODS, botGaze,
@@ -265,7 +265,7 @@ describe('bot motion: livelier', () => {
     expect(botWorkKind([tool('execute')])).toBe('run');
     expect(botWorkKind([tool('fetch')])).toBe('browse');
     expect(botWorkKind([tool('computer')])).toBe('browse');
-    expect(botWorkKind([tool('other', 'mcp__appubot__browser_open')])).toBe('browse');
+    expect(botWorkKind([tool('other', 'mcp__zuby__browser_open')])).toBe('browse');
     expect(botWorkKind([tool('other', 'WebSearch')])).toBe('browse');
     expect(botWorkKind([tool('other', 'Remember')])).toBe('read');
     expect(botWorkKind([tool('execute'), text('done'), tool('edit')])).toBe('write');

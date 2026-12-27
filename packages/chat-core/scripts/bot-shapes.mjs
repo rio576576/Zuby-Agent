@@ -192,7 +192,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     return '  ' + id + ': { d: ' + q(sh.d) + ', face: { x: ' + sh.face.x + ', y: ' + sh.face.y + ', s: ' + sh.face.s + ' }, box: { x0: ' + sh.box.x0 + ', y0: ' + sh.box.y0 + ', x1: ' + sh.box.x1 + ', y1: ' + sh.box.y1 + ' }, middle: ' + sh.middle + parts + ' },';
   });
   const file = '// Written by scripts/bot-shapes.mjs from the designs there: change those and run it again, never this file.\n'
-    + "import type { BotShape } from '@appubot/protocol';\n"
+    + "import type { BotShape } from '@zuby/protocol';\n"
     + "import type { BotPartName } from './botMotion';\n\n"
     + '/** A part of a body that moves on its own (botMotion.ts BOT_PART_LOOPS): its outline and the point it turns round. */\n'
     + 'export interface BotPart { name: BotPartName; d: string; x: number; y: number }\n\n'

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Globe, KeyRound, LogIn, LogOut, MoreHorizontal, RefreshCw, Terminal } from '../../components/ui/icons';
-import type { AuthMethod, Provider } from '@appubot/protocol';
-import { deviceSignIn, providerLogin, signsInHere } from '@appubot/chat-core';
+import type { AuthMethod, Provider } from '@zuby/protocol';
+import { deviceSignIn, providerLogin, signsInHere } from '@zuby/chat-core';
 import { Badge, Button, Menu, cn, type MenuItem } from '../../components/ui';
 import { call, confirm } from '../../lib/actions';
 import { terminalLabel } from '../../lib/platform';

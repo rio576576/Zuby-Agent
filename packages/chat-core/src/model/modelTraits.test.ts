@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@appubot/protocol";
+import type { ProviderOptionDescriptor } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { buildTraitsTriggerDisplay, getDescriptorStringValue } from "./modelTraits";

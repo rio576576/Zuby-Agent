@@ -6,8 +6,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import type { RuntimeHooks } from '@appubot/agent-runtime';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { RuntimeHooks } from '@zuby/agent-runtime';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
 import { plainFiles, type UserFiles } from './userFiles';
@@ -38,7 +38,7 @@ const files: UserFiles = (() => {
 })();
 
 beforeAll(async () => {
-  root = realpathSync(mkdtempSync(join(homedir(), '.appubot-user-files-test-')));
+  root = realpathSync(mkdtempSync(join(homedir(), '.zuby-user-files-test-')));
   kept = join(root, 'kept');
   mkdirSync(kept);
   mkdirSync(join(root, 'in'));

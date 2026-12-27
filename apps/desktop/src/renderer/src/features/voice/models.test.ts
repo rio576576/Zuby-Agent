@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { VOICE_MODELS, type VoiceModelStatus, type VoiceStatus } from '@appubot/protocol';
+import { VOICE_MODELS, type VoiceModelStatus, type VoiceStatus } from '@zuby/protocol';
 import { clock, downloadProgress, modelSize, neededModelIds, readiness } from './models';
 
 const status = (phase: (id: string) => Partial<VoiceModelStatus>): VoiceStatus => ({

@@ -1,8 +1,8 @@
 // Planning's other faces: grey cards while the routines are first read, one line when they can't be, a band when the
 // clocks change in the days on screen, and the first-run screen when there are no routines at all.
 import { useEffect, useState, type CSSProperties } from 'react';
-import type { Bot } from '@appubot/protocol';
-import { clockTime, intlLocale } from '@appubot/chat-core';
+import type { Bot } from '@zuby/protocol';
+import { clockTime, intlLocale } from '@zuby/chat-core';
 import { BotAvatar, Menu, cn } from '../../components/ui';
 import { CHECK_PATH } from '../../components/ui/icons';
 import { ui } from '../../lib/store';

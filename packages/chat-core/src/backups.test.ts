@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Provider, ProviderLimits } from '@appubot/protocol';
+import type { Provider, ProviderLimits } from '@zuby/protocol';
 import { asksFirst, backupSkip, backupsOf, canBackUp, holdPick, poolAccounts, poolOf, suggestBackups } from './backups';
 
 const agent = (id: string, o: Partial<Provider> = {}): Provider => ({
@@ -89,13 +89,13 @@ describe('a held message\u2019s backups', () => {
 });
 
 describe('switching accounts at a limit', () => {
-  const profile = (id: string, name: string, o: Partial<Provider> = {}) => agent(id, { name, profile: { of: 'claude-code', name, source: 'appubot' } as Provider['profile'], ...o });
+  const profile = (id: string, name: string, o: Partial<Provider> = {}) => agent(id, { name, profile: { of: 'claude-code', name, source: 'zuby' } as Provider['profile'], ...o });
   const providers = [
     agent('codex'),
     profile('claude-code@zed', 'Zed'),
     agent('claude-code'),
     profile('claude-code@work', 'Work'),
-    profile('claude-code@appubot-ai', 'Zuby Agent AI', { profile: { of: 'claude-code', name: 'Zuby Agent AI', source: 'credit' } as Provider['profile'] }),
+    profile('claude-code@zuby-ai', 'Zuby Agent AI', { profile: { of: 'claude-code', name: 'Zuby Agent AI', source: 'credit' } as Provider['profile'] }),
     profile('claude-code@key', 'Key', { auth: { state: 'logged_in', plan: 'API key', checkedAt: 0 } }),
   ];
   const own = { providerId: 'claude-code', modelId: 'opus', effort: 'high' };

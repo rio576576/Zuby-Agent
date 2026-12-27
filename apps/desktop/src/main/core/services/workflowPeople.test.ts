@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import type { Bot, WorkflowNode } from '@appubot/protocol';
+import type { Bot, WorkflowNode } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -33,7 +33,7 @@ async function open(cloud: CoreDeps['cloud'] | undefined) {
   });
   await core.start();
 }
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'appubot-workflow-people-')); });
+beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'zuby-workflow-people-')); });
 afterEach(async () => { await core.stop(); rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); });
 
 const ended = async (id: string) => {

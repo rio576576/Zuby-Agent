@@ -6,7 +6,7 @@ import { vi } from 'vitest';
 
 export const WAIT_MS = 15_000;
 
-const patched = Symbol.for('appubot.waitFor');
+const patched = Symbol.for('zuby.waitFor');
 const base = vi.waitFor as typeof vi.waitFor & { [patched]?: true };
 if (!base[patched]) {
   const waitFor = ((callback, options) => base(callback, typeof options === 'number' ? options : { timeout: WAIT_MS, ...options })) as typeof vi.waitFor & { [patched]?: true };

@@ -5,7 +5,7 @@
  * a one-letter name with no job or title, a 36-letter title, names in Devanagari, Arabic and Japanese, an emoji first,
  * an email with no place to break, long chat titles and previews, many routines and skills.
  */
-import type { Snapshot } from '@appubot/protocol';
+import type { Snapshot } from '@zuby/protocol';
 
 /**
  * `?heavy=1`: a long-used install for the page-switch bench (apps/desktop/bench/switch.mjs): 60 more workflows, the

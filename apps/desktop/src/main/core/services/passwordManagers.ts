@@ -10,11 +10,11 @@ import { execFile } from 'node:child_process';
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Client, Item } from '@1password/sdk';
-import { getPathString, resolveExecutable } from '@appubot/agent-runtime';
+import { getPathString, resolveExecutable } from '@zuby/agent-runtime';
 import {
   PASSWORD_MANAGER_NAMES, PasswordManagerId, parsePasswordRef, passwordVaultRef,
   type Bot, type PasswordManagerState, type VaultItem,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg, RpcError } from '../util';
 import { t } from '../i18n';

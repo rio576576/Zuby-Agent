@@ -7,11 +7,11 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, isAbsolute, join } from 'node:path';
-import { providerBase } from '@appubot/protocol';
+import { providerBase } from '@zuby/protocol';
 import type { ProviderSpec } from './types';
 
 /** What the `BROWSER` helper of `captureBrowser` prints, on the agent's stderr, instead of opening a page: the URL follows. */
-export const AUTH_URL_MARK = '__APPUBOT_AUTH_URL__';
+export const AUTH_URL_MARK = '__ZUBY_AUTH_URL__';
 
 export interface QuirkCtx {
   spec: ProviderSpec;

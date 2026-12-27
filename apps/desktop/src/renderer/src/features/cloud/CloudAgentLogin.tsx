@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { providerBase, type AuthMethod, type DeviceLogin, type Provider } from '@appubot/protocol';
-import { deviceSignIn, providerLogin, signsInHere } from '@appubot/chat-core';
+import { providerBase, type AuthMethod, type DeviceLogin, type Provider } from '@zuby/protocol';
+import { deviceSignIn, providerLogin, signsInHere } from '@zuby/chat-core';
 import { Check, Copy, ExternalLink, KeyRound, LogIn, Monitor, Terminal } from '../../components/ui/icons';
 import { Button, Dialog, FIELD_HINT, Field, Input, Menu, Spinner, type ButtonVariant, type MenuItem } from '../../components/ui';
 import { errorMessage, gateway, rpc } from '../../lib/gateway';
 import { native } from '../../lib/native';
-import { getLocale } from '@appubot/chat-core';
+import { getLocale } from '@zuby/chat-core';
 import { machineParams, t, useT } from '../../lib/i18n';
 import { IS_MAC, IS_WEB } from '../../lib/platform';
 import { pushToast, setState, useStore } from '../../lib/store';

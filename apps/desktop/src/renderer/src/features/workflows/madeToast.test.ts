@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Workflow, WorkflowRun } from '@appubot/protocol';
+import type { Workflow, WorkflowRun } from '@zuby/protocol';
 import type { AppState } from '../../lib/store';
 import { ASKED_HERE_MS, MADE_FRESH_MS, askedHere, boardSpotOf, madeToTell, openWorkflow, setWorkflowOnScreen, takeStep, takeWanted, useWanted, workflowOnScreen } from './madeToast';
 

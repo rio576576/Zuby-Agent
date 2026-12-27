@@ -2,8 +2,8 @@
 // the step's own chat as it streams in (loaded once the step starts, as a chat opened in the background is). When the
 // bot asks something or waits on an approval, the card says it needs you and answers it in place.
 import { useEffect } from 'react';
-import type { Bot, Message } from '@appubot/protocol';
-import { botWorkKind, botWorkMood, liveStepLabel, previousStepLabel } from '@appubot/chat-core';
+import type { Bot, Message } from '@zuby/protocol';
+import { botWorkKind, botWorkMood, liveStepLabel, previousStepLabel } from '@zuby/chat-core';
 import { BotAvatar } from '../../../components/ui';
 import { loadConversation } from '../../../lib/actions';
 import { useStore } from '../../../lib/store';

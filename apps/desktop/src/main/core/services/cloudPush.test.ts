@@ -20,7 +20,7 @@ class FakeSocket implements PushSocket {
 let made: FakeSocket[];
 let nudges: number;
 let token: string | null;
-const push = (baseUrl = 'https://appu.bot/app') => new CloudPush({
+const push = (baseUrl = 'https://zuby.bot/app') => new CloudPush({
   baseUrl, token: () => token, onNudge: () => { nudges += 1; }, log: { info() {}, debug() {} },
   socket: (url, headers) => { const s = new FakeSocket(url, headers); made.push(s); return s; },
 });
@@ -33,7 +33,7 @@ describe('the account push', () => {
     const p = push();
     p.start(); p.start();
     expect(made).toHaveLength(1);
-    expect(made[0]!.url).toBe('wss://appu.bot/app/v1/presence');
+    expect(made[0]!.url).toBe('wss://zuby.bot/app/v1/presence');
     expect(made[0]!.headers).toEqual({ authorization: 'Bearer tok' });
     made[0]!.fire('open');
     expect(nudges).toBe(1);

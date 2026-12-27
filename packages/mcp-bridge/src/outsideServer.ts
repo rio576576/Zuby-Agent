@@ -2,13 +2,13 @@
  * Zuby Agent as an MCP server for MCP clients on this computer (Claude Desktop, Cursor, Codex…): the bots, reached through
  * the app's own HTTP API (protocol `outside.ts`, desktop `core/outsideRoutes.ts`) with the MCP mode's key. It lists
  * bots, sends them work, waits for replies, reads chats, stops a turn and switches a bot's model. It never answers an
- * approval or a bot's question, and never deletes anything: those stay with the person, in the app. Hey Appu's tools
- * (heyAppuTools.ts) look at the screen and act through Hey Appu's own checks.
+ * approval or a bot's question, and never deletes anything: those stay with the person, in the app. Hey Zuby's tools
+ * (heyZubyTools.ts) look at the screen and act through Hey Zuby's own checks.
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { API_PATH } from '@appubot/protocol';
-import { registerHeyAppuTools } from './heyAppuTools';
+import { API_PATH } from '@zuby/protocol';
+import { registerHeyZubyTools } from './heyZubyTools';
 
 /** where the app's API is and the key for it (the app writes them while its MCP switch is on) */
 export interface OutsideAccess { url: string; key: string }
@@ -73,7 +73,7 @@ export function createOutsideServer(access: () => OutsideAccess, fetchImpl: type
     return current.id;
   };
 
-  const server = new McpServer({ name: 'appubot', version });
+  const server = new McpServer({ name: 'zuby', version });
   const BOT = z.string().min(1).describe('The bot: its name or id (list_bots).');
   const WAIT = z.number().int().min(0).max(TOOL_WAIT_MAX_S).optional();
 
@@ -195,7 +195,7 @@ export function createOutsideServer(access: () => OutsideAccess, fetchImpl: type
     } catch (e) { return err(e); }
   });
 
-  registerHeyAppuTools(server, api);
+  registerHeyZubyTools(server, api);
 
   return server;
 }

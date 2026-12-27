@@ -12,9 +12,9 @@
 import { blobUrl, dropBlobUrl } from '../../lib/blobUrl';
 import { create } from 'zustand';
 import { useEffect, useMemo, useState } from 'react';
-import { GatewayClient, cloudDirectUrl, directSession, relaySession } from '@appubot/client';
-import { fromBase64Url, type CloudConnection, type CloudServerConnection, type FileAttachment } from '@appubot/protocol';
-import { onBrain } from '@appubot/chat-core';
+import { GatewayClient, cloudDirectUrl, directSession, relaySession } from '@zuby/client';
+import { fromBase64Url, type CloudConnection, type CloudServerConnection, type FileAttachment } from '@zuby/protocol';
+import { onBrain } from '@zuby/chat-core';
 import { cloudGateway, errorMessage, fileUrl } from '../../lib/gateway';
 import { native } from '../../lib/native';
 import { t } from '../../lib/i18n';
@@ -62,7 +62,7 @@ export function useRemoteComputer(): string | null {
 }
 
 /** The dev mock's cloud is a stand-in client with no channel. */
-const mock = (): boolean => import.meta.env.VITE_APPUBOT_MOCK === '1';
+const mock = (): boolean => import.meta.env.VITE_ZUBY_MOCK === '1';
 
 /** each computer's connection (token, address, key), read from this Mac's core at most once a minute */
 const connections = new Map<string, { at: number; info: Promise<CloudConnection | CloudServerConnection | null> }>();

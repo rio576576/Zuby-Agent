@@ -10,14 +10,14 @@
  * updates carry a turn's usage per model with xAI's own cost; OpenCode's assistant messages and Pi's entries may carry
  * a cost of their own (zero means unknown). Gemini CLI's and Copilot's readers are Zuby Agent's own.
  */
-import type { UsageRecord } from '@appubot/chat-core';
+import type { UsageRecord } from '@zuby/chat-core';
 
 /** the adding up lives in chat-core (`usageSummary.ts`) and the prices in the protocol (`modelPrices.ts`), shared with the cloud brain */
-export { MODEL_PRICES, PRICES_AS_OF, normalizeModel, priceOf, type ModelPrice } from '@appubot/protocol';
+export { MODEL_PRICES, PRICES_AS_OF, normalizeModel, priceOf, type ModelPrice } from '@zuby/protocol';
 export {
   costOf, cacheSavingsOf, modelName, RANGE_DAYS, rangeStart, rangeBucket, bucketStarts, localDay, USAGE_CHATS, summarize, KEEP_MS,
   type UsageRecord, type AgentRecords,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 
 const num = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 const obj = (v: unknown): Record<string, unknown> | undefined => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : undefined);

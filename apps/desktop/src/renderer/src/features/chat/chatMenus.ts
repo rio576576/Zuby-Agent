@@ -3,7 +3,7 @@
  * link or a picture, then the message it sits in). Each offers what its hover buttons and cards already do, so a
  * right-click reaches the same actions without hunting for them.
  */
-import { QUICK_REACTIONS } from '@appubot/chat-core';
+import { QUICK_REACTIONS } from '@zuby/chat-core';
 import { Code, Copy, Download, ExternalLink, Eye, FolderOpen, Image, Link, Pencil, Pin, Quote, RefreshCw, Search, Settings, Smile, Trash2 } from '../../components/ui/icons';
 import type { MenuItem, MenuItems } from '../../components/ui/Menu';
 import { tidy } from '../../components/ui/contextMenuEvents';

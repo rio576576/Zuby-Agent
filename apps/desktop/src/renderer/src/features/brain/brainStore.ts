@@ -5,7 +5,7 @@
  * anything, and nothing shows.
  */
 import { create } from 'zustand';
-import type { BrainEntry, BrainNotice, BrainView, MethodName, MethodParams, MethodResult } from '@appubot/protocol';
+import type { BrainEntry, BrainNotice, BrainView, MethodName, MethodParams, MethodResult } from '@zuby/protocol';
 import { localGateway } from '../../lib/gateway';
 import { IS_WEB } from '../../lib/platform';
 import { useCloud } from '../cloud/cloudAccount';

@@ -5,8 +5,8 @@
 // the run's last one, who and when behind a ⋯; Zuby Agent's notes centred), who is working in this thread (a row per
 // member under the messages), and the chat's composer (Stop in Send's place while members work): @Name picks who answers, else the lead (or everyone).
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { currentGroupChat, groupChatOf, groupChats, stripMarkdown, type Bot, type Group, type GroupChat, type GroupMessage, type Part, type Thread } from '@appubot/protocol';
-import { conversationSeparators, groupAuthorName, isDefaultThreadTitle, linkMentions, splitFileLines } from '@appubot/chat-core';
+import { currentGroupChat, groupChatOf, groupChats, stripMarkdown, type Bot, type Group, type GroupChat, type GroupMessage, type Part, type Thread } from '@zuby/protocol';
+import { conversationSeparators, groupAuthorName, isDefaultThreadTitle, linkMentions, splitFileLines } from '@zuby/chat-core';
 import { JumpButton, Separator } from '../chat/Transcript';
 import { PathChip } from '../chat/MediaParts';
 import { ChevronRight, Code, Copy, Monitor, MoreHorizontal, Search, Settings, SquarePen, Trash2, Users } from '../../components/ui/icons';
@@ -35,8 +35,8 @@ import { SENT_BUBBLE } from '../chat/UserMessage';
 import { chatFrame } from '../../components/layout/PageHeader';
 import '../chat/chatIdentity.css';
 import { deleteGroup, loadGroup, loadOlderGroup, memberWorkingSince, updateGroup, newGroupChat, openGroupChat, sendGroupMessage, stopGroup } from './groups';
-import { intlLocale } from '@appubot/chat-core';
-import { botAccentVars } from '@appubot/theme';
+import { intlLocale } from '@zuby/chat-core';
+import { botAccentVars } from '@zuby/theme';
 import { t, useT } from '../../lib/i18n';
 import { shortcut } from '../../lib/platform';
 import { FindBar, openFind } from '../chat/ThreadSearch';

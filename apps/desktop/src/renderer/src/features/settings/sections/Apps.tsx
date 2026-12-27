@@ -3,7 +3,7 @@ import { AlertCircle, RotateCw } from '../../../components/ui/icons';
 import { tn, useT } from '../../../lib/i18n';
 import { useStore } from '../../../lib/store';
 import { AppLogoStack } from '../../apps/AppRow';
-import { activeSlugs } from '@appubot/chat-core';
+import { activeSlugs } from '@zuby/chat-core';
 import { loadAppsStatus, loadConnections, signOut, useAppsLive, useAppsUi, useConnectedApps } from '../../apps/appsData';
 import { DISCONNECT_APPS_TITLE } from '../nav';
 import { SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingRow, SettingsCard, SettingsGroup } from './shared';

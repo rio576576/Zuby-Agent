@@ -1,4 +1,4 @@
-// The Marketplace cards' pictures, the same as each item's card on appu.bot: a grainy gradient in colours picked for the
+// The Marketplace cards' pictures, the same as each item's card on zuby.bot: a grainy gradient in colours picked for the
 // item, with its mark in the middle. A bot's and a skill's colours come from its own colour, turned to a hue family
 // away from the cards before it in the list's newest-first order (so neighbours differ, and a card looks the same
 // whatever is filtered); an app's come from its logo (appLooks.json). Where each colour sits is drawn from the item's

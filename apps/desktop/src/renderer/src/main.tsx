@@ -13,12 +13,12 @@ import { IS_WEB } from './lib/platform';
 import { watchWithin } from './lib/withinMarks';
 import { watchMissingParts } from './web/missingPart';
 
-markOnce('appubot:bundle-evaluated');
+markOnce('zuby:bundle-evaluated');
 // rows and bars that show while a menu inside is open or a control inside has keyboard focus (lib/withinMarks.ts)
 watchWithin();
 
 // every bot shape and motion on one page (`?view=avatars`): dev and mock builds only, never the app's own
-const AvatarGallery = import.meta.env.DEV || import.meta.env.VITE_APPUBOT_MOCK === '1' ? lazy(() => import('./dev/AvatarGallery')) : null;
+const AvatarGallery = import.meta.env.DEV || import.meta.env.VITE_ZUBY_MOCK === '1' ? lazy(() => import('./dev/AvatarGallery')) : null;
 
 // the menu bar's call window only: the main window never loads the call bar
 const VoiceBarApp = lazy(() => import('./features/voice/bar/VoiceBarApp').then((m) => ({ default: m.VoiceBarApp })));
@@ -32,7 +32,7 @@ const DashboardWindowApp = lazy(() => import('./features/dashboard/DashboardWind
 const TalkApp = lazy(() => import('./features/floating/TalkApp').then((m) => ({ default: m.TalkApp })));
 const GlanceApp = lazy(() => import('./features/floating/GlanceApp').then((m) => ({ default: m.GlanceApp })));
 const DockApp = lazy(() => import('./features/floating/DockApp').then((m) => ({ default: m.DockApp })));
-// Hey Appu's drawings over a whole display (electron/drawLayer.ts): `?view=draw&displayId=<id>`
+// Hey Zuby's drawings over a whole display (electron/drawLayer.ts): `?view=draw&displayId=<id>`
 const DrawApp = lazy(() => import('./features/floating/draw/DrawApp').then((m) => ({ default: m.DrawApp })));
 
 // the menu bar's voice call opens this page in a window of its own: `?view=voicebar&bot=<id>`; the windows over

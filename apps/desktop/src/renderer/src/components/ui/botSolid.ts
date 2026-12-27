@@ -21,7 +21,7 @@
 import {
   BOT_DOTS, BOT_FACE_REST, botBoxPath, botFace, botFaceGeo, botRingAttrs, botSkinDefs, botSkinSvg, botSmilePath, botWearSvg,
   type BotAvatarLook, type BotFaceNodes, type BotFacePose, type BotFaceView, type BotFinish,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 
 const n = (v: number) => String(+v.toFixed(3));
 const attr = (v: string) => v.replace(/[&"<>']/g, (c) => '&#' + c.charCodeAt(0) + ';');

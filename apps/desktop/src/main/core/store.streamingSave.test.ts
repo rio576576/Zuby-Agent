@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ThreadSchema } from '@appubot/protocol';
+import { ThreadSchema } from '@zuby/protocol';
 import { ThreadStore } from './store';
 
 let dir: string;
@@ -17,7 +17,7 @@ const thread = ThreadSchema.parse({ id: 'thr_s', botId: 'bot_s', title: 'Stream'
 
 beforeEach(() => {
   vi.useFakeTimers();
-  dir = mkdtempSync(join(tmpdir(), 'appubot-store-stream-'));
+  dir = mkdtempSync(join(tmpdir(), 'zuby-store-stream-'));
   store = new ThreadStore(dir, undefined, { debounceMs: 500, streamingSaveMs: 2000 });
   store.put(thread);
   store.flushThread(thread.id);

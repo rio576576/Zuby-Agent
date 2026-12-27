@@ -1,12 +1,12 @@
 import { describe, expect, test, vi } from 'vitest';
-import { createIdentity } from '@appubot/protocol';
+import { createIdentity } from '@zuby/protocol';
 
-const NEW = 'wss://connect.appu.bot';
-const OLD = 'wss://connect.appubot.com';
+const NEW = 'wss://connect.zuby.bot';
+const OLD = 'wss://connect.zuby.com';
 
-// the move's switch on: the relay's appu.bot name first, the old one after
-vi.mock('@appubot/protocol', async (load) => {
-  const p = await load<typeof import('@appubot/protocol')>();
+// the move's switch on: the relay's zuby.bot name first, the old one after
+vi.mock('@zuby/protocol', async (load) => {
+  const p = await load<typeof import('@zuby/protocol')>();
   return { ...p, RelayAddresses: class extends p.RelayAddresses { constructor(override?: string) { super(override, [NEW, OLD]); } } };
 });
 
@@ -15,7 +15,7 @@ const { closeRelaySessions, relaySession } = await import('./index');
 const ROOM = 'abcdefghijklmnopqrstuvwxyz';
 const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 
-/** A relay that answers only at its old name: the appu.bot one never opens (no DNS answer, no certificate). */
+/** A relay that answers only at its old name: the zuby.bot one never opens (no DNS answer, no certificate). */
 function world() {
   const dialled: string[] = [];
   class Transport {
@@ -41,7 +41,7 @@ function world() {
 }
 
 describe('relay addresses', () => {
-  test('dials appu.bot first, goes straight to the old name when it never answers, and stays there', async () => {
+  test('dials zuby.bot first, goes straight to the old name when it never answers, and stays there', async () => {
     const w = world();
     const opts = { connectId: ROOM, macKey: createIdentity().xPublic, WebSocketImpl: w.WebSocketImpl, idleMs: 0 };
     const a = relaySession(opts);

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { app } from 'electron';
-import type { NotificationAccess } from '@appubot/protocol';
+import type { NotificationAccess } from '@zuby/protocol';
 import { errMsg, type Logger } from '../core/util';
 import { t } from '../core/i18n';
 
@@ -22,10 +22,10 @@ const run = (file: string, args: string[], timeout: number): Promise<string> =>
     execFile(file, args, { timeout, encoding: 'utf8', windowsHide: true }, (err, stdout) => (err ? reject(err) : resolve(stdout)));
   });
 
-/** macOS: AppuBot.app/Contents/MacOS/appubot-notify (electron-builder.yml), only in the packaged app */
+/** macOS: Zuby Agent.app/Contents/MacOS/zuby-notify (electron-builder.yml), only in the packaged app */
 const notifyTool = (): string | null => {
   if (!app.isPackaged) return null;
-  const p = join(dirname(process.execPath), 'appubot-notify');
+  const p = join(dirname(process.execPath), 'zuby-notify');
   return existsSync(p) ? p : null;
 };
 
@@ -40,7 +40,7 @@ async function macAccess(cmd: 'status' | 'request', log: Logger): Promise<Notifi
     const access = (JSON.parse(out.trim()) as { access?: NotificationAccess }).access;
     return access && ACCESS.has(access) ? access : 'unknown';
   } catch (e) {
-    log.warn(`appubot-notify ${cmd} failed`, errMsg(e));
+    log.warn(`zuby-notify ${cmd} failed`, errMsg(e));
     return 'unknown';
   }
 }
@@ -65,7 +65,7 @@ async function windowsAccess(appId: string): Promise<NotificationAccess> {
 }
 
 /**
- * Whether the OS shows Zuby Agent's notifications: macOS through appubot-notify (packaged only), Windows from the
+ * Whether the OS shows Zuby Agent's notifications: macOS through zuby-notify (packaged only), Windows from the
  * registry, Linux can't say (notification daemons have no per-app switch to read).
  */
 export function notificationAccess(appId: string, log: Logger): Promise<NotificationAccess> {

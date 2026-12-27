@@ -9,14 +9,14 @@ const DAY = '2026-10-15';
 
 describe('memory', () => {
   it('starts empty from its template', () => {
-    expect(memoryIsEmpty(memoryTemplate('Appu'))).toBe(true);
+    expect(memoryIsEmpty(memoryTemplate('zuby'))).toBe(true);
     expect(memoryIsEmpty('')).toBe(true);
-    expect(memoryIsEmpty(`${memoryTemplate('Appu')}- [2026-10-01] Likes tea\n`)).toBe(false);
-    expect(memoryPreface(memoryTemplate('Appu'), { botName: 'Appu' })).toBeNull();
+    expect(memoryIsEmpty(`${memoryTemplate('zuby')}- [2026-10-01] Likes tea\n`)).toBe(false);
+    expect(memoryPreface(memoryTemplate('zuby'), { botName: 'zuby' })).toBeNull();
   });
 
   it('appends dated one-line entries, newest last, and skips what it already says', () => {
-    let m = memoryTemplate('Appu');
+    let m = memoryTemplate('zuby');
     const a = appendMemory(m, '  Invoices are in INR\n with 18% GST ', DAY);
     expect(a.added).toBe(true);
     expect(a.entry).toBe('- [2026-10-15] Invoices are in INR with 18% GST');
@@ -61,10 +61,10 @@ describe('memory', () => {
     const short = '# Memory\n- one\n';
     expect(capMemory(short)).toEqual({ text: '# Memory\n- one', omitted: 0 });
     const lines = Array.from({ length: 400 }, (_, i) => `- [2026-01-01] fact number ${i} ${'x'.repeat(40)}`);
-    const big = `# Memory - Appu\n\nPinned: the user is Sarthak.\n\n${lines.join('\n')}\n`;
+    const big = `# Memory - zuby\n\nPinned: the user is Sarthak.\n\n${lines.join('\n')}\n`;
     const { text, omitted } = capMemory(big, 4000);
     expect(text.length).toBeLessThanOrEqual(4000);
-    expect(text.startsWith('# Memory - Appu\n\nPinned: the user is Sarthak.\n')).toBe(true);
+    expect(text.startsWith('# Memory - zuby\n\nPinned: the user is Sarthak.\n')).toBe(true);
     expect(text.endsWith('fact number 399 ' + 'x'.repeat(40))).toBe(true);
     expect(text).not.toContain('fact number 0 ');
     expect(text).toContain(`[… ${omitted} older lines left out: read_memory shows all of it …]`);
@@ -78,20 +78,20 @@ describe('memory', () => {
   });
 
   it('wraps the memory for a new session, saying when it was cut', () => {
-    const m = `${memoryTemplate('Appu')}- [2026-10-01] Likes tea\n`;
-    const p = memoryPreface(m, { botName: 'Appu' })!;
+    const m = `${memoryTemplate('zuby')}- [2026-10-01] Likes tea\n`;
+    const p = memoryPreface(m, { botName: 'zuby' })!;
     expect(p.startsWith('<memory>\n')).toBe(true);
     expect(p.endsWith('\n</memory>')).toBe(true);
-    expect(p).toContain("This is Appu's memory (MEMORY.md in your folder)");
+    expect(p).toContain("This is zuby's memory (MEMORY.md in your folder)");
     expect(p).toContain('- [2026-10-01] Likes tea');
     expect(p).not.toContain('left out');
-    const long = memoryPreface(`# M\n${Array.from({ length: 50 }, (_, i) => `- fact ${i}`).join('\n')}`, { botName: 'Appu', max: 200 })!;
+    const long = memoryPreface(`# M\n${Array.from({ length: 50 }, (_, i) => `- fact ${i}`).join('\n')}`, { botName: 'zuby', max: 200 })!;
     expect(long).toContain('older lines are left out here (recall searches them, read_memory shows all of it)');
     expect(long).toContain('look things up with recall');
   });
 
   it('reads the facts, with the ones under a Pinned heading marked', () => {
-    const m = '# Memory - Appu\n\nIntro.\n\n## Pinned\n\n- Name is Sarthak\n\n## Facts\n\n- [2026-10-01] Likes tea\n  * nested\n';
+    const m = '# Memory - zuby\n\nIntro.\n\n## Pinned\n\n- Name is Sarthak\n\n## Facts\n\n- [2026-10-01] Likes tea\n  * nested\n';
     expect(memoryFacts(m)).toEqual([
       { index: 6, line: '- Name is Sarthak', text: 'Name is Sarthak', day: null, pinned: true },
       { index: 10, line: '- [2026-10-01] Likes tea', text: 'Likes tea', day: '2026-10-01', pinned: false },
@@ -110,11 +110,11 @@ describe('memory', () => {
 
   it('cuts a long memory by relevance: top, pinned, the relevant, the newest, in file order', () => {
     const facts = Array.from({ length: 300 }, (_, i) => `- [2026-01-01] fact number ${i} ${'x'.repeat(40)}`);
-    const m = `# Memory - Appu\n\nIntro line.\n\n## Pinned\n\n- The user is Sarthak\n\n## Facts\n\n${facts.join('\n')}\n`;
+    const m = `# Memory - zuby\n\nIntro line.\n\n## Pinned\n\n- The user is Sarthak\n\n## Facts\n\n${facts.join('\n')}\n`;
     const lineOf = (n: number) => m.split('\n').findIndex((l) => l.includes(`fact number ${n} `));
     const { text, omitted } = pickMemory(m, [lineOf(17), lineOf(3)], 3000);
     expect(text.length).toBeLessThanOrEqual(3000);
-    expect(text.startsWith('# Memory - Appu\n\nIntro line.')).toBe(true);
+    expect(text.startsWith('# Memory - zuby\n\nIntro line.')).toBe(true);
     expect(text).toContain('## Pinned\n- The user is Sarthak');
     expect(text).toContain('## Facts');
     // in the file's order, not the search's
@@ -126,7 +126,7 @@ describe('memory', () => {
     expect(omitted).toBeGreaterThan(250);
     // a memory that fits comes back whole, whatever the search said
     expect(pickMemory('# M\n- a\n- b\n', [2])).toEqual({ text: '# M\n- a\n- b', omitted: 0 });
-    const p = memoryPreface(m, { botName: 'Appu', max: 3000, relevant: [lineOf(17)] })!;
+    const p = memoryPreface(m, { botName: 'zuby', max: 3000, relevant: [lineOf(17)] })!;
     expect(p).toContain("only its pinned entries, the ones closest to this thread's first message and the newest are here");
     expect(p).toContain('fact number 17 ');
   });
@@ -151,7 +151,7 @@ describe('memory', () => {
   });
 
   it('shows a capture the facts closest to the conversation and the newest, in file order', () => {
-    const m = ['# Memory - Appu', '', ...Array.from({ length: 20 }, (_, i) => `- fact ${i}`), ''].join('\n');
+    const m = ['# Memory - zuby', '', ...Array.from({ length: 20 }, (_, i) => `- fact ${i}`), ''].join('\n');
     expect(relatedFacts(m, [])).toHaveLength(12);
     const picked = relatedFacts(m, [2 + 4, 2 + 1]).map((f) => f.text);
     expect(picked.slice(0, 2)).toEqual(['fact 1', 'fact 4']);
@@ -160,7 +160,7 @@ describe('memory', () => {
   });
 
   it('applies a capture: adds, pins, replaces and drops', () => {
-    const before = [memoryTemplate('Appu').trimEnd(), '- [2026-01-02] Is vegetarian; no eggs.', '- [2026-01-03] Lives in Pune.', '- [2026-01-04] Uses Zoho Books.', ''].join('\n');
+    const before = [memoryTemplate('zuby').trimEnd(), '- [2026-01-02] Is vegetarian; no eggs.', '- [2026-01-03] Lives in Pune.', '- [2026-01-04] Uses Zoho Books.', ''].join('\n');
     const related = memoryFacts(before);
     const { memory: after, ops } = applyMemoryChanges(before, [
       { kind: 'replace', n: 1, text: 'Eats eggs now; still no meat' },
@@ -171,7 +171,7 @@ describe('memory', () => {
       { kind: 'drop', n: 9 },
     ], related, DAY);
     expect(after).toBe([
-      '# Memory - Appu', '', 'Durable facts and preferences learned while working with the user.', '',
+      '# Memory - zuby', '', 'Durable facts and preferences learned while working with the user.', '',
       '## Pinned', '', `- [${DAY}] Allergic to peanuts`, '', '## Facts', '',
       `- [${DAY}] Eats eggs now; still no meat`, '- [2026-01-03] Lives in Pune.', `- [${DAY}] Moved to Bengaluru in November`, '',
     ].join('\n'));
@@ -231,11 +231,11 @@ describe('memory', () => {
 
   it('knows the memory lines older versions left in chats', () => {
     expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Saved 2 facts to memory', memory: { changeId: 'mch_1' } }] })).toBe(true);
-    expect(isMemoryNotice({ parts: [{ type: 'system', text: "Appu has 1 suggestion to tidy its memory: they're in its Memory tab" }] })).toBe(true);
+    expect(isMemoryNotice({ parts: [{ type: 'system', text: "zuby has 1 suggestion to tidy its memory: they're in its Memory tab" }] })).toBe(true);
     expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Mon Bot a 3 suggestions pour ranger sa mémoire : elles sont dans son onglet Mémoire' }] })).toBe(true);
-    expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Appu 有 2 条整理记忆的建议：在“记忆”标签页中' }] })).toBe(true);
+    expect(isMemoryNotice({ parts: [{ type: 'system', text: 'zuby 有 2 条整理记忆的建议：在“记忆”标签页中' }] })).toBe(true);
     expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Zuby Agent updated to 2026.1201.1' }] })).toBe(false);
-    expect(isMemoryNotice({ parts: [{ type: 'text', text: "Appu has 1 suggestion to tidy its memory: they're in its Memory tab" }] })).toBe(false);
+    expect(isMemoryNotice({ parts: [{ type: 'text', text: "zuby has 1 suggestion to tidy its memory: they're in its Memory tab" }] })).toBe(false);
     expect(isMemoryNotice({ parts: [] })).toBe(false);
   });
 

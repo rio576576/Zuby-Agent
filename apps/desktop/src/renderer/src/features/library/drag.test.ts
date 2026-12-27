@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { LibraryFolder, LibraryItem } from '@appubot/protocol';
+import type { LibraryFolder, LibraryItem } from '@zuby/protocol';
 import { botOfFiles, dragScroll, land, zoneOf } from './drag';
-import { ANY_BOT } from '@appubot/protocol';
+import { ANY_BOT } from '@zuby/protocol';
 
 const f = (id: string, parentId: string | null, botId = 'bot_a'): LibraryFolder => ({ id, botId, parentId, name: id, createdAt: 0 });
 const folders = [f('r', null), f('y', 'r'), f('q', 'y'), f('a', null), f('b', null), f('m', null, 'bot_b')];

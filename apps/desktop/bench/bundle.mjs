@@ -23,7 +23,7 @@ const TOP = Number(opt('--top', '25'));
 /** how deep our own folders are told apart (`--depth 4`: src/renderer/src/features/<feature>) */
 const DEPTH = Number(opt('--depth', '3'));
 
-const out = mkdtempSync(join(tmpdir(), 'appubot-bundle-'));
+const out = mkdtempSync(join(tmpdir(), 'zuby-bundle-'));
 const modules = new Map(); // chunk file -> [{id, bytes}]
 const chunks = new Map(); // file -> {imports, dynamicImports, isEntry}
 await build({

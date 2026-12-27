@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@appubot/protocol";
+import { ProviderDriverKind } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { getDisplayModelName, getTriggerDisplayModelName } from "./providerIconUtils";

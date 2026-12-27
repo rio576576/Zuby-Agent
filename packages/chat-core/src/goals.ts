@@ -3,7 +3,7 @@
  * done or stuck (`finish_goal`), or its turns or time run out. The words of its card, the prompt that sends it on
  * after each turn, and the line the apps show above the composer.
  */
-import { GOAL_TURNS_DEFAULT, type FormField, type Goal } from '@appubot/protocol';
+import { GOAL_TURNS_DEFAULT, type FormField, type Goal } from '@zuby/protocol';
 
 /** What a goal's budget counts: a bot's turns in its chat, or the bots' messages in a group. */
 export type GoalUnit = 'turns' | 'messages';

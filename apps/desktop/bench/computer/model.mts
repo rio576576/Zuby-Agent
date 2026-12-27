@@ -34,7 +34,7 @@ export async function startBridge(o: { bridge: string; port: number; token: stri
     command: process.execPath, args: [...process.execArgv, o.bridge],
     env: {
       ...Object.fromEntries(['PATH', 'HOME', 'USERPROFILE', 'SystemRoot', 'TEMP', 'TMP', 'TMPDIR', 'APPDATA', 'LOCALAPPDATA', 'LANG'].flatMap((k) => (process.env[k] ? [[k, process.env[k]!]] : []))),
-      APPUBOT_GATEWAY_URL: `http://127.0.0.1:${o.port}`, APPUBOT_TOKEN: o.token, APPUBOT_THREAD_ID: o.threadId, APPUBOT_BOT_ID: 'bot_bench', APPUBOT_BOT_NAME: 'Bench', APPUBOT_COMPUTER_USE: '1', APPUBOT_APPS: '0',
+      ZUBY_GATEWAY_URL: `http://127.0.0.1:${o.port}`, ZUBY_TOKEN: o.token, ZUBY_THREAD_ID: o.threadId, ZUBY_BOT_ID: 'bot_bench', ZUBY_BOT_NAME: 'Bench', ZUBY_COMPUTER_USE: '1', ZUBY_APPS: '0',
     },
     stderr: 'pipe',
   });

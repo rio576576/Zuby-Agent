@@ -6,16 +6,16 @@
  *
  * The socket is plain TLS to the backend, opened with a short-lived ticket (client `brainSocket.ts`). On the desktop
  * the Mac's core holds the session, so the ticket and the gateway's files come through main (`native().brainWire`);
- * in the web app (appu.bot/app) the gateway is on the page's own origin and the session cookie stands in. Files come
+ * in the web app (zuby.bot/app) the gateway is on the page's own origin and the session cookie stands in. Files come
  * back as blobs either way, as a cloud computer's do. A shared plan's or a team's brain is reached the same way, named
  * by its account id: the backend lets the person in as themselves.
  *
  * Until it is on, nothing here runs: the brain's own frames (`brainGateway.ts`, `brainStore.ts`) carry the cloud's
  * chats as before.
  */
-import { GatewayClient, TicketRefused, brainGatewayBase, brainGatewaySocketUrl, brainPathFor, ticketSocket } from '@appubot/client';
-import type { FileAttachment } from '@appubot/protocol';
-import { onBrain } from '@appubot/chat-core';
+import { GatewayClient, TicketRefused, brainGatewayBase, brainGatewaySocketUrl, brainPathFor, ticketSocket } from '@zuby/client';
+import type { FileAttachment } from '@zuby/protocol';
+import { onBrain } from '@zuby/chat-core';
 import { CLIENT_FEATURES, type GatewayLike } from '../../lib/gateway';
 import { native } from '../../lib/native';
 import { macName } from '../../lib/macName';

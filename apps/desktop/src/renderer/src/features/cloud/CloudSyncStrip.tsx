@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Cloud, RotateCw } from '../../components/ui/icons';
 import { Button, Icon } from '../../components/ui';
 import { machineParams, useT } from '../../lib/i18n';
-import { ownCloudPaused } from '@appubot/chat-core';
+import { ownCloudPaused } from '@zuby/chat-core';
 import { useCloud } from './cloudAccount';
 import { switchComputer, useCloudLink } from './cloudClient';
 import { syncStripView } from './cloudCacheData';

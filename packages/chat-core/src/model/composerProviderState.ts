@@ -5,14 +5,14 @@ import {
   type ProviderInstanceId,
   type ProviderOptionSelection,
   type ServerProviderModel,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import {
   buildExplicitProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentValue,
   getProviderOptionDescriptors,
   resolveSelectableModel,
   withImplicitFastModeDefault,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 
 import { getProviderModelCapabilities, keepsUnavailableModelOptions } from "./providerModels";
 import { getReasoningTraitStep } from "./TraitsPicker";

@@ -4,7 +4,7 @@
 // `round`: a group room's voice button in Send's place, in the room's colour; its Done is ↑ (what was heard is sent).
 // The speech model downloads on first use (the chat's notice shows how far).
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { VOICE_MAX_SECONDS } from '@appubot/protocol';
+import { VOICE_MAX_SECONDS } from '@zuby/protocol';
 import { ArrowUp, AudioLines, Check, Mic, X } from '../../components/ui/icons';
 import { Icon, Spinner, Tooltip, cn, isDialogOpen } from '../../components/ui';
 import { call } from '../../lib/actions';
@@ -70,7 +70,7 @@ export function DictateButton({ onText, disabled, round, className, style, onAct
   const macModels = useMacVoice(useShallow((m) => readiness(m.voice, m.settings, 'dictate')));
   const models = onMac ? macModels : screenModels;
   // the mocks show it listening with `?dictating=1` (no microphone there)
-  const mockListening = !!import.meta.env.VITE_APPUBOT_MOCK && new URLSearchParams(location.search).get('dictating') === '1';
+  const mockListening = !!import.meta.env.VITE_ZUBY_MOCK && new URLSearchParams(location.search).get('dictating') === '1';
   const [state, setDictation] = useState<DictationState>(mockListening ? 'recording' : 'idle');
   const [elapsed, setElapsed] = useState(mockListening ? 4200 : 0);
   const [levels, setLevels] = useState<number[]>(() => (mockListening ? Array.from({ length: BARS }, (_, i) => Math.abs(Math.sin(i * 0.9)) * 0.8) : []));

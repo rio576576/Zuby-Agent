@@ -3,14 +3,14 @@
  * (files and logs past their age). Every file a chat shows lives in `<filesDir>/<id>/` (FilesService); one older
  * than `settings.storage.filesDays` is deleted with its record (0 keeps them), and so is a folder no record names any
  * more (the registry keeps the newest 5000, so the gateway can't serve an older one anyway). Zuby Agent's own daily log
- * files (`appubot-YYYY-MM-DD.log`) go after `logsDays`. Runs a few minutes after launch, twice a day, and when the
+ * files (`zuby-YYYY-MM-DD.log`) go after `logsDays`. Runs a few minutes after launch, twice a day, and when the
  * settings change. `storage.list` / `storage.remove` show what a part holds and delete what's picked there: files
  * and downloaded agents through their own services (the Library's delete, Agents' remove), voice models through
  * Voice's, and log files as they are.
  */
 import { readdir, rm, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
-import { DEFAULT_VOICE_TTS_MODEL, isCloudHearer, isCloudReader, providerBase, type MethodResult, type Settings, type StorageEntry, type StorageItem, type StoragePartId, type StorageSummary, type VoiceModelId } from '@appubot/protocol';
+import { DEFAULT_VOICE_TTS_MODEL, isCloudHearer, isCloudReader, providerBase, type MethodResult, type Settings, type StorageEntry, type StorageItem, type StoragePartId, type StorageSummary, type VoiceModelId } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { checked, mayUse, seesFile, type Caller } from '../memberAccess';
 import { NATIVE_AGENTS } from './nativeInstall';
@@ -22,7 +22,7 @@ const FIRST_SWEEP_MS = 3 * 60 * 1000;
 const SWEEP_EVERY_MS = 12 * 60 * 60 * 1000;
 /** a folder without a record is left this long: a file being stored writes its folder before its record */
 const ORPHAN_GRACE_MS = DAY_MS;
-const LOG_FILE = /^appubot-\d{4}-\d{2}-\d{2}\.log$/;
+const LOG_FILE = /^zuby-\d{4}-\d{2}-\d{2}\.log$/;
 
 const tick = (): Promise<void> => new Promise((r) => setImmediate(r));
 

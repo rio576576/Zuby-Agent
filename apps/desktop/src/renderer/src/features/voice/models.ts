@@ -1,6 +1,6 @@
 // What voice needs downloaded with the current settings (the speech-to-text model picked in Settings › Voice and the
 // voice), and how far their downloads are. Pure, shared by the voice panel, dictation, the chat's notice and Settings.
-import { DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, isCloudHearer, isCloudReader, type Settings, type VoiceModelId, type VoiceModelStatus, type VoiceStatus } from '@appubot/protocol';
+import { DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, isCloudHearer, isCloudReader, type Settings, type VoiceModelId, type VoiceModelStatus, type VoiceStatus } from '@zuby/protocol';
 import { t } from '../../lib/i18n';
 
 export type VoiceUse = 'converse' | 'dictate';

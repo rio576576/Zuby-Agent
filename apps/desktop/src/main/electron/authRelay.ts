@@ -6,10 +6,10 @@
  * return that belongs to this sign-in (its path and `state`, one code or error), and hands its address to the window,
  * which sends it to the other computer (`providers.deviceLogin.finish`) to be replayed into the agent's listener.
  * Nothing is exchanged here: the agent's PKCE secret never leaves that computer, and the code is one-time.
- * No Electron imports, so it's tested as it is; ipc.ts wires it to `appubot:authRelay`.
+ * No Electron imports, so it's tested as it is; ipc.ts wires it to `zuby:authRelay`.
  */
 import { createServer, type Server } from 'node:http';
-import { getLocale, isRtl } from '@appubot/chat-core';
+import { getLocale, isRtl } from '@zuby/chat-core';
 import { checkReturn, loopbackReturn } from '../core/services/authReturn';
 import { t } from '../core/i18n';
 

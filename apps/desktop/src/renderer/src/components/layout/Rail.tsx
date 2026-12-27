@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ButtonHTMLAttributes } from 'react';
 import { useT } from '../../lib/i18n';
-import type { Dashboard } from '@appubot/protocol';
+import type { Dashboard } from '@zuby/protocol';
 import { AppWindow, MoreHorizontal, PinOff, Plus, Search, User, type LucideIcon } from '../ui/icons';
 import { Icon, Menu, Tooltip, cn, contextMenu } from '../ui';
 import { IS_WEB } from '../../lib/platform';

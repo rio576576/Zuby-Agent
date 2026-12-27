@@ -1,5 +1,5 @@
 {
-  "name": "@appubot/connections",
+  "name": "@zuby/connections",
   "version": "0.1.0",
   "private": true,
   "sideEffects": false,

@@ -2,18 +2,18 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ThreadSchema } from '@appubot/protocol';
+import { ThreadSchema } from '@zuby/protocol';
 import { Store } from './store';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-store-memory-')); mkdirSync(join(dir, 'threads'), { recursive: true }); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-store-memory-')); mkdirSync(join(dir, 'threads'), { recursive: true }); });
 afterEach(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
 const now = Date.now();
 const thread = ThreadSchema.parse({ id: 'thr_a', botId: 'bot_a', title: 'Chat', providerId: 'claude-code', cwd: '/tmp/a', createdAt: now, updatedAt: now, lastMessagePreview: 'Booked for 8 pm.' });
 const msg = (id: string, at: number, role: 'user' | 'agent', parts: unknown[], over: Record<string, unknown> = {}) => ({ id, threadId: 'thr_a', role, parts, status: 'complete', createdAt: at, updatedAt: at, ...over });
 const SAVED = { type: 'system', text: 'Saved 2 facts to memory', level: 'info', memory: { changeId: 'mch_1' } };
-const TIDY = { type: 'system', text: "Appu has 1 suggestion to tidy its memory: they're in its Memory tab", level: 'info' };
+const TIDY = { type: 'system', text: "zuby has 1 suggestion to tidy its memory: they're in its Memory tab", level: 'info' };
 const write = (messages: unknown[]) => {
   writeFileSync(join(dir, 'threads.json'), JSON.stringify([thread]));
   writeFileSync(join(dir, 'threads', 'thr_a.json'), JSON.stringify({ thread, messages }));

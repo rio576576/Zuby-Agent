@@ -51,7 +51,7 @@ export interface BotMenu {
   on: {
     open: Act; rename: Act; edit: Act; pin: Act; markRead: Act; markUnread: Act;
     makeGroup: Act; openWorkspace: Act; copyId: Act; remove: Act;
-    /** saves its `.appubot` file (a bot on the computer on screen) */
+    /** saves its `.zuby` file (a bot on the computer on screen) */
     exportFile?: Act;
     /** moves it to another computer (a bot on the computer on screen, with another computer to go to) */
     move?: Act;

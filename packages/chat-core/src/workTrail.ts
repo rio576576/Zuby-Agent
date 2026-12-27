@@ -10,7 +10,7 @@
  * `workSummaryLine`, `dominantWorkKind`, `workKind`, `foldableWork`, `isFoldableItem`) and
  * src/integrations/harness/core/preview.ts (`isWeakToolTitle`).
  *
- * Changed for AppuBot: it reads protocol parts of one agent message (thoughts, tool calls, text, plans) rather than
+ * Changed for Zuby Agent: it reads protocol parts of one agent message (thoughts, tool calls, text, plans) rather than
  * a whole session's blocks; a settled turn's reply (chat-core `layoutTurn`'s answer) is left out of the trail, since
  * the chat shows it as it always does, so a settled trail folds whole; a plan is a trail item (it never folds while the
  * turn is live, so the plan stays in view); there are no subagent stacks or background tasks (Zuby Agent's
@@ -19,7 +19,7 @@
  * something, memory); a tool's state also knows an approval waiting in Zuby Agent (`awaiting`) and a turn stopped
  * mid-call; "the project" reads "files", since a bot's folder is no project.
  */
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { basename, joinList, truncate } from './format';
 import { t as tr, tn } from './i18n';
 import { layoutTurn, type Indexed } from './turn';

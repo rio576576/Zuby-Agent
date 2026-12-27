@@ -9,7 +9,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 const PREFIX = 'chatwoot-widget:';
 
 function forward(data: unknown): void {
-  if (typeof data === 'string' && data.startsWith(PREFIX) && data.length < 200_000) ipcRenderer.send('appubot:supportWidget', data);
+  if (typeof data === 'string' && data.startsWith(PREFIX) && data.length < 200_000) ipcRenderer.send('zuby:supportWidget', data);
 }
 
 contextBridge.exposeInMainWorld('ReactNativeWebView', { postMessage: (data: unknown) => forward(data) });

@@ -1,9 +1,9 @@
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 
 /**
  * `?roster=many`: a crowded sidebar for the shell's states: many bots, long names (pinned and listed), one working,
  * one waiting on you, and a bot with many threads with long titles (its "Show more"). Unread marks live in the
- * window's localStorage (`appubot:unread:v1`), read before the mock starts: set them there for `thr_many_<n>`.
+ * window's localStorage (`zuby:unread:v1`), read before the mock starts: set them there for `thr_many_<n>`.
  */
 export const mockRosterMany = (): boolean =>
   typeof location !== 'undefined' && new URLSearchParams(location.search).get('roster') === 'many';
@@ -29,7 +29,7 @@ export function rosterExtras(base: { bot: Bot; thread: (p: Pick<Thread, 'id' | '
   const now = Date.now();
   const bots: Bot[] = LOOKS.map((l, i) => ({
     ...base.bot, id: `bot_many_${i}`, slug: `many-${i}`, name: l.name, color: l.color, shape: l.shape, job: l.job,
-    pinned: !!l.pinned, workspace: `/Users/sarthak/AppuBot/many-${i}`, createdAt: now - (30 - i) * DAY, updatedAt: now - i * HOUR,
+    pinned: !!l.pinned, workspace: `/Users/sarthak/Zuby Agent/many-${i}`, createdAt: now - (30 - i) * DAY, updatedAt: now - i * HOUR,
   }));
   const threads: Thread[] = [];
   bots.forEach((b, i) => {

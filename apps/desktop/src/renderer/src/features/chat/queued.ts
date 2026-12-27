@@ -1,6 +1,6 @@
 // A message of yours the bot hasn't read: one still waiting behind the job in hand can be taken back (Unsend) or taken
 // back into the composer (Edit); one a Stop dropped, or taken back, can be sent again.
-import { UNSEND_FEATURE, type Message } from '@appubot/protocol';
+import { UNSEND_FEATURE, type Message } from '@zuby/protocol';
 import { call, sendMessage } from '../../lib/actions';
 import { errorMessage, serverHas } from '../../lib/gateway';
 import { getState, pushToast } from '../../lib/store';

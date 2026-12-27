@@ -3,8 +3,8 @@
  * where the person adds devices for them. On this computer, on a server of the person's and on a cloud computer it
  * stays a section of Connections, the places signed in.
  */
-import type { CloudAccountView } from '@appubot/protocol';
-import { planPaused } from '@appubot/chat-core';
+import type { CloudAccountView } from '@zuby/protocol';
+import { planPaused } from '@zuby/chat-core';
 import { setBackupsHere, setDataDownloadHere, setDevicesPage } from '../../lib/store';
 import { brainComputerView, useBrainComputer } from '../brain/brainSandbox';
 import { useCloud } from '../cloud/cloudAccount';

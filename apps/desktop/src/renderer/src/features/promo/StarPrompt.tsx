@@ -19,7 +19,7 @@ import { STAR_OPEN_DELAY_MS, STAR_SETTLE_MS, STAR_THANKS_MS, starPromptOpensNow 
 
 const STAR_PAGE = 'https://github.com/    rio576576/Zuby Agent';
 /** the mocks' page shows it at once: `?star=ask|thanks|opened` */
-const PREVIEW = import.meta.env.VITE_APPUBOT_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('star') : null;
+const PREVIEW = import.meta.env.VITE_ZUBY_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('star') : null;
 
 type Phase = 'closed' | 'ask' | 'starring' | 'thanks' | 'opened' | 'unopened';
 

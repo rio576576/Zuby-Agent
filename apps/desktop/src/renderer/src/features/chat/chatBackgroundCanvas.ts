@@ -1,7 +1,7 @@
 // Drawing the chat's background (ChatBackground.tsx) onto a canvas: the picture drawn at one pixel per dot (a
 // wallpaper whole, standing on the bottom edge; a picture of the person's own filling the box), dithered by chat-core chatBackground.ts, then scaled up
 // with no smoothing to whole device pixels; or the person's own picture as it is.
-import { BACKGROUND_DOT_PX, PICTURE_COLOURS, diffuse, pictureInks, toneBound, toneMap, toneMapRgb, wallpaperInks, type ChatBackground, type Rgb, type Wallpaper } from '@appubot/chat-core';
+import { BACKGROUND_DOT_PX, PICTURE_COLOURS, diffuse, pictureInks, toneBound, toneMap, toneMapRgb, wallpaperInks, type ChatBackground, type Rgb, type Wallpaper } from '@zuby/chat-core';
 
 const SOURCES = import.meta.glob<string>('./wallpapers/*.webp', { eager: true, query: '?url', import: 'default' });
 const decoded = new Map<string, Promise<ImageBitmap>>();

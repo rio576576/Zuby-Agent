@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { transferLimit, type Bot, type BotExportIncluded, type BotImportResult, type Exportable, type ExportableBot, type FileAttachment, type Group, type GroupMessage, type GroupRestoreChat, type SharedSkillText } from '@appubot/protocol';
+import { transferLimit, type Bot, type BotExportIncluded, type BotImportResult, type Exportable, type ExportableBot, type FileAttachment, type Group, type GroupMessage, type GroupRestoreChat, type SharedSkillText } from '@zuby/protocol';
 import {
   DEFAULT_INCLUDE, OLD_MAC_TEXT, copyName, defaultGroupPicks, defaultPick, defaultPicks, defaultShared, estimateBytes, findClash, fitInclude, groupPlanText, initialState, landedBot, planTransfer, roomForTarget, runItem, sizeRefusalText, summaryText, trimmedText, worthBringing,
   type BotPick, type CloudBotRef, type GroupPlanItem, type GroupsInput, type Include, type ItemState, type MacRoomChat, type PlanItem, type SharedPick, type TransferIo,
@@ -145,7 +145,7 @@ function fakeIo(o: { included?: BotExportIncluded | null; size?: number; importF
   let saves = 0;
   const io: Fake = {
     calls: [], cloud: [{ id: 'c1', name: 'Ada' }],
-    async exportBot(id, _inc, shared) { io.calls.push(`export:${id}`); return { file: { id: 'f-mac', name: 'ada.appubot-bot.zip', mimeType: 'application/zip', size: o.size ?? 1000, url: '/files/f-mac' } as FileAttachment, ...(o.included === null ? {} : { included: { ...(o.included ?? ALL), sharedSkills: shared } }) }; },
+    async exportBot(id, _inc, shared) { io.calls.push(`export:${id}`); return { file: { id: 'f-mac', name: 'ada.zuby-bot.zip', mimeType: 'application/zip', size: o.size ?? 1000, url: '/files/f-mac' } as FileAttachment, ...(o.included === null ? {} : { included: { ...(o.included ?? ALL), sharedSkills: shared } }) }; },
     async carry() { io.calls.push('carry'); return { id: 'f-cloud' }; },
     async importBot(_fileId, name) {
       io.calls.push(`import:${name}`);

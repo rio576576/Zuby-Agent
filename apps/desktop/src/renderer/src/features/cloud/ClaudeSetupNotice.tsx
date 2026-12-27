@@ -5,7 +5,7 @@
  * (`SystemInfo.cloud.agentSetup`), so it shows on any computer that sets it up, and nowhere else.
  */
 import { useState } from 'react';
-import { agentSetupNotice } from '@appubot/chat-core';
+import { agentSetupNotice } from '@zuby/chat-core';
 import { Sparkles } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { NoticeCard } from '../chat/NoticeCard';

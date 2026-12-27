@@ -6,7 +6,7 @@
 import {
   DEFAULT_VOICE_STT_MODEL, DEFAULT_VOICE_TTS_MODEL, VOICE_MODELS, findVoiceModel, sttLanguageFor, voiceFor, wrongWords,
   type Settings, type VoiceModelInfo, type VoiceModelStatus,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import { t, tn } from './i18n';
 
 type VoiceSettings = Settings['voice'];

@@ -6,8 +6,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Message, Thread } from '@appubot/protocol';
-import type { TurnOp } from '@appubot/agent-runtime';
+import type { Bot, Message, Thread } from '@zuby/protocol';
+import type { TurnOp } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -48,7 +48,7 @@ const words = (partIndex: number, t: string, size = 5): TurnOp[] =>
 const streamed = (sent: typeof events): string => sent.flatMap((e) => (e.event === 'message.delta' && e.payload.partType === 'text' ? [String(e.payload.delta)] : [])).join('');
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-cites-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cites-'));
   core = make(root);
   await core.start();
   core.ctx.bus.on((e) => { events.push(e as { event: string; payload: Record<string, unknown> }); });

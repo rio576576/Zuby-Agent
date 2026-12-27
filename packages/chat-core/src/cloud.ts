@@ -5,7 +5,7 @@
  * is hidden ("Ada finished", "Ada needs you"). Pure functions over plain numbers and the protocol's `CloudState`.
  * Prices and plan names come from the backend's catalog (the backend's config is the one place they live).
  */
-import { APPUBOT_AI_PROVIDER_ID, CLOUD_TEAM_MEMBERS, cloudPaidSeats, type CloudCatalog, type CloudCredit, type CloudCreditStatus, type CloudInterval, type CloudPlanId, type CloudPrice, type CloudShape, type CloudState, type CloudTeam, type CloudTeamLogins, type CloudTeamRole, type CloudWorkCatalogPlan, type PushKind } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, CLOUD_TEAM_MEMBERS, cloudPaidSeats, type CloudCatalog, type CloudCredit, type CloudCreditStatus, type CloudInterval, type CloudPlanId, type CloudPrice, type CloudShape, type CloudState, type CloudTeam, type CloudTeamLogins, type CloudTeamRole, type CloudWorkCatalogPlan, type PushKind } from '@zuby/protocol';
 import { intlLocale, t, tn } from './i18n';
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -459,7 +459,7 @@ export function seatDropOffer(
 // (the account screen: usage, never a price to buy). Money in whole dollars only: no cents anywhere.
 
 /** the Zuby Agent AI agent (a Claude Code profile the included credit runs) */
-export const isAppubotAi = (providerId: string | undefined): boolean => providerId === APPUBOT_AI_PROVIDER_ID;
+export const isZubyAi = (providerId: string | undefined): boolean => providerId === ZUBY_AI_PROVIDER_ID;
 
 type CreditLike = Pick<CloudCredit | CloudCreditStatus, 'budgetCents' | 'usedCents' | 'currency' | 'resetsAt' | 'exhausted' | 'ended'>;
 

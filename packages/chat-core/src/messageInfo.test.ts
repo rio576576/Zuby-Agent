@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HEY_APPU_AVAILABLE, setHeyAppuAvailableForTests, type Message } from '@appubot/protocol';
+import { HEY_ZUBY_AVAILABLE, setHeyZubyAvailableForTests, type Message } from '@zuby/protocol';
 import { messageInfo } from './messageInfo';
 
 const msg = (over: Partial<Message> = {}): Message =>
@@ -30,17 +30,17 @@ describe('messageInfo', () => {
     expect(messageInfo(msg({ via: 'channel' }), 'PC').rows[1]!.text).toMatch(/^Sent /);
   });
 
-  it('names Hey Appu on a request it handed to the bot, said or typed', () => {
-    setHeyAppuAvailableForTests(true);
+  it('names Hey Zuby on a request it handed to the bot, said or typed', () => {
+    setHeyZubyAvailableForTests(true);
     try {
-      expect(messageInfo(msg({ heyAppu: { origin: 'voice' } }), 'Mac')).toMatchObject({ source: 'computer', rows: [{ value: 'Hey Appu', text: 'From Hey Appu', note: 'Said to Hey Appu' }, { label: 'Sent' }] });
-      expect(messageInfo(msg({ heyAppu: { origin: 'typed' } }), 'Mac').rows[0]).toMatchObject({ note: 'Typed to Hey Appu' });
-    } finally { setHeyAppuAvailableForTests(HEY_APPU_AVAILABLE); }
+      expect(messageInfo(msg({ heyZuby: { origin: 'voice' } }), 'Mac')).toMatchObject({ source: 'computer', rows: [{ value: 'Hey Zuby', text: 'From Hey Zuby', note: 'Said to Hey Zuby' }, { label: 'Sent' }] });
+      expect(messageInfo(msg({ heyZuby: { origin: 'typed' } }), 'Mac').rows[0]).toMatchObject({ note: 'Typed to Hey Zuby' });
+    } finally { setHeyZubyAvailableForTests(HEY_ZUBY_AVAILABLE); }
   });
 
-  it('never names Hey Appu while it is out of the product', () => {
-    setHeyAppuAvailableForTests(false);
-    expect(messageInfo(msg({ heyAppu: { origin: 'voice' } }), 'Mac').rows[0]).toMatchObject({ value: 'Your Mac' });
-    setHeyAppuAvailableForTests(HEY_APPU_AVAILABLE);
+  it('never names Hey Zuby while it is out of the product', () => {
+    setHeyZubyAvailableForTests(false);
+    expect(messageInfo(msg({ heyZuby: { origin: 'voice' } }), 'Mac').rows[0]).toMatchObject({ value: 'Your Mac' });
+    setHeyZubyAvailableForTests(HEY_ZUBY_AVAILABLE);
   });
 });

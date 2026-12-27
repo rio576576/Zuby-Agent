@@ -4,7 +4,7 @@
 // inside. A folder's name is typed in place. With more than six bots, the rest are a search away (All bots). What is
 // open or closed and the favourites are kept per computer.
 import { useEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
-import { ANY_BOT, LIBRARY_FOLDER_NAME_MAX, type Bot } from '@appubot/protocol';
+import { ANY_BOT, LIBRARY_FOLDER_NAME_MAX, type Bot } from '@zuby/protocol';
 import { ChevronDown, ChevronRight, Clock, Folder, FolderOpen, FolderPlus, Inbox, MoreHorizontal, Pencil, Plus, Search, Star, Trash2, Users, Waypoints } from '../../components/ui/icons';
 import { BotAvatar, Icon, Input, MENU_ITEM, Menu, Popover, ROW_HOVER, ROW_PRESS, cn, type MenuItems } from '../../components/ui';
 import { remember } from '../../lib/remembered';

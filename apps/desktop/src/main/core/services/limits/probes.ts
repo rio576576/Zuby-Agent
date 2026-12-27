@@ -32,8 +32,8 @@ import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, posix, resolve, win32 } from 'node:path';
-import { launchSpec, killTree } from '@appubot/agent-runtime';
-import type { ClaudeUsageResponse } from '@appubot/chat-core';
+import { launchSpec, killTree } from '@zuby/agent-runtime';
+import type { ClaudeUsageResponse } from '@zuby/chat-core';
 import { loadSqlite } from '../usageSqlite';
 
 export interface ProbeOptions {
@@ -105,7 +105,7 @@ function tail(child: ChildProcess): () => string {
 export async function claudeUsage(o: ProbeOptions): Promise<ClaudeUsageResponse> {
   const child = spawnProbe(o, ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose']);
   const errors = tail(child);
-  const requestId = `appubot-usage-${Date.now()}`;
+  const requestId = `zuby-usage-${Date.now()}`;
   return new Promise<ClaudeUsageResponse>((resolve, reject) => {
     let done = false;
     const finish = (fn: () => void) => { if (done) return; done = true; clearTimeout(timer); fn(); killTree(child); };
@@ -165,7 +165,7 @@ async function codexRateLimitsNow(o: ProbeOptions): Promise<unknown> {
     });
     void (async () => {
       try {
-        await request('initialize', { clientInfo: { name: 'appubot', title: 'Zuby Agent', version: '0.0.0' }, capabilities: { experimentalApi: true } });
+        await request('initialize', { clientInfo: { name: 'zuby', title: 'Zuby Agent', version: '0.0.0' }, capabilities: { experimentalApi: true } });
         child.stdin?.write(`${JSON.stringify({ method: 'initialized' })}\n`);
         const result = await request('account/rateLimits/read', {});
         finish(() => resolve(result));

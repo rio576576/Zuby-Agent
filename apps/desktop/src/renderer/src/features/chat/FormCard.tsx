@@ -7,13 +7,13 @@
 // would look, its setup as rows, its name a field; `update_bot`: each change as a row, was → now, a shield on what
 // grants power). Words and checks in chat-core `forms.ts`; styles share the question card's `.gen-*`.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { FormField, FormValue, Part } from '@appubot/protocol';
-import { appOn, isDirectApp } from '@appubot/protocol';
+import type { FormField, FormValue, Part } from '@zuby/protocol';
+import { appOn, isDirectApp } from '@zuby/protocol';
 import {
   activeSlugs, appCardState, appCardText, fileValue, fileValueName, formAnswerRows, formChangeRows, formDeclinedText, formDeclineLabel, formEyebrow, formProblems,
   codeLength, formSubmitLabel, formTitle, initialFormValues, ratingMax, telegramCardSteps, cronToHuman, type FormValues,
-} from '@appubot/chat-core';
-import type { FormChange } from '@appubot/protocol';
+} from '@zuby/chat-core';
+import type { FormChange } from '@zuby/protocol';
 import { ArrowRight, CalendarClock, Check, Contact, Target, CreditCard, FileText, KeyRound, LockKeyhole, Paperclip, Plug, Send, ShieldCheck, Star, X } from '../../components/ui/icons';
 import { BotAvatar, Button, DatePicker, FIELD_CLASS, FIELD_SHAPE, Icon, Select, Switch, TimePicker, cn } from '../../components/ui';
 import { OtpInput } from '../../components/rare/OtpInput';

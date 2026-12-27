@@ -6,8 +6,8 @@
 import { chmodSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
-import { ACP_REGISTRY, APPUBOT_AI_PROVIDER_ID, FREE_MODELS_ACCOUNT, FREE_MODELS_NOTE, isFreeAgent, PROFILE_HOME_ENV, catalogModel, ProviderSchema, profileId, providerBase, type FoundProfile, type MethodParams, type MethodResult, type Provider, type ProviderAuth } from '@appubot/protocol';
-import { RETIRED_PROVIDER_IDS, cmdLine, providerModes, resolveExecutable, type ProviderSpec, type ProviderStatus, withBuiltinLogins } from '@appubot/agent-runtime';
+import { ACP_REGISTRY, ZUBY_AI_PROVIDER_ID, FREE_MODELS_ACCOUNT, FREE_MODELS_NOTE, isFreeAgent, PROFILE_HOME_ENV, catalogModel, ProviderSchema, profileId, providerBase, type FoundProfile, type MethodParams, type MethodResult, type Provider, type ProviderAuth } from '@zuby/protocol';
+import { RETIRED_PROVIDER_IDS, cmdLine, providerModes, resolveExecutable, type ProviderSpec, type ProviderStatus, withBuiltinLogins } from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { findProfiles, keychainItem, profileSlug } from './providerProfiles';
 import { ModelCatalog } from './modelCatalog';
@@ -16,7 +16,7 @@ import { installFreeAgent } from './freeAgentInstall';
 import { NATIVE_AGENTS, installNativeAgent, installRoute, removeNativeAgent, type InstallRoute, type NativeAgent } from './nativeInstall';
 import { defaultUpdateIo } from './providerUpdates';
 import { errMsg, notFound, RpcError, shq } from '../util';
-import { getLocale } from '@appubot/chat-core';
+import { getLocale } from '@zuby/chat-core';
 import { t } from '../i18n';
 
 /** What `deps.openTerminal` opens, as the user knows it. */
@@ -65,7 +65,7 @@ export class ProvidersService {
   applyCustom(): void {
     try {
       const credit = this.ctx.s.credit?.spec();
-      this.ctx.runtime.setProviders([...this.ctx.store.providers.get().filter((p) => ((this.ctx.deps.acpRegistry ?? ACP_REGISTRY) || !p.registry) && p.id !== APPUBOT_AI_PROVIDER_ID), ...(credit ? [credit] : [])]);
+      this.ctx.runtime.setProviders([...this.ctx.store.providers.get().filter((p) => ((this.ctx.deps.acpRegistry ?? ACP_REGISTRY) || !p.registry) && p.id !== ZUBY_AI_PROVIDER_ID), ...(credit ? [credit] : [])]);
     } catch (e) { this.ctx.log.error('runtime.setProviders failed', errMsg(e)); }
   }
 
@@ -192,7 +192,7 @@ export class ProvidersService {
   private keysLogin(id: string, st: ProviderStatus | undefined, scope = ''): Partial<Provider> {
     if (providerBase(id) !== 'claude-code' || !st || st.authStatus === 'not_installed') return {};
     // Zuby Agent AI needs no login: the included credit is its sign-in; a plan on hold (or ended) pauses it
-    if (id === APPUBOT_AI_PROVIDER_ID && this.ctx.s.credit?.offered()) {
+    if (id === ZUBY_AI_PROVIDER_ID && this.ctx.s.credit?.offered()) {
       const on = this.ctx.s.credit.active();
       const account = t(this.ctx.s.credit.promo() ? (on ? 'main.providers.giftOn' : 'main.providers.giftEnded') : !on ? 'main.providers.bonusPaused' : this.ctx.s.credit.ended() ? 'main.providers.bonusEnded' : 'main.providers.bonusOn');
       return { authStatus: on ? 'authenticated' : 'needs_auth', auth: { state: on ? 'logged_in' : 'logged_out', account, checkedAt: st.auth?.checkedAt ?? Date.now() } };
@@ -587,7 +587,7 @@ export class ProvidersService {
       if (removed.includes(real(home))) this.writeJson('profiles-removed.json', removed.filter((x) => x !== real(home)));
       id = this.saveProfile(p.of, p.name, this.findProfiles().find((f) => real(f.home) === real(home))?.source ?? 'folder', () => home);
     } else {
-      id = this.saveProfile(p.of, p.name, 'appubot', (slug) => {
+      id = this.saveProfile(p.of, p.name, 'zuby', (slug) => {
         const home = join(this.ctx.paths.dataDir, 'profiles', p.of, slug);
         mkdirSync(home, { recursive: true, mode: 0o700 });
         return home;

@@ -5,7 +5,7 @@
  * Quit, and closing the window hides it to the tray.
  */
 import { Menu, app, shell, type MenuItemConstructorOptions } from 'electron';
-import { t } from '@appubot/chat-core';
+import { t } from '@zuby/chat-core';
 import { resetZoom, showMainWindow } from './window';
 import { openSupportChat } from './supportChat';
 
@@ -31,7 +31,7 @@ const helpMenu = (): MenuItemConstructorOptions => ({
   role: 'help',
   submenu: [
     { label: t('menu.chatWithSarthak'), click: () => { openSupportChat(); } },
-    { label: t('menu.email', { address: 'sarthak@appubot.com' }), click: () => void shell.openExternal('mailto:sarthak@appubot.com') },
+    { label: t('menu.email', { address: 'sarthak@zuby.com' }), click: () => void shell.openExternal('mailto:sarthak@zuby.com') },
     { type: 'separator' },
     { label: 'Agent Client Protocol', click: () => void shell.openExternal('https://agentclientprotocol.com') },
   ],

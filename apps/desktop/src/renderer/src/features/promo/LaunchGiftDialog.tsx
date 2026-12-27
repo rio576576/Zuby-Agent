@@ -13,8 +13,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { LAUNCH_URL, launchGift, GIFT_STEPS, giftCardOpensNow, giftEndsText, giftProgressText, launchPostText, launchPostUrl, nextGiftStep, randomLaunchPost, type GiftStep } from '@appubot/chat-core';
-import { APPUBOT_AI_PROVIDER_ID, type Bot, type BotShape, type PromoStatus } from '@appubot/protocol';
+import { LAUNCH_URL, launchGift, GIFT_STEPS, giftCardOpensNow, giftEndsText, giftProgressText, launchPostText, launchPostUrl, nextGiftStep, randomLaunchPost, type GiftStep } from '@zuby/chat-core';
+import { ZUBY_AI_PROVIDER_ID, type Bot, type BotShape, type PromoStatus } from '@zuby/protocol';
 import { BotAvatar, Button, Dialog, Logo, Switch, cn, useDialogOpen, useModalPresence } from '../../components/ui';
 import { ArrowRight, Check, ExternalLink, LogIn, Sparkles, X } from '../../components/ui/icons';
 import { useAppearancePrefs } from '../../lib/appearance';
@@ -34,15 +34,15 @@ import { EASE_OUT } from '../../lib/motion';
 const OPEN_DELAY_MS = 1200;
 /** Start may install Claude Code: the call waits for it */
 const START_TIMEOUT_MS = 15 * 60_000;
-const STEP_KEY = 'appubot.launchGiftStep';
+const STEP_KEY = 'zuby.launchGiftStep';
 
 /** put away this run: it stays away until the next launch */
 let putAway = false;
 
 /** the mocks' page picks a step: `?gift=1&giftstep=post|gift` */
-const PREVIEW_STEP = import.meta.env.VITE_APPUBOT_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('giftstep') : null;
+const PREVIEW_STEP = import.meta.env.VITE_ZUBY_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('giftstep') : null;
 /** the mocks' `?gift=on` opens on the last page (the real one only shows it right after Start) */
-const PREVIEW_ON = import.meta.env.VITE_APPUBOT_MOCK === '1' && typeof location !== 'undefined' && new URLSearchParams(location.search).get('gift') === 'on';
+const PREVIEW_ON = import.meta.env.VITE_ZUBY_MOCK === '1' && typeof location !== 'undefined' && new URLSearchParams(location.search).get('gift') === 'on';
 
 /** the step the person had reached for this day (kept across restarts: nobody is asked twice) */
 function savedStep(id: string): GiftStep {
@@ -57,7 +57,7 @@ function saveStep(id: string, step: GiftStep): void {
 }
 
 /** which of the written posts this person got for this day: picked at random once, then kept (the preview and the post match) */
-const POST_KEY = 'appubot.launchGiftPost';
+const POST_KEY = 'zuby.launchGiftPost';
 function postPick(id: string): number {
   try {
     const v = JSON.parse(localStorage.getItem(POST_KEY) ?? 'null') as { id?: string; n?: number } | null;
@@ -320,7 +320,7 @@ function BotPicks() {
     <div className="w-full max-w-[480px] text-start">
       <div className="max-h-[236px] overflow-y-auto rounded-card border border-[var(--ab-hairline)] bg-[color-mix(in_srgb,var(--ab-content)_82%,transparent)] shadow-[0_18px_40px_-18px_rgba(0,0,0,.35)] backdrop-blur-md [@media(max-height:760px)]:max-h-[168px]">
         {bots.map((b, i) => {
-          const on = b.providerId === APPUBOT_AI_PROVIDER_ID;
+          const on = b.providerId === ZUBY_AI_PROVIDER_ID;
           return (
             <div key={b.id} className={cn('flex items-center gap-3 px-4 py-2.5', i > 0 ? 'border-t border-[var(--ab-hairline)]' : '')}>
               <BotAvatar bot={b} size={30} still />

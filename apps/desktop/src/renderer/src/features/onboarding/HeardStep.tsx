@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import type { ProfileTraits } from '@appubot/chat-core/analytics';
+import type { ProfileTraits } from '@zuby/chat-core/analytics';
 import { BotAvatar, Button } from '../../components/ui';
 import { setTraits } from '../../lib/analytics';
 import { useT } from '../../lib/i18n';
-import { APPU_ORANGE } from './art';
+import { zuby_ORANGE } from './art';
 import { StepShell } from './StepShell';
 
 type HeardFrom = NonNullable<ProfileTraits['heard_from']>;
@@ -35,7 +35,7 @@ export function HeardStep({ onNext, onSkip = onNext, onBack }: { onNext: () => v
   };
   return (
     <StepShell
-      hero={<BotAvatar color={APPU_ORANGE} size={124} cheerKey={cheer} />}
+      hero={<BotAvatar color={zuby_ORANGE} size={124} cheerKey={cheer} />}
       title={t('onboarding.heard.title')}
       width="sm"
       onBack={onBack}

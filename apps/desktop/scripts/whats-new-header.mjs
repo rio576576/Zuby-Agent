@@ -1,5 +1,5 @@
 /**
- * A release's header picture for the update dialog (What's new), on the appu.bot landing hero's ground: a scene drawn
+ * A release's header picture for the update dialog (What's new), on the zuby.bot landing hero's ground: a scene drawn
  * as an HTML page over whats-new-headers/theme.css (the hero's grainy purple, pink, orange and amber glow, its ribbon of
  * light, and frosted-glass tokens for the UI on top), shot in headless Chrome at 2x once in each scheme and saved as
  * WebP pictures the app bundles (works offline):

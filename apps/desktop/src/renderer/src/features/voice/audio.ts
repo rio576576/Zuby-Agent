@@ -1,7 +1,7 @@
 // The microphone and sound in this window: opening the mic (asking macOS first), recording it as WebM/Opus, its
 // samples as the 16 kHz mono PCM `voice.transcribe` hears, live (`capturePcm`) or from a recording, and a loudness
 // meter that reports every 80 ms.
-import { VOICE_PCM_RATE } from '@appubot/protocol';
+import { VOICE_PCM_RATE } from '@zuby/protocol';
 import { native } from '../../lib/native';
 import { IS_MAC } from '../../lib/platform';
 import { LEVEL_INTERVAL_MS, createLoudness, playbackLevel, rmsDb, stepLoudness } from './levels';
@@ -127,7 +127,7 @@ export async function capturePcm(stream: MediaStream, onPcm: (pcm: Int16Array) =
     let node: AudioNode;
     try {
       await ac.audioWorklet.addModule(tapUrl);
-      const tap = new AudioWorkletNode(ac, 'appubot-pcm-tap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' });
+      const tap = new AudioWorkletNode(ac, 'zuby-pcm-tap', { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1, channelCountMode: 'explicit' });
       tap.port.onmessage = (e: MessageEvent<Int16Array>) => onPcm(e.data);
       node = tap;
     } catch {

@@ -3,13 +3,13 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { BotSchema } from '@appubot/protocol';
+import { BotSchema } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
 import { renderAgentInstructions, renderIntroPrompt } from './bots';
 
-const root = mkdtempSync(join(tmpdir(), 'appubot-bot-title-'));
+const root = mkdtempSync(join(tmpdir(), 'zuby-bot-title-'));
 const make = (): Core => createCore({
   paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
   runtime: (hooks) => new FakeRuntime(hooks),

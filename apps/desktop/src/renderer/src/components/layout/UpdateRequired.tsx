@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { STOPPED_MESSAGE, stoppedMessage } from '@appubot/chat-core';
-import { siteUrl } from '@appubot/protocol';
+import { STOPPED_MESSAGE, stoppedMessage } from '@zuby/chat-core';
+import { siteUrl } from '@zuby/protocol';
 import { Download, RefreshCw } from '../ui/icons';
 import { Button, Logo, Spinner } from '../ui';
 import { native } from '../../lib/native';

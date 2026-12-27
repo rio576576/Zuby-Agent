@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { WorkflowNode, WorkflowTrigger } from '@appubot/protocol';
+import type { WorkflowNode, WorkflowTrigger } from '@zuby/protocol';
 import { listensTo, originProblem, sendProblem } from './workflowSend';
 
 const msg = { service: 'slack' as const, via: 'sl_a', conv: 'C1', text: 'Need HELP with billing' };

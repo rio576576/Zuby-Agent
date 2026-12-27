@@ -13,7 +13,7 @@ import type { WebSocketLike } from './relaySession';
 /** where the brain's gateway lives under a backend (`/v1/brain/gw`: `/ws`, `/api/health`, `/api/files`, `/files/:id`) */
 export const BRAIN_GATEWAY_PATH = '/v1/brain/gw';
 
-/** The gateway's base under a backend's address (`https://appu.bot/app` → `https://appu.bot/app/v1/brain/gw`). */
+/** The gateway's base under a backend's address (`https://zuby.bot/app` → `https://zuby.bot/app/v1/brain/gw`). */
 export function brainGatewayBase(backendUrl: string): string {
   return `${backendUrl.replace(/\/+$/, '')}${BRAIN_GATEWAY_PATH}`;
 }

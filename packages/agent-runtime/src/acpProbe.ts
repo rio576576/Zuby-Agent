@@ -1,5 +1,5 @@
 import type { AvailableCommand, SessionConfigOption } from "@agentclientprotocol/sdk";
-import { ProviderOptionDescriptor, TrimmedNonEmptyString, type ProviderInstanceId } from "@appubot/protocol";
+import { ProviderOptionDescriptor, TrimmedNonEmptyString, type ProviderInstanceId } from "@zuby/protocol";
 import { z } from "zod";
 
 import { AUTH_REQUIRED_CODE, errorMessage, rpcErrorCode } from "./errors";

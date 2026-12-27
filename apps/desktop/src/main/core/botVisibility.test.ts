@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import type { CoreDeps } from './context';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -71,7 +71,7 @@ describe('a personal cloud computer someone else joined', () => {
   let adaBot: Bot, boBot: Bot, boThread: string;
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-visibility-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-visibility-'));
     ({ core } = await startCore(root));
     core.services.system.setCloudState({ state: 'ok' });
   });
@@ -165,7 +165,7 @@ describe('a personal cloud computer someone else joined', () => {
 
 describe('a team’s computer from before Personal and Shared', () => {
   it('keeps its unowned bots shared, once, and members’ bots their own', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-settle-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-settle-'));
     const phones: TestPhone[] = [];
     // a team's computer as an older version left it: its bots, the team's logins, nothing settled
     let { core } = await startCore(root);

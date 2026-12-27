@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PhoneAppCodes } from './PhoneApps';
 import { Check, RefreshCw, Smartphone, Wifi } from '../../components/ui/icons';
-import { PAIRED_DEVICES_MAX, type Device, type PairingInfo } from '@appubot/protocol';
+import { PAIRED_DEVICES_MAX, type Device, type PairingInfo } from '@zuby/protocol';
 import { Badge, Button, Icon, SettingsCard, Spinner, cn, type BadgeTone } from '../../components/ui';
 import { toastCallError } from '../../lib/actions';
 import { useCloud } from '../cloud/cloudAccount';

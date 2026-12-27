@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Routine, RoutineRun } from '@appubot/protocol';
+import type { Routine, RoutineRun } from '@zuby/protocol';
 import { DAY_CAP, byHour, droppedSettings, sameZone, historyStatus, canCreateOn, dayStart, startTime, monthDays, nextDay, planDays, upcoming, weekDays, zoneOffset } from './plan';
 
 const routine = (id: string, schedule: string, extra: Partial<Routine> = {}): Routine => ({

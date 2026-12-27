@@ -5,7 +5,7 @@
  * control; while they do, every bot's computer use waits, and control goes back on Watching, on leaving, or after
  * CONTROL_IDLE_MS without input (the last CONTROL_WARN_MS count down, with Keep control).
  */
-import { CONTROL_WARN_MS, type ComputerStatus, type ScreenControl, type ScreenWait } from '@appubot/protocol';
+import { CONTROL_WARN_MS, type ComputerStatus, type ScreenControl, type ScreenWait } from '@zuby/protocol';
 import { t } from './i18n';
 
 /**

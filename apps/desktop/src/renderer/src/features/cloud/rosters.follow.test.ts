@@ -4,7 +4,7 @@
  * opening on that computer), and its approvals kept as it leaves the screen.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Bot, Snapshot, Thread } from '@appubot/protocol';
+import type { Bot, Snapshot, Thread } from '@zuby/protocol';
 
 const doc = { visibilityState: 'visible', hasFocus: () => true, documentElement: {}, addEventListener() {}, removeEventListener() {} };
 (globalThis as { document?: unknown }).document = doc;

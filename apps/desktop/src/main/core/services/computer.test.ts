@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { ComputerAction, ComputerStatus } from '@appubot/protocol';
+import type { ComputerAction, ComputerStatus } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -62,7 +62,7 @@ const backend: ComputerBackend = {
 };
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-computer-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-computer-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),

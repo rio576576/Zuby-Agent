@@ -129,7 +129,7 @@ export function createAgentCursorHost(): AgentCursorHost {
     react(kind) { call(`window.__cursor.react(${JSON.stringify(kind)})`); },
     activity(kind) { call(`window.__cursor.activity(${JSON.stringify(kind)})`); },
     mood(m) { call(`window.__cursor.mood(${JSON.stringify(m)})`); },
-    heyAppu(state) { call(`window.__cursor.ha(${JSON.stringify(state)})`); },
+    heyZuby(state) { call(`window.__cursor.ha(${JSON.stringify(state)})`); },
     level(v) { call(`window.__cursor.level(${Number.isFinite(v) ? v : 0})`); },
     preview(gx, gy) {
       const { x, y } = toDip(gx, gy);

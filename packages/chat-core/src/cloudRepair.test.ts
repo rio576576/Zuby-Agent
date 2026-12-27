@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CloudBackup, CloudRepair } from '@appubot/protocol';
+import type { CloudBackup, CloudRepair } from '@zuby/protocol';
 import {
   FIX_DESCRIPTION, REPAIR_KINDS, REPAIR_OPTIONS, backupLabel, backupWhen, defaultResetBackup, repairActive, repairAfterNote, repairFraction, repairHeadline, repairResultText,
   repairStateText, repairStepText, repairSteps, resetWarning, upToDateText,
@@ -65,7 +65,7 @@ describe('Fix your computer words', () => {
   it('results', () => {
     expect(repairResultText(r({ kind: 'update', state: 'done', toVersion: 14 }), NOW)).toBe('It’s on version 14, with everything as it was.');
     expect(repairResultText(r({ kind: 'reset', state: 'done', backup: { id: 'n', kind: 'nightly', createdAt: at('2026-11-04T02:10:00') } }), NOW)).toMatch(/^It’s back to the copy from Yesterday, .*, on the newest version\.$/);
-    expect(repairResultText(r({ kind: 'recover', state: 'failed', message: 'Your files couldn’t be put back.' }), NOW)).toBe('Your files couldn’t be put back. Your saved copies are all still there, so you can try again. If it still won’t work, write to sarthak@appubot.com.');
+    expect(repairResultText(r({ kind: 'recover', state: 'failed', message: 'Your files couldn’t be put back.' }), NOW)).toBe('Your files couldn’t be put back. Your saved copies are all still there, so you can try again. If it still won’t work, write to sarthak@zuby.com.');
     expect(repairResultText(r({ state: 'rebuilding' }), NOW)).toBe('');
   });
 });

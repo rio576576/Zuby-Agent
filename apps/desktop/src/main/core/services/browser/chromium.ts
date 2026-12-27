@@ -1,6 +1,6 @@
 /**
  * Which Chromium a bot's own browser runs on, and how it is started. A browser already on the computer comes first
- * (Google Chrome, Microsoft Edge, Chromium, Brave: `APPUBOT_BROWSER_PATH` names another); where there is none, Google's
+ * (Google Chrome, Microsoft Edge, Chromium, Brave: `ZUBY_BROWSER_PATH` names another); where there is none, Google's
  * Chrome for Testing is downloaded once into the data folder (`browsers/chromium`) the first time a bot needs it. Linux
  * on ARM has no such download: there the person installs Chromium.
  *
@@ -24,7 +24,7 @@ const here = (): BrowserEnv => ({ platform: process.platform, arch: process.arch
 
 /** The browsers already on this computer a bot's browser may run on, best first. */
 export function browserCandidates(o: BrowserEnv = here()): string[] {
-  const named = o.env.APPUBOT_BROWSER_PATH?.trim();
+  const named = o.env.ZUBY_BROWSER_PATH?.trim();
   const list: string[] = named ? [named] : [];
   if (o.platform === 'darwin') {
     const apps = ['Google Chrome', 'Chromium', 'Microsoft Edge', 'Brave Browser'];

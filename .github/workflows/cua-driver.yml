@@ -48,7 +48,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @appubot/desktop...
+      - run: pnpm install --frozen-lockfile --filter @zuby/desktop...
       - if: matrix.source
         uses: actions/cache@v4
         with:
@@ -66,10 +66,10 @@ jobs:
           if [ "$RUNNER_OS" = Linux ]; then native/cua-driver/build-linux.sh; else native/cua-driver/build.sh; fi
       - run: pnpm -C packages/mcp-bridge build
       - if: runner.os == 'macOS'
-        working-directory: native/appubot-helper
+        working-directory: native/zuby-helper
         run: |
           swift build -c release -q > "$RUNNER_TEMP/swift.log" 2>&1 || { cat "$RUNNER_TEMP/swift.log"; exit 1; }
-          codesign --force --sign - .build/release/appubot-helper .build/release/appubot-notify .build/release/appubot-spawn
+          codesign --force --sign - .build/release/zuby-helper .build/release/zuby-notify .build/release/zuby-spawn
       - if: runner.os == 'Linux' && runner.arch == 'ARM64'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ruby ruby-dev build-essential > /dev/null

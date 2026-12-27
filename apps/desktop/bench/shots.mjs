@@ -1,4 +1,4 @@
-// Screenshots of the real renderer for films and posts: the renderer built in mock mode (VITE_APPUBOT_MOCK=1, the
+// Screenshots of the real renderer for films and posts: the renderer built in mock mode (VITE_ZUBY_MOCK=1, the
 // in-memory gateway of src/renderer/src/dev, no Electron, as renderer.mjs builds it), served on 127.0.0.1 and shot in
 // headless Chrome at 2x.
 //
@@ -7,7 +7,7 @@
 // `--keep-dialogs` leaves a first-run screen (the cloud computer's welcome) up instead of putting it away.
 //
 // `query` is the mocks' own (`theme=dark&settings=usage`, `forms=1`, `cloud=running&on=cloud&panel=computer`…),
-// `@ja` sets the interface language first (localStorage `appubot:language`). Writes <out dir>/<name>.png.
+// `@ja` sets the interface language first (localStorage `zuby:language`). Writes <out dir>/<name>.png.
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -38,7 +38,7 @@ if (!args.includes('--no-build')) {
     root: ROOT, logLevel: 'error', configFile: false, base: './',
     plugins: [react(), tailwindcss(), pureProtocol(), mockPages(true)],
     resolve: { alias: { '@': join(ROOT, 'src') } },
-    define: { 'import.meta.env.VITE_APPUBOT_MOCK': JSON.stringify('1') },
+    define: { 'import.meta.env.VITE_ZUBY_MOCK': JSON.stringify('1') },
     build: { outDir: join(OUT, 'mock'), emptyOutDir: true, minify: true, reportCompressedSize: false, chunkSizeWarningLimit: 1e9 },
   });
 }
@@ -67,7 +67,7 @@ for (const spec of specs) {
   await page.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 2, mobile: false });
   await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   // a clean frame: this shot's language (English unless named), no support bubble
-  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('appubot:language', ${JSON.stringify(lang ?? 'en')}); } catch {}
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('zuby:language', ${JSON.stringify(lang ?? 'en')}); } catch {}
     document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '[aria-label^="Chat with Sarthak"], [aria-label="Close chat"] { display: none !important; }'; document.head.appendChild(s); });` });
   await page.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/mock/index.html?${query}` });
   await sleep(WAIT);

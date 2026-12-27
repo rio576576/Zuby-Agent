@@ -1,5 +1,5 @@
 /**
- * Reading the bot directory at https://appu.bot/directory, for any app with a `fetch` (the desktop's main process,
+ * Reading the bot directory at https://zuby.bot/directory, for any app with a `fetch` (the desktop's main process,
  * the phone): its list (`index.json`) and one bot's file by its slug. Only that origin is ever fetched, a redirect
  * off it fails, every answer is size-capped and checked against the protocol's schema. An add is counted with an
  * empty POST that says nothing about the person.
@@ -7,7 +7,7 @@
 import {
   BOT_FILE_BYTES_MAX, BOT_SLUG, BOTS_INDEX_URL, DIRECTORY_INDEX_BYTES_MAX, DIRECTORY_INDEX_URL, SITE_URL, SKILLS_INDEX_BYTES_MAX, SKILLS_INDEX_URL, directoryBotFileUrl,
   parseBotFile, parseDirectoryIndex, parseSkillsIndex, type BotFile, type DirectoryIndex, type SkillsIndex,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 
 export type DirectoryFetch = (url: string, init?: RequestInit) => Promise<Response>;
 

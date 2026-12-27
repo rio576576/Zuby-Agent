@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { BrowserView, LiveInput } from '@appubot/protocol';
+import type { BrowserView, LiveInput } from '@zuby/protocol';
 import { errorMessage, gateway, onActiveComputer, rpc } from '../../lib/gateway';
 
 /*

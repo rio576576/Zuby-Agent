@@ -1,5 +1,5 @@
 /** The machine meter's readings: each one's share in use and its tone. No React here. */
-import { MACHINE_ALERTS, type MachineAlerts, type SystemLoad } from '@appubot/protocol';
+import { MACHINE_ALERTS, type MachineAlerts, type SystemLoad } from '@zuby/protocol';
 
 export type MachineTone = 'ok' | 'warn' | 'alert';
 

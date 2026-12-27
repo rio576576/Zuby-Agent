@@ -1,5 +1,5 @@
 /**
- * @appubot/connections: model providers as connections. Presets for each provider, three request shapes (OpenAI Chat
+ * @zuby/connections: model providers as connections. Presets for each provider, three request shapes (OpenAI Chat
  * Completions, OpenAI Responses, Anthropic Messages) streamed as one kind of event, model lists and a key check. Uses
  * fetch and web streams only, so it runs unchanged in a Cloudflare Worker, a browser, or Node.
  */

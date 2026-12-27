@@ -19,7 +19,7 @@ describe('quirks', () => {
     const posix = captureBrowser('/data', 'darwin');
     expect(posix).not.toContain(':');
     expect(posix).toMatch(/%s$/);
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-quirks-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-quirks-'));
     try {
       const win = captureBrowser(dir, 'win32');
       expect(win).toMatch(/^powershell\.exe .* -File '.*agent-browser\.ps1' %s$/);
@@ -33,7 +33,7 @@ describe('quirks', () => {
   });
 
   it("give Antigravity its own folders, link the user's skills in and write the login it uses", () => {
-    const root = mkdtempSync(join(tmpdir(), 'appubot-quirks-'));
+    const root = mkdtempSync(join(tmpdir(), 'zuby-quirks-'));
     try {
       const home = join(root, 'home');
       mkdirSync(join(home, '.gemini', 'config', 'skills'), { recursive: true });

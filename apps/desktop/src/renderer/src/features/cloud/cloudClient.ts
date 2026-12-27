@@ -19,8 +19,8 @@
  * the device token on it.
  */
 import { create } from 'zustand';
-import { CLOUD_READY_TIMEOUT_MS, GatewayClient, cloudDirectUrl, directSession, pathOfUrl, relayFetch, relaySession, uploadStream, type BodySource, type ConnectionState, type RelaySession } from '@appubot/client';
-import { PRESENCE_EVERY_MS, WATCH_FEATURE, fromBase64Url, safeGatewayPath, setChannelCipher, webCryptoChannelCipher, type FileAttachment, type Snapshot } from '@appubot/protocol';
+import { CLOUD_READY_TIMEOUT_MS, GatewayClient, cloudDirectUrl, directSession, pathOfUrl, relayFetch, relaySession, uploadStream, type BodySource, type ConnectionState, type RelaySession } from '@zuby/client';
+import { PRESENCE_EVERY_MS, WATCH_FEATURE, fromBase64Url, safeGatewayPath, setChannelCipher, webCryptoChannelCipher, type FileAttachment, type Snapshot } from '@zuby/protocol';
 import { CLIENT_FEATURES, GatewayError, activeComputer, cloudGateway, errorMessage, localGateway, setActiveComputer, setCloudGateway, type ComputerId, type GatewayLike } from '../../lib/gateway';
 import { applyEvent } from '../../lib/events';
 import { native } from '../../lib/native';
@@ -29,12 +29,12 @@ import { macName } from '../../lib/macName';
 import { blobUrl, dropBlobUrl } from '../../lib/blobUrl';
 import { IS_WEB } from '../../lib/platform';
 import { dismissToast, getState, isSideView, pushToast, setState, setToastComputer, ui, useStore, type AppState } from '../../lib/store';
-import type { CloudConnection, CloudServerConnection } from '@appubot/protocol';
+import type { CloudConnection, CloudServerConnection } from '@zuby/protocol';
 import { busyKey, cloudCall, cloudConnection, loadCloud, pairCloud, useCloud } from './cloudAccount';
 import { canWork, cloudPhase } from './cloudView';
 import { forgetCommands } from '../chat/threadCommands';
 import { IDLE_CLOSE_MS, holdLeftMs, holdsCloud, type HoldState } from './cloudHold';
-import { cloudCacheKey, computerDisplayName, computerOfSlot, extraComputers, hasComputer, launchCloud, lostCloudCaches, onBrain, ownCloudPaused, ownCloudState, ownPlanWorks, ownServers, savedCloudComputer, serverOf, serverOfSlot, serverState, slotTarget, teamOfCacheKey, teamOfSlot, viewOfSlot, workingClouds } from '@appubot/chat-core';
+import { cloudCacheKey, computerDisplayName, computerOfSlot, extraComputers, hasComputer, launchCloud, lostCloudCaches, onBrain, ownCloudPaused, ownCloudState, ownPlanWorks, ownServers, savedCloudComputer, serverOf, serverOfSlot, serverState, slotTarget, teamOfCacheKey, teamOfSlot, viewOfSlot, workingClouds } from '@zuby/chat-core';
 import { MAC, dropRosters, followRoster, keepRoster, stopFollowing, useRosters } from './rosters';
 import { keepInMemory, restoreComputer, serializeComputer, type RestoredComputer } from './cloudCacheData';
 import { loadMacRemembered, readRemembered, type RememberedMap } from '../../lib/rememberedData';
@@ -74,9 +74,9 @@ export interface CloudLink {
 }
 
 /** which computer was on screen last (`local`, `cloud`, `cloud:<team>`, `cloud:c:<id>`): the next launch opens on it, as the phone does */
-const LAST_COMPUTER_KEY = 'appubot:lastComputer';
+const LAST_COMPUTER_KEY = 'zuby:lastComputer';
 /** kept while the last launch ended on a cloud computer: the next one will too, whichever computer was on screen last */
-const LAUNCHED_ON_CLOUD_KEY = 'appubot:launchedOnCloud';
+const LAUNCHED_ON_CLOUD_KEY = 'zuby:launchedOnCloud';
 
 /** Whether this launch will most likely end on a cloud computer: the splash then stays up until it has (`placing`). */
 function expectsCloudAtLaunch(): boolean {
@@ -167,7 +167,7 @@ let made: { info: ClientInfo | BrainInfo | WireInfo; client: GatewayLike; offs: 
 let cipherSet = false;
 /** how long a watch connection waits for its hello (an awake computer answers in seconds) */
 const WATCH_CONNECT_TIMEOUT_MS = 20_000;
-/** the dev mock's stand-in for the cloud computer (VITE_APPUBOT_MOCK) */
+/** the dev mock's stand-in for the cloud computer (VITE_ZUBY_MOCK) */
 let factory: ((info: ClientInfo) => GatewayLike) | null = null;
 export function setCloudClientFactory(fn: ((info: ClientInfo) => GatewayLike) | null): void { factory = fn; }
 
@@ -932,7 +932,7 @@ async function connected(client: GatewayLike, timeoutMs = CLOUD_READY_TIMEOUT_MS
   });
 }
 
-/** A watch connection's client (watchList.ts): only follows the computer's list; the dev mock's stand-in under VITE_APPUBOT_MOCK. */
+/** A watch connection's client (watchList.ts): only follows the computer's list; the dev mock's stand-in under VITE_ZUBY_MOCK. */
 export function watchClient(info: ClientInfo): GatewayLike {
   return factory ? factory(info) : makeClient(info, { watch: true });
 }

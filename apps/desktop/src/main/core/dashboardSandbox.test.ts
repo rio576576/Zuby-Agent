@@ -97,7 +97,7 @@ beforeAll(async () => {
   const [a, b, g, w] = await Promise.all([allowed, blocked, gateway, window].map((s) => { servers.push(s); return listen(s); }));
   // the window and the gateway are different sites, as the app's window (file://) and its gateway are
   urls = { allowed: `http://127.0.0.1:${a}`, blocked: `http://127.0.0.1:${b}`, gateway: `http://127.0.0.1:${g}`, window: `http://localhost:${w}` };
-  profile = mkdtempSync(join(tmpdir(), 'appubot-sandbox-chrome-'));
+  profile = mkdtempSync(join(tmpdir(), 'zuby-sandbox-chrome-'));
   chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   // Chrome says which port it took once it listens: no port picked here that something else may hold
   debugPort = await new Promise<number>((resolve, reject) => {

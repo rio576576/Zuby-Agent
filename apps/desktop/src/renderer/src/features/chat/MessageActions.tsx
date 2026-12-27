@@ -4,14 +4,14 @@
 // alike in either theme, with Delete under the details where the message can go. They sit on the bubble's open side: right of the bot's reply, left of your own message,
 // mirrored so react stays nearest the bubble. Each of a reply's bubbles has its own (copy copies that bubble).
 import type { ReactNode } from 'react';
-import { clockHours, intlLocale } from '@appubot/chat-core';
-import { stripMarkdown, type Message } from '@appubot/protocol';
+import { clockHours, intlLocale } from '@zuby/chat-core';
+import { stripMarkdown, type Message } from '@zuby/protocol';
 import { Clock, Info, Mic, MoreHorizontal, Paperclip, Repeat, Smartphone, Telegram, Laptop, Bot, Trash2, type IconComponent } from '../../components/ui/icons';
 import { Icon, Menu, Tooltip, cn } from '../../components/ui';
 import { MACHINE } from '../../lib/platform';
 import { CopyButton } from './Markdown';
 import { ReactionButton } from './Reactions';
-import { messageInfo, type InfoSource } from '@appubot/chat-core';
+import { messageInfo, type InfoSource } from '@zuby/chat-core';
 import { useT } from '../../lib/i18n';
 
 /** shows while its group is hovered, one of its buttons has focus, or a picker/menu of it is open */
@@ -29,7 +29,7 @@ export function hoverTime(at: number, now = Date.now()): string {
 
 const ACTION_BUTTON = 'ab-pill inline-flex size-6 items-center justify-center rounded-md text-muted hover:bg-fg/5 hover:text-fg focus-visible:outline-none';
 
-const SOURCE_ICONS: Record<InfoSource, IconComponent> = { computer: Laptop, phone: Smartphone, telegram: Telegram, routine: Repeat, appubot: Bot, bot: Bot };
+const SOURCE_ICONS: Record<InfoSource, IconComponent> = { computer: Laptop, phone: Smartphone, telegram: Telegram, routine: Repeat, zuby: Bot, bot: Bot };
 const ROW_ICONS: Record<string, IconComponent> = { Sent: Clock, Spoken: Mic, Attached: Paperclip };
 
 interface DetailRow { label: string; icon: IconComponent; hint?: ReactNode }

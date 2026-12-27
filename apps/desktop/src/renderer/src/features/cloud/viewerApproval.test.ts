@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PermissionRequest } from '@appubot/protocol';
+import type { PermissionRequest } from '@zuby/protocol';
 import { approvalsOf } from './ViewerApproval';
 
 const ask = (id: string, botId: string, createdAt: number, resolvedAt?: number) => ({ id, botId, threadId: 't', createdAt, options: [], content: [], ...(resolvedAt ? { resolvedAt } : {}) }) as unknown as PermissionRequest;

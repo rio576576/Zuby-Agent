@@ -22,7 +22,7 @@ function fakeFetch(answer: (url: string, init?: RequestInit) => { status: number
 }
 
 let root: string;
-beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'appubot-probes-')); });
+beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'zuby-probes-')); });
 afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 const home = (name: string): string => { const h = join(root, name); mkdirSync(h, { recursive: true }); return h; };
 

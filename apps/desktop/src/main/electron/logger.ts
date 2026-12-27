@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { Logger } from '../core/util';
 
 export function fileLogger(logsDir: string, debug = false): Logger {
-  const file = (): string => join(logsDir, `appubot-${new Date().toISOString().slice(0, 10)}.log`);
+  const file = (): string => join(logsDir, `zuby-${new Date().toISOString().slice(0, 10)}.log`);
   const write = (level: string, msg: string, meta?: unknown): void => {
     let extra = '';
     if (meta !== undefined && meta !== '') {

@@ -14,7 +14,7 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { randomBytes } from '@noble/hashes/utils';
 import { fromBase64Url, ROOM_ID_RE, toBase64Url } from './connect';
 
-export const PAIR_GRANT_CONTEXT = 'appubot-pair-grant-v1\n';
+export const PAIR_GRANT_CONTEXT = 'zuby-pair-grant-v1\n';
 /** how long a grant lasts */
 export const PAIR_GRANT_TTL_MS = 5 * 60_000;
 /** how far behind the service's clock a server's may run: a grant is taken from this long before it was issued */

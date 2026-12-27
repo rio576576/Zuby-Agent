@@ -30,23 +30,23 @@ describe('registerWindowGlass', () => {
   watcher?.(win);
 
   it('off this Mac (no module, as on Linux here): no glass, the vibrancy alone', async () => {
-    expect(await handlers.get('appubot:windowGlass')!({}, true)).toBe(false);
+    expect(await handlers.get('zuby:windowGlass')!({}, true)).toBe(false);
   });
 
   it('tells the page when the window goes behind another and comes back', async () => {
-    expect(await handlers.get('appubot:windowActive')!({})).toBe(true);
+    expect(await handlers.get('zuby:windowActive')!({})).toBe(true);
     sent.length = 0;
     win.emit('blur');
     win.emit('focus');
-    expect(sent).toEqual([['appubot:windowActive', false], ['appubot:windowActive', true]]);
+    expect(sent).toEqual([['zuby:windowActive', false], ['zuby:windowActive', true]]);
   });
 
   it('answers the system’s Reduce transparency and tells every window when it changes', () => {
     sent.length = 0;
-    expect(handlers.get('appubot:reducedTransparency')!({})).toBe(false);
+    expect(handlers.get('zuby:reducedTransparency')!({})).toBe(false);
     theme.prefersReducedTransparency = true;
     theme.emit('updated');
     theme.emit('updated');
-    expect(sent).toEqual([['appubot:reducedTransparency', true]]);
+    expect(sent).toEqual([['zuby:reducedTransparency', true]]);
   });
 });

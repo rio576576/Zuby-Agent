@@ -2,7 +2,7 @@
 // a message trigger listens on, the role its sender must have (Discord) and the text it looks for, and where a send step goes (a file, a bot's chat in the app,
 // or out through an account: a reply or a reaction to the run's message, or a post into a conversation).
 import { useEffect, useState, type ReactNode } from 'react';
-import { WORKFLOW_REACTIONS, WorkflowPlaceSchema, WorkflowRoleSchema, type WorkflowNode, type WorkflowPlace, type WorkflowRole, type WorkflowService, type WorkflowTrigger } from '@appubot/protocol';
+import { WORKFLOW_REACTIONS, WorkflowPlaceSchema, WorkflowRoleSchema, type WorkflowNode, type WorkflowPlace, type WorkflowRole, type WorkflowService, type WorkflowTrigger } from '@zuby/protocol';
 import { ChevronDown, MessageSquareText } from '../../../components/ui/icons';
 import { BotAvatar, Icon, Menu } from '../../../components/ui';
 import { rpc } from '../../../lib/gateway';

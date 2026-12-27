@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { HeyAppuDrawEvent, HeyAppuDrawing } from '@appubot/protocol';
+import type { HeyZubyDrawEvent, HeyZubyDrawing } from '@zuby/protocol';
 import {
   DRAW_RATE_MS, arrowGeometry, asksForSecret, boundsOf, checkDrawing, dismiss, drawEvent, hasSystemLogo, hitAt, initialDraw, inkDuration,
   inkPoints, labelPlace, parseColor, plainLinks, refusedOver, shiftDrawing, smoothPath, tooFaint, type DrawState, type Drawable,
 } from './drawModel';
 
-const add = (id: string, drawing: HeyAppuDrawing, runId = 'run1', more: Pick<Extract<HeyAppuDrawEvent, { op: 'add' }>, 'turn' | 'secure'> = {}): HeyAppuDrawEvent =>
+const add = (id: string, drawing: HeyZubyDrawing, runId = 'run1', more: Pick<Extract<HeyZubyDrawEvent, { op: 'add' }>, 'turn' | 'secure'> = {}): HeyZubyDrawEvent =>
   ({ op: 'add', id, drawing, displayId: 1, runId, ...more });
-const box = (x = 100, y = 100, extra: Partial<Extract<HeyAppuDrawing, { shape: 'box' }>> = {}): HeyAppuDrawing => ({ shape: 'box', at: { x, y, w: 200, h: 100 }, ...extra });
+const box = (x = 100, y = 100, extra: Partial<Extract<HeyZubyDrawing, { shape: 'box' }>> = {}): HeyZubyDrawing => ({ shape: 'box', at: { x, y, w: 200, h: 100 }, ...extra });
 
 /** plays events one after another, each `gap` ms apart */
-function play(events: HeyAppuDrawEvent[], { start = 0, gap = 1_000, state = initialDraw() } = {}) {
+function play(events: HeyZubyDrawEvent[], { start = 0, gap = 1_000, state = initialDraw() } = {}) {
   let s: DrawState = state;
   const refused: (string | undefined)[] = [];
   events.forEach((e, i) => { const r = drawEvent(s, e, { now: start + i * gap }); s = r.state; refused.push(r.refused); });
@@ -34,7 +34,7 @@ describe('budgets', () => {
   });
 
   it('counts by the planner turn when the event names one, keeping what earlier turns drew', () => {
-    const turn = (id: string, n: number): HeyAppuDrawEvent => add(id, box(n * 10), 'run1', { turn: n });
+    const turn = (id: string, n: number): HeyZubyDrawEvent => add(id, box(n * 10), 'run1', { turn: n });
     const twelve = Array.from({ length: 12 }, (_, i) => turn(`a${i}`, 0));
     const { state, refused } = play([...twelve, turn('late', 0), turn('next', 1)], { gap: DRAW_RATE_MS });
     expect(refused.slice(12)).toEqual(['turn', undefined]);
@@ -68,7 +68,7 @@ describe('budgets', () => {
   });
 
   it('shows 2 answer cards a turn', () => {
-    const answer: HeyAppuDrawing = { shape: 'answer', text: 'Yes', at: { x: 10, y: 10 } };
+    const answer: HeyZubyDrawing = { shape: 'answer', text: 'Yes', at: { x: 10, y: 10 } };
     const { refused } = play([add('a1', answer), add('a2', answer), add('a3', answer), add('b', box())]);
     expect(refused).toEqual([undefined, undefined, 'answers', undefined]);
   });
@@ -175,8 +175,8 @@ describe('logos and links', () => {
     expect(plainLinks('[the docs](https://docs.example.com) and ![chart](http://x.y/c.png)')).toBe('the docs and chart');
     expect(plainLinks('<https://www.example.com> or www.example.org')).toBe('example.com or example.org');
     expect(plainLinks('mailto:me@x.com, javascript:alert(1), ftp://files.x')).toBe('me@x.com, alert(1), files.x');
-    const r = checkDrawing({ shape: 'card', at: { x: 0, y: 0 }, text: 'Open https://appu.bot' });
-    expect(r).toEqual({ ok: true, drawing: { shape: 'card', at: { x: 0, y: 0 }, text: 'Open appu.bot' } });
+    const r = checkDrawing({ shape: 'card', at: { x: 0, y: 0 }, text: 'Open https://zuby.bot' });
+    expect(r).toEqual({ ok: true, drawing: { shape: 'card', at: { x: 0, y: 0 }, text: 'Open zuby.bot' } });
   });
 });
 

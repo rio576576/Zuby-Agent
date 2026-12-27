@@ -3,8 +3,8 @@
  * in effect; these say which of them are Settings' (`followsOf`), what Settings' are for one bot (`globalPatch`), and
  * which a change made by hand turns into the bot's own (`ownAfter`).
  */
-import { toOfferedMode } from '@appubot/agent-runtime';
-import { BOT_FOLLOWS, LEVEL_MODE_ID, approvalLevel, type Bot, type BotFollow, type Settings } from '@appubot/protocol';
+import { toOfferedMode } from '@zuby/agent-runtime';
+import { BOT_FOLLOWS, LEVEL_MODE_ID, approvalLevel, type Bot, type BotFollow, type Settings } from '@zuby/protocol';
 
 type Patch = Partial<Pick<Bot, 'providerId' | 'modelId' | 'effort' | 'fast' | 'modelOptions' | 'modeId'>>;
 

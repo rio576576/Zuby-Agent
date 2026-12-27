@@ -11,11 +11,11 @@
  */
 import { closeSync, copyFileSync, existsSync, fsyncSync, linkSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { Bot, Channel, LibraryFolder, ChannelRequest, FileAttachment, Messenger, Group, Message, Routine, Settings, Thread, Device, PushRegistration } from '@appubot/protocol';
-import { APPUBOT_AI_PROVIDER_ID, LEVEL_MODE_ID, BotSchema, LibraryFolderSchema, GroupSchema, SettingsSchema, ThreadSchema, MessageSchema, creditModelAllowed, stripCitations, tidyVoiceSettings } from '@appubot/protocol';
-import { providerModes, toOfferedMode } from '@appubot/agent-runtime';
-import { compareMessages, historyPage, isMemoryNoticePart, isOldThreadLine, type HistoryPageOptions } from '@appubot/chat-core';
-import type { ProviderSpec } from '@appubot/agent-runtime';
+import type { Bot, Channel, LibraryFolder, ChannelRequest, FileAttachment, Messenger, Group, Message, Routine, Settings, Thread, Device, PushRegistration } from '@zuby/protocol';
+import { ZUBY_AI_PROVIDER_ID, LEVEL_MODE_ID, BotSchema, LibraryFolderSchema, GroupSchema, SettingsSchema, ThreadSchema, MessageSchema, creditModelAllowed, stripCitations, tidyVoiceSettings } from '@zuby/protocol';
+import { providerModes, toOfferedMode } from '@zuby/agent-runtime';
+import { compareMessages, historyPage, isMemoryNoticePart, isOldThreadLine, type HistoryPageOptions } from '@zuby/chat-core';
+import type { ProviderSpec } from '@zuby/agent-runtime';
 import type { Logger } from './util';
 import { silentLogger } from './util';
 import { followsOf, moveToAsk } from './services/globalDefaults';
@@ -297,7 +297,7 @@ function withOfferedModes(t: Thread): Thread {
  * keeps none of the other models in its lists or pick, and no fast mode (the session would refuse them anyway).
  */
 function creditTidyThread(t: Thread): Thread {
-  if (t.providerId !== APPUBOT_AI_PROVIDER_ID) return t;
+  if (t.providerId !== ZUBY_AI_PROVIDER_ID) return t;
   const models = t.models.filter((m) => creditModelAllowed(m.id));
   const keepModel = !t.modelId || creditModelAllowed(t.modelId);
   if (models.length === t.models.length && keepModel && !t.fast && !t.fastAvailable) return t;
@@ -306,7 +306,7 @@ function creditTidyThread(t: Thread): Thread {
   return next;
 }
 function creditTidyBot(b: Bot): Bot {
-  if (b.providerId !== APPUBOT_AI_PROVIDER_ID || (!b.fast && (!b.modelId || creditModelAllowed(b.modelId)))) return b;
+  if (b.providerId !== ZUBY_AI_PROVIDER_ID || (!b.fast && (!b.modelId || creditModelAllowed(b.modelId)))) return b;
   const next: Bot = { ...b, fast: false };
   if (next.modelId && !creditModelAllowed(next.modelId)) delete next.modelId;
   return next;
@@ -668,7 +668,7 @@ export class Store {
         ? {
           ...p.data, chatView: 'answers', defaultModeId: toOfferedMode(p.data.defaultProviderId, p.data.defaultModeId) || LEVEL_MODE_ID.ask,
           // Zuby Agent AI (the launch bonus) as the default agent: Sonnet or Haiku only
-          ...(p.data.defaultProviderId === APPUBOT_AI_PROVIDER_ID && p.data.defaultModelId && !creditModelAllowed(p.data.defaultModelId) ? { defaultModelId: '' } : {}),
+          ...(p.data.defaultProviderId === ZUBY_AI_PROVIDER_ID && p.data.defaultModelId && !creditModelAllowed(p.data.defaultModelId) ? { defaultModelId: '' } : {}),
         }
         : SettingsSchema.parse({});
     });

@@ -1,6 +1,6 @@
 /**
  * Model connections (Settings › Agents › Add): model providers and servers handed to OpenCode as providers of its own.
- * A provider from @appubot/connections' list (Anthropic, OpenRouter, Bedrock, Z.ai…), Ollama, LM Studio or any server
+ * A provider from @zuby/connections' list (Anthropic, OpenRouter, Bedrock, Z.ai…), Ollama, LM Studio or any server
  * of the user's own, each in the request shape it speaks: OpenAI Chat Completions through OpenCode's
  * `@ai-sdk/openai-compatible`, OpenAI Responses through `@ai-sdk/openai`, Anthropic Messages through
  * `@ai-sdk/anthropic` (all three ship inside OpenCode). They go in an inline config (`OPENCODE_CONFIG_CONTENT`, which
@@ -10,8 +10,8 @@
  */
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkConnection, connectionHeaders, presetBaseUrl, providerPreset, type ApiStyle, type Connection } from '@appubot/connections';
-import { newId, providerBase, slugify, type MethodParams, type MethodResult, type ModelEndpoint } from '@appubot/protocol';
+import { checkConnection, connectionHeaders, presetBaseUrl, providerPreset, type ApiStyle, type Connection } from '@zuby/connections';
+import { newId, providerBase, slugify, type MethodParams, type MethodResult, type ModelEndpoint } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg, notFound, RpcError } from '../util';
 import { t } from '../i18n';
@@ -119,7 +119,7 @@ export class ModelEndpointsService {
     return this.read().map(({ apiKey, ...e }) => ({ ...e, keySaved: !!apiKey }));
   }
 
-  /** A server by the provider key OpenCode knows it as, with its saved key: for Hey Appu's planner, which calls it directly. */
+  /** A server by the provider key OpenCode knows it as, with its saved key: for Hey Zuby's planner, which calls it directly. */
   server(providerKey: string): { baseUrl: string; apiKey?: string; name: string; api: ApiStyle } | undefined {
     const e = this.read().find((x) => x.providerKey === providerKey);
     return e ? { baseUrl: e.baseUrl, name: e.name, api: e.api ?? 'chat', ...(e.apiKey ? { apiKey: e.apiKey } : {}) } : undefined;

@@ -4,8 +4,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { Message } from '@appubot/protocol';
-import { MORE_REACTIONS, QUICK_REACTIONS, reactionBy } from '@appubot/chat-core';
+import type { Message } from '@zuby/protocol';
+import { MORE_REACTIONS, QUICK_REACTIONS, reactionBy } from '@zuby/chat-core';
 import { Plus, Smile } from '../../components/ui/icons';
 import { Icon, Tooltip, cn } from '../../components/ui';
 import { EMOJI_SURFACE, EmojiBar, useEmojiBurst } from '../../components/rare/EmojiReaction';

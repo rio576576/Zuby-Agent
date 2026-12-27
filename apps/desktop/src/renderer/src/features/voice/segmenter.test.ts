@@ -96,7 +96,7 @@ describe('splitAtPauses', () => {
 
 describe('joinSegments', () => {
   it('joins in order, dropping a full stop the next words carry on from', () => {
-    expect(joinSegments(['Hey Appu, I have a quick question.', ' What is the capital of Australia? '])).toBe('Hey Appu, I have a quick question. What is the capital of Australia?');
+    expect(joinSegments(['Hey Zuby, I have a quick question.', ' What is the capital of Australia? '])).toBe('Hey Zuby, I have a quick question. What is the capital of Australia?');
     expect(joinSegments(['I want to.', 'go home.', ''])).toBe('I want to go home.');
     expect(joinSegments(['Wait...', 'what?'])).toBe('Wait... what?');
     expect(joinSegments(['', '  '])).toBe('');

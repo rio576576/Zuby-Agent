@@ -21,7 +21,7 @@
  * who stayed behind. Its room comes too where the computer takes it (`groups.restore`, `roomForTarget`), else it starts
  * empty and says so. A group whose name is there starts unticked, as bots do.
  */
-import { BOT_EXPORT_PARTS, GROUP_RESTORE_CHARS_MAX, GROUP_RESTORE_CHATS_MAX, TRANSFER_BUNDLE_MAX, type BotExportInclude, type BotExportIncluded, type BotExportPart, type BotImportResult, type Exportable, type ExportableBot, type FileAttachment, type Group, type GroupMessage, type GroupRestoreChat, type SharedSkillText } from '@appubot/protocol';
+import { BOT_EXPORT_PARTS, GROUP_RESTORE_CHARS_MAX, GROUP_RESTORE_CHATS_MAX, TRANSFER_BUNDLE_MAX, type BotExportInclude, type BotExportIncluded, type BotExportPart, type BotImportResult, type Exportable, type ExportableBot, type FileAttachment, type Group, type GroupMessage, type GroupRestoreChat, type SharedSkillText } from '@zuby/protocol';
 import { t, tn } from '../../lib/i18n';
 
 export type ConflictChoice = 'skip' | 'replace' | 'copy';

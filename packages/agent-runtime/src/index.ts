@@ -1,5 +1,5 @@
 /**
- * @appubot/agent-runtime - ACP client that runs coding agents as child processes.
+ * @zuby/agent-runtime - ACP client that runs coding agents as child processes.
  */
 import { homedir, tmpdir } from 'node:os';
 import { basename, isAbsolute, join, resolve as resolvePath } from 'node:path';
@@ -11,7 +11,7 @@ import { getPathEntries, getPathString, resolveExecutable, setExtraPath } from '
 import { AgentSession, authMethodInfos, type SpawnSpec } from './process';
 import { applyLoginHome, mergeEnv, userEnv, withPath, withoutEnv } from './spawn';
 import { LOGOUT_ARGS, checkLogin, logoutCli, noteLoginRefused, noteLoginWorked } from './login';
-import { PROFILE_HOME_ENV, providerBase } from '@appubot/protocol';
+import { PROFILE_HOME_ENV, providerBase } from '@zuby/protocol';
 import { BUILTIN_PROVIDERS, DEFAULT_AUTH_COMMANDS, NODE_COMMAND, adapterCli, adapterCliEnv, adapterCliName, emptyStatus, mergeBuiltin, nodeRunEnv, probeProvider, profileSpec, providerCli, providerRuntimeEnv, withBuiltinLogins, withStartEffort } from './providers';
 import { captureBrowser, clearScratch, quirkCtx, quirksFor } from './quirks';
 import type { AgentRuntime, CreateSessionOptions, LoginEnv, ProviderSpec, ProviderStatus, RuntimeOptions, SessionInfo } from './types';
@@ -69,7 +69,7 @@ export function createAgentRuntime(opts: RuntimeOptions): AgentRuntime {
   /** this process's environment as every agent, login and logout starts from: `hideEnv` left out */
   const hostEnv = (): NodeJS.ProcessEnv => withoutEnv(process.env, opts.hideEnv ?? []);
   /** where agents that need folders of their own get them (`quirks.ts`) */
-  const dataDir = opts.dataDir ?? join(tmpdir(), 'appubot-runtime');
+  const dataDir = opts.dataDir ?? join(tmpdir(), 'zuby-runtime');
   /** agents whose throwaway folders were emptied in this run */
   const scratched = new Set<string>();
   let providers = new Map<string, ProviderSpec>(BUILTIN_PROVIDERS.map((p) => [p.id, structuredClone(p)]));
@@ -148,7 +148,7 @@ export function createAgentRuntime(opts: RuntimeOptions): AgentRuntime {
 
   /** where an agent's own scratch folders go: a person run as their own OS user keeps them in their home */
   function ownDataDir(login: LoginEnv | undefined): string {
-    return login?.runAs && login.loginHome ? join(login.loginHome, '.appubot') : dataDir;
+    return login?.runAs && login.loginHome ? join(login.loginHome, '.zuby') : dataDir;
   }
 
   function onInitialized(providerId: string, init: InitializeResponse): void {
@@ -416,10 +416,10 @@ export function createAgentRuntime(opts: RuntimeOptions): AgentRuntime {
     async logout(providerId, login) {
       const spec = getSpec(providerId);
       if (!LOGOUT_ARGS[providerBase(providerId)]) {
-        if (!statuses.get(providerId)?.canLogOut) return { ok: false, message: `${spec.name} can't be logged out from AppuBot.` };
+        if (!statuses.get(providerId)?.canLogOut) return { ok: false, message: `${spec.name} can't be logged out from Zuby Agent.` };
         const session = await handshakeSession(spec, login);
         try {
-          if (!(await session.logout(LOGOUT_TIMEOUT_MS))) return { ok: false, message: `${spec.name} can't be logged out from AppuBot.` };
+          if (!(await session.logout(LOGOUT_TIMEOUT_MS))) return { ok: false, message: `${spec.name} can't be logged out from Zuby Agent.` };
         } catch (err) {
           return { ok: false, message: errorMessage(err) };
         }

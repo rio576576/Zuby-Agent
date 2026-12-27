@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DashboardChartSchema } from '@appubot/protocol';
+import { DashboardChartSchema } from '@zuby/protocol';
 import { Chart, Funnel, Radar, Scatter, dateLabels, monotonePath, niceTicks, radarTop, spaced, unitFormat } from './charts';
 import { Candles, ganttBounds, ganttScale, ganttView, sankeyLayout } from './chartsMore';
 

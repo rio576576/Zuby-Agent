@@ -2,7 +2,7 @@
  * Computer use: a ComputerService that serializes actions, enforces pause, emits frames/actions,
  * on top of a pluggable backend - Cua Driver (in-process) or the Swift native helper.
  */
-import { computerUseSupported, isPurchaseLabel, machineName, newId, type ComputerAction, type ComputerFrame, type ComputerStatus, type ComputerTarget, type ScreenControl, type ScreenWait } from '@appubot/protocol';
+import { computerUseSupported, isPurchaseLabel, machineName, newId, type ComputerAction, type ComputerFrame, type ComputerStatus, type ComputerTarget, type ScreenControl, type ScreenWait } from '@zuby/protocol';
 import type { CoreCtx, CoreDeps, ImageCodec } from '../context';
 import { errMsg, Mutex, RpcError, sleep, truncate } from '../util';
 import { machineParams, t } from '../i18n';
@@ -17,7 +17,7 @@ import { asRead, follow, newView, readChanges, readWhole, listShows, showsText, 
 import { NativeHelperBackend } from './nativeHelperBackend';
 import { CallTimer, timingLine, type CallTiming, type Hop } from './computerTiming';
 import { ActorLeaseHolder } from './actorLease';
-import { CuaCallError, type CuaCall } from './heyAppu/desktop/ports';
+import { CuaCallError, type CuaCall } from './heyZuby/desktop/ports';
 export type { Perms, ScreenInfo, Shot, Rect, WindowGeometry, WindowSnapshot, ActOptions, Borrow, UserPlace, Opened, ComputerBackend } from './computerBackend';
 export { NEEDS_WINDOW_HINT, parseDetail, cuaModifier, pngSize, summarizeAction, AGENT_DIM, isBrowserApp, isWebArea, isPressable, launchArgs, findRunningApp } from './computerHelpers';
 export { shownText, isWeb, findLabel, CuaBackend } from './cuaBackend';
@@ -151,7 +151,7 @@ export class ComputerService {
   /** the bot's pointer on the computer's screen (see agentCursor.ts) */
   readonly cursor: AgentCursorController;
   private cursorWired = false;
-  /** bot turns (by their reply's id) that leave Zuby Agent where it is when they end: Hey Appu handed them over */
+  /** bot turns (by their reply's id) that leave Zuby Agent where it is when they end: Hey Zuby handed them over */
   private readonly behind = new Set<string>();
   /** background mode: a step waiting for the user to pause (in the status: the app and the tray say so) */
   private waiting: ComputerStatus['waiting'];
@@ -175,7 +175,7 @@ export class ComputerService {
   private gateStops = new Map<string, Set<() => void>>();
   /** your Zuby Agent computer: the thread whose bot has the screen, and when it last used it (bots take turns: gate) */
   private lease: { threadId: string; lastAt: number } | null = null;
-  /** who acts on this computer, Hey Appu or the bots: a bot's call is refused while Hey Appu runs (and the other way) */
+  /** who acts on this computer, Hey Zuby or the bots: a bot's call is refused while Hey Zuby runs (and the other way) */
   readonly actors = new ActorLeaseHolder(SCREEN_IDLE_MS);
   /** overrides SCREEN_IDLE_MS, CONTROL_WAIT_MS and SCREEN_WAIT_MS (tests) */
   screenIdleMs: number | null = null;
@@ -245,7 +245,7 @@ export class ComputerService {
     return this.helperT;
   }
 
-  /** Cua's driver for Hey Appu on Windows and Linux (heyAppu/desktop), once computer use runs on it; null elsewhere. */
+  /** Cua's driver for Hey Zuby on Windows and Linux (heyZuby/desktop), once computer use runs on it; null elsewhere. */
   async cuaCall(): Promise<CuaCall | null> {
     await this.whenReady();
     const b = this.backend;
@@ -518,7 +518,7 @@ export class ComputerService {
     return text ? `${line}\n${text}` : line;
   }
 
-  /** The bot's turn answering with `agentMessageId` doesn't bring Zuby Agent forward when it ends (a hand-off from Hey Appu). */
+  /** The bot's turn answering with `agentMessageId` doesn't bring Zuby Agent forward when it ends (a hand-off from Hey Zuby). */
   stayBehind(agentMessageId: string): void {
     this.behind.add(agentMessageId);
     // a turn that never ended (a restart) isn't waited for forever

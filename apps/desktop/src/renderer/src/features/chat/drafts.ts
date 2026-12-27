@@ -4,7 +4,7 @@
 
 import type { PendingImage } from './attachments';
 
-const KEY = 'appubot:drafts';
+const KEY = 'zuby:drafts';
 export const DRAFT_LIMIT = 100;
 const WRITE_MS = 300;
 

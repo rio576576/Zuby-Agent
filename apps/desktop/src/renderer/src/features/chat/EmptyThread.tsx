@@ -5,7 +5,7 @@
 // and what the system still has to allow as chips under it. Where its agent can't start (signed out, missing, off, a
 // start that failed) the card that says why and fixes it sits there instead (StartProblem.tsx).
 import type { ReactNode } from 'react';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { BotAvatar } from '../../components/ui';
 
 /** The empty chat's chip (the system's asks sit in a centred row of them): Suggestions.tsx `SetupPill chip` wears it. */

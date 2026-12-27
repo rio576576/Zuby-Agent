@@ -1,6 +1,6 @@
 // The Library's folders, pure: the tree of a bot's folders, a folder's path and depth, what a move menu lists, which
 // folders show as tiles, and moves split into batches. The page (LibraryView.tsx) keeps them; its tests share these.
-import { LIBRARY_FOLDER_DEPTH, LIBRARY_FOLDERS_MAX, LIBRARY_MOVE_MAX, type LibraryFolder, type LibraryFolderStats } from '@appubot/protocol';
+import { LIBRARY_FOLDER_DEPTH, LIBRARY_FOLDERS_MAX, LIBRARY_MOVE_MAX, type LibraryFolder, type LibraryFolderStats } from '@zuby/protocol';
 
 /** a folder as the page has it: with its count, its newest file's time and its newest few files */
 export type FolderInfo = LibraryFolder & LibraryFolderStats;

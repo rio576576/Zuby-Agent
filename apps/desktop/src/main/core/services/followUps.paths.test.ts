@@ -9,9 +9,9 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import type { Bot, GroupMessage, Message } from '@appubot/protocol';
-import type { TurnOp } from '@appubot/agent-runtime';
+import { GatewayClient } from '@zuby/client';
+import type { Bot, GroupMessage, Message } from '@zuby/protocol';
+import type { TurnOp } from '@zuby/agent-runtime';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -81,7 +81,7 @@ async function ask(bot: Bot, text: string, via: 'desktop' | 'channel' = 'desktop
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-followups-paths-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-followups-paths-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

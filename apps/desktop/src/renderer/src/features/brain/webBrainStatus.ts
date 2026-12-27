@@ -1,10 +1,10 @@
 /**
- * The account's brain's plan and usage in the web app (appu.bot/app), for Settings › Usage's cloud card: no Mac
+ * The account's brain's plan and usage in the web app (zuby.bot/app), for Settings › Usage's cloud card: no Mac
  * follows the brain there (`brain.view`), so the page reads `GET /v1/brain` itself with its own session (client
  * `BrainClient.status()`, set up by web/webCore.ts). Only while the brain answers as a gateway for the account.
  */
 import { create } from 'zustand';
-import type { BrainStatus, CloudAccountView } from '@appubot/protocol';
+import type { BrainStatus, CloudAccountView } from '@zuby/protocol';
 import { IS_WEB } from '../../lib/platform';
 import { useCloud } from '../cloud/cloudAccount';
 

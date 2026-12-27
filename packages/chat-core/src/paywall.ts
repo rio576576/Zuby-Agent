@@ -1,5 +1,5 @@
 /**
- * The paywall: ONE design, the landing page's plan cards (appu.bot/pricing). Every other surface draws its cards
+ * The paywall: ONE design, the landing page's plan cards (zuby.bot/pricing). Every other surface draws its cards
  * from here so they can't drift: the desktop's Settings › Billing (`Paywall.tsx`), the backend's account and team
  * pages, and the phone's paywall.
  *
@@ -12,8 +12,8 @@
  * A card, as the site draws it: its name and badge, the price, the button, one big figure (how much AI it gives next
  * to the first plan of its row, `AI_TIMES`, or its Usage Credits a month where the catalog says them, `gives`), "Everything in Pro, and:", then its rows in groups under small headings.
  */
-import type { CloudCatalog, CloudInterval, CloudPlanGives, CloudPrice, CloudShape, CloudWorkCatalogPlan } from '@appubot/protocol';
-import { CloudPlanId, CLOUD_CREDIT_BOOST, CLOUD_INCLUDED_MEMBERS, CLOUD_SEATS_MAX, CLOUD_TEAM_MEMBERS, cloudCreditIncludedUsd, cloudPlanSeats } from '@appubot/protocol';
+import type { CloudCatalog, CloudInterval, CloudPlanGives, CloudPrice, CloudShape, CloudWorkCatalogPlan } from '@zuby/protocol';
+import { CloudPlanId, CLOUD_CREDIT_BOOST, CLOUD_INCLUDED_MEMBERS, CLOUD_SEATS_MAX, CLOUD_TEAM_MEMBERS, cloudCreditIncludedUsd, cloudPlanSeats } from '@zuby/protocol';
 import { fitsMembers, groupThousands, moneyText, planStorageGb, upToMembersText, workPrice, YEARLY_SAVING } from './cloud';
 import { joinList } from './format';
 import { t, tn } from './i18n';

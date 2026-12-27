@@ -9,7 +9,7 @@ g.location ??= { search: '', hash: '', pathname: '/', origin: 'https://web.test'
 g.window ??= { addEventListener() {}, removeEventListener() {}, location: g.location };
 g.document ??= { visibilityState: 'visible', documentElement: { lang: '', dir: '' }, hasFocus: () => true, addEventListener() {}, removeEventListener() {} };
 
-const { CloudApiError } = await import('@appubot/client');
+const { CloudApiError } = await import('@zuby/client');
 const { createWebCore } = await import('./webCore');
 
 describe('a computer on demand on the web', () => {

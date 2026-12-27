@@ -1,5 +1,5 @@
-import type { ProviderOptionDescriptor } from "@appubot/protocol";
-import { getProviderOptionCurrentLabel } from "@appubot/protocol";
+import type { ProviderOptionDescriptor } from "@zuby/protocol";
+import { getProviderOptionCurrentLabel } from "@zuby/protocol";
 
 import { resolveEffortGlyph } from "./EffortGlyph";
 import { fillMessage, identityMessage, type MessageResolver } from "./messages";

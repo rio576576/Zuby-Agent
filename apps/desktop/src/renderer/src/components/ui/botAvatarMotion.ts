@@ -10,7 +10,7 @@
 import {
   BOT_ACTS, BOT_BREATH, BOT_CHEER, BOT_DOT_LOOP, BOT_DOTS, BOT_DOZE, BOT_EASE_CSS, BOT_LOOPS, BOT_MORPH, BOT_MOTION as M, BOT_PART_LOOPS, BOT_POSES, BOT_WORK_MOTION,
   type BotAct, type BotMood, type BotPartName, type BotTrack, type BotWork, type MotionEase, type MotionValue,
-} from '@appubot/chat-core';
+} from '@zuby/chat-core';
 
 /** The custom properties botAvatar.css and the overlay page use (the overlay puts them on :root). */
 export const BOT_MOTION_VARS: Readonly<Record<`--ab-${string}`, string | number>> = {

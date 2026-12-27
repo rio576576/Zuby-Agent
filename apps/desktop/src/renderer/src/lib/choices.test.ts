@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Settings } from '@appubot/protocol';
+import type { Settings } from '@zuby/protocol';
 
 vi.mock('./native', () => ({ native: () => ({ version: '1' }) }));
 vi.mock('./platform', () => ({ MACHINE: 'Mac' }));

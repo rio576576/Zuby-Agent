@@ -2,8 +2,8 @@
 // continues the prompt pill. ⌘↵ allows once, Esc rejects.
 // Adapted from Akeru Bot (MIT; see THIRD_PARTY_NOTICES.md).
 import { motion } from 'motion/react';
-import type { PermissionRequest } from '@appubot/protocol';
-import { argumentRows, rawCommand, rawPath, wantsTo } from '@appubot/chat-core';
+import type { PermissionRequest } from '@zuby/protocol';
+import { argumentRows, rawCommand, rawPath, wantsTo } from '@zuby/chat-core';
 import { Check, CreditCard, ShieldCheck, ShieldQuestion, X } from '../../components/ui/icons';
 import { Button, Icon, Kbd, cn, contextMenu, isDialogOpen } from '../../components/ui';
 import { optimisticCall } from '../../lib/optimistic';

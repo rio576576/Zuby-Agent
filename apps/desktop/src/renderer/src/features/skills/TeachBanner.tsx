@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { TeachSession } from '@appubot/protocol';
-import { serverOfSlot } from '@appubot/chat-core';
+import type { TeachSession } from '@zuby/protocol';
+import { serverOfSlot } from '@zuby/chat-core';
 import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, CheckCircle2, X } from '../../components/ui/icons';
 import { Button, Icon, Spinner } from '../../components/ui';

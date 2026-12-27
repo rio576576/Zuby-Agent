@@ -6,8 +6,8 @@
  * cloud computer (the plans, the browser's sign-in and checkout, then the computer itself) or this one, free (the AI
  * its bots run on, permissions, a phone, and done).
  */
-import type { CloudAccountView } from '@appubot/protocol';
-import { computerDisplayName, computerSlot } from '@appubot/chat-core';
+import type { CloudAccountView } from '@zuby/protocol';
+import { computerDisplayName, computerSlot } from '@zuby/chat-core';
 import { canWork, cloudPhase, computerAsView, extraComputers, hasComputer, ownComputerName, phaseWords, teamAsView } from '../cloud/cloudView';
 
 export type OnboardingStep = 'welcome' | 'tour' | 'demo' | 'heard' | 'computer' | 'plans' | 'cloud' | 'agents' | 'permissions' | 'pair' | 'follow' | 'done';

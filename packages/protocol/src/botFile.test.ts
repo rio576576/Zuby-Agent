@@ -5,7 +5,7 @@ import { BotSchema, RoutineSchema } from './entities';
 const bot = BotSchema.parse({
   id: 'bot_ada', slug: 'ada', name: 'Ada', color: '#1FBFAE', shape: 'hex', job: 'Sorts my inbox every morning',
   instructions: 'Read Gmail, label what matters and write me a short summary.', providerId: 'claude-code', modelId: 'claude-sonnet-4-5',
-  modeId: 'bypassPermissions', workspace: '/Users/sarthak/AppuBot/ada', computerUse: true, appsOff: ['slack'],
+  modeId: 'bypassPermissions', workspace: '/Users/sarthak/Zuby Agent/ada', computerUse: true, appsOff: ['slack'],
   passwordVaults: ['vault-1'], memberId: 'member_9', pinned: true, chief: true, createdAt: 1, updatedAt: 2,
 });
 const routine = (over: Record<string, unknown> = {}) => RoutineSchema.parse({ id: 'r1', botId: 'bot_ada', name: 'Morning sort', prompt: 'Sort the inbox.', schedule: '0 8 * * 1-5', deliverTo: 'notify', enabled: true, lastThreadId: 'thread_secret', createdAt: 1, updatedAt: 1, ...over });
@@ -118,7 +118,7 @@ describe('botFileFrom', () => {
   });
 
   it('strips the person\'s own paths: the bot\'s folder and home folders on every system', () => {
-    const file = botFileFrom(source({ bot: { ...bot, instructions: 'Save to /Users/sarthak/AppuBot/ada/out, read /home/sarthak/notes.md, C:\\Users\\Sarthak\\Desktop\\a.txt and /root/x' } }));
+    const file = botFileFrom(source({ bot: { ...bot, instructions: 'Save to /Users/sarthak/Zuby Agent/ada/out, read /home/sarthak/notes.md, C:\\Users\\Sarthak\\Desktop\\a.txt and /root/x' } }));
     expect(file.instructions).not.toMatch(/sarthak/i);
     expect(file.instructions).not.toContain('/root');
     expect(file.instructions).toContain('~/Zuby Agent/out');
@@ -160,8 +160,8 @@ describe('parseBotFile', () => {
     expect(reason('')).toBe('empty');
     expect(reason('not json')).toBe('not-json');
     expect(reason('{"name":"x"}')).toBe('not-a-bot-file');
-    expect(reason('{"format":"appubot.bot/v2","name":"x"}')).toBe('newer');
-    expect(reason('{"format":"appubot.bot/v1"}')).toBe('invalid');
+    expect(reason('{"format":"zuby.bot/v2","name":"x"}')).toBe('newer');
+    expect(reason('{"format":"zuby.bot/v1"}')).toBe('invalid');
     expect(reason(JSON.stringify({ format: BOT_FILE_FORMAT, name: 'x', instructions: 'a'.repeat(600_000) }))).toBe('too-large');
   });
 
@@ -180,12 +180,12 @@ describe('parseBotFile', () => {
 
 describe('names and addresses', () => {
   it('names the file after the bot', () => {
-    expect(botFileName({ name: 'Café Brief!' })).toBe('cafe-brief.appubot');
-    expect(botFileName({ name: '🤖' })).toBe('bot.appubot');
+    expect(botFileName({ name: 'Café Brief!' })).toBe('cafe-brief.zuby');
+    expect(botFileName({ name: '🤖' })).toBe('bot.zuby');
   });
 
   it('builds the directory address only for a real slug', () => {
-    expect(directoryBotFileUrl('news-brief')).toBe('https://appu.bot/directory/news-brief.appubot');
+    expect(directoryBotFileUrl('news-brief')).toBe('https://zuby.bot/directory/news-brief.zuby');
     expect(directoryBotFileUrl('../etc')).toBeNull();
     expect(directoryBotFileUrl('a')).toBeNull();
     expect(directoryBotFileUrl('News')).toBeNull();
@@ -193,7 +193,7 @@ describe('names and addresses', () => {
 });
 
 describe('parseDirectoryIndex', () => {
-  const entry = { slug: 'news-brief', name: 'News Brief', description: 'A short brief.', category: 'research', tags: ['news'], look: { character: 'hex', color: '#1FBFAE' }, author: { name: 'Zuby Agent', x: 'appudotbot', url: null, official: true }, version: '1.0.0', routines: [{ name: 'Morning brief', schedule: '0 8 * * *' }], apps: ['gmail'], approval: 'full', adds: 120, publishedAt: '2026-12-06T14:00:00Z', updatedAt: '2026-12-06T14:00:00Z', page: 'https://appu.bot/directory/news-brief', file: 'https://appu.bot/directory/news-brief.appubot', sha256: 'ab', cover: 'https://evil.example/x.png' };
+  const entry = { slug: 'news-brief', name: 'News Brief', description: 'A short brief.', category: 'research', tags: ['news'], look: { character: 'hex', color: '#1FBFAE' }, author: { name: 'Zuby Agent', x: 'zubydotbot', url: null, official: true }, version: '1.0.0', routines: [{ name: 'Morning brief', schedule: '0 8 * * *' }], apps: ['gmail'], approval: 'full', adds: 120, publishedAt: '2026-12-06T14:00:00Z', updatedAt: '2026-12-06T14:00:00Z', page: 'https://zuby.bot/directory/news-brief', file: 'https://zuby.bot/directory/news-brief.zuby', sha256: 'ab', cover: 'https://evil.example/x.png' };
 
   it('reads the list, a shape named as character included, and drops a cover from elsewhere', () => {
     const index = parseDirectoryIndex({ version: 1, updatedAt: '2026-12-06T15:00:00Z', categories: [{ id: 'research', name: 'Research', count: 1 }], bots: [entry] });

@@ -3,7 +3,7 @@
  * No I/O; unit-tested in normalize.test.ts.
  */
 import type { ContentBlock, SessionConfigOption, SessionUpdate, ToolCallContent, ToolCallUpdate } from '@agentclientprotocol/sdk';
-import { tidyModels, type Part, type SessionMode, type SessionModel, type SlashCommand, type ToolContent } from '@appubot/protocol';
+import { tidyModels, type Part, type SessionMode, type SessionModel, type SlashCommand, type ToolContent } from '@zuby/protocol';
 import type { ClaudeRateLimitInfo, TurnOp } from './types';
 
 export type ToolCallPart = Extract<Part, { type: 'tool_call' }>;
@@ -31,8 +31,8 @@ function looksLikeComputerTool(name: unknown, title: unknown, rawInput: unknown)
   return false;
 }
 
-/** Human labels for Zuby Agent's own MCP bridge tools (agents report them as e.g. `mcp__appubot__send_file`). */
-const APPUBOT_TOOL_TITLES: Record<string, string> = {
+/** Human labels for Zuby Agent's own MCP bridge tools (agents report them as e.g. `mcp__zuby__send_file`). */
+const ZUBY_TOOL_TITLES: Record<string, string> = {
   send_file: 'Send file to you',
   show_page: 'Show you a page',
   create_document: 'Make a document',
@@ -102,11 +102,11 @@ const APPUBOT_TOOL_TITLES: Record<string, string> = {
 };
 
 /**
- * The Zuby Agent bridge tool a raw tool title names (`mcp__appubot__ask_user`, `mcp.appubot.ask_user`, `appubot.ask_user`, OpenCode's
- * `appubot_ask_user`, Cursor's `appubot-ask_user: ask_user` → `ask_user`), if any.
+ * The Zuby Agent bridge tool a raw tool title names (`mcp__zuby__ask_user`, `mcp.zuby.ask_user`, `zuby.ask_user`, OpenCode's
+ * `zuby_ask_user`, Cursor's `zuby-ask_user: ask_user` → `ask_user`), if any.
  */
 export function bridgeToolName(title: string | null | undefined): string | undefined {
-  return /^(?:mcp(?:__|[./:_-]))?(?:appubot__|appubot[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec((title ?? '').trim())?.[1];
+  return /^(?:mcp(?:__|[./:_-]))?(?:zuby__|zuby[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec((title ?? '').trim())?.[1];
 }
 
 /** The same from a tool call's input, where an agent names the server and tool (Cursor: `providerIdentifier`, `toolName`). */
@@ -115,7 +115,7 @@ export function bridgeToolFromInput(input: unknown): string | undefined {
   const o = input as Record<string, unknown>;
   const server = o.providerIdentifier ?? o.server ?? o.serverName;
   const tool = o.toolName ?? o.tool;
-  return server === 'appubot' && typeof tool === 'string' && /^[a-z_]+$/.test(tool) ? tool : undefined;
+  return server === 'zuby' && typeof tool === 'string' && /^[a-z_]+$/.test(tool) ? tool : undefined;
 }
 
 /**
@@ -138,10 +138,10 @@ function asWorkspaceTool(part: ToolCallPart, name: string): void {
   if (typeof newText === 'string') part.content = [{ type: 'diff', path, oldText: name === 'edit_file' && typeof input.old_text === 'string' ? input.old_text : null, newText }];
 }
 
-/** `mcp__appubot__send_file` / `appubot.send_file` / `appubot/send_file` → "Send file to you"; other titles unchanged. */
+/** `mcp__zuby__send_file` / `zuby.send_file` / `zuby/send_file` → "Send file to you"; other titles unchanged. */
 export function friendlyToolTitle(title: string): string {
   const name = bridgeToolName(title);
-  return (name && APPUBOT_TOOL_TITLES[name]) || title;
+  return (name && ZUBY_TOOL_TITLES[name]) || title;
 }
 
 export function mapToolKind(kind: unknown, name?: unknown, title?: unknown, rawInput?: unknown): ToolKindValue {

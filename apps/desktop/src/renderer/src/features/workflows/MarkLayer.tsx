@@ -7,7 +7,7 @@
 // toolbar over it changes how it looks. Every change goes through the board's own undo.
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { WORKFLOW_NOTE_SIDE, newId, type WorkflowAnnotation } from '@appubot/protocol';
+import { WORKFLOW_NOTE_SIDE, newId, type WorkflowAnnotation } from '@zuby/protocol';
 import { BringToFront, Copy, Lock, SendToBack, Trash2, Unlock } from '../../components/ui/icons';
 import { inFocusedField, openContextMenu } from '../../components/ui';
 import { shortcut } from '../../lib/platform';

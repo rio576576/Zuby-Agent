@@ -18,11 +18,11 @@ describe('support chat (Chatwoot)', () => {
 
   it('sends Chatwoot a user agent without the app’s name in it', () => {
     const plain = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Electron/44.7.0 Safari/537.36';
-    expect(chatwootUserAgent(plain.replace('Chrome/', 'AppuBot/2026.1205.1 Chrome/'))).toBe(plain);
-    expect(chatwootUserAgent(plain.replace('Chrome/', 'appubot/0.1.0 Chrome/'))).toBe(plain);
+    expect(chatwootUserAgent(plain.replace('Chrome/', 'Zuby Agent/2026.1205.1 Chrome/'))).toBe(plain);
+    expect(chatwootUserAgent(plain.replace('Chrome/', 'Zuby Agent/0.1.0 Chrome/'))).toBe(plain);
     expect(chatwootUserAgent(`${plain} Zuby Agent`)).toBe(plain);
     expect(chatwootUserAgent(plain)).toBe(plain);
-    expect(chatwootUserAgent(plain.replace('Safari/', 'MyAppuBotHelper/1 Safari/'))).toContain('MyAppuBotHelper/1');
+    expect(chatwootUserAgent(plain.replace('Safari/', 'MyZubyAgentHelper/1 Safari/'))).toContain('MyZubyAgentHelper/1');
   });
 
   it('knows Chatwoot’s pages from others', () => {
@@ -30,8 +30,8 @@ describe('support chat (Chatwoot)', () => {
     expect(isChatwootPage('http://app.chatwoot.com/widget')).toBe(false);
     expect(isChatwootPage('https://app.chatwoot.com.evil.com/')).toBe(false);
     expect(isChatwootPage('https://www.chatwoot.com/')).toBe(false);
-    expect(isChatwootPage('https://appu.bot')).toBe(false);
-    expect(isChatwootPage('https://appubot.com')).toBe(false);
+    expect(isChatwootPage('https://zuby.bot')).toBe(false);
+    expect(isChatwootPage('https://zuby.com')).toBe(false);
     expect(isChatwootPage('not a url')).toBe(false);
   });
 

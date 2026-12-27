@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APPUBOT_AI_PROVIDER_ID, CLAUDE_MODEL_CATALOG, profileId, providerBase } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, CLAUDE_MODEL_CATALOG, profileId, providerBase } from '@zuby/protocol';
 import { createAgentRuntime } from './index';
 import { APPROVAL_MODES, BUILTIN_PROVIDERS, CLAUDE_MCP_BLOCKING, builtinInstallHint, emptyStatus, withBuiltinLogins, adapterCli, agentModeFor, providerRuntimeEnv, providerSessionMeta, isNoAskMode, permissionChoice, profileSpec, providerModes, toOfferedMode } from './providers';
 
@@ -146,7 +146,7 @@ describe('providerSessionMeta: Claude Code model catalog', () => {
   });
 
   it('gives Zuby Agent AI (the launch bonus) only the Sonnet and Haiku rows, none for a wider context window', () => {
-    const rows = (providerSessionMeta({ ...claude, id: APPUBOT_AI_PROVIDER_ID }) as { claudeCode: { options: { settings: { modelPicker: { options: { model: string }[] } } } } }).claudeCode.options.settings.modelPicker.options;
+    const rows = (providerSessionMeta({ ...claude, id: ZUBY_AI_PROVIDER_ID }) as { claudeCode: { options: { settings: { modelPicker: { options: { model: string }[] } } } } }).claudeCode.options.settings.modelPicker.options;
     expect(rows.map((r) => r.model)).toEqual(['claude-sonnet-5', 'claude-sonnet-4-6', 'claude-haiku-4-5']);
   });
 

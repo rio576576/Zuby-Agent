@@ -1,8 +1,8 @@
-import { APP_MARK, appMarkEyes } from '@appubot/chat-core';
+import { APP_MARK, appMarkEyes } from '@zuby/chat-core';
 import appIcon from '../../assets/app-icon.png';
 import { cn } from './cn';
 
-/** Zuby Agent's app icon (Appu: the orange tile with two white eyes; `scripts/make-icon.mjs` renders it from the Icon Composer bundle). */
+/** Zuby Agent's app icon (zuby: the orange tile with two white eyes; `scripts/make-icon.mjs` renders it from the Icon Composer bundle). */
 export function Logo({ size = 40, className }: { size?: number; className?: string }) {
   return <img src={appIcon} width={size} height={size} alt="Zuby Agent" draggable={false} className={className} />;
 }

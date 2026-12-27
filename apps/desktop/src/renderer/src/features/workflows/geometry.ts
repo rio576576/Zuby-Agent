@@ -1,7 +1,7 @@
 // The board's geometry: the camera (where the board sits and how far it's zoomed), snapping, where a step's ports
 // are, the line a connection draws, and what fits in a box. Pure, so the board and its tests share it.
-import { WORKFLOW_GRID, WORKFLOW_PORTS, type WorkflowBranch, type WorkflowNode } from '@appubot/protocol';
-import { nodeSize } from '@appubot/chat-core';
+import { WORKFLOW_GRID, WORKFLOW_PORTS, type WorkflowBranch, type WorkflowNode } from '@zuby/protocol';
+import { nodeSize } from '@zuby/chat-core';
 
 export const ZOOM_MIN = 0.25;
 export const ZOOM_MAX = 2;

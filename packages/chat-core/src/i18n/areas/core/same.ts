@@ -1,7 +1,7 @@
 import type { LocaleCode } from '../../locales';
 
-/** Hey Appu is a name */
-const name = ['settings.page.heyAppu'];
+/** Hey Zuby is a name */
+const name = ['settings.page.heyZuby'];
 
 /**
  * Keys whose text is rightly the English word for word in a language (a name, a loanword the language uses as it is),

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { LiveCallStatus } from '@appubot/protocol';
+import type { LiveCallStatus } from '@zuby/protocol';
 import { setState } from '../../lib/store';
 import { LiveSession, LiveUnavailable, liveRefusal, nextCaption } from './liveCall';
 

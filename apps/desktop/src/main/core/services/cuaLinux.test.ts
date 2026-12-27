@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ComputerAction } from '@appubot/protocol';
+import type { ComputerAction } from '@zuby/protocol';
 import { silentLogger, sleep } from '../util';
 import type { ActOptions, Borrow } from './computerBackend';
 import { LinuxRoutes, elementAt, frontPastPanels, scrollBarFor, type RouteHost, type SeenElement } from './cuaLinux';

@@ -20,7 +20,7 @@
  * owns belong to them, and they see another person's bots only once shared. Devices of a computer with no team (a Mac's own
  * window and phones, a personal cloud computer no one else joined) are never checked here.
  */
-import { WORKFLOW_CHAT_RUN, type Bot, type Dashboard, type Group, type LibraryFolders, type MethodName, type Thread, type Workflow, type WorkflowFolders, type WorkflowPlace, type WorkflowRun } from '@appubot/protocol';
+import { WORKFLOW_CHAT_RUN, type Bot, type Dashboard, type Group, type LibraryFolders, type MethodName, type Thread, type Workflow, type WorkflowFolders, type WorkflowPlace, type WorkflowRun } from '@zuby/protocol';
 import type { CoreCtx } from './context';
 import { publicDoor } from './mode';
 import type { FileRecord } from './store';
@@ -357,7 +357,7 @@ export function seesFile(ctx: CoreCtx, f: Pick<FileRecord, 'threadId' | 'person'
 }
 
 /** a whole copy of someone's work, made for them: "Download everything", a backup's download, a bot's export */
-const COPY = /^appubot-export-.*\.zip$|\.appubot-backup$|\.appubot-bot\.zip$/;
+const COPY = /^zuby-export-.*\.zip$|\.zuby-backup$|\.zuby-bot\.zip$/;
 
 /**
  * Whether a device may fetch a stored file it has the id of. One of no chat with nobody kept for it is a picture of a card

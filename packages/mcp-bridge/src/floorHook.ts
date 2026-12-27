@@ -1,11 +1,11 @@
 /**
  * The floor as Claude Code's pre-tool hook (`bridge.mjs --floor-hook`): Claude Code runs it before every shell
- * command at any permission mode, Auto and Bypass included, where no approval reaches AppuBot. It reads the hook's
+ * command at any permission mode, Auto and Bypass included, where no approval reaches Zuby Agent. It reads the hook's
  * JSON on stdin and refuses (exit 2, the reason on stderr, which Claude reads) a command no level allows (protocol
  * `neverAllowed`); anything else goes on to the mode's own rules.
  */
 import { homedir } from 'node:os';
-import { FLOOR_TEXT, commandOfInput, neverAllowed } from '@appubot/protocol';
+import { FLOOR_TEXT, commandOfInput, neverAllowed } from '@zuby/protocol';
 
 /** The refusal Claude reads, or undefined to let the command through. */
 export function floorVerdict(input: string, home = homedir()): string | undefined {

@@ -78,9 +78,9 @@ describe('what an open tab asks', () => {
 
   it('a sign-out in another tab of this browser checks the session at once', async () => {
     const { core, overview } = await start();
-    heard.storage?.({ key: 'appubot:web:settings' });
+    heard.storage?.({ key: 'zuby:web:settings' });
     expect(overview).not.toHaveBeenCalled();
-    heard.storage?.({ key: 'appubot:web:signedOutAt' });
+    heard.storage?.({ key: 'zuby:web:signedOutAt' });
     expect(overview).toHaveBeenCalledTimes(1);
     core.close();
   });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { WorkflowNode } from '@appubot/protocol';
+import type { WorkflowNode } from '@zuby/protocol';
 import { WORKFLOW_FILE_ASSET_MAX_BYTES, decodeWorkflowFile, encodeWorkflowFile, fileUploads, looksSecret, matchBots, workflowFileName, workflowFiles, workflowFromFile } from './workflowFile';
 
 const nodes = [
@@ -15,7 +15,7 @@ describe('workflow files', () => {
   it('writes each bot by name, once, and reads the file back', () => {
     const out = encode();
     if (!out.ok) throw new Error('refused');
-    expect(out.name).toBe('Morning.appubot-workflow.json');
+    expect(out.name).toBe('Morning.zuby-workflow.json');
     expect(out.text).not.toContain('bot_ada_123');
     const back = decodeWorkflowFile(out.text, '1.4.0');
     if (!back.ok) throw new Error(back.problem.kind);
@@ -57,9 +57,9 @@ describe('workflow files', () => {
   it('says why a file can\'t be read: not a workflow, damaged, or from a newer app', () => {
     expect(decodeWorkflowFile('hello', '1.0.0')).toEqual({ ok: false, problem: { kind: 'not-file' } });
     expect(decodeWorkflowFile('{"format":"other"}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'not-file' } });
-    expect(decodeWorkflowFile('{"format":"appubot.workflow","version":1,"name":"","nodes":[]}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'invalid' } });
-    expect(decodeWorkflowFile('{"format":"appubot.workflow","version":2,"minAppVersion":"9.1.0","name":"X","nodes":[]}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'newer', minAppVersion: '9.1.0', steps: [] } });
-    expect(decodeWorkflowFile('{"format":"appubot.workflow","version":1,"minAppVersion":"0.9.0","name":"X","nodes":[{"id":"q","kind":"teleport","x":0,"y":0}]}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'newer', minAppVersion: null, steps: ['teleport'] } });
+    expect(decodeWorkflowFile('{"format":"zuby.workflow","version":1,"name":"","nodes":[]}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'invalid' } });
+    expect(decodeWorkflowFile('{"format":"zuby.workflow","version":2,"minAppVersion":"9.1.0","name":"X","nodes":[]}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'newer', minAppVersion: '9.1.0', steps: [] } });
+    expect(decodeWorkflowFile('{"format":"zuby.workflow","version":1,"minAppVersion":"0.9.0","name":"X","nodes":[{"id":"q","kind":"teleport","x":0,"y":0}]}', '1.0.0')).toEqual({ ok: false, problem: { kind: 'newer', minAppVersion: null, steps: ['teleport'] } });
   });
 
   it('carries the files its file steps hold, once each, and puts them back on the copy\'s steps', () => {
@@ -94,7 +94,7 @@ describe('workflow files', () => {
   });
 
   it('makes a safe file name', () => {
-    expect(workflowFileName('a/b: c?')).toBe('a-b- c-.appubot-workflow.json');
-    expect(workflowFileName('  ')).toBe('workflow.appubot-workflow.json');
+    expect(workflowFileName('a/b: c?')).toBe('a-b- c-.zuby-workflow.json');
+    expect(workflowFileName('  ')).toBe('workflow.zuby-workflow.json');
   });
 });

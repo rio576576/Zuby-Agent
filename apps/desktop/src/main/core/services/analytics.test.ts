@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ANALYTICS_EVENTS, type TrackItem } from '@appubot/chat-core/analytics';
-import { SettingsSchema, type Message } from '@appubot/protocol';
+import { ANALYTICS_EVENTS, type TrackItem } from '@zuby/chat-core/analytics';
+import { SettingsSchema, type Message } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { silentLogger } from '../util';
 import { AnalyticsService } from './analytics';
@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 function setup(o: { version?: string; clientId?: string | null; app?: 'desktop' | 'cloud'; files?: Record<string, string>; model?: string; devices?: Record<string, string> } = {}) {
-  dir ||= mkdtempSync(join(tmpdir(), 'appubot-analytics-'));
+  dir ||= mkdtempSync(join(tmpdir(), 'zuby-analytics-'));
   for (const [name, value] of Object.entries(o.files ?? {})) writeFileSync(join(dir, name), value);
   const turns = new Set<(e: TurnCompleted) => void>();
   const bus = new Set<(e: { event: string; payload: unknown }) => void>();
@@ -269,7 +269,7 @@ describe('analytics on the computer', () => {
     a.svc.featureFromWindow('voice_note');
     a.svc.featureFromWindow('voice_note');
     a.svc.featureFromWindow('settings');
-    a.svc.windowError({ name: 'TypeError', message: 'failed for ann@x.io at /Users/ann/notes.md', stack: 'TypeError: x\n    at f (/Users/ann/AppuBot.app/Contents/Resources/app.asar/out/renderer/index.js:1:2)' });
+    a.svc.windowError({ name: 'TypeError', message: 'failed for ann@x.io at /Users/ann/notes.md', stack: 'TypeError: x\n    at f (/Users/ann/Zuby Agent.app/Contents/Resources/app.asar/out/renderer/index.js:1:2)' });
     await a.svc.flush();
     expect(a.events()).toEqual(['bot_created', 'checkout_started', 'feature_used']);
     expect(a.props('bot_created')).toEqual([{ from: 'template' }]);

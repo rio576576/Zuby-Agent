@@ -9,9 +9,9 @@
  * listed on the Usage page and beside a group's room (SandboxList.tsx).
  */
 import { create } from 'zustand';
-import { computerStep, onBrain } from '@appubot/chat-core';
-import type { CloudAccountView, SandboxComputer, SandboxComputers, SandboxStart, SandboxStatus } from '@appubot/protocol';
-import { sandboxDesktopLink } from '@appubot/client';
+import { computerStep, onBrain } from '@zuby/chat-core';
+import type { CloudAccountView, SandboxComputer, SandboxComputers, SandboxStart, SandboxStatus } from '@zuby/protocol';
+import { sandboxDesktopLink } from '@zuby/client';
 import { GatewayError, type GatewayLike } from '../../lib/gateway';
 import { brainOwnView, type CloudPhase } from '../cloud/cloudView';
 import type { LinkConn } from '../cloud/screenView';

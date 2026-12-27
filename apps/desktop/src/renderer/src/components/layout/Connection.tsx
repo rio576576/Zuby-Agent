@@ -72,8 +72,8 @@ export function Splash({ error }: { error?: string }) {
       <div className="no-drag relative flex flex-col items-center gap-4 text-center">
         {error ? <Logo size={48} /> : (
           // starting: the icon comes alive instead of a spinner (splash.css)
-          <div role="status" aria-label={t('ui.loading')} className="splash-appu" style={{ '--s': '64px' } as React.CSSProperties}>
-            <div className="splash-appu-eyes"><span className="splash-appu-eye" /><span className="splash-appu-eye" /></div>
+          <div role="status" aria-label={t('ui.loading')} className="splash-zuby" style={{ '--s': '64px' } as React.CSSProperties}>
+            <div className="splash-zuby-eyes"><span className="splash-zuby-eye" /><span className="splash-zuby-eye" /></div>
           </div>
         )}
         {error ? (

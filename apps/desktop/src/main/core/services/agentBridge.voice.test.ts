@@ -3,7 +3,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId, type Bot, type FileAttachment, type Message } from '@appubot/protocol';
+import { newId, type Bot, type FileAttachment, type Message } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { RpcError, silentLogger } from '../util';
@@ -29,7 +29,7 @@ const useVoice = (v: ReturnType<typeof fakeVoice>) => { (core.services as unknow
 const ctx = () => ({ botId: bot.id, threadId: core.services.threads.chatFor(bot.id).id });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-bridge-voice-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-bridge-voice-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -59,7 +59,7 @@ describe('transcribe_audio', () => {
 
   it('hears OGG here and anything else through the app\'s decoder', async () => {
     const v = useVoice(fakeVoice());
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-hear-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-hear-'));
     try {
       writeFileSync(join(dir, 'note.ogg'), 'OggS....');
       writeFileSync(join(dir, 'clip.m4a'), '....ftyp');
@@ -74,7 +74,7 @@ describe('transcribe_audio', () => {
 
   it('tells the bot plainly when the speech model is missing', async () => {
     useVoice(fakeVoice({ stt: false }));
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-hear-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-hear-'));
     try {
       writeFileSync(join(dir, 'note.ogg'), 'OggS....');
       await expect(core.services.agentBridge.transcribe(ctx(), join(dir, 'note.ogg'))).rejects.toThrow(

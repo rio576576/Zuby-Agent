@@ -3,7 +3,7 @@ import {
   ProviderInstanceId,
   createModelSelection,
   type ModelSelection,
-} from "@appubot/protocol";
+} from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import {

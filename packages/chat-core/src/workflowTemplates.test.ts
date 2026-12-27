@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WORKFLOW_NODE_KINDS } from '@appubot/protocol';
+import { WORKFLOW_NODE_KINDS } from '@zuby/protocol';
 import { TEMPLATE_THUMB, WORKFLOW_TEMPLATES, templateBoard, templateStartsItself, templateThumb, templatesOffered } from './workflowTemplates';
 
 const byId = (id: string) => WORKFLOW_TEMPLATES.find((x) => x.id === id)!;

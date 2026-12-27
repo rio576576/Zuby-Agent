@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useState, type ReactNode } from 'react';
 import { Button, Icon, SETTINGS_CARD, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SETTINGS_SECTION_TITLE, SettingsCard, Skeleton, cn } from '../../../components/ui';
 import { AlertCircle, RotateCw } from '../../../components/ui/icons';
-import { fileManagerName } from '@appubot/protocol';
+import { fileManagerName } from '@zuby/protocol';
 import { t } from '../../../lib/i18n';
 import { PLATFORM } from '../../../lib/platform';
 import { settingsPartAnchor, type SettingsSection } from '../../../lib/store';

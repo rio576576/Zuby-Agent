@@ -1,6 +1,6 @@
 /** This Mac's own settings and system info stay this Mac's with another computer on screen (lib/thisMac.ts). */
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Settings, SystemInfo } from '@appubot/protocol';
+import type { Settings, SystemInfo } from '@zuby/protocol';
 import { setActiveComputer, setCloudGateway, type GatewayLike } from './gateway';
 import { macSettingsOf, macSystemOf } from './store';
 

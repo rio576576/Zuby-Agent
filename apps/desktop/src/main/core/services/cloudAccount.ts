@@ -25,7 +25,7 @@
  * unless the account read lists it.
  *
  * Nothing needs this service: a phone talks to the backend itself with the same client and pairs as the owner of a
- * cloud computer bought on the web. `APPUBOT_CLOUD_FAKE` (dev) puts an in-process fake
+ * cloud computer bought on the web. `ZUBY_CLOUD_FAKE` (dev) puts an in-process fake
  * backend behind it (`cloudFake.ts`).
  */
 import { existsSync, readFileSync, rmSync } from 'node:fs';
@@ -34,11 +34,11 @@ import { WebSocket } from 'ws';
 import {
   ACCOUNT_URL, ROOM_ID_RE, type CloudServerClaim, type CloudServerClaimStatus, type CloudServerConnection,
   CLOUD_NOTICES_POLL_MS, CLOUD_SIGNED_IN_LINK, ConnectTicketResponseSchema, fromBase64Url, newId, toBase64Url, type ConnectTicketResponse,
-  type CloudCreditSettings, type CloudPromo, type CloudSupportIdentity, type HeyAppuCloudToken, type CloudAccountView, type CloudBackupList, type CloudOverview, type CloudRepairRequest, type CloudRepairResponse, type CloudTeam, type CloudTeamLogins, type CloudTeamRole, type CloudTeamView, type CloudCheckoutRequest, type CloudComputer, type CloudConnection, type CloudDevice, type CloudNotice, type CloudPairedDevice, type CloudPairedDevices, type CloudPlanChangePreview, type CloudPlanChangeRequest, type CloudPlanChangeResponse, type CloudWorkspace, type CloudWorkspaceView, type PairResponse,
-} from '@appubot/protocol';
-import type { Credits, CreditsHistory, SandboxComputers, SandboxPick, SandboxScreen, SandboxStart, SandboxStatus } from '@appubot/protocol';
-import { CloudApi, CloudApiError, cloudDirectUrl, directSession, relayFetch, relaySession, sandboxDesktopLink, startPkce, type CloudScope, type RelayTransportCtor } from '@appubot/client';
-import { cloudNoticeTitle, computerOfSlot, hasComputer, computerSlot, extraComputers, firstComputerName, onBrain, ownServers, repairActive, serverOfSlot, serverSlot, teamOfSlot, computerDisplayName } from '@appubot/chat-core';
+  type CloudCreditSettings, type CloudPromo, type CloudSupportIdentity, type HeyZubyCloudToken, type CloudAccountView, type CloudBackupList, type CloudOverview, type CloudRepairRequest, type CloudRepairResponse, type CloudTeam, type CloudTeamLogins, type CloudTeamRole, type CloudTeamView, type CloudCheckoutRequest, type CloudComputer, type CloudConnection, type CloudDevice, type CloudNotice, type CloudPairedDevice, type CloudPairedDevices, type CloudPlanChangePreview, type CloudPlanChangeRequest, type CloudPlanChangeResponse, type CloudWorkspace, type CloudWorkspaceView, type PairResponse,
+} from '@zuby/protocol';
+import type { Credits, CreditsHistory, SandboxComputers, SandboxPick, SandboxScreen, SandboxStart, SandboxStatus } from '@zuby/protocol';
+import { CloudApi, CloudApiError, cloudDirectUrl, directSession, relayFetch, relaySession, sandboxDesktopLink, startPkce, type CloudScope, type RelayTransportCtor } from '@zuby/client';
+import { cloudNoticeTitle, computerOfSlot, hasComputer, computerSlot, extraComputers, firstComputerName, onBrain, ownServers, repairActive, serverOfSlot, serverSlot, teamOfSlot, computerDisplayName } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { writeFileAtomic } from '../store';
 import { installIdFor } from './installId';
@@ -141,7 +141,7 @@ export class CloudAccountService {
   readonly brain: CloudBrain;
   /** the account's brain as a gateway (`brainWire.ts`): asked only while the account's overview says the brain is on */
   readonly wire: BrainWire;
-  /** this core's own connection to the brain's gateway (`brainLink.ts`): the menu bar's and Hey Appu's cloud bots */
+  /** this core's own connection to the brain's gateway (`brainLink.ts`): the menu bar's and Hey Zuby's cloud bots */
   readonly link: BrainLink;
   /** the same to each shared plan's or team's brain, by its id: their notices while the window is hidden */
   private shared = new Map<string, BrainLink>();
@@ -463,15 +463,15 @@ export class CloudAccountService {
     return this.api.startPromo();
   }
 
-  /* ------------------------------------------------- Hey Appu's fast lane */
+  /* ------------------------------------------------- Hey Zuby's fast lane */
 
   /**
-   * A token for Hey Appu's fast lane on Zuby Agent AI, the plan's credit (`heyAppu/cloudLane.ts` keeps it in memory until it
-   * expires). Null signed out, and on an Zuby Agent Cloud computer, where Hey Appu doesn't run.
+   * A token for Hey Zuby's fast lane on Zuby Agent AI, the plan's credit (`heyZuby/cloudLane.ts` keeps it in memory until it
+   * expires). Null signed out, and on an Zuby Agent Cloud computer, where Hey Zuby doesn't run.
    */
-  heyAppuToken(): Promise<HeyAppuCloudToken> | null {
+  heyZubyToken(): Promise<HeyZubyCloudToken> | null {
     if (this.ctx.deps.cloud || !this.account) return null;
-    return this.api.heyAppuToken();
+    return this.api.heyZubyToken();
   }
 
   /* -------------------------------------------------------- support chat */
@@ -646,7 +646,7 @@ export class CloudAccountService {
     return this.refresh();
   }
 
-  /** Dodo's checkout came back (`appubot://cloud/checkout-done`): read now, and quickly for a while (the webhook may land after). */
+  /** Dodo's checkout came back (`zuby://cloud/checkout-done`): read now, and quickly for a while (the webhook may land after). */
   afterCheckout(): Promise<CloudAccountView> {
     this.expectUntil = Date.now() + AFTER_CHECKOUT_MS;
     this.schedule();
@@ -762,7 +762,7 @@ export class CloudAccountService {
 
   /**
    * Starts the browser sign-in: the backend's page (Firebase: Google, Apple, email + password) returns to
-   * `appubot://cloud/signed-in?code&state`, which main hands to `finishSignIn` (electron/cloudLinks.ts); PKCE binds the
+   * `zuby://cloud/signed-in?code&state`, which main hands to `finishSignIn` (electron/cloudLinks.ts); PKCE binds the
    * code to this computer.
    */
   /** `signup`: the page opens on Create account (`mode=signup`) rather than Sign in. */
@@ -1207,7 +1207,7 @@ export class CloudAccountService {
     const g = await this.call(() => this.api.serverGrant(id, this.device(), deviceId, 'owner'));
     const key = fromBase64Url(g.key);
     if (!key || key.length !== 32 || !ROOM_ID_RE.test(g.room)) throw new RpcError('cloud_error', t('main.cloudAccount.badKey'));
-    const relayUrl = this.ctx.deps.connect?.relayUrl ?? process.env.APPUBOT_CONNECT_URL;
+    const relayUrl = this.ctx.deps.connect?.relayUrl ?? process.env.ZUBY_CONNECT_URL;
     const session = relaySession({ connectId: g.room, macKey: key, WebSocketImpl: ws, idleMs: 1000, requestTimeoutMs: SERVER_PAIR_TIMEOUT_MS, ...(relayUrl ? { relayUrl } : {}), log: (...a) => this.ctx.log.debug('server pair', a.map(String).join(' ')) });
     const name = listed.name || g.hostName;
     let res: PairResponse;

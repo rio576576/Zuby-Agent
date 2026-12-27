@@ -1,5 +1,5 @@
 /**
- * @appubot/chat-core: the transcript logic the desktop renderer and the phone share. Pure TypeScript over the
+ * @zuby/chat-core: the transcript logic the desktop renderer and the phone share. Pure TypeScript over the
  * protocol types: no DOM, no React, no React Native.
  */
 export * from './format';

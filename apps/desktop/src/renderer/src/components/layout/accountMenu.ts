@@ -3,7 +3,7 @@
  * Upgrade plan shows and on which kind of plan, and the team Invite teammates adds people to. How much is used isn't
  * in the menu (Settings › Usage shows it).
  */
-import { CloudPersonalPlanId, type CloudAccountView, type CloudWorkPlanId } from '@appubot/protocol';
+import { CloudPersonalPlanId, type CloudAccountView, type CloudWorkPlanId } from '@zuby/protocol';
 import { hasPersonalPlan, planName } from '../../features/cloud/cloudView';
 import type { ReactNode } from 'react';
 import { Headset, Mail, MessageCircle, Settings, Smartphone } from '../ui/icons';

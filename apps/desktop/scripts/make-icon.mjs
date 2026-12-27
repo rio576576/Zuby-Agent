@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * The app icon, "Appu": the whole tile is the bot's body, drawn as the bots' avatars are (chat-core botAvatar.ts): the
+ * The app icon, "zuby": the whole tile is the bot's body, drawn as the bots' avatars are (chat-core botAvatar.ts): the
  * orange in three tones down the tile (the lit top, the colour, the deeper foot), a soft light on its upper part, and two
  * tall white pill eyes (the system's glass on macOS 26+, which also lights the tile's own edge). On the Mac it is an Icon Composer bundle
- * (`resources/AppuBot.icon`: the body is a picture layer over a fill of its own tones, one picture for Default and a
+ * (`resources/Zuby Agent.icon`: the body is a picture layer over a fill of its own tones, one picture for Default and a
  * near-black one for Dark; the eyes are a layer of their own), which macOS 26+ draws in every appearance: Default, Dark, and
  * Clear and Tinted (light/dark), where the body's picture is hidden and the eyes stay on the system's own tile. The
  * flat `resources/icon.svg` (the installers' art) is the same drawing without the blur. Run it again after changing the
@@ -175,7 +175,7 @@ exportRendition(bundle, 'Default', 128, appCopy, 2);
 // The Mac app's icon, compiled as electron-builder would (its macosIconComposer), so packaging needs no actool: the
 // asset catalog (Assets.car, app icon "Icon") and the icns older macOS shows. actool needs Xcode 26+ on macOS 26+.
 const compiled = join(root, 'compiled-icon');
-const work = join(tmpdir(), `appubot-icon-${process.pid}`);
+const work = join(tmpdir(), `zuby-icon-${process.pid}`);
 rmSync(work, { recursive: true, force: true });
 mkdirSync(join(work, 'out'), { recursive: true });
 cpSync(bundle, join(work, 'Icon.icon'), { recursive: true });

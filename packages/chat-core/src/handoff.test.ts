@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HANDOFF_HOPS_MAX, type Message } from '@appubot/protocol';
+import { HANDOFF_HOPS_MAX, type Message } from '@zuby/protocol';
 import { handoffContext, handoffNext, handoffTargets, mentionChoices, mentionQuery, renderHandoffBack, renderHandoffPrompt } from './handoff';
 
 const ada = { id: 'a', name: 'Ada' };

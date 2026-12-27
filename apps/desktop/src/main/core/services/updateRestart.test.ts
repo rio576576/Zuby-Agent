@@ -6,7 +6,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newId, SettingsSchema, type Bot, type Message, type Thread } from '@appubot/protocol';
+import { newId, SettingsSchema, type Bot, type Message, type Thread } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreCtx } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -59,7 +59,7 @@ describe('when a downloaded update restarts Zuby Agent', () => {
 
 describe('the resume file', () => {
   let dir: string;
-  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-resume-')); });
+  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-resume-')); });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   afterEach(() => removeResumeFile(dir));
 
@@ -106,7 +106,7 @@ class FakeUpdater implements AppUpdaterHost {
 
 describe('AppUpdateService restarting by itself', () => {
   let dir: string;
-  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-restart-')); });
+  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-restart-')); });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   afterEach(() => { vi.useRealTimers(); removeResumeFile(dir); rmSync(join(dir, 'update-attempt.json'), { force: true }); });
 
@@ -293,7 +293,7 @@ describe('the chats after a restart for an update', () => {
   });
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-resume-chat-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-resume-chat-'));
     core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

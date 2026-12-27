@@ -17,7 +17,7 @@
  * each (`claude-opus-4-6`, `claude-opus-4-6[1m]`). It is one model here, with a Context Window option whose choices
  * are those rows (`optionModelIds`): a chat on the `[1m]` row runs the model at the wider window.
  */
-import { APPUBOT_AI_PROVIDER_ID, creditModelAllowed } from './cloud';
+import { ZUBY_AI_PROVIDER_ID, creditModelAllowed } from './cloud';
 import { AGENT_DEFAULT_EFFORT, effortSteps } from './effortLevels';
 import type { SessionModel } from './entities';
 import { isFreeAgent, openCodeOwnName, withoutRetired } from './freeModels';
@@ -99,8 +99,8 @@ function withDefault(models: ReadonlyArray<ServerProviderModel>, slug: string | 
 const withoutWindowSuffix = (id: string): string => id.replace(/\[[^\]]*\]$/, '');
 
 function claudeModels(input: AgentModelsInput): AgentModels {
-  const appubotAi = input.providerId === APPUBOT_AI_PROVIDER_ID;
-  const session = claudeSessionModels({ rows: input.rows, keep: appubotAi ? creditModelAllowed : undefined });
+  const zubyAi = input.providerId === ZUBY_AI_PROVIDER_ID;
+  const session = claudeSessionModels({ rows: input.rows, keep: zubyAi ? creditModelAllowed : undefined });
   const listedIds = new Set(input.rows.map((row) => row.id));
   /**
    * The rows of a model's options that are rows of the session (its context window), by option and choice. Only where
@@ -109,7 +109,7 @@ function claudeModels(input: AgentModelsInput): AgentModels {
    */
   const rowsOf = (model: ServerProviderModel): Record<string, Record<string, string>> => {
     const out: Record<string, Record<string, string>> = {};
-    if (appubotAi) return out;
+    if (zubyAi) return out;
     const own = withoutWindowSuffix(session.routes[model.slug] ?? model.slug);
     for (const [optionId, suffixes] of Object.entries(resolveClaudeCatalogModel(session.catalog, model.slug)?.runtime.modelSuffixes ?? {})) {
       const descriptor = model.capabilities?.optionDescriptors?.find((candidate) => candidate.id === optionId);
@@ -121,7 +121,7 @@ function claudeModels(input: AgentModelsInput): AgentModels {
   };
   const optionRows = new Map(session.models.map((model) => [model.slug, rowsOf(model)]));
   // the included credit pays for the standard speed only, and a context window is offered only as a row of the session
-  const listed = session.models.map((model) => withoutOptions(model, (id) => (id === 'contextWindow' && !optionRows.get(model.slug)?.[id]) || (appubotAi && FAST_MODE_OPTION_IDS.includes(id))));
+  const listed = session.models.map((model) => withoutOptions(model, (id) => (id === 'contextWindow' && !optionRows.get(model.slug)?.[id]) || (zubyAi && FAST_MODE_OPTION_IDS.includes(id))));
   const defaultRow = input.rows.find((row) => row.id === CLAUDE_CODE_DEFAULT_MODEL);
   // what a chat starts on: the model the session started on, else the one Claude Code's own Default row names
   const started = input.startModelId && input.startModelId !== CLAUDE_CODE_DEFAULT_MODEL ? findProviderModel(listed, input.startModelId)?.slug : undefined;

@@ -9,7 +9,7 @@
  * screen from the live source, typed text joined up, keys, scrolls, drags), so a bot there learns from a demo given
  * through the screen (`teach.support` says `how: 'live'`, and the apps open the screen to show it on).
  */
-import { machineName, newId, slugify, type LiveInput, type TeachInput, type TeachSession } from '@appubot/protocol';
+import { machineName, newId, slugify, type LiveInput, type TeachInput, type TeachSession } from '@zuby/protocol';
 import type { CoreCtx, CoreDeps } from '../context';
 import { headless, relayReached } from '../mode';
 import { errMsg, notFound, RpcError, truncate } from '../util';
@@ -28,7 +28,7 @@ export interface InputEvent {
 
 const MAX_EVENTS = 400;
 const MAX_SHOTS = 12;
-const SELF_APPS = new Set(['appubot', 'electron']);
+const SELF_APPS = new Set(['zuby', 'electron']);
 /** live recording: typing within this of the last typed text is the same text; a drag shorter than this is a click */
 const TYPE_JOIN_MS = 1500;
 const DRAG_MIN_PX = 4;

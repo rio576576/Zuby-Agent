@@ -1,5 +1,5 @@
 /** Dev-only: Settings › Usage in the browser preview, with made-up but plausible numbers (`?settings=usage`). */
-import { USAGE_WORKFLOWS_DIR, type MethodParams, type MethodResult, type UsageBucket, type UsageRange, type UsageTotals } from '@appubot/protocol';
+import { USAGE_WORKFLOWS_DIR, type MethodParams, type MethodResult, type UsageBucket, type UsageRange, type UsageTotals } from '@zuby/protocol';
 import { IDS } from './mockIds';
 
 type Summary = MethodResult<'usage.summary'>;
@@ -35,11 +35,11 @@ const AGENTS = [
 /** each bot's share of the bots' part, by folder (and the workflow steps' turns) */
 const BOTS = [
   { dir: 'pixel', share: 0.24 }, { dir: 'rivet', share: 0.19 }, { dir: 'scout', share: 0.15 }, { dir: 'nova', share: 0.12 }, { dir: 'quill', share: 0.1 },
-  { dir: 'juno', share: 0.08 }, { dir: 'tally', share: 0.07 }, { dir: 'echo', share: 0.05 }, { dir: 'appu', share: 0.6 }, { dir: 'ledger', share: 0.4 }, { dir: USAGE_WORKFLOWS_DIR, share: 0.06 },
+  { dir: 'juno', share: 0.08 }, { dir: 'tally', share: 0.07 }, { dir: 'echo', share: 0.05 }, { dir: 'zuby', share: 0.6 }, { dir: 'ledger', share: 0.4 }, { dir: USAGE_WORKFLOWS_DIR, share: 0.06 },
 ];
 
 /** the chats that used the most, by their mock ids (mockData.ts) */
-const CHATS = [{ id: IDS.appuGoa, share: 0.09 }, { id: IDS.expenses, share: 0.07 }, { id: IDS.appuScreens, share: 0.04 }, { id: IDS.appuDaily, share: 0.02 }];
+const CHATS = [{ id: IDS.zubyGoa, share: 0.09 }, { id: IDS.expenses, share: 0.07 }, { id: IDS.zubyScreens, share: 0.04 }, { id: IDS.zubyDaily, share: 0.02 }];
 
 const DAY = 86_400_000;
 const RANGE_DAYS: Record<UsageRange, number> = { today: 1, '7d': 7, '30d': 30, '90d': 90, '1y': 365 };

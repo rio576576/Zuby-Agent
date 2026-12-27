@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { VoiceModelStatus } from '@appubot/protocol';
+import type { VoiceModelStatus } from '@zuby/protocol';
 import { callNeeds, storedLabel, storedModels } from './voiceChoices';
 
 const model = (id: VoiceModelStatus['id'], phase: VoiceModelStatus['phase'], bytes: number): VoiceModelStatus =>

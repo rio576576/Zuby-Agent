@@ -1,5 +1,5 @@
 {
-  "name": "@appubot/client",
+  "name": "@zuby/client",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,6 @@
   "types": "./src/index.ts",
   "exports": { ".": "./src/index.ts" },
   "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json", "test": "vitest run --passWithNoTests" },
-  "dependencies": { "@appubot/protocol": "workspace:*", "zod": "^4.1.0" },
+  "dependencies": { "@zuby/protocol": "workspace:*", "zod": "^4.1.0" },
   "devDependencies": { "typescript": "^5.9.0" }
 }

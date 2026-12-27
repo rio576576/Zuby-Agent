@@ -263,7 +263,7 @@ export function slackManifest(face: SlackAppFace): Record<string, unknown> {
   const name = face.name.trim().slice(0, 35) || 'Zuby Agent';
   const description = (face.job ?? '').replace(/\s+/g, ' ').trim().slice(0, 139);
   const color = /^#[0-9a-f]{6}$/i.test(face.color ?? '') ? face.color! : '#1f1f1f';
-  const handle = name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'appubot';
+  const handle = name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'zuby';
   return {
     display_information: { name, ...(description ? { description } : {}), background_color: color },
     features: {
@@ -284,7 +284,7 @@ export function slackManifest(face: SlackAppFace): Record<string, unknown> {
 }
 
 /** Slack's create-an-app page with the manifest filled in. */
-export function slackCreateAppUrl(face: SlackAppFace): string {
+export function slackCreatezubyrl(face: SlackAppFace): string {
   return `https://api.slack.com/apps?new_app=1&manifest_json=${encodeURIComponent(JSON.stringify(slackManifest(face)))}`;
 }
 

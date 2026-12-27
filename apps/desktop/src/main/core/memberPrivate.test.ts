@@ -10,7 +10,7 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
-import type { Bot, Dashboard, FileAttachment, Group, Workflow, WorkflowNode } from '@appubot/protocol';
+import type { Bot, Dashboard, FileAttachment, Group, Workflow, WorkflowNode } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import type { AgentContext } from './auth';
 import type { CoreCtx, CoreDeps } from './context';
@@ -55,7 +55,7 @@ const cores: Core[] = [];
 const phones: TestPhone[] = [];
 
 function makeCore(extra: Partial<CoreDeps> = {}): { core: Core; runtime: () => FakeRuntime; root: string } {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-private-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-private-'));
   roots.push(root);
   let runtime!: FakeRuntime;
   const core = createCore({
@@ -574,8 +574,8 @@ describe('a computer with one person works as it did', () => {
     expect(s.files.getRecord(made.id)!.person).toBeUndefined();
     if (hasUnzip) {
       const names = execFileSync('unzip', ['-Z1', s.files.getRecord(made.id)!.storedPath], { encoding: 'utf8' }).trim().split('\n');
-      const all = under(join(root, 'bots')).filter((n) => !n.includes('node_modules')).map((n) => `AppuBot/${n}`);
-      expect(names).toEqual(expect.arrayContaining([...all, 'appubot-data/threads.json', `appubot-data/threads/${w.zedThread}.json`, `appubot-data/files/${w.file.id}/zed.txt`]));
+      const all = under(join(root, 'bots')).filter((n) => !n.includes('node_modules')).map((n) => `Zuby Agent/${n}`);
+      expect(names).toEqual(expect.arrayContaining([...all, 'zuby-data/threads.json', `zuby-data/threads/${w.zedThread}.json`, `zuby-data/files/${w.file.id}/zed.txt`]));
       expect(execFileSync('unzip', ['-p', s.files.getRecord(made.id)!.storedPath, 'README.txt'], { encoding: 'utf8' })).not.toContain('Other people');
     }
     // a backup's download is the backup itself

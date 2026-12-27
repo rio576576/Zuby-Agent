@@ -21,9 +21,9 @@ import { WebSocket } from 'ws';
 import {
   BRAIN_TASK_ENDED, type Bot, type BrainChat, type BrainEntry, type BrainNotice, type BrainPush, type BrainStatus, type BrainTask, type BrainTurnState,
   type BrainView, type BrainFiles, type EventName, type EventPayload, type PlanId, type PlanSignIn, type PlanSignInStarted, type PlansView, type PushKind,
-} from '@appubot/protocol';
-import { BrainApiError, BrainClient, PlansApiError, PlansClient, type BrainConnectionState, type WebSocketLike } from '@appubot/client';
-import { cloudNoticeTitle } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { BrainApiError, BrainClient, PlansApiError, PlansClient, type BrainConnectionState, type WebSocketLike } from '@zuby/client';
+import { cloudNoticeTitle } from '@zuby/chat-core';
 import { writeFileAtomic } from '../store';
 import { RpcError, errMsg } from '../util';
 import { sameOwner, type CacheOwner } from './cloudCache';

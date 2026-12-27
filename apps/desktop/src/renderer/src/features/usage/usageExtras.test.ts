@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CloudAccountView, Provider, ProviderLimits } from '@appubot/protocol';
+import type { CloudAccountView, Provider, ProviderLimits } from '@zuby/protocol';
 import { answerCards, bonusCards } from './usageExtras';
 
 const NOW = 1_800_000_000_000;

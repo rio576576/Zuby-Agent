@@ -6,7 +6,7 @@
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import gmailLogo from '../../assets/app-logos/gmail.svg';
 import slackLogo from '../../assets/app-logos/slack.svg';

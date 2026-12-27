@@ -1,13 +1,13 @@
 /**
- * The preload bridge (`window.appubot`, preload/api.d.ts) for the web build (appu.bot/app): what a browser can do the
+ * The preload bridge (`window.zuby`, preload/api.d.ts) for the web build (zuby.bot/app): what a browser can do the
  * browser does (links, the colour scheme, the microphone, files picked and saved through its own dialogs); what only a
  * window of the desktop app can do (the tray, window controls, the windows over other apps, Finder, Terminal) is a
  * no-op, and the pages that offer it say so (`IS_WEB` in lib/platform.ts).
  */
-import type { AppuBotDesktopApi } from '../../../preload/api';
+import type { ZubyAgentDesktopApi } from '../../../preload/api';
 import { webAnalytics } from './webAnalytics';
 
-type Os = AppuBotDesktopApi['platform'];
+type Os = ZubyAgentDesktopApi['platform'];
 
 /** the visitor's OS, for shortcut labels and wording (⌘ on a Mac, Ctrl elsewhere) */
 export function browserOs(): Os {
@@ -48,7 +48,7 @@ export function pickWithBrowser(opts: { multiple?: boolean; accept?: string } = 
 }
 
 /** the picture behind the chat, kept in this browser (localStorage can't hold a screen-sized picture: IndexedDB) */
-const PICTURE_DB = 'appubot-web';
+const PICTURE_DB = 'zuby-web';
 const PICTURE_STORE = 'kv';
 function pictureDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -114,7 +114,7 @@ function heard<T>(): { on: (cb: (v: T) => void) => () => void; tell: (v: T) => v
 }
 
 /** The support chat (webSupport.ts), fetched the first time it is opened. */
-function support(version: string, platform: Os): Pick<AppuBotDesktopApi, 'supportPanel' | 'onSupportToggle' | 'onSupportUnread' | 'onSupportFailed'> {
+function support(version: string, platform: Os): Pick<ZubyAgentDesktopApi, 'supportPanel' | 'onSupportToggle' | 'onSupportUnread' | 'onSupportFailed'> {
   const toggle = heard<{ open: boolean }>();
   const unread = heard<{ count: number }>();
   const failed = heard<{ failed: boolean }>();
@@ -134,7 +134,7 @@ function support(version: string, platform: Os): Pick<AppuBotDesktopApi, 'suppor
 
 let mic: 'granted' | 'denied' | 'not-asked' | 'unknown' = 'unknown';
 
-export function createWebNative(version: string): AppuBotDesktopApi {
+export function createWebNative(version: string): ZubyAgentDesktopApi {
   const os = browserOs();
   const analytics = webAnalytics();
   return {
@@ -164,9 +164,9 @@ export function createWebNative(version: string): AppuBotDesktopApi {
       return true;
     },
     pickFiles: async () => [],
-    // the Marketplace's lists and a bot's file, from this host (the site and the app share appu.bot)
+    // the Marketplace's lists and a bot's file, from this host (the site and the app share zuby.bot)
     directory: (async (req: { kind: 'index' | 'skills' | 'bot' | 'added'; slug?: string }) => {
-      const { BOT_SLUG, parseBotFile, parseDirectoryIndex, parseSkillsIndex } = await import('@appubot/protocol');
+      const { BOT_SLUG, parseBotFile, parseDirectoryIndex, parseSkillsIndex } = await import('@zuby/protocol');
       const read = async (path: string) => {
         const res = await fetch(path, { cache: 'no-cache', credentials: 'omit' });
         if (res.status === 404) throw new NoSuchList('HTTP 404');
@@ -177,10 +177,10 @@ export function createWebNative(version: string): AppuBotDesktopApi {
       if (req.kind === 'skills') return parseSkillsIndex(await keptList('/skills/index.json', read));
       const slug = String(req.slug ?? '');
       if (!BOT_SLUG.test(slug)) throw new Error('not a directory slug');
-      if (req.kind === 'bot') return parseBotFile(await read(`/directory/${slug}.appubot`));
+      if (req.kind === 'bot') return parseBotFile(await read(`/directory/${slug}.zuby`));
       void fetch(`/app/api/directory/${slug}/add`, { method: 'POST', credentials: 'omit' }).catch(() => undefined);
       return null;
-    }) as AppuBotDesktopApi['directory'],
+    }) as ZubyAgentDesktopApi['directory'],
     pathForFile: () => '',
     imageToJpeg: async () => null,
     fileThumbnail: async () => null,
@@ -243,16 +243,16 @@ export function createWebNative(version: string): AppuBotDesktopApi {
     talkHide: noop,
     onTalkKey: off,
     talkStatus: async () => ({ shortcut: '', registered: false, choices: [] }),
-    heyAppuKeys: async () => null,
+    heyZubyKeys: async () => null,
     onGlanceShape: off,
     glanceHit: noop,
     glanceActive: noop,
     onGlancePointer: off,
-    onHeyAppuOpen: off,
-    onHeyAppuTalk: off,
-    heyAppuTalking: noop,
-    heyAppuPointer: async () => ({ x: 0, y: 0 }),
-    onHeyAppuVoice: off,
+    onHeyZubyOpen: off,
+    onHeyZubyTalk: off,
+    heyZubyTalking: noop,
+    heyZubyPointer: async () => ({ x: 0, y: 0 }),
+    onHeyZubyVoice: off,
     drawHit: noop,
     onDrawPointer: off,
     onEndVoice: off,

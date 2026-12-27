@@ -3,13 +3,13 @@
  * --get ComputerName`), else the host name made readable (chat-core `macDisplayName`: "Sarthaks-MacBook-Pro.local" →
  * "Sarthaks MacBook Pro"), else "This Mac". It names the computer in the switcher, Settings › Account, pairing QR
  * codes, phones' lists and the health check (`CoreDeps.hostName` reads `computerName()`), and is read again every
- * `REFRESH_MS` and whenever the window asks (`appubot:computerName`, on its focus): a rename in System Settings shows up
+ * `REFRESH_MS` and whenever the window asks (`zuby:computerName`, on its focus): a rename in System Settings shows up
  * without a restart, and the phones hear of it through `system.updated`.
  */
 import { execFile, execFileSync } from 'node:child_process';
 import { hostname } from 'node:os';
-import { macDisplayName } from '@appubot/chat-core';
-import { machineName } from '@appubot/protocol';
+import { macDisplayName } from '@zuby/chat-core';
+import { machineName } from '@zuby/protocol';
 
 const REFRESH_MS = 10 * 60_000;
 const FALLBACK = `This ${machineName(process.platform)}`;

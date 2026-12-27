@@ -1,9 +1,9 @@
 /**
  * The menu bar's voice call: a small frameless, transparent window floating over everything (every Space, full-screen
  * apps too, never in the Dock or ⌘Tab) at the bottom centre of the display the pointer is on, showing the call bar
- * (renderer `features/voice/bar/`). The page reports its size (`appubot:voiceBarSize`) and the window grows or
+ * (renderer `features/voice/bar/`). The page reports its size (`zuby:voiceBarSize`) and the window grows or
  * shrinks around it with its bottom edge where it was; around the bar itself clicks go through to what is behind
- * (`appubot:voiceBarIgnore`; not on Linux, which has no forwarded mouse moves to switch back with, so there the window
+ * (`zuby:voiceBarIgnore`; not on Linux, which has no forwarded mouse moves to switch back with, so there the window
  * just stays the bar's size). One call at a time: starting another bot's moves the window to it. A page that fails
  * to load or crashes closes the window, so no invisible window is left taking clicks or holding an update's restart.
  */
@@ -44,7 +44,7 @@ export function openVoiceBar(bot: string, o: { cloud?: boolean } = {}): void {
   open?.destroy();
   botId = bot;
   // one conversation at a time: voice mode in the main window ends
-  mainWindow()?.webContents.send('appubot:endVoice');
+  mainWindow()?.webContents.send('zuby:endVoice');
   const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   const w = new BrowserWindow({
     ...START,
@@ -96,7 +96,7 @@ export function openVoiceBar(bot: string, o: { cloud?: boolean } = {}): void {
 export function closeVoiceBar(): void {
   const w = voiceBarWindow();
   if (!w) return;
-  w.webContents.send('appubot:voiceBarEnd');
+  w.webContents.send('zuby:voiceBarEnd');
   setTimeout(() => { if (!w.isDestroyed()) w.destroy(); }, 1500);
 }
 
@@ -105,7 +105,7 @@ export function registerVoiceBarIpc(): void {
     const w = voiceBarWindow();
     return w && e.sender === w.webContents ? w : null;
   };
-  ipcMain.on('appubot:voiceBarSize', (e, size: { width: number; height: number }) => {
+  ipcMain.on('zuby:voiceBarSize', (e, size: { width: number; height: number }) => {
     const w = fromBar(e);
     if (!w || !size) return;
     // the page measures in its own CSS pixels; Chromium keeps a zoom per origin, so a zoom picked in the main window applies here too
@@ -117,15 +117,15 @@ export function registerVoiceBarIpc(): void {
     // the bottom edge and the centre stay put: the bar grows upward as its panels open
     w.setBounds({ x: Math.round(b.x + (b.width - width) / 2), y: b.y + b.height - height, width, height });
   });
-  ipcMain.on('appubot:voiceBarIgnore', (e, ignore: boolean) => {
+  ipcMain.on('zuby:voiceBarIgnore', (e, ignore: boolean) => {
     const w = fromBar(e);
     // Linux has no `forward`: a click-through window would never hear the pointer come back to the bar
     if (!w || process.platform === 'linux') return;
     if (ignore) w.setIgnoreMouseEvents(true, { forward: true });
     else w.setIgnoreMouseEvents(false);
   });
-  ipcMain.on('appubot:voiceBarClose', (e) => { fromBar(e)?.destroy(); });
-  ipcMain.on('appubot:showApp', () => { showMainWindow(); });
+  ipcMain.on('zuby:voiceBarClose', (e) => { fromBar(e)?.destroy(); });
+  ipcMain.on('zuby:showApp', () => { showMainWindow(); });
   // the main window's voice mode started: the call hangs up as from the menu bar (its session ends, the tray updates)
-  ipcMain.on('appubot:voiceBarHangUp', (e) => { if (e.sender === mainWindow()?.webContents) closeVoiceBar(); });
+  ipcMain.on('zuby:voiceBarHangUp', (e) => { if (e.sender === mainWindow()?.webContents) closeVoiceBar(); });
 }

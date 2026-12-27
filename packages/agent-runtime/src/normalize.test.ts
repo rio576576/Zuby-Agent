@@ -263,7 +263,7 @@ describe('TurnAssembler', () => {
 
   it('detects computer tools and keeps terminal output across content replacement', () => {
     expect(mapToolKind('other', 'computer_click')).toBe('computer');
-    expect(mapToolKind(undefined, undefined, 'mcp__appubot__computer_screenshot')).toBe('computer');
+    expect(mapToolKind(undefined, undefined, 'mcp__zuby__computer_screenshot')).toBe('computer');
     expect(mapToolKind('weird')).toBe('other');
     expect(mapToolKind('edit', undefined, 'Edit file')).toBe('edit');
 
@@ -287,24 +287,24 @@ describe('TurnAssembler', () => {
 
 describe('friendlyToolTitle', () => {
   it('labels Zuby Agent bridge tools and leaves others alone', () => {
-    expect(friendlyToolTitle('mcp__appubot__send_file')).toBe('Send file to you');
-    expect(friendlyToolTitle('appubot.computer_click')).toBe('Click');
-    expect(friendlyToolTitle('mcp__appubot__unknown_tool')).toBe('mcp__appubot__unknown_tool');
-    expect(friendlyToolTitle('mcp__appubot__update_bot')).toBe('Update a bot');
-    expect(friendlyToolTitle('mcp__appubot__read_bot_history')).toBe('Read a bot’s chat');
+    expect(friendlyToolTitle('mcp__zuby__send_file')).toBe('Send file to you');
+    expect(friendlyToolTitle('zuby.computer_click')).toBe('Click');
+    expect(friendlyToolTitle('mcp__zuby__unknown_tool')).toBe('mcp__zuby__unknown_tool');
+    expect(friendlyToolTitle('mcp__zuby__update_bot')).toBe('Update a bot');
+    expect(friendlyToolTitle('mcp__zuby__read_bot_history')).toBe('Read a bot’s chat');
     expect(friendlyToolTitle('Write /tmp/x.md')).toBe('Write /tmp/x.md');
   });
 
-  it('knows a bridge tool named the dotted way (`mcp.appubot.get_workflow`)', () => {
-    expect(bridgeToolName('mcp.appubot.get_workflow')).toBe('get_workflow');
-    expect(bridgeToolName('mcp__appubot__edit_workflow')).toBe('edit_workflow');
-    expect(friendlyToolTitle('mcp.appubot.send_file')).toBe('Send file to you');
+  it('knows a bridge tool named the dotted way (`mcp.zuby.get_workflow`)', () => {
+    expect(bridgeToolName('mcp.zuby.get_workflow')).toBe('get_workflow');
+    expect(bridgeToolName('mcp__zuby__edit_workflow')).toBe('edit_workflow');
+    expect(friendlyToolTitle('mcp.zuby.send_file')).toBe('Send file to you');
     expect(bridgeToolName('mcp.linear.create_issue')).toBeUndefined();
   });
 
   it('keeps computer kind detection on the raw name', () => {
     const a = new TurnAssembler();
-    const ops = a.handle({ sessionUpdate: 'tool_call', toolCallId: 't1', title: 'mcp__appubot__computer_click', status: 'pending' } as SessionUpdate, false);
+    const ops = a.handle({ sessionUpdate: 'tool_call', toolCallId: 't1', title: 'mcp__zuby__computer_click', status: 'pending' } as SessionUpdate, false);
     const part = ops.find((o) => o.op === 'part');
     expect(part && part.op === 'part' && part.part.type === 'tool_call' && part.part.kind).toBe('computer');
     expect(part && part.op === 'part' && part.part.type === 'tool_call' && part.part.title).toBe('Click');
@@ -313,7 +313,7 @@ describe('friendlyToolTitle', () => {
   it('never takes the bot tools for computer use', () => {
     const a = new TurnAssembler();
     for (const name of ['list_bots', 'get_bot', 'update_bot', 'read_bot_history']) {
-      const ops = a.handle({ sessionUpdate: 'tool_call', toolCallId: name, title: `mcp__appubot__${name}`, kind: 'other', status: 'pending', rawInput: { bot_id: 'bot_1' } } as SessionUpdate, false);
+      const ops = a.handle({ sessionUpdate: 'tool_call', toolCallId: name, title: `mcp__zuby__${name}`, kind: 'other', status: 'pending', rawInput: { bot_id: 'bot_1' } } as SessionUpdate, false);
       const part = ops.find((o) => o.op === 'part');
       expect(part && part.op === 'part' && part.part.type === 'tool_call' && part.part.kind).toBe('other');
     }
@@ -323,21 +323,21 @@ describe('friendlyToolTitle', () => {
 describe('bridge tools behind friendly titles', () => {
   it('keeps which Zuby Agent tool a call is', () => {
     const a = new TurnAssembler();
-    a.applyToolCallUpdate({ toolCallId: 't1', title: 'mcp__appubot__ask_user' });
+    a.applyToolCallUpdate({ toolCallId: 't1', title: 'mcp__zuby__ask_user' });
     expect(a.getToolCall('t1')?.title).toBe('Ask you');
     expect(a.getBridgeTool('t1')).toBe('ask_user');
     a.applyToolCallUpdate({ toolCallId: 't2', title: 'Bash' });
     expect(a.getBridgeTool('t2')).toBeUndefined();
-    expect(bridgeToolName('appubot.remember')).toBe('remember');
+    expect(bridgeToolName('zuby.remember')).toBe('remember');
   });
 
   it("reads OpenCode's names for them", () => {
     const a = new TurnAssembler();
-    a.applyToolCallUpdate({ toolCallId: 't1', title: 'appubot_send_file' });
+    a.applyToolCallUpdate({ toolCallId: 't1', title: 'zuby_send_file' });
     expect(a.getToolCall('t1')?.title).toBe('Send file to you');
     expect(a.getBridgeTool('t1')).toBe('send_file');
-    expect(bridgeToolName('appubot_ask_user')).toBe('ask_user');
-    expect(bridgeToolName('appubot__ask_user')).toBe('ask_user');
+    expect(bridgeToolName('zuby_ask_user')).toBe('ask_user');
+    expect(bridgeToolName('zuby__ask_user')).toBe('ask_user');
     expect(bridgeToolName('other_ask_user')).toBeUndefined();
   });
 });
@@ -365,8 +365,8 @@ describe('the botfiles server’s tools', () => {
 describe("bridge tools in Cursor's requests", () => {
   it('reads the tool from the title and from the input', async () => {
     const { bridgeToolName, bridgeToolFromInput } = await import('./normalize');
-    expect(bridgeToolName('appubot-ask_user: ask_user')).toBe('ask_user');
-    expect(bridgeToolFromInput({ providerIdentifier: 'appubot', toolName: 'ask_user', args: {} })).toBe('ask_user');
+    expect(bridgeToolName('zuby-ask_user: ask_user')).toBe('ask_user');
+    expect(bridgeToolFromInput({ providerIdentifier: 'zuby', toolName: 'ask_user', args: {} })).toBe('ask_user');
     expect(bridgeToolFromInput({ providerIdentifier: 'other', toolName: 'ask_user' })).toBeUndefined();
   });
 });

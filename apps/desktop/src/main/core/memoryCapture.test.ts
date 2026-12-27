@@ -3,9 +3,9 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import type { Bot, Message } from '@appubot/protocol';
-import { aboutTemplate, memoryTemplate } from '@appubot/chat-core';
+import { GatewayClient } from '@zuby/client';
+import type { Bot, Message } from '@zuby/protocol';
+import { aboutTemplate, memoryTemplate } from '@zuby/chat-core';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
 import { silentLogger } from './util';
@@ -43,7 +43,7 @@ const kept = (): { threadId: string; before: string; after: string }[] => readdi
 const MEMORY = [memoryTemplate('x').trimEnd(), '- [2026-01-02] Is vegetarian; no eggs.', '- [2026-01-03] Lives in Pune.', '- [2026-01-04] Uses Zoho Books.', ''].join('\n');
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-capture-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-capture-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

@@ -7,8 +7,8 @@
  * Put on screen by the computer switcher in place of the person's own cloud computer while the account's switch is
  * on (cloudClient.ts).
  */
-import { BRAIN_LIMITS, ComputerStatusSchema, SettingsSchema, type Bot, type BrainChat, type BrainEntry, type EventName, type FileAttachment, type Message, type MethodName, type MethodParams, type MethodResult, type Snapshot, type Thread } from '@appubot/protocol';
-import { brainMessages, brainPreview, brainReplyId, brainTaskActive, brainThread } from '@appubot/chat-core';
+import { BRAIN_LIMITS, ComputerStatusSchema, SettingsSchema, type Bot, type BrainChat, type BrainEntry, type EventName, type FileAttachment, type Message, type MethodName, type MethodParams, type MethodResult, type Snapshot, type Thread } from '@zuby/protocol';
+import { brainMessages, brainPreview, brainReplyId, brainTaskActive, brainThread } from '@zuby/chat-core';
 import { GatewayError, localGateway, type CallOptions, type ConnectionState, type GatewayLike } from '../../lib/gateway';
 import { t } from '../../lib/i18n';
 import { brainCall, loadBrain, loadEntries, useBrain, type BrainStore } from './brainStore';

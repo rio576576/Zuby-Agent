@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileExtLabel, fileKind, fileKindLabel, fileRuns, fileTitle, libraryType, viewKind, VIEW_TEXT_MAX } from '@appubot/chat-core';
+import { fileExtLabel, fileKind, fileKindLabel, fileRuns, fileTitle, libraryType, viewKind, VIEW_TEXT_MAX } from '@zuby/chat-core';
 
 const f = (name: string, mimeType: string, caption?: string) => ({ name, mimeType, ...(caption ? { caption } : {}) });
 

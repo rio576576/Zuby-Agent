@@ -7,8 +7,8 @@
  * or outage error (`STRIKE_MS`; a limit until its reset when the meters know it). The next turns then go straight to
  * a backup instead of failing again, and the chat's own model is tried again once none of that holds.
  */
-import { agentDisplayName, failureKind, limitResetFromText, limitsForModel, poolOf } from '@appubot/chat-core';
-import type { BackupModel, BackupReason, Bot, Thread } from '@appubot/protocol';
+import { agentDisplayName, failureKind, limitResetFromText, limitsForModel, poolOf } from '@zuby/chat-core';
+import type { BackupModel, BackupReason, Bot, Thread } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { LoginScope } from './logins';
 

@@ -1,4 +1,4 @@
-// Third-party notices: every build writes THIRD_PARTY_NOTICES.txt (in node_modules/.cache/appubot-notices, so it stays
+// Third-party notices: every build writes THIRD_PARTY_NOTICES.txt (in node_modules/.cache/zuby-notices, so it stays
 // out of app.asar), which electron-builder.yml puts in the app's
 // resources folder as a plain file (the licenses we use ask for their notice to go with every copy; the build is
 // minified, so the notices in the code itself don't survive). It holds the code we ported (CREDITS), the speech models
@@ -12,10 +12,10 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const DESKTOP = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CACHE = join(DESKTOP, 'node_modules', '.cache', 'appubot-notices');
+const CACHE = join(DESKTOP, 'node_modules', '.cache', 'zuby-notices');
 const BRIDGE_PACKAGES = resolve(DESKTOP, '../../packages/mcp-bridge/dist/bridge.packages.json');
 // electron-builder.yml leaves these out of the app
-const NOT_SHIPPED = [/^@anthropic-ai\/claude-agent-sdk-/, /^@openai\/codex/, /^@appubot\//];
+const NOT_SHIPPED = [/^@anthropic-ai\/claude-agent-sdk-/, /^@openai\/codex/, /^@zuby\//];
 
 const mit = (holders) => `MIT License
 
@@ -70,7 +70,7 @@ const MODELS = [
   { name: 'IndicConformer (Hindi)', by: 'AI4Bharat', license: 'MIT', url: 'https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual', note: 'Converted for sherpa-onnx by Parismita Global Solutions (Apache 2.0).' },
   { name: 'Supertonic 3', by: 'Supertone Inc.', license: 'OpenRAIL-M', url: 'https://huggingface.co/Supertone/supertonic-3', note: 'Its license limits how the model may be used: https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE' },
   { name: 'Kokoro 82M v1.0', by: 'hexgrad', license: 'Apache 2.0', url: 'https://huggingface.co/hexgrad/Kokoro-82M', note: 'Converted for sherpa-onnx by csukuangfj (int8), with its English lexicons.' },
-  { name: 'Caramel-2', by: 'Cloudy (https://cloudy.so)', license: 'Apache 2.0', url: 'https://huggingface.co/naklecha/caramel-2', note: 'Apple-silicon Macs only. Distilled from VoxCPM2 by OpenBMB (Apache 2.0). Its NOTICE is under CODE PORTED INTO APPUBOT above.' },
+  { name: 'Caramel-2', by: 'Cloudy (https://cloudy.so)', license: 'Apache 2.0', url: 'https://huggingface.co/naklecha/caramel-2', note: 'Apple-silicon Macs only. Distilled from VoxCPM2 by OpenBMB (Apache 2.0). Its NOTICE is under CODE PORTED INTO ZUBY above.' },
 ];
 
 /** The memory search model Zuby Agent downloads the first time a bot searches its memory (core/services/memoryModel.ts). */
@@ -94,7 +94,7 @@ export function packageDirOf(id) {
 /** A Vite plugin: notes which packages a build bundled; the renderer's (built last) writes the notices. */
 export function noticesPlugin(target, { write = false } = {}) {
   return {
-    name: 'appubot-notices',
+    name: 'zuby-notices',
     apply: 'build',
     generateBundle() {
       const dirs = new Set();
@@ -180,13 +180,13 @@ export function writeNotices() {
   const packages = [...byId.values()].sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 
   const out = [
-    'AppuBot: third-party notices',
+    'Zuby Agent: third-party notices',
     '',
     'Zuby Agent is made with the open-source software below. Thank you to everyone who wrote it.',
     'Each part keeps its own license, reproduced here.',
     '',
     RULE,
-    'CODE PORTED INTO APPUBOT',
+    'CODE PORTED INTO ZUBY',
     RULE,
   ];
   for (const c of CREDITS) {

@@ -94,10 +94,10 @@ describe('what a backup carries', () => {
   });
 
   it('moves the old computer\'s paths to this one\'s', () => {
-    const moved = movePaths({ a: '/old/AppuBot/bot', b: ['/old/data/files/f1/x.png'], c: '/old/AppuBotx', d: 'C:\\Users\\me\\Zuby Agent\\b' }, [
+    const moved = movePaths({ a: '/old/Zuby Agent/bot', b: ['/old/data/files/f1/x.png'], c: '/old/Zuby Agentx', d: 'C:\\Users\\me\\Zuby Agent\\b' }, [
       { from: '/old/Zuby Agent', to: '/new/Zuby Agent' }, { from: '/old/data', to: '/new/data' }, { from: 'C:\\Users\\me\\Zuby Agent', to: '/new/Zuby Agent' },
     ]) as Record<string, unknown>;
-    expect(moved).toEqual({ a: '/new/AppuBot/bot', b: ['/new/data/files/f1/x.png'], c: '/old/AppuBotx', d: '/new/AppuBot/b' });
+    expect(moved).toEqual({ a: '/new/Zuby Agent/bot', b: ['/new/data/files/f1/x.png'], c: '/old/Zuby Agentx', d: '/new/Zuby Agent/b' });
   });
 });
 
@@ -148,7 +148,7 @@ async function started(root: string, relaunch?: () => void): Promise<Core> {
 }
 
 function newRoot(): string {
-  const r = mkdtempSync(join(tmpdir(), 'appubot-backup-'));
+  const r = mkdtempSync(join(tmpdir(), 'zuby-backup-'));
   roots.push(r);
   return r;
 }

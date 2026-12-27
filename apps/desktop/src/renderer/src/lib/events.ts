@@ -1,4 +1,4 @@
-import { applyDelta, groupChatOf, groupChats, messagePreview, ownThread, setPart, type EventName, type EventPayload, type Message, type Part, type Snapshot, type TeachSession } from '@appubot/protocol';
+import { applyDelta, groupChatOf, groupChats, messagePreview, ownThread, setPart, type EventName, type EventPayload, type Message, type Part, type Snapshot, type TeachSession } from '@zuby/protocol';
 import { FRAME_RING, arriveMessage, byId, chatInFront, dropMessage, dropThreads, getState, groupThreadOf, hydrate, isChannelThread, isGroupThread, pushToast, dismissToast, seenOnScreen, setState, toastHere, ui, updateMessage, upsertBy, upsertThread, type Toast } from './store';
 import { absorbSent, isLocalId } from './outbox';
 import { forgetBot } from './botRemoval';
@@ -10,7 +10,7 @@ import { workflowDeleted, workflowFolders, workflowRun, workflowUpdated, workflo
 import { workflowChatEdited, workflowChatUpdated } from '../features/workflows/workflowChatClient';
 import { boardSpotOf, openWorkflow, workflowOnScreen } from '../features/workflows/madeToast';
 import { useRuns } from '../features/workflows/workflowsClient';
-import { endsNothingNewRun } from '@appubot/chat-core';
+import { endsNothingNewRun } from '@zuby/chat-core';
 import { t as tr } from './i18n';
 import { LONG_TURN_MS, playBotAct } from './botActs';
 
@@ -502,10 +502,10 @@ function applyServerEvent(event: EventName | 'hello', payload: unknown): void {
     /* bots on a linked computer using this one: Settings › Transfer and the bar read it themselves */
     case 'macLink.control':
       return;
-    /* Hey Appu: the island and the draw layer read these themselves (features/floating) */
-    case 'heyAppu.state':
-    case 'heyAppu.safety':
-    case 'heyAppu.draw':
+    /* Hey Zuby: the island and the draw layer read these themselves (features/floating) */
+    case 'heyZuby.state':
+    case 'heyZuby.safety':
+    case 'heyZuby.draw':
       return;
     /* a cloud account's computer on demand: its own screen reads these */
     case 'sandbox.status':

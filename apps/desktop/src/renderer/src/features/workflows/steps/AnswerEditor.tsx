@@ -2,8 +2,8 @@
 // are rows (a type, a name, a choice's labels) or, for text rows can't hold, the written form; a check is one line, with
 // the fields it tests listed under it. The problems the fields have show on the card, a line each.
 import { useRef, useState } from 'react';
-import { WORKFLOW_FIELDS_MAX, type WorkflowEdge, type WorkflowFieldType, type WorkflowNode } from '@appubot/protocol';
-import { checkFields, fieldProblemText, fieldProblems, fieldsInto, fieldLine } from '@appubot/chat-core';
+import { WORKFLOW_FIELDS_MAX, type WorkflowEdge, type WorkflowFieldType, type WorkflowNode } from '@zuby/protocol';
+import { checkFields, fieldProblemText, fieldProblems, fieldsInto, fieldLine } from '@zuby/chat-core';
 import { AlertTriangle, CircleDot, Decimal, Hash, ListBullets, ListChecks, Plus, TextType, ToggleLeft, X } from '../../../components/ui/icons';
 import type { IconComponent } from '../../../components/ui/icons';
 import { FIELD_CLASS, Icon, Menu, Popover, Tooltip, cn } from '../../../components/ui';

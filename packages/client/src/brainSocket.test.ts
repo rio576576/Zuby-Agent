@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { PROTOCOL_VERSION } from '@appubot/protocol';
+import { PROTOCOL_VERSION } from '@zuby/protocol';
 import { GatewayClient, TicketRefused, brainGatewayBase, brainGatewaySocketUrl, ticketSocket, type ConnectionState } from './index';
 import type { WebSocketLike } from './connect';
 
@@ -18,7 +18,7 @@ class FakeSocket implements WebSocketLike {
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
-const BACKEND = 'https://appu.bot/app';
+const BACKEND = 'https://zuby.bot/app';
 
 function rig(ticket: () => Promise<string>) {
   const sockets: FakeSocket[] = [];
@@ -37,8 +37,8 @@ function rig(ticket: () => Promise<string>) {
 
 describe('the brain’s plain socket', () => {
   test('addresses: the gateway sits under the backend, the socket carries the ticket', () => {
-    expect(brainGatewayBase('https://appu.bot/app/')).toBe('https://appu.bot/app/v1/brain/gw');
-    expect(brainGatewaySocketUrl('https://appu.bot/app', 'bt1.a.b')).toBe('wss://appu.bot/app/v1/brain/gw/ws?ticket=bt1.a.b');
+    expect(brainGatewayBase('https://zuby.bot/app/')).toBe('https://zuby.bot/app/v1/brain/gw');
+    expect(brainGatewaySocketUrl('https://zuby.bot/app', 'bt1.a.b')).toBe('wss://zuby.bot/app/v1/brain/gw/ws?ticket=bt1.a.b');
     expect(brainGatewaySocketUrl('http://127.0.0.1:8787', 'x y')).toBe('ws://127.0.0.1:8787/v1/brain/gw/ws?ticket=x%20y');
   });
 
@@ -48,7 +48,7 @@ describe('the brain’s plain socket', () => {
     expect(c.state).toBe('connecting');
     await tick();
     expect(sockets).toHaveLength(1);
-    expect(sockets[0]!.url).toBe('wss://appu.bot/app/v1/brain/gw/ws?ticket=t1');
+    expect(sockets[0]!.url).toBe('wss://zuby.bot/app/v1/brain/gw/ws?ticket=t1');
     expect(sockets[0]!.sent[0]).toMatchObject({ type: 'connect', device: { id: 'dev_1', platform: 'desktop' } });
     sockets[0]!.hello(4);
     expect(c.state).toBe('connected');

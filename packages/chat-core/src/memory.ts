@@ -10,7 +10,7 @@
  *
  * Pure text in, text out: the Mac does the file I/O (BotsService), the apps show the numbers.
  */
-import { MEMORY_LOAD_MAX } from '@appubot/protocol';
+import { MEMORY_LOAD_MAX } from '@zuby/protocol';
 import { bytes } from './format';
 import { t, tn } from './i18n';
 
@@ -469,7 +469,7 @@ export function applyTidy(memory: string, s: MemoryTidy, day: string): string | 
 }
 
 /**
- * The chat line older versions added after a clean-up ("Appu has 1 suggestion to tidy its memory: …"), in every
+ * The chat line older versions added after a clean-up ("zuby has 1 suggestion to tidy its memory: …"), in every
  * language it was written in. Memory works quietly now: these lines, and the ones that said what a capture saved
  * (a system part with `memory`), are taken out of the chats they were left in.
  */

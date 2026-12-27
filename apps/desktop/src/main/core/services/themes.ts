@@ -2,8 +2,8 @@
  * A bot changing the app's look on this computer (`set_theme` → `agent.setTheme`): a theme by id or name, a new
  * design saved under its name and switched to, and/or the colour scheme. The window repaints from `settings.updated`.
  */
-import { CUSTOM_THEMES_MAX, type CustomTheme, type MethodParams, type MethodResult } from '@appubot/protocol';
-import { PALETTES, paletteOf, paletteProblems } from '@appubot/theme';
+import { CUSTOM_THEMES_MAX, type CustomTheme, type MethodParams, type MethodResult } from '@zuby/protocol';
+import { PALETTES, paletteOf, paletteProblems } from '@zuby/theme';
 import { RpcError } from '../util';
 import type { SettingsService } from './settings';
 

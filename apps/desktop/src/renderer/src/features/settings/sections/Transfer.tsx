@@ -10,8 +10,8 @@
  * model and, where the computer takes it, their chat history; shown only where the computer has groups.
  * Plan and run: `features/transfer/transferPlan.ts`, held by `useTransfer`.
  */
-import { bytes } from '@appubot/chat-core';
-import type { Bot, ExportableBot, Group } from '@appubot/protocol';
+import { bytes } from '@zuby/chat-core';
+import type { Bot, ExportableBot, Group } from '@zuby/protocol';
 import { AlertTriangle, CircleCheck, LockKeyhole, RotateCw } from '../../../components/ui/icons';
 import { BotAvatar, Button, Checkbox, Icon, Select, Spinner, Switch, cn } from '../../../components/ui';
 import { useMacName } from '../../../lib/macName';

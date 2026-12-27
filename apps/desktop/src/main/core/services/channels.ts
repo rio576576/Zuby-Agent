@@ -11,8 +11,8 @@
  * `voiceSent`), whatever the user wrote with; then its reply isn't read aloud again.
  */
 import type { Context as HonoContext } from 'hono';
-import { ChannelSchema, newId, type Channel, type FileAttachment, type MethodParams, type MethodResult, type QuestionForm } from '@appubot/protocol';
-import { telegramFormFields } from '@appubot/chat-core';
+import { ChannelSchema, newId, type Channel, type FileAttachment, type MethodParams, type MethodResult, type QuestionForm } from '@zuby/protocol';
+import { telegramFormFields } from '@zuby/chat-core';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { resting } from '../memberAccess';

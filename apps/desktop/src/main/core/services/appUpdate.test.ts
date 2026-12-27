@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SettingsSchema, type Settings } from '@appubot/protocol';
+import { SettingsSchema, type Settings } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { checkWorking } from '../handlers';
 import { deepMerge, silentLogger } from '../util';
@@ -170,7 +170,7 @@ describe('version policy', () => {
 
   it('stops this version: refuses work, ends running turns, tells the user and fetches the update', async () => {
     vi.useFakeTimers();
-    dir = mkdtempSync(join(tmpdir(), 'appubot-policy-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-policy-'));
     const { svc, host, notices, cancelled } = setup({ dataDir: dir, policy: () => json({ minVersion: '2026.10.20', message: 'Please update.' }) });
     svc.start();
     expect(svc.stopped).toBeUndefined();
@@ -186,7 +186,7 @@ describe('version policy', () => {
 
   it('stays stopped offline and across restarts, and works again once the policy lets it', async () => {
     vi.useFakeTimers();
-    dir = mkdtempSync(join(tmpdir(), 'appubot-policy-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-policy-'));
     let answer: () => Response = () => json({ blocked: ['2026.10.17'] });
     const first = setup({ dataDir: dir, policy: () => answer() });
     first.svc.start();
@@ -212,7 +212,7 @@ describe('version policy', () => {
 
   it('applies the policy’s phone rules to phones only, once read', async () => {
     vi.useFakeTimers();
-    dir = mkdtempSync(join(tmpdir(), 'appubot-policy-'));
+    dir = mkdtempSync(join(tmpdir(), 'zuby-policy-'));
     const { svc } = setup({ dataDir: dir, version: '2026.1108.1', policy: () => json({ phone: { minVersion: '2026.1108.1' } }) });
     svc.start();
     // before the read nothing is stopped

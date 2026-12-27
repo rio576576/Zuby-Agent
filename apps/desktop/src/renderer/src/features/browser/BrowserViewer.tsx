@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { controlNote, controlPill } from '@appubot/chat-core';
-import type { ScreenControl } from '@appubot/protocol';
+import { controlNote, controlPill } from '@zuby/chat-core';
+import type { ScreenControl } from '@zuby/protocol';
 import { Spinner } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 import { useStore } from '../../lib/store';
@@ -16,7 +16,7 @@ import { closeBrowserViewer, handBackBrowser, openBrowserViewer, takeBrowser, us
  */
 
 /** dev: \`?browserview=1\` opens the selected bot's browser full page in the mock */
-const PREVIEW = import.meta.env.VITE_APPUBOT_MOCK === '1' && typeof location !== 'undefined' && new URLSearchParams(location.search).has('browserview');
+const PREVIEW = import.meta.env.VITE_ZUBY_MOCK === '1' && typeof location !== 'undefined' && new URLSearchParams(location.search).has('browserview');
 
 /** Closes it, handing the browser back to its bot if the person had it. */
 function close(): void {

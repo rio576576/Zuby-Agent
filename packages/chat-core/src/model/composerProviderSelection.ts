@@ -1,4 +1,4 @@
-import { ProviderDriverKind, type ProviderInstanceId } from "@appubot/protocol";
+import { ProviderDriverKind, type ProviderInstanceId } from "@zuby/protocol";
 
 import {
   NO_PROVIDER_MODEL_SELECTION,

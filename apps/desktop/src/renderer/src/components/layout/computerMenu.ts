@@ -7,8 +7,8 @@
  * one more may be added, Add a computer. One of the person's own servers: Rename, Devices and Settings (Settings ›
  * Account, where its version and Remove are), with no plan of its own.
  */
-import type { CloudAccountView, CloudTeamView } from '@appubot/protocol';
-import { computerOfSlot, serverOf, serverOfSlot } from '@appubot/chat-core';
+import type { CloudAccountView, CloudTeamView } from '@zuby/protocol';
+import { computerOfSlot, serverOf, serverOfSlot } from '@zuby/chat-core';
 import { extraComputers, hasComputer, hasPersonalPlan, mayAddComputer, ownComputerName, planName } from '../../features/cloud/cloudView';
 import type { ComputerEntry } from '../../features/cloud/computers';
 import { planCardTarget } from '../../features/settings/nav';

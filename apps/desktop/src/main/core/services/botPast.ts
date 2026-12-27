@@ -5,7 +5,7 @@
  * it is there when a second person joins; a Mac keeps nothing.
  */
 import { basename, join } from 'node:path';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { onTeam } from '../memberAccess';
 import { publicDoor } from '../mode';

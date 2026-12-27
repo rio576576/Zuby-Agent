@@ -1,5 +1,5 @@
 import { RequestError, type SessionConfigOption } from "@agentclientprotocol/sdk";
-import { ProviderInstanceId } from "@appubot/protocol";
+import { ProviderInstanceId } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import {

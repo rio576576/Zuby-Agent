@@ -1,11 +1,11 @@
 /**
  * Dev-only: the Library in the browser preview (`?main=library`): two weeks of pictures, clips, songs and documents
- * shared in Appu's and Ledger's chats, by you and by the bots, drawn as small pictures here. `&library=empty` has none,
- * `&library=error` fails to load, `&library=slow` takes a while, `&library=deny` won't delete or save. Appu's and
+ * shared in zuby's and Ledger's chats, by you and by the bots, drawn as small pictures here. `&library=empty` has none,
+ * `&library=error` fails to load, `&library=slow` takes a while, `&library=deny` won't delete or save. zuby's and
  * Ledger's files sit in a few folders.
  */
-import { ANY_BOT, FolderChangeRefused, LibraryQuerySchema, changeFolders, type LibraryFolder, type LibraryPlacement, type FileAttachment, type LibraryItem, type LibraryKind, type LibraryType } from '@appubot/protocol';
-import { libraryType } from '@appubot/chat-core';
+import { ANY_BOT, FolderChangeRefused, LibraryQuerySchema, changeFolders, type LibraryFolder, type LibraryPlacement, type FileAttachment, type LibraryItem, type LibraryKind, type LibraryType } from '@zuby/protocol';
+import { libraryType } from '@zuby/chat-core';
 import type { Handlers } from './mockHandlers';
 import { DAY, HOUR, IDS, MIN, T0 } from './mockIds';
 import { GatewayError } from '../lib/gateway';
@@ -36,7 +36,7 @@ const pictureType = (name: string) => (/\.png$/i.test(name) ? 'image/png' : /\.j
 export const mockPicture = (name: keyof typeof PICTURES, title: string): FileAttachment => file(`f_lib_${name}`, title, pictureType(title), 180_000, PICTURES[name]);
 const KEPT: Record<string, keyof typeof PICTURES> = {};
 
-const file = (id: string, name: string, mimeType: string, size: number, url = `/files/${id}`, caption?: string): FileAttachment => ({ id, name, mimeType, size, url, path: `/Users/you/AppuBot/files/${name}`, ...(caption ? { caption } : {}) });
+const file = (id: string, name: string, mimeType: string, size: number, url = `/files/${id}`, caption?: string): FileAttachment => ({ id, name, mimeType, size, url, path: `/Users/you/Zuby Agent/files/${name}`, ...(caption ? { caption } : {}) });
 
 function seed(): LibraryItem[] {
   let n = 0;
@@ -50,30 +50,30 @@ function seed(): LibraryItem[] {
   const pic = (name: keyof typeof PICTURES, title: string, caption?: string) => file(`f_lib_${name}`, title, pictureType(title), 180_000, PICTURES[name], caption);
   const kept = { picture: { mimeType: 'image/svg+xml' } };
   // today
-  add(25 * MIN, 'bot', IDS.appu, IDS.main, 'image', { file: pic('sheet', 'numbers-invoices.png', 'Invoices sheet after the update') });
-  add(40 * MIN, 'you', IDS.appu, IDS.main, 'image', kept, 'receipt');
+  add(25 * MIN, 'bot', IDS.zuby, IDS.main, 'image', { file: pic('sheet', 'numbers-invoices.png', 'Invoices sheet after the update') });
+  add(40 * MIN, 'you', IDS.zuby, IDS.main, 'image', kept, 'receipt');
   add(2 * HOUR, 'bot', IDS.ledger, IDS.ledgerChat, 'file', { file: file('f_lib_gst', 'GSTR-1 November.pdf', 'application/pdf', 182_400) });
-  add(3 * HOUR, 'bot', IDS.appu, IDS.main, 'image', { file: pic('chart', 'signups-week.png') });
-  add(3 * HOUR + 20 * MIN, 'bot', IDS.appu, IDS.main, 'file', { file: file('f_lib_py', 'signups.py', 'text/x-python', 2_310) });
-  add(3 * HOUR + 40 * MIN, 'you', IDS.appu, IDS.main, 'image', { file: pic('phone', 'Screenshot 2026-12-11.png') });
+  add(3 * HOUR, 'bot', IDS.zuby, IDS.main, 'image', { file: pic('chart', 'signups-week.png') });
+  add(3 * HOUR + 20 * MIN, 'bot', IDS.zuby, IDS.main, 'file', { file: file('f_lib_py', 'signups.py', 'text/x-python', 2_310) });
+  add(3 * HOUR + 40 * MIN, 'you', IDS.zuby, IDS.main, 'image', { file: pic('phone', 'Screenshot 2026-12-11.png') });
   add(4 * HOUR, 'you', IDS.ledger, IDS.ledgerChat, 'file', { file: file('f_lib_exp', 'expenses-nov.csv', 'text/csv', 12_840) });
   // yesterday
-  add(DAY + 2 * HOUR, 'you', IDS.appu, IDS.appuGoa, 'image', kept, 'beach');
-  add(DAY + 2 * HOUR + 4 * MIN, 'you', IDS.appu, IDS.appuGoa, 'image', kept, 'hills');
-  add(DAY + 2 * HOUR + 30 * MIN, 'bot', IDS.appu, IDS.appuGoa, 'image', { file: pic('pano', 'Baga panorama.jpg') });
-  add(DAY + 3 * HOUR, 'bot', IDS.appu, IDS.appuGoa, 'video', { file: file('f_lib_clip', 'Baga sunset.mp4', 'video/mp4', 8_400_000) });
-  add(DAY + 5 * HOUR, 'bot', IDS.appu, IDS.appuGoa, 'file', { file: file('f_lib_itin', 'goa-itinerary.md', 'text/markdown', 3_108) });
-  add(DAY + 6 * HOUR, 'bot', IDS.appu, IDS.main, 'audio', { file: file('f_lib_reply', 'Morning digest.ogg', 'audio/ogg', 44_120) });
+  add(DAY + 2 * HOUR, 'you', IDS.zuby, IDS.zubyGoa, 'image', kept, 'beach');
+  add(DAY + 2 * HOUR + 4 * MIN, 'you', IDS.zuby, IDS.zubyGoa, 'image', kept, 'hills');
+  add(DAY + 2 * HOUR + 30 * MIN, 'bot', IDS.zuby, IDS.zubyGoa, 'image', { file: pic('pano', 'Baga panorama.jpg') });
+  add(DAY + 3 * HOUR, 'bot', IDS.zuby, IDS.zubyGoa, 'video', { file: file('f_lib_clip', 'Baga sunset.mp4', 'video/mp4', 8_400_000) });
+  add(DAY + 5 * HOUR, 'bot', IDS.zuby, IDS.zubyGoa, 'file', { file: file('f_lib_itin', 'goa-itinerary.md', 'text/markdown', 3_108) });
+  add(DAY + 6 * HOUR, 'bot', IDS.zuby, IDS.main, 'audio', { file: file('f_lib_reply', 'Morning digest.ogg', 'audio/ogg', 44_120) });
   // earlier
-  add(3 * DAY, 'you', IDS.appu, IDS.appuScreens, 'image', kept, 'whiteboard');
-  add(3 * DAY + HOUR, 'bot', IDS.appu, IDS.appuScreens, 'image', { file: pic('city', 'desktop-wallpaper.png') });
-  add(3 * DAY + 2 * HOUR, 'you', IDS.appu, IDS.appuDaily, 'image', kept, 'cat');
+  add(3 * DAY, 'you', IDS.zuby, IDS.zubyScreens, 'image', kept, 'whiteboard');
+  add(3 * DAY + HOUR, 'bot', IDS.zuby, IDS.zubyScreens, 'image', { file: pic('city', 'desktop-wallpaper.png') });
+  add(3 * DAY + 2 * HOUR, 'you', IDS.zuby, IDS.zubyDaily, 'image', kept, 'cat');
   add(6 * DAY, 'bot', IDS.ledger, IDS.ledgerChat, 'file', { file: file('f_lib_inv', 'Invoice-Acme-0042.pdf', 'application/pdf', 48_213) });
   add(6 * DAY + 30 * MIN, 'bot', IDS.ledger, IDS.ledgerChat, 'file', { file: file('f_lib_zip', 'Receipts November.zip', 'application/zip', 2_480_000) });
   add(6 * DAY + HOUR, 'bot', IDS.ledger, IDS.ledgerChat, 'file', { file: file('f_lib_q3', 'Q3 summary.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 96_500) });
-  add(9 * DAY, 'you', IDS.appu, IDS.appuDaily, 'image', { file: pic('beach', 'IMG_2041.jpg') });
-  add(9 * DAY + HOUR, 'you', IDS.appu, IDS.appuDaily, 'image', { file: pic('hills', 'IMG_2044.jpg') });
-  add(9 * DAY + 2 * HOUR, 'bot', IDS.appu, IDS.appuDaily, 'file', { file: file('f_lib_contract', 'Lease renewal 2027.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 64_200) });
+  add(9 * DAY, 'you', IDS.zuby, IDS.zubyDaily, 'image', { file: pic('beach', 'IMG_2041.jpg') });
+  add(9 * DAY + HOUR, 'you', IDS.zuby, IDS.zubyDaily, 'image', { file: pic('hills', 'IMG_2044.jpg') });
+  add(9 * DAY + 2 * HOUR, 'bot', IDS.zuby, IDS.zubyDaily, 'file', { file: file('f_lib_contract', 'Lease renewal 2027.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 64_200) });
   if (mockHeavy()) {
     out.push(...heavyCopies(out, 19, (x, i) => {
       const key = `${x.messageId}_${i + 2}:0`;

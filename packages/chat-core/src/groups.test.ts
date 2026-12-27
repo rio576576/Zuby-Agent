@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GROUP_HOPS_MAX } from '@appubot/protocol';
+import { GROUP_HOPS_MAX } from '@zuby/protocol';
 import { groupLead, groupPaused, groupPreview, groupRecipients, isNoReply, joinGroupMessages, linkMentions, MENTION_HREF, groupTileLayout, mentionedBots, renderBotMessagePreface, renderGroupPrompt, replyTextOf } from './groups';
 
 const ada = { id: 'a', name: 'Ada', chief: true };

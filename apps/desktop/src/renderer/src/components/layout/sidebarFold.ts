@@ -7,7 +7,7 @@ import { create } from 'zustand';
 /** the folded strip's width: a 44px avatar button with 10px either side */
 export const FOLDED_WIDTH = 64;
 
-const KEY = 'appubot.sidebarFolded';
+const KEY = 'zuby.sidebarFolded';
 
 function load(): boolean {
   try { return localStorage.getItem(KEY) === '1'; } catch { return false; }

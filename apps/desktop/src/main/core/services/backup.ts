@@ -19,7 +19,7 @@ import { basename, isAbsolute, join, sep } from 'node:path';
 import { Readable, Writable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createGzip } from 'node:zlib';
-import { BACKUP_EXT, BACKUP_KEEP_DEFAULT, newId, type BackupEvery, type BackupFile, type BackupStatus, type FileAttachment, type MethodParams } from '@appubot/protocol';
+import { BACKUP_EXT, BACKUP_KEEP_DEFAULT, newId, type BackupEvery, type BackupFile, type BackupStatus, type FileAttachment, type MethodParams } from '@zuby/protocol';
 import type { CorePaths, CoreCtx } from '../context';
 import { SYSTEM_FILES } from '../context';
 import { mayUse, onTeam, personFor, type Caller } from '../memberAccess';
@@ -63,7 +63,7 @@ export function carriedTop(name: string, isDir: boolean): boolean {
 }
 
 /** Whether a name at the top of the bots' folder is a bot's (the cloud computer's keeper mark stays where it is). */
-const carriedBotTop = (name: string): boolean => !name.startsWith('.appubot-keep');
+const carriedBotTop = (name: string): boolean => !name.startsWith('.zuby-keep');
 
 interface Sealed { v: string; enc?: boolean }
 interface Config {
@@ -389,7 +389,7 @@ export class BackupService {
   private freeName(at: number): string {
     const d = new Date(at);
     const p = (n: number) => String(n).padStart(2, '0');
-    const base = `appubot-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+    const base = `zuby-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
     let name = `${base}${BACKUP_EXT}`;
     for (let i = 2; existsSync(join(this.folder(), name)); i++) name = `${base}-${i}${BACKUP_EXT}`;
     return name;

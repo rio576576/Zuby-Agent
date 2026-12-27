@@ -4,7 +4,7 @@
  * a folder gone (its workflows go back to none), workflows moved into one or out of all. A change that can't be made
  * throws a `FolderRefusal`; one that changes nothing gives back the same object.
  */
-import { WORKFLOW_FOLDERS_MAX, WORKFLOW_FOLDER_NAME_MAX, type WorkflowFolderAction, type WorkflowFolders } from '@appubot/protocol';
+import { WORKFLOW_FOLDERS_MAX, WORKFLOW_FOLDER_NAME_MAX, type WorkflowFolderAction, type WorkflowFolders } from '@zuby/protocol';
 
 export const NO_FOLDERS: WorkflowFolders = { folders: [], placement: {} };
 

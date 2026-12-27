@@ -1,9 +1,9 @@
 /**
- * `buyCloud`: the plan goes to the Mac's checkout with no discount code (codes come with appu.bot/p/<code> links), and
+ * `buyCloud`: the plan goes to the Mac's checkout with no discount code (codes come with zuby.bot/p/<code> links), and
  * a plan picked while signed out opens once the sign-in lands.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 
 const calls: { method: string; params: unknown }[] = [];
 /** the code the Mac refuses one more computer with (null: it answers a checkout) */

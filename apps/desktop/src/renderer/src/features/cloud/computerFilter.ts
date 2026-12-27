@@ -7,8 +7,8 @@
  * way while one is picked (a notification, a deep link, a bot moved) shows All again, so what opened is in the list.
  */
 import { create } from 'zustand';
-import type { CloudAccountView } from '@appubot/protocol';
-import { onBrain, planPaused } from '@appubot/chat-core';
+import type { CloudAccountView } from '@zuby/protocol';
+import { onBrain, planPaused } from '@zuby/chat-core';
 import { t } from '../../lib/i18n';
 import { ui } from '../../lib/store';
 import { cloudPhase, phaseWords, viewOfSlot } from './cloudView';

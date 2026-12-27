@@ -1,7 +1,7 @@
 // Delete one message, from a bot's chat or a group's room: asked first, gone here at once, and back with an error if
 // the computer refuses. The computer takes it out of the chat on every device (`threads.deleteMessage`,
 // `groups.deleteMessage`); in a bot's chat the bot's next turn starts afresh from the turns left, so it no longer reads it.
-import { DELETE_MESSAGE_FEATURE, groupChatOf, type GroupMessage, type Message } from '@appubot/protocol';
+import { DELETE_MESSAGE_FEATURE, groupChatOf, type GroupMessage, type Message } from '@zuby/protocol';
 import { arriveMessage, dropMessage, getState, setState } from '../../lib/store';
 import { call, confirm } from '../../lib/actions';
 import { serverHas } from '../../lib/gateway';

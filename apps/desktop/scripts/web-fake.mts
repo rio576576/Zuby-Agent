@@ -4,7 +4,7 @@
  * with a scripted turn, an approval included) and a small account backend in front of it: a fake sign-in that sets a
  * session cookie, `/v1/overview`, `/v1/computer/pair` (a real pairing code from the core), `/v1/computer/start` and the
  * `/v1/presence` socket. The web app pairs and talks to the core over the real end-to-end channel at `/secure`.
- * Then `APPUBOT_WEB_BACKEND=http://127.0.0.1:8799 pnpm dev:web` and open http://localhost:5199/app.
+ * Then `ZUBY_WEB_BACKEND=http://127.0.0.1:8799 pnpm dev:web` and open http://localhost:5199/app.
  * `FAKE_BRAIN=1` makes the account's cloud its brain, answering the computer's protocol at `/v1/brain/gw` (the plain
  * socket with a ticket, its files and uploads), relayed to the same core, so the web app's cloud slot runs on the brain.
  * `FAKE_SANDBOXES=1` with it: the account has several computers on demand, one for each bot.
@@ -23,7 +23,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket, WebSocketServer } from 'ws';
 import { randomBytes } from 'node:crypto';
-import { CloudComputerSchema, CloudOverviewSchema, CloudPairedDevicesSchema, CloudPairResponseSchema, PAIRED_DEVICES_MAX, WORK_DEVICES_FEATURE, type CloudComputer, type PlanId, type PlanOption, type PlanSignIn, type SandboxComputer, type WorkDevice, type WorkDevices } from '@appubot/protocol';
+import { CloudComputerSchema, CloudOverviewSchema, CloudPairedDevicesSchema, CloudPairResponseSchema, PAIRED_DEVICES_MAX, WORK_DEVICES_FEATURE, type CloudComputer, type PlanId, type PlanOption, type PlanSignIn, type SandboxComputer, type WorkDevice, type WorkDevices } from '@zuby/protocol';
 import { createCore } from '../src/main/core/app';
 import type { CloudDeps } from '../src/main/core/context';
 import { FakeRuntime } from '../src/main/core/testing/fakeRuntime';
@@ -33,7 +33,7 @@ const PORT = Number(process.env.FAKE_PORT ?? 8799);
 const SHARED = process.env.FAKE_SHARED === '1';
 const OWN_BRAIN = process.env.FAKE_BRAIN === '1';
 const BRAIN = OWN_BRAIN || SHARED;
-const COOKIE = 'APPUBOT_web_fake';
+const COOKIE = 'ZUBY_web_fake';
 const root = mkdtempSync(join(tmpdir(), 'Zuby Agent-web-fake-'));
 const cloud: CloudDeps = { publicUrl: '', controlToken: 'fake', backendUrl: 'http://127.0.0.1:1', backendToken: 'fake', maxLiveSessions: 3 };
 const core = createCore({
@@ -86,7 +86,7 @@ const server = createServer((req, res) => {
       res.writeHead(200, { 'set-cookie': `${COOKIE}=; Path=/app; Max-Age=0`, 'content-type': 'application/json' });
       return res.end('{"ok":true}');
     }
-    if (path.startsWith('/account')) return page(res, '<!doctype html><title>Account</title><body style="font-family:system-ui;padding:40px">The account pages live on appu.bot. <a href="/app">Back to Zuby Agent</a>');
+    if (path.startsWith('/account')) return page(res, '<!doctype html><title>Account</title><body style="font-family:system-ui;padding:40px">The account pages live on zuby.bot. <a href="/app">Back to Zuby Agent</a>');
     if (!path.startsWith('/v1/')) return json(res, 404, { error: { code: 'not_found', message: 'No such route.' } });
     if (path === '/v1/billing/catalog') return json(res, 404, { error: { code: 'not_found', message: 'No catalog here.' } });
     if (req.headers['x-Zuby Agent-web'] !== '1' || !signedIn(req)) return json(res, 401, { error: { code: 'unauthorized', message: 'Sign in again.' } });
@@ -381,7 +381,7 @@ server.on('upgrade', (req, socket, head) => {
 });
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`fake account on http://127.0.0.1:${PORT}/app, its computer at ${cloud.publicUrl}`);
-  console.log(`now: APPUBOT_WEB_BACKEND=http://127.0.0.1:${PORT} pnpm dev:web, and open http://localhost:5199/app`);
+  console.log(`now: ZUBY_WEB_BACKEND=http://127.0.0.1:${PORT} pnpm dev:web, and open http://localhost:5199/app`);
 });
 const stop = async () => { server.close(); await core.stop().catch(() => undefined); rmSync(root, { recursive: true, force: true }); process.exit(0); };
 process.on('SIGINT', () => void stop());

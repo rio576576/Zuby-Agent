@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { multipartBody } from '@appubot/client';
+import { multipartBody } from '@zuby/client';
 import { UploadError, boundaryOf, readUploadForm } from './uploadForm';
 
 const dir = mkdtempSync(join(tmpdir(), 'upload-form-'));
@@ -30,14 +30,14 @@ describe('readUploadForm', () => {
   it('reads FormData as undici writes it: the file to disk, the fields kept, whatever the pieces', async () => {
     const data = new Uint8Array(70_000).map((_, i) => (i * 7) % 251);
     const fd = new FormData();
-    fd.append('file', new Blob([data], { type: 'application/zip' }), 'ada "bot".appubot-bot.zip');
+    fd.append('file', new Blob([data], { type: 'application/zip' }), 'ada "bot".zuby-bot.zip');
     fd.append('threadId', 'th_1');
     const { body, type } = await formOf(fd);
     for (const size of [1, 7, 64, 4096, body.length]) {
       const path = target();
       const form = await readUploadForm(pieces(body, size), type, { filePath: path, maxSize: 1e9 });
       expect(form.fields).toEqual({ threadId: 'th_1' });
-      expect(form.file).toMatchObject({ path, name: 'ada "bot".appubot-bot.zip', type: 'application/zip', size: data.length });
+      expect(form.file).toMatchObject({ path, name: 'ada "bot".zuby-bot.zip', type: 'application/zip', size: data.length });
       expect(new Uint8Array(readFileSync(path))).toEqual(data);
     }
   });

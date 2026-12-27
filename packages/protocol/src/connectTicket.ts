@@ -1,5 +1,5 @@
 /**
- * The relay pass (2026-11-23): what lets a computer use the hosted Zuby Agent Connect relay (connect.appubot.com). The
+ * The relay pass (2026-11-23): what lets a computer use the hosted Zuby Agent Connect relay (connect.zuby.com). The
  * Zuby Agent account service (`POST /v1/connect/ticket`) signs one for a signed-in account's computer, naming
  * its room and when it runs out; the relay (which checks the same bytes without this package)
  * only needs the service's public key, so it never calls the service. The app's own sign-in check can be taken out of
@@ -11,7 +11,7 @@
 import { ed25519 } from '@noble/curves/ed25519';
 import { fromBase64Url, ROOM_ID_RE, toBase64Url } from './connect';
 
-export const CONNECT_TICKET_CONTEXT = 'appubot-connect-ticket-v1\n';
+export const CONNECT_TICKET_CONTEXT = 'zuby-connect-ticket-v1\n';
 /** how long a pass lasts */
 export const CONNECT_TICKET_TTL_MS = 7 * 24 * 3600_000;
 /** a computer fetches a new pass once its own has less than this left */

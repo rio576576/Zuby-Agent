@@ -1,10 +1,10 @@
 /**
  * The update dialog's header picture: one per release, bundled with the app so it shows offline
  * (`headers/<version>.dark.webp` and `.light.webp`, made by scripts/whats-new-header.mjs from a scene in
- * scripts/whats-new-headers/). All of them sit on the appu.bot landing hero's grainy glow; a release without one gets
+ * scripts/whats-new-headers/). All of them sit on the zuby.bot landing hero's grainy glow; a release without one gets
  * that ground alone (chat-core whatsNewHeader.ts), with its version over it.
  */
-import { HEADER_GROUND, HEADER_H, HEADER_INK, HEADER_MAX_BYTES, HEADER_W, fallbackHeaderPixels } from '@appubot/chat-core';
+import { HEADER_GROUND, HEADER_H, HEADER_INK, HEADER_MAX_BYTES, HEADER_W, fallbackHeaderPixels } from '@zuby/chat-core';
 
 export { HEADER_GROUND, HEADER_H, HEADER_INK, HEADER_MAX_BYTES, HEADER_W };
 

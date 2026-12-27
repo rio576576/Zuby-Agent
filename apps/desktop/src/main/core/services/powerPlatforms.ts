@@ -201,7 +201,7 @@ export function encodePowerShell(script: string): string {
 export function linuxInhibitArgs(pid: number): string[] {
   return [
     '--what=handle-lid-switch:sleep', '--who=Zuby Agent', '--why=Your bots keep working with the lid closed', '--mode=block',
-    '/bin/sh', '-c', 'while kill -0 "$1" 2>/dev/null; do sleep 5; done', 'appubot-lid', String(pid),
+    '/bin/sh', '-c', 'while kill -0 "$1" 2>/dev/null; do sleep 5; done', 'zuby-lid', String(pid),
   ];
 }
 

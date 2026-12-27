@@ -3,8 +3,8 @@
 // run), with its (i) on hover (it came from a routine, when exactly). Its runs that had nothing to say fold into one
 // line, "↻ Asana check ran 14 times · last 13:50  ✓", that opens to show them as they were.
 import { useState, type ReactNode } from 'react';
-import type { Message } from '@appubot/protocol';
-import { routineFoldText, routinePromptText, type RoutineFold } from '@appubot/chat-core';
+import type { Message } from '@zuby/protocol';
+import { routineFoldText, routinePromptText, type RoutineFold } from '@zuby/chat-core';
 import { ChevronDown, Repeat } from '../../components/ui/icons';
 import { Icon, cn } from '../../components/ui';
 import { ChatMarkdown } from './Markdown';

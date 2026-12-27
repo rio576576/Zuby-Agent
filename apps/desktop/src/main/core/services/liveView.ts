@@ -26,7 +26,7 @@
  * pixels of the display being the picture's own coordinates. Video stays the helper's. Nothing of it runs until a
  * device watches, and the source is stopped the moment the last one leaves.
  */
-import type { BrowserFrame, BrowserView, ComputerAction, LiveFrame, LiveInput, LiveQuality, LiveVideo, NetRoute } from '@appubot/protocol';
+import type { BrowserFrame, BrowserView, ComputerAction, LiveFrame, LiveInput, LiveQuality, LiveVideo, NetRoute } from '@zuby/protocol';
 import type { CoreCtx, ScreenFrame, ScreenSource } from '../context';
 import type { HelperTransport } from './nativeHelper';
 import type { ComputerService } from './computer';

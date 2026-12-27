@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Bot, PermissionRequest, Thread } from '@appubot/protocol';
+import type { Bot, PermissionRequest, Thread } from '@zuby/protocol';
 import { botActivity, messageText, talkReply } from './shared';
 
 const bot = (id: string) => ({ id, name: id, job: '' }) as unknown as Bot;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { BRAIN_FREE_DAYS, plansGiveCredits, setupComputer, setupTrialTerms, trialTry, withMachine } from '@appubot/chat-core';
+import { BRAIN_FREE_DAYS, plansGiveCredits, setupComputer, setupTrialTerms, trialTry, withMachine } from '@zuby/chat-core';
 import { Check, Cloud, ExternalLink, type IconComponent } from '../../components/ui/icons';
 import { Button, Icon, StatusOrb } from '../../components/ui';
 import { buyCloud, loadCloud, signInToCloud, useCloud } from '../cloud/cloudAccount';

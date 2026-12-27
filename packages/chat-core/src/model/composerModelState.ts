@@ -7,8 +7,8 @@ import {
   type ProviderDriverKind,
   ProviderInstanceId,
   type ProviderOptionSelection,
-} from "@appubot/protocol";
-import { normalizeModelSlug } from "@appubot/protocol";
+} from "@zuby/protocol";
+import { normalizeModelSlug } from "@zuby/protocol";
 
 import { defaultInstanceIdForDriver } from "./modelDefaults";
 import {

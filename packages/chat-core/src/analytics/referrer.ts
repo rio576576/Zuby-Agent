@@ -15,7 +15,7 @@ export interface FirstTouch {
 }
 
 /** the visit's source from its first page's URL and `document.referrer`; a referrer on our own site counts as none */
-export function firstTouch(pageUrl: string, referrer: string | undefined, ownHosts: readonly string[] = ['appu.bot', 'appubot.com']): FirstTouch {
+export function firstTouch(pageUrl: string, referrer: string | undefined, ownHosts: readonly string[] = ['zuby.bot', 'zuby.com']): FirstTouch {
   const out: FirstTouch = {};
   let url: URL;
   try { url = new URL(pageUrl); } catch { return out; }

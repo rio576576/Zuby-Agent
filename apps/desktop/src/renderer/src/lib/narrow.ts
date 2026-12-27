@@ -10,7 +10,7 @@ export const NARROW_PX = 720;
 /** a visible area this much shorter than the window's: the on-screen keyboard is up */
 const KEYBOARD_PX = 120;
 
-const ON = IS_WEB || import.meta.env.VITE_APPUBOT_MOCK === '1';
+const ON = IS_WEB || import.meta.env.VITE_ZUBY_MOCK === '1';
 
 /**
  * Follows the window's width, and the part of it left in sight: an on-screen keyboard covers a page's foot rather than

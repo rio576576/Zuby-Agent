@@ -2,7 +2,7 @@
  * The bot roster (adapted from Akeru Bot, MIT; shared by the desktop sidebar and the phone's Chats tab): one row per bot showing
  * its latest message (from whichever of its threads), an unread dot, and whether it is working or needs you.
  */
-import { currentChat, ownThread, shownPreview, stripMarkdown, type Bot, type Thread } from '@appubot/protocol';
+import { currentChat, ownThread, shownPreview, stripMarkdown, type Bot, type Thread } from '@zuby/protocol';
 import { t } from './i18n';
 
 export type BotPresence = 'working' | 'needs-you' | null;

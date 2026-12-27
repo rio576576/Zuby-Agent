@@ -1,4 +1,4 @@
-import { FOLDER_NAME_MAX } from '@appubot/protocol';
+import { FOLDER_NAME_MAX } from '@zuby/protocol';
 import { useT } from '../../lib/i18n';
 import type { Modal } from '../../lib/store';
 import { NameDialog } from '../cloud/CloudTeams';

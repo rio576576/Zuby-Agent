@@ -4,7 +4,7 @@
  * a notice; the window stays where it is, and the banner stays until dismissed.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Snapshot, TeachSession } from '@appubot/protocol';
+import type { Snapshot, TeachSession } from '@zuby/protocol';
 
 vi.mock('./native', () => ({ native: () => ({ version: '1' }) }));
 vi.mock('./platform', () => ({ MACHINE: 'Mac' }));

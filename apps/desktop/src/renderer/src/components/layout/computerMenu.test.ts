@@ -3,7 +3,7 @@
  * computer its manager is on, Plan only for a cloud computer, with its plan's name and its card in Billing).
  */
 import { describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { planCardTarget } from '../../features/settings/nav';
 import { computerMenuRows } from './computerMenu';
 

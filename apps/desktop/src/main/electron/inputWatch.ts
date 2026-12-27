@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { BrowserWindow, desktopCapturer, screen } from 'electron';
-import { killTree, spawnCommand } from '@appubot/agent-runtime';
+import { killTree, spawnCommand } from '@zuby/agent-runtime';
 import { PS_FOREGROUND_SCRIPT, parseActiveWindowId, parsePsLine, parseXpropWindow, type ForegroundInfo } from '../core/services/foreground';
 import { linuxSessionProblem, type Foreground, type InputWatchHost, type Mods, type Point, type RawInput } from '../core/services/inputRecorder';
 import { errMsg, type Logger } from '../core/util';
@@ -48,7 +48,7 @@ export function loadHooks(log: Logger): Promise<Uiohook | null> {
   return hookModule;
 }
 
-/** how many users hold the hooks running (teach mode, Hey Appu): they start with the first and stop with the last */
+/** how many users hold the hooks running (teach mode, Hey Zuby): they start with the first and stop with the last */
 let hookUsers = 0;
 
 /** The hooks run while someone holds them; the returned call lets go (once). */
@@ -134,7 +134,7 @@ function xpropProbe(log: Logger): ForegroundProbe {
 
 /** Windows: one PowerShell process answering a line per reading (it takes a second or two to start) */
 function powershellProbe(log: Logger): ForegroundProbe {
-  const script = join(tmpdir(), `appubot-foreground-${process.pid}.ps1`);
+  const script = join(tmpdir(), `zuby-foreground-${process.pid}.ps1`);
   const pending = new Map<number, (info: ForegroundInfo | null) => void>();
   let next = 1;
   let child: ChildProcess | null = null;

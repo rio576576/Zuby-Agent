@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@appubot/protocol";
+import type { ProviderInstanceId } from "@zuby/protocol";
 
 export interface ModelSlugItem {
   readonly slug: string;

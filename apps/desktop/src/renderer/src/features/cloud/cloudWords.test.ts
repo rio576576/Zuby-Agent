@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { useCloud } from './cloudAccount';
 import { useCloudLink } from './cloudClient';
 import { phaseWords } from './cloudView';

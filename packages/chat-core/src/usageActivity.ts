@@ -5,7 +5,7 @@
  * grid grows from the first look on. A day with no tally is unknown (the page wasn't opened within a month of it),
  * never a day with no use. Pure: each app's page wires it to its store.
  */
-import type { UsageBucket } from '@appubot/protocol';
+import type { UsageBucket } from '@zuby/protocol';
 
 export type ActivityLevel = 0 | 1 | 2 | 3 | 4;
 

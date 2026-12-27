@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SandboxComputer } from '@appubot/protocol';
+import type { SandboxComputer } from '@zuby/protocol';
 import { computerState, computerStep, computerText } from './sandboxComputers';
 
 const now = 1_800_000_000_000;

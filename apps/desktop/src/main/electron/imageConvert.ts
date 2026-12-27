@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { promisify } from 'node:util';
 import { nativeImage } from 'electron';
-import { IMAGE_FIT_DIM, IMAGE_SOURCE_MAX } from '@appubot/chat-core';
+import { IMAGE_FIT_DIM, IMAGE_SOURCE_MAX } from '@zuby/chat-core';
 
 const run = promisify(execFile);
 const SIPS = '/usr/bin/sips';
@@ -30,7 +30,7 @@ export async function imageToJpeg(path: string): Promise<{ data: string; mimeTyp
 }
 
 async function sipsJpeg(path: string): Promise<{ data: string; mimeType: string } | null> {
-  const dir = mkdtempSync(join(tmpdir(), 'appubot-img-'));
+  const dir = mkdtempSync(join(tmpdir(), 'zuby-img-'));
   try {
     // sips -Z also enlarges, so only past the limit
     const { stdout } = await run(SIPS, ['-g', 'pixelWidth', '-g', 'pixelHeight', path], { timeout: 15_000 });

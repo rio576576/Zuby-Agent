@@ -4,7 +4,7 @@
 // connect flow (`startConnect`); a connected app shows Added, with its menu. At the bar's end, how many apps are
 // connected leads to them (ConnectedApps.tsx): the bots that may use each, and each one's accounts.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { isDirectApp, type AppConnection, type AppToolkit } from '@appubot/protocol';
+import { isDirectApp, type AppConnection, type AppToolkit } from '@zuby/protocol';
 import { AlertCircle, Plus, RefreshCw, Search } from '../../components/ui/icons';
 import { Button, EmptyState, Spinner } from '../../components/ui';
 import { useT } from '../../lib/i18n';

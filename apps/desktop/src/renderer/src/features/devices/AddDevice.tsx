@@ -3,8 +3,8 @@
  * laptop, which is added from the app on it. Without a paid plan the first opens the plans.
  */
 import { useState } from 'react';
-import { deviceSize, devicePrice, diskChoices, newDeviceName, shapeShort } from '@appubot/chat-core';
-import { newId, siteUrl, type WorkDeviceOffer, type WorkDevices } from '@appubot/protocol';
+import { deviceSize, devicePrice, diskChoices, newDeviceName, shapeShort } from '@zuby/chat-core';
+import { newId, siteUrl, type WorkDeviceOffer, type WorkDevices } from '@zuby/protocol';
 import { ChevronLeft, ChevronRight } from '../../components/ui/icons';
 import { Button, Dialog, FIELD_LABEL, Field, Icon, Input, SETTINGS_ROW, SETTINGS_ROW_BUTTON, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingsCard, SettingsSegmented, cn } from '../../components/ui';
 import { errorMessage, GatewayError } from '../../lib/gateway';

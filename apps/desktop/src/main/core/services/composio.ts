@@ -16,8 +16,8 @@
 import { randomBytes } from 'node:crypto';
 import { mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { appOn, appsOn, type AppConnection, type AppsStatus, type Bot, type MethodParams, type MethodResult, type QuestionForm } from '@appubot/protocol';
-import { appCardState, searchApps } from '@appubot/chat-core';
+import { appOn, appsOn, type AppConnection, type AppsStatus, type Bot, type MethodParams, type MethodResult, type QuestionForm } from '@zuby/protocol';
+import { appCardState, searchApps } from '@zuby/chat-core';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { publicDoor } from '../mode';
@@ -56,8 +56,8 @@ const ANSWER_MAX_BYTES = 64 * 1024 * 1024;
 const ANSWER_FETCH_MS = 120_000;
 /** a file in Composio's sandbox, as its answers name it */
 const REMOTE_PATH = /^\/[\w.\-/]{1,300}$/;
-const FILE_URL_MARK = 'APPUBOT_FILE_URL=';
-const FILE_ERROR_MARK = 'APPUBOT_FILE_ERROR=';
+const FILE_URL_MARK = 'ZUBY_FILE_URL=';
+const FILE_ERROR_MARK = 'ZUBY_FILE_ERROR=';
 /** Composio's link pages expire after 10 minutes */
 const CONNECT_TIMEOUT_MS = 10 * 60_000;
 const STARTING = new Set(['INITIATED', 'INITIALIZING']);
@@ -150,7 +150,7 @@ export function ourToolNames(text: string): string {
 interface Pending { accountId: string; stop: () => void }
 /** A device's own return address for the sign-in: the Zuby Agent app's link, or Expo Go's while developing. */
 export function isDeviceRedirect(uri: string): boolean {
-  return /^(appubot|exps?):\/\/[^\s]+$/i.test(uri) && !/[\s<>"']/.test(uri);
+  return /^(zuby|exps?):\/\/[^\s]+$/i.test(uri) && !/[\s<>"']/.test(uri);
 }
 
 interface SignIn { state: string; verifier: string; clientId: string; redirectUri: string; timer: ReturnType<typeof setTimeout> }
@@ -237,7 +237,7 @@ export class ComposioService {
   async signIn(deviceUri?: string): Promise<AppsStatus & { url?: string }> {
     if (deviceUri !== undefined && !isDeviceRedirect(deviceUri)) throw new RpcError('invalid_params', t('main.composio.badReturn'));
     // an Zuby Agent Cloud computer has no browser of the user's and no loopback page they could reach: the device signing
-    // in (the phone, or the desktop app with its own `appubot://` link) names its own return address, always
+    // in (the phone, or the desktop app with its own `zuby://` link) names its own return address, always
     if (deviceUri === undefined && this.ctx.deps.cloud) throw new RpcError('unsupported', t('main.composio.signInElsewhere'));
     const url = await this.beginSignIn(deviceUri ?? this.redirectUri(), deviceUri !== undefined);
     if (deviceUri === undefined) await Promise.resolve(this.ctx.deps.openExternal(url)).catch((e: unknown) => this.ctx.log.warn('apps: could not open the sign-in page', errMsg(e)));
@@ -717,7 +717,7 @@ export class ComposioService {
         onSubmit: () => {
           const l = live();
           if (l.connected && l.on) return { answer: `Connected ${name}`, values: { connected: 'yes' } };
-          throw new RpcError('invalid_params', `Connect ${name} in ${this.appsPage}${l.connected ? ` and turn it on for ${bot.name}` : ''}; this card does it by itself in the latest AppuBot.`);
+          throw new RpcError('invalid_params', `Connect ${name} in ${this.appsPage}${l.connected ? ` and turn it on for ${bot.name}` : ''}; this card does it by itself in the latest Zuby Agent.`);
         },
       });
       const l = live();

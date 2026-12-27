@@ -20,8 +20,8 @@ import { spawn } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { getPathString, resolveExecutable } from '@appubot/agent-runtime';
-import type { GitLocal, GitSetup, MethodParams } from '@appubot/protocol';
+import { getPathString, resolveExecutable } from '@zuby/agent-runtime';
+import type { GitLocal, GitSetup, MethodParams } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg, RpcError } from '../util';
 import { t } from '../i18n';
@@ -275,7 +275,7 @@ export class GitHubService {
     const keygen = await this.io.which('ssh-keygen');
     if (!keygen) throw new RpcError('unavailable', t('main.github.noKeygen'));
     try { mkdirSync(dir, { recursive: true, mode: 0o700 }); chmodSync(dir, 0o700); } catch (e) { throw new RpcError('internal', t('main.github.sshDir', { error: errMsg(e) })); }
-    const comment = `${(email || 'appubot').replace(/[^\w.@+-]/g, '')} (${this.ctx.deps.hostName.replace(/[^\w .’'-]/g, '').slice(0, 60)})`;
+    const comment = `${(email || 'zuby').replace(/[^\w.@+-]/g, '')} (${this.ctx.deps.hostName.replace(/[^\w .’'-]/g, '').slice(0, 60)})`;
     const r = await this.io.run(keygen, ['-q', '-t', 'ed25519', '-N', '', '-C', comment, '-f', file], { env, timeoutMs: 20_000 });
     if (r.code !== 0 || !existsSync(`${file}.pub`)) throw new RpcError('internal', t('main.github.keyFailed', { error: r.stderr.trim() || `ssh-keygen answered ${r.code}` }));
   }

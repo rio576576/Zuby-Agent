@@ -4,8 +4,8 @@
 // output to an input, refused with the reason), pan, zoom, copy and paste, group, lock, tidy up, search, the toolbar
 // over what's picked and the right-click menus. What it does is said aloud to screen readers.
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { WORKFLOW_NODE_BOUNDS, WORKFLOW_PORTS, WorkflowNodeSchema, newId, type Bot, type WorkflowBranch, type WorkflowGroup, type WorkflowNode, type WorkflowRun } from '@appubot/protocol';
-import { connectionProblem, feedsOf, nodeSize } from '@appubot/chat-core';
+import { WORKFLOW_NODE_BOUNDS, WORKFLOW_PORTS, WorkflowNodeSchema, newId, type Bot, type WorkflowBranch, type WorkflowGroup, type WorkflowNode, type WorkflowRun } from '@zuby/protocol';
+import { connectionProblem, feedsOf, nodeSize } from '@zuby/chat-core';
 import { BringToFront, ChevronsDownUp, ChevronsUpDown, ClipboardPaste, Copy, Group as GroupIcon, Tidy, Lock, Play, Plus, Redo2, Scan, Search, SendToBack, Trash2, Undo2, Unlock, X } from '../../components/ui/icons';
 import { Icon, inFocusedField, openContextMenu, type MenuItems } from '../../components/ui';
 import { shortcut } from '../../lib/platform';

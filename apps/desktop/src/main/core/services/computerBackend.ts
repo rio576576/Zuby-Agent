@@ -1,5 +1,5 @@
 /** What a computer-use backend is to ComputerService (computer.ts): the pictures, window snapshots and input it gives. */
-import type { ComputerAction, ComputerTarget } from '@appubot/protocol';
+import type { ComputerAction, ComputerTarget } from '@zuby/protocol';
 
 export interface Perms { accessibility: boolean; screenRecording: boolean; inputMonitoring?: boolean }
 export interface ScreenInfo { width: number; height: number; scale: number }

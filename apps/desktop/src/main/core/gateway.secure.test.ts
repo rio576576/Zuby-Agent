@@ -10,7 +10,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket, type RawData } from 'ws';
-import { CHANNEL_VERSION, CONNECT_PEER_HEADER, SECURE_PEER_HEADER, createEphemeralKeypair, helloFrame, parsePairUrl, toBase64Url } from '@appubot/protocol';
+import { CHANNEL_VERSION, CONNECT_PEER_HEADER, SECURE_PEER_HEADER, createEphemeralKeypair, helloFrame, parsePairUrl, toBase64Url } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import type { CoreDeps } from './context';
 import { TestPhone, toU8 } from './testing/channelPhone';
@@ -28,7 +28,7 @@ afterEach(async () => {
 });
 
 function makeCore(extra: Partial<CoreDeps> = {}): Core {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-secure-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-secure-'));
   roots.push(root);
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },

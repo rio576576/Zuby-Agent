@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PhoneAppCodes } from '../PhoneApps';
 import { Check, Globe, Laptop, MonitorSmartphone, Pencil, QrCode, Smartphone, Terminal, X, type LucideIcon } from '../../../components/ui/icons';
-import type { ConnectStatus, Device, NetRoute } from '@appubot/protocol';
+import type { ConnectStatus, Device, NetRoute } from '@zuby/protocol';
 import { Badge, Button, EmptyState, Icon, Input, StatusDot, Switch, cn, type BadgeTone } from '../../../components/ui';
 import { call, confirm } from '../../../lib/actions';
 import { optimisticCall } from '../../../lib/optimistic';
-import { timeAgo } from '@appubot/chat-core';
+import { timeAgo } from '@zuby/chat-core';
 import { useNow } from '../../../lib/hooks';
 import { native } from '../../../lib/native';
 import { machineParams, t, useT } from '../../../lib/i18n';

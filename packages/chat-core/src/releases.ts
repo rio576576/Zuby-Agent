@@ -59,8 +59,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'new-look-film',
         icon: 'sparkles',
         title: 'Zuby Agent\'s new look, on film',
-        summary: 'A short film of the new AppuBot: Appu, the new bot faces and the things a bot can wear.',
-        description: 'A short film shows Zuby Agent\'s new look: Appu, the orange app icon, the new bot faces and the things a bot can wear, and appu.bot. In the app it plays at the top of this release\'s notes, muted until you turn the sound on.',
+        summary: 'A short film of the new Zuby Agent: zuby, the new bot faces and the things a bot can wear.',
+        description: 'A short film shows Zuby Agent\'s new look: zuby, the orange app icon, the new bot faces and the things a bot can wear, and zuby.bot. In the app it plays at the top of this release\'s notes, muted until you turn the sound on.',
       },
       {
         id: 'quicker-pages',
@@ -94,7 +94,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'bot',
         title: 'A new look for Zuby Agent and your bots',
         summary: 'A new app icon, soft new bot faces with things to wear, and a chat where the bot floats at the top.',
-        description: 'Zuby Agent has a new icon: Appu, the orange bot with two white eyes, which turns black in dark mode on its own, so the icon picker is gone. Bots have soft, rounded new faces with white eyes, and you can give one a cap, headphones, glasses, a beret, a bow or daisies from its look picker. The chat\'s top bar is gone: the bot floats at the top of its chat, and clicking it opens its side panel, where its settings, skills, memory, routines, files and chats sit in boxes that open in place. Groups float at the top the same way. On a Mac, the sidebar and the rail are one see-through glass frame, and the bot\'s circle and name are glass too.',
+        description: 'Zuby Agent has a new icon: zuby, the orange bot with two white eyes, which turns black in dark mode on its own, so the icon picker is gone. Bots have soft, rounded new faces with white eyes, and you can give one a cap, headphones, glasses, a beret, a bow or daisies from its look picker. The chat\'s top bar is gone: the bot floats at the top of its chat, and clicking it opens its side panel, where its settings, skills, memory, routines, files and chats sit in boxes that open in place. Groups float at the top the same way. On a Mac, the sidebar and the rail are one see-through glass frame, and the bot\'s circle and name are glass too.',
       },
       {
         id: 'caramel-voice',
@@ -240,7 +240,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'apps',
         title: 'The Marketplace',
         summary: 'Add ready-made bots, skills and apps from one place in the left rail, even when you\'re offline.',
-        description: 'The Marketplace in the left rail lists every bot, skill and app you can add, each on its own colourful card. Add on the appu.bot website opens it straight in AppuBot. Connect apps now opens the Marketplace\'s Apps tab, and what you have added shows as Added.',
+        description: 'The Marketplace in the left rail lists every bot, skill and app you can add, each on its own colourful card. Add on the zuby.bot website opens it straight in Zuby Agent. Connect apps now opens the Marketplace\'s Apps tab, and what you have added shows as Added.',
       },
       {
         id: 'chat-tabs',
@@ -267,8 +267,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'imessage-web',
         icon: 'globe',
         title: 'iMessage, and Zuby Agent in your browser',
-        summary: 'Text your bots on iMessage, and open your cloud computer\'s bots in any browser at appu.bot/app.',
-        description: 'Bots can answer on iMessage: Add channel › iMessage, sign in to your free Photon account, enter your number and text your bot from your iPhone or Mac. Zuby Agent also runs in the browser at appu.bot/app, with your cloud computer\'s bots, chats, approvals and settings.',
+        summary: 'Text your bots on iMessage, and open your cloud computer\'s bots in any browser at zuby.bot/app.',
+        description: 'Bots can answer on iMessage: Add channel › iMessage, sign in to your free Photon account, enter your number and text your bot from your iPhone or Mac. Zuby Agent also runs in the browser at zuby.bot/app, with your cloud computer\'s bots, chats, approvals and settings.',
       },
       {
         id: 'plans-people',
@@ -323,7 +323,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'privacy-switch',
         icon: 'key',
         title: 'A switch for anonymous usage',
-        summary: 'Settings › General › Privacy turns off anonymous usage sharing. Setup asks where you heard of AppuBot.',
+        summary: 'Settings › General › Privacy turns off anonymous usage sharing. Setup asks where you heard of Zuby Agent.',
         description: 'Zuby Agent shares anonymous usage, never your messages, names or files, so we can see what to make better. Settings › General › Privacy has a switch to stop it, which also forgets this install\'s id. Setup asks where you heard about Zuby Agent, and you can skip it.',
       },
     ],
@@ -370,7 +370,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'sleep-sooner',
         icon: 'cloud',
         title: 'Cloud computers sleep sooner',
-        summary: 'A cloud computer you switched away from no longer stays awake for up to half an hour while you use AppuBot.',
+        summary: 'A cloud computer you switched away from no longer stays awake for up to half an hour while you use Zuby Agent.',
         description: 'A cloud computer you switched away from no longer stays awake for up to half an hour while Zuby Agent is in front. It goes back to sleeping as usual a minute after you leave it.',
       },
     ],
@@ -477,10 +477,10 @@ export const RELEASES: readonly ReleaseNotes[] = [
         description: 'Rows in the sidebar and the Threads tab get a soft rounded fill when you point at them, and their buttons change colour instead of showing a background. The bot\'s name at the top of a chat stays centred as its arrow appears, and the Needs you label there is gone; the sidebar dots, cards and notifications still tell you.',
       },
       {
-        id: 'appu-bot',
+        id: 'zuby-bot',
         icon: 'globe',
-        title: 'Zuby Agent is at appu.bot',
-        description: 'Zuby Agent\'s website is now appu.bot, and links in the app go there. Signing in and your account page open at appu.bot/app.',
+        title: 'Zuby Agent is at zuby.bot',
+        description: 'Zuby Agent\'s website is now zuby.bot, and links in the app go there. Signing in and your account page open at zuby.bot/app.',
       },
     ],
   },
@@ -528,7 +528,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'card',
         title: 'Plans side by side',
         summary: 'Billing opens in its own window with every plan side by side.',
-        description: 'Billing opens in its own large window with every plan side by side, the same cards as on appu.bot/pricing. Settings, the + on the left, the cloud card and Upgrade plan all open it, and changing or managing your plan works as before.',
+        description: 'Billing opens in its own large window with every plan side by side, the same cards as on zuby.bot/pricing. Settings, the + on the left, the cloud card and Upgrade plan all open it, and changing or managing your plan works as before.',
       },
       {
         id: 'settings-tidy',
@@ -1245,7 +1245,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'agents-anywhere',
         title: 'Every agent, one click',
-        description: 'Codex, Copilot and OpenCode now install without Node.js, and Claude Code, Cursor and Grok with their makers’ own installers, on Mac, Windows and Linux. Sign in with your Claude, ChatGPT, GitHub, Cursor or Grok account right inside AppuBot.',
+        description: 'Codex, Copilot and OpenCode now install without Node.js, and Claude Code, Cursor and Grok with their makers’ own installers, on Mac, Windows and Linux. Sign in with your Claude, ChatGPT, GitHub, Cursor or Grok account right inside Zuby Agent.',
       },
       {
         id: 'windows-fixes',
@@ -2100,7 +2100,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'agent-sign-in',
         title: 'Sign in to any agent',
-        description: 'Sign in the way each agent supports, in your browser or with an API key, right from AppuBot.',
+        description: 'Sign in the way each agent supports, in your browser or with an API key, right from Zuby Agent.',
       },
       {
         id: 'approvals',

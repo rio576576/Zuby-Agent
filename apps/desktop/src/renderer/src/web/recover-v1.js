@@ -6,7 +6,7 @@
 // stays the same from one version to the next, so both have it, and browsers keep it for a year: a change to it needs a
 // new name (recover-v2.js), here and in webRecover.mjs.
 (function () {
-  var KEY = 'appubot:recover';
+  var KEY = 'zuby:recover';
   var WAIT = 2000;
   var MOST = 3;
   var WELL = 60000;
@@ -52,7 +52,7 @@
 
   function words() {
     var asked = [];
-    try { asked.push(localStorage.getItem('appubot:language')); } catch (e) { /* the browser's */ }
+    try { asked.push(localStorage.getItem('zuby:language')); } catch (e) { /* the browser's */ }
     asked = asked.concat(navigator.languages || [], navigator.language);
     for (var i = 0; i < asked.length; i++) {
       var tag = asked[i];

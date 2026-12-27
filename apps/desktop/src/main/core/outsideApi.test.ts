@@ -6,7 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { API_PATH, type Bot } from '@appubot/protocol';
+import { API_PATH, type Bot } from '@zuby/protocol';
 import { createCore, type Core } from './app';
 import { checkRole } from './handlers';
 import { FakeRuntime } from './testing/fakeRuntime';
@@ -14,7 +14,7 @@ import { MCP_ACCESS_FILE } from './services/outsideApi';
 import { silentLogger } from './util';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { createOutsideServer } from '@appubot/mcp-bridge/src/outsideServer';
+import { createOutsideServer } from '@zuby/mcp-bridge/src/outsideServer';
 
 let core: Core;
 let runtime: FakeRuntime;
@@ -24,7 +24,7 @@ let ada: Bot;
 let ben: Bot;
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-api-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-api-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: join(root, 'bridge', 'bridge.mjs') },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -135,9 +135,9 @@ describe('the MCP mode', () => {
     if (process.platform !== 'win32') expect(statSync(access).mode & 0o777).toBe(0o600);
     const { url, key } = JSON.parse(readFileSync(access, 'utf8')) as { url: string; key: string };
     expect(url).toBe(`http://127.0.0.1:${core.gateway.port}`);
-    const config = JSON.parse(on.mcpConfig!) as { mcpServers: { appubot: { args: string[]; env: Record<string, string> } } };
-    expect(config.mcpServers.appubot.args).toEqual([join(root, 'bridge', 'outside.mjs')]);
-    expect(config.mcpServers.appubot.env.APPUBOT_MCP_ACCESS).toBe(access);
+    const config = JSON.parse(on.mcpConfig!) as { mcpServers: { zuby: { args: string[]; env: Record<string, string> } } };
+    expect(config.mcpServers.zuby.args).toEqual([join(root, 'bridge', 'outside.mjs')]);
+    expect(config.mcpServers.zuby.env.ZUBY_MCP_ACCESS).toBe(access);
 
     const bots = await (await call('/bots', key)).json() as { bots: { name: string }[] };
     expect(bots.bots.map((b) => b.name)).toEqual(expect.arrayContaining(['Ada', 'Ben']));
@@ -198,8 +198,8 @@ describe('the MCP server', () => {
     };
 
     const names = (await client.listTools()).tools.map((t) => t.name).sort();
-    expect(names.filter((n) => !n.startsWith('heyappu_'))).toEqual(['interrupt', 'list_bots', 'list_chats', 'list_models', 'read_chat', 'send_message', 'switch_model', 'wait_for_reply']);
-    expect(names.filter((n) => n.startsWith('heyappu_'))).toEqual(['heyappu_act', 'heyappu_decide', 'heyappu_observe', 'heyappu_run_task', 'heyappu_set_mode', 'heyappu_stop', 'heyappu_task_status', 'heyappu_tasks']);
+    expect(names.filter((n) => !n.startsWith('heyZuby_'))).toEqual(['interrupt', 'list_bots', 'list_chats', 'list_models', 'read_chat', 'send_message', 'switch_model', 'wait_for_reply']);
+    expect(names.filter((n) => n.startsWith('heyZuby_'))).toEqual(['heyZuby_act', 'heyZuby_decide', 'heyZuby_observe', 'heyZuby_run_task', 'heyZuby_set_mode', 'heyZuby_stop', 'heyZuby_task_status', 'heyZuby_tasks']);
 
     expect((await say('list_bots')).text).toContain(`Ada (id ${ada.id}): Writes`);
     expect((await say('send_message', { bot: 'Ada', text: 'ping, Ada' })).text).toBe('pong from Ada');

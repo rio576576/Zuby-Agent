@@ -39,7 +39,7 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       # a version below any real release of the day (Release counts them from 1); only this runner's checkout has it
       - run: node scripts/stamp-version.mjs "$(TZ=Asia/Kolkata date +%Y.%-m%d).0"
-      - run: pnpm install --frozen-lockfile --filter @appubot/desktop...
+      - run: pnpm install --frozen-lockfile --filter @zuby/desktop...
       - uses: actions/cache@v4
         with:
           path: |
@@ -52,13 +52,13 @@ jobs:
         run: echo "toolchain=$(swift --version 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
-          path: native/appubot-helper/.build
-          key: swift-${{ runner.arch }}-${{ github.repository }}-${{ steps.swift.outputs.toolchain }}-${{ hashFiles('native/appubot-helper/Package.resolved', 'native/appubot-helper/Package.swift', 'native/appubot-helper/Sources/**') }}
+          path: native/zuby-helper/.build
+          key: swift-${{ runner.arch }}-${{ github.repository }}-${{ steps.swift.outputs.toolchain }}-${{ hashFiles('native/zuby-helper/Package.resolved', 'native/zuby-helper/Package.swift', 'native/zuby-helper/Sources/**') }}
           restore-keys: swift-${{ runner.arch }}-${{ github.repository }}-${{ steps.swift.outputs.toolchain }}-
-      - working-directory: native/appubot-helper
+      - working-directory: native/zuby-helper
         run: |
           swift build -c release -q > "$RUNNER_TEMP/swift.log" 2>&1 || { cat "$RUNNER_TEMP/swift.log"; exit 1; }
-          codesign --force --sign - .build/release/appubot-helper .build/release/appubot-notify .build/release/appubot-spawn
+          codesign --force --sign - .build/release/zuby-helper .build/release/zuby-notify .build/release/zuby-spawn
       # as Release, but without the analytics Client ID: this app is started below and must not report usage
       - run: |
           for try in 1 2 3; do
@@ -102,17 +102,17 @@ jobs:
           rm -f "$APPLE_API_KEY"
       - name: The app's signature, notarization and Gatekeeper
         run: |
-          app="apps/desktop/release/${{ matrix.out }}/AppuBot.app"
+          app="apps/desktop/release/${{ matrix.out }}/Zuby Agent.app"
           ls -l apps/desktop/release
           set -x
           codesign --verify --deep --strict --verbose=2 "$app"
           spctl -a -vvv -t exec "$app"
           xcrun stapler validate "$app"
-          spctl -a -vvv -t open --context context:primary-signature apps/desktop/release/AppuBot-*.dmg || true
+          spctl -a -vvv -t open --context context:primary-signature apps/desktop/release/Zuby Agent-*.dmg || true
       - name: The driver's library in the app
         run: |
           lib=libcua_driver_sdk.dylib
-          packaged=$(find "apps/desktop/release/${{ matrix.out }}/AppuBot.app/Contents/Resources/app.asar.unpacked" -path "*cua-driver-${{ matrix.triple }}/$lib")
+          packaged=$(find "apps/desktop/release/${{ matrix.out }}/Zuby Agent.app/Contents/Resources/app.asar.unpacked" -path "*cua-driver-${{ matrix.triple }}/$lib")
           built=native/cua-driver/.build/out/${{ matrix.triple }}/$lib
           npm=$(cd apps/desktop && node -e "const fs = require('fs'), p = require('path'); const r = require('module').createRequire(fs.realpathSync('node_modules/@trycua/cua-driver/package.json')); console.log(p.join(p.dirname(r.resolve('@trycua/cua-driver-${{ matrix.triple }}/package.json')), '$lib'))")
           for f in "$packaged" "$built" "$npm"; do echo "$f"; shasum -a 256 "$f"; dwarfdump --uuid "$f"; done
@@ -127,25 +127,25 @@ jobs:
         run: |
           q="$RUNNER_TEMP/download"
           rm -rf "$q" && mkdir -p "$q"
-          ditto -x -k apps/desktop/release/AppuBot-*.zip "$q"
-          xattr -r -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" "$q/AppuBot.app"
-          xattr -p com.apple.quarantine "$q/AppuBot.app"
+          ditto -x -k apps/desktop/release/Zuby Agent-*.zip "$q"
+          xattr -r -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" "$q/Zuby Agent.app"
+          xattr -p com.apple.quarantine "$q/Zuby Agent.app"
           set -x
-          codesign --verify --deep --strict --verbose=2 "$q/AppuBot.app"
-          spctl -a -vvv -t exec "$q/AppuBot.app"
-          xcrun stapler validate "$q/AppuBot.app"
+          codesign --verify --deep --strict --verbose=2 "$q/Zuby Agent.app"
+          spctl -a -vvv -t exec "$q/Zuby Agent.app"
+          xcrun stapler validate "$q/Zuby Agent.app"
           node native/cua-driver/check-packaged.mjs "$q" source
           # the app itself, started from the quarantined copy: macOS kills code Gatekeeper refuses as it starts
-          "$q/AppuBot.app/Contents/MacOS/Zuby Agent" > "$RUNNER_TEMP/app.log" 2>&1 &
+          "$q/Zuby Agent.app/Contents/MacOS/Zuby Agent" > "$RUNNER_TEMP/app.log" 2>&1 &
           sleep 25
-          pgrep -fl "AppuBot.app/Contents/MacOS/Zuby Agent"
-          pkill -f "AppuBot.app/Contents/MacOS/Zuby Agent" || true
-          log show --last 5m --style compact --predicate 'process == "syspolicyd" AND eventMessage CONTAINS[c] "appubot"' | tail -30 || true
+          pgrep -fl "Zuby Agent.app/Contents/MacOS/Zuby Agent"
+          pkill -f "Zuby Agent.app/Contents/MacOS/Zuby Agent" || true
+          log show --last 5m --style compact --predicate 'process == "syspolicyd" AND eventMessage CONTAINS[c] "zuby"' | tail -30 || true
           # Opened through Launch Services, as a double-click does, a download is held at macOS's "downloaded from the
           # Internet" question until a person answers it: `open` is not waited for, and only what it shows is reported
-          open -n "$q/AppuBot.app" > "$RUNNER_TEMP/open.log" 2>&1 &
+          open -n "$q/Zuby Agent.app" > "$RUNNER_TEMP/open.log" 2>&1 &
           sleep 20
-          pgrep -fl "AppuBot.app/Contents/MacOS/Zuby Agent" || echo "Zuby Agent is not running yet (waiting for the question to be answered)"
+          pgrep -fl "Zuby Agent.app/Contents/MacOS/Zuby Agent" || echo "Zuby Agent is not running yet (waiting for the question to be answered)"
           pgrep -fl CoreServicesUIAgent || true
           kill %1 2> /dev/null || true
-          pkill -f "AppuBot.app/Contents/MacOS/Zuby Agent" || true
+          pkill -f "Zuby Agent.app/Contents/MacOS/Zuby Agent" || true

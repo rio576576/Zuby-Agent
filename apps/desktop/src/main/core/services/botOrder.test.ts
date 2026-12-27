@@ -7,7 +7,7 @@ import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
 
-const root = mkdtempSync(join(tmpdir(), 'appubot-bot-order-'));
+const root = mkdtempSync(join(tmpdir(), 'zuby-bot-order-'));
 const make = (): Core => createCore({
   paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
   runtime: (hooks) => new FakeRuntime(hooks),

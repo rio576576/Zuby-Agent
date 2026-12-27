@@ -64,7 +64,7 @@ describe("AcpRuntimeModel", () => {
     } as AcpInitializeResult);
 
     expect(response.modes).toBeUndefined();
-    expect(response._meta).toMatchObject({ appubotSessionLoadReady: "replay_idle" });
+    expect(response._meta).toMatchObject({ zubySessionLoadReady: "replay_idle" });
   });
 
   it("keeps initialize mode state whose modes have null descriptions", () => {

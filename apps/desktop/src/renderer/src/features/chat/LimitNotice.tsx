@@ -1,7 +1,7 @@
 // Above the composer while the chat's model has a window used up: its usage limit reached (until the reset, or pick
 // another model), or its plan used up and its agent going on paid credits. Dismissed for the chat until it comes back.
-import type { Thread } from '@appubot/protocol';
-import { agentDisplayName, holdTime, limitsForModel } from '@appubot/chat-core';
+import type { Thread } from '@zuby/protocol';
+import { agentDisplayName, holdTime, limitsForModel } from '@zuby/chat-core';
 import { Clock, Sparkles, X } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { useNow } from '../../lib/hooks';

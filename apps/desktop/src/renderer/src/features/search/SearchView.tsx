@@ -1,8 +1,8 @@
 // Search across every chat: what you type is searched in every bot's chats on the computer (`search.messages`), the
 // hits grouped by bot and then by chat, each a line of the message with the words found; a click opens the chat at it.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { MessageSearchHit } from '@appubot/protocol';
-import { intlLocale, rosterTime, threadTitle } from '@appubot/chat-core';
+import type { MessageSearchHit } from '@zuby/protocol';
+import { intlLocale, rosterTime, threadTitle } from '@zuby/chat-core';
 import { Search } from '../../components/ui/icons';
 import { BotAvatar, EmptyState, Icon, cn } from '../../components/ui';
 import { PAGE_COLUMN, PAGE_LABEL, PAGE_ROW, PageFrame, PageHistoryNav, chatFrame } from '../../components/layout/PageHeader';

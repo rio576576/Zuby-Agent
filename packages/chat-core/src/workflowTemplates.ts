@@ -4,7 +4,7 @@
  * own schemas), and one with an agent step only when there is a bot to do it. Picking one lays its steps out on the
  * board as they are here; the person changes anything after.
  */
-import { WORKFLOW_NODE_BOUNDS, WorkflowNodeSchema, newId, type WorkflowEdge, type WorkflowNode, type WorkflowNodeKind } from '@appubot/protocol';
+import { WORKFLOW_NODE_BOUNDS, WorkflowNodeSchema, newId, type WorkflowEdge, type WorkflowNode, type WorkflowNodeKind } from '@zuby/protocol';
 import { t } from './i18n';
 
 export type WorkflowTemplateId = 'brief' | 'issues' | 'report' | 'price' | 'post';

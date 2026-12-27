@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import {
   ANALYTICS_FEATURES, AnalyticsClient, type AnalyticsFeature, type AnalyticsKey, type EventProps, type ProfileTraits, analyticsAgent,
   cleanEvent, cleanProfileTraits, nodePlatform,
-} from '@appubot/chat-core/analytics';
-import type { CloudAccountView, Message, WorkflowRun } from '@appubot/protocol';
+} from '@zuby/chat-core/analytics';
+import type { CloudAccountView, Message, WorkflowRun } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { errMsg } from '../util';
 import type { TurnCompleted } from './chat';

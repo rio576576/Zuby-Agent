@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import type { SlashCommand } from '@appubot/protocol';
+import type { SlashCommand } from '@zuby/protocol';
 import { MENU_ITEM, MENU_PANEL, ROW_ON, ROW_PRESS, cn } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 

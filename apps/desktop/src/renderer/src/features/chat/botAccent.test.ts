@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BOT_COLORS } from '@appubot/protocol';
-import { botAccentVars, botFill, contrast, inkOn } from '@appubot/theme';
+import { BOT_COLORS } from '@zuby/protocol';
+import { botAccentVars, botFill, contrast, inkOn } from '@zuby/theme';
 
 // every preset colour, the app's own accents, and custom ones from near-black to near-white
 const COLOURS = [...BOT_COLORS, '#ee7944', '#f58056', '#000000', '#111827', '#1d3557', '#7f1d1d', '#ffffff', '#fef08a', '#a3e635', '#e5e7eb', '#0ea5e9', '#808080'];

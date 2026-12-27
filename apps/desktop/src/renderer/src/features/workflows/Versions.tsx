@@ -2,7 +2,7 @@
 // run), listed in All workflows. Opening one shows its board read-only with the version bar in place of the tools:
 // when it was saved, Read-only, Back (or Esc) to the live board, and Make current, which brings that board back after
 // saving the live one as a version.
-import type { WorkflowVersionInfo } from '@appubot/protocol';
+import type { WorkflowVersionInfo } from '@zuby/protocol';
 import { ArrowLeft, History, Lock } from '../../components/ui/icons';
 import { Icon } from '../../components/ui';
 import { useT } from '../../lib/i18n';

@@ -6,14 +6,14 @@ The code in this repository is open source under the Apache License 2.0 ([LICENS
 
 - The name **Zuby Agent**, and names that look or sound like it.
 - The Zuby Agent logo, the app icon and the robot face (eyes and visor), in any colour or style, including the files in `apps/desktop/resources` and `apps/desktop/src/renderer/src/assets/app-icon.png`.
-- The app ID `ai.appubot.desktop` and the `appubot://` link scheme.
+- The app ID `ai.zuby.desktop` and the `zuby://` link scheme.
 
 All rights reserved, by Sarthak Gupta.
 
 ## What you may do
 
 - Say what is true: "works with Zuby Agent", "a plugin for Zuby Agent", "a fix for Zuby Agent", "based on Zuby Agent's code".
-- Use the name in pull requests, issues, articles, reviews, videos and talks about AppuBot.
+- Use the name in pull requests, issues, articles, reviews, videos and talks about Zuby Agent.
 - Show unchanged screenshots of Zuby Agent when you write or talk about it.
 
 ## What you may not do

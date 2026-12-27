@@ -3,8 +3,8 @@
  * computer. Folders open in place; a file downloads into this Mac's Downloads.
  */
 import { useEffect, useState } from 'react';
-import type { BrainFile, BrainFiles } from '@appubot/protocol';
-import { bytes, shortDate } from '@appubot/chat-core';
+import type { BrainFile, BrainFiles } from '@zuby/protocol';
+import { bytes, shortDate } from '@zuby/chat-core';
 import { ChevronLeft, Download, File, Folder } from '../../components/ui/icons';
 import { Button, EmptyState, Icon, Skeleton, Tooltip, cn } from '../../components/ui';
 import { ROW_HOVER } from '../../components/layout/PanelChrome';

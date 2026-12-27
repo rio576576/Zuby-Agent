@@ -7,7 +7,7 @@ import { dirname, isAbsolute, join } from 'node:path';
 import { LOGOUT_ARGS, checkLogin, type CliInvocation, type Login } from './login';
 import { getPathString, resolveExecutable } from './path';
 import { cmdShimTarget, directExecutable, killTree, mergeEnv, processGroup, spawnCommand, withPath } from './spawn';
-import { APPUBOT_AI_PROVIDER_ID, FREE_AGENT_DESCRIPTION, LEVEL_MODE_ID, PROFILE_HOME_ENV, approvalLevel, claudeSessionSettings, creditModelAllowed, providerBase, type ApprovalLevel, type SessionMode } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, FREE_AGENT_DESCRIPTION, LEVEL_MODE_ID, PROFILE_HOME_ENV, approvalLevel, claudeSessionSettings, creditModelAllowed, providerBase, type ApprovalLevel, type SessionMode } from '@zuby/protocol';
 import type { ProviderSpec, ProviderStatus } from './types';
 
 export const NODE_COMMAND = '$node';
@@ -324,7 +324,7 @@ export function providerSessionMeta(spec: ProviderSpec, sessionSettings?: Record
   if (providerBase(spec.id) !== 'claude-code') return undefined;
   // Zuby Agent AI (the launch bonus) pays for Sonnet and Haiku only, each at its own context window: the older Fable and
   // Opus rows aren't added, nor a model's row for a wider window
-  const settings = spec.id === APPUBOT_AI_PROVIDER_ID ? claudeSessionSettings((model) => creditModelAllowed(model) && !model.endsWith(']')) : claudeSessionSettings();
+  const settings = spec.id === ZUBY_AI_PROVIDER_ID ? claudeSessionSettings((model) => creditModelAllowed(model) && !model.endsWith(']')) : claudeSessionSettings();
   // Zuby Agent's floor as a pre-tool hook: Claude Code runs it before every shell command, in Auto and Bypass too
   const hooks = floorHook ? { hooks: { PreToolUse: [{ matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: floorHook, timeout: 10 }] }] } } : {};
   return { claudeCode: { options: { ...options, settings: { ...sessionSettings, ...settings, ...hooks } } } };

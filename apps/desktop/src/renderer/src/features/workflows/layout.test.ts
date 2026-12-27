@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WORKFLOW_GRID, WorkflowNodeSchema, type WorkflowNode } from '@appubot/protocol';
+import { WORKFLOW_GRID, WorkflowNodeSchema, type WorkflowNode } from '@zuby/protocol';
 import { layOut, tidy, TIDY_COLUMN_GAP, TIDY_GAP, TIDY_SET_GAP } from './layout';
 
 const step = (id: string, x: number, y: number, extra: Record<string, unknown> = {}): WorkflowNode => WorkflowNodeSchema.parse({ id, kind: 'agent', x, y, task: '', ...extra });

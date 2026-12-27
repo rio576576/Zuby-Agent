@@ -1,5 +1,5 @@
 // Written by scripts/bot-shapes.mjs from the designs there: change those and run it again, never this file.
-import type { BotShape } from '@appubot/protocol';
+import type { BotShape } from '@zuby/protocol';
 import type { BotPartName } from './botMotion';
 
 /** A part of a body that moves on its own (botMotion.ts BOT_PART_LOOPS): its outline and the point it turns round. */

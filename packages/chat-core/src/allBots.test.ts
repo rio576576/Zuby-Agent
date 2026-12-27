@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Bot, Group, Thread } from '@appubot/protocol';
+import type { Bot, Group, Thread } from '@zuby/protocol';
 import { allBots, type ComputerLists } from './allBots';
 
 const bot = (id: string, createdAt: number, extra: Partial<Bot> = {}): Bot => ({ id, name: id, job: '', createdAt, updatedAt: createdAt, pinned: false, ...extra } as Bot);

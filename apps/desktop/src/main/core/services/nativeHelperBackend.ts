@@ -1,5 +1,5 @@
-/** Computer use through the Swift native helper (native/appubot-helper): the Mac's fallback backend. */
-import type { ComputerAction } from '@appubot/protocol';
+/** Computer use through the Swift native helper (native/zuby-helper): the Mac's fallback backend. */
+import type { ComputerAction } from '@zuby/protocol';
 import type { HelperTransport } from './nativeHelper';
 import type { ComputerBackend, Perms, ScreenInfo, Shot } from './computerBackend';
 import { clampText, normMod, parseDetail } from './computerHelpers';
@@ -16,7 +16,7 @@ export class NativeHelperBackend implements ComputerBackend {
 
   private h(): HelperTransport {
     const t = this.helper();
-    if (!t) throw new Error('appubot-helper is not available');
+    if (!t) throw new Error('zuby-helper is not available');
     return t;
   }
 

@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import type { SandboxComputer } from '@appubot/protocol';
+import type { SandboxComputer } from '@zuby/protocol';
 
 const sockets: FakeSocket[] = [];
 class FakeSocket extends EventTarget {

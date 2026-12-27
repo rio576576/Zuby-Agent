@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -54,7 +54,7 @@ function launch(): Core {
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-cloud-only-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cloud-only-'));
   fake = new CloudFakeBackend({ state: 'running', onChange: () => { void mac?.services.cloudAccount.refresh().catch(() => undefined); } });
   // the older version: a Telegram bot set up, and "Only in the cloud" chosen
   mac = launch();

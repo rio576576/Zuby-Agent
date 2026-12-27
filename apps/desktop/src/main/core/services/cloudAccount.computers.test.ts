@@ -10,8 +10,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { CloudNotice, CloudWorkspace } from '@appubot/protocol';
-import { extraComputers, workingClouds } from '@appubot/chat-core';
+import type { CloudNotice, CloudWorkspace } from '@zuby/protocol';
+import { extraComputers, workingClouds } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { buildHandlers, checkRole } from '../handlers';
@@ -108,7 +108,7 @@ const saved = (): { cloud?: unknown; noticeSeq?: number; teams?: unknown; comput
   JSON.parse(readFileSync(join(root, 'mac', 'data', 'cloud-account.json'), 'utf8'));
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-cloud-computers-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-cloud-computers-'));
   cloud = createCore(base(join(root, 'cloud'), { hostName: 'Work box', cloud: { publicUrl: '', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 } }));
   await cloud.start();
   cloud.ctx.deps.cloud!.publicUrl = `http://127.0.0.1:${cloud.gateway.port}`;

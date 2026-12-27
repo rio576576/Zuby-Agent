@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { WorkflowRun, WorkflowStepRun } from '@appubot/protocol';
+import type { WorkflowRun, WorkflowStepRun } from '@zuby/protocol';
 import { cameraOn, edgeTone, runEvents, runFocus, runProgress, runTone } from './runTone';
 
 const run = (status: WorkflowRun['status'], steps: WorkflowStepRun['status'][], o: Partial<WorkflowRun> = {}): WorkflowRun => ({

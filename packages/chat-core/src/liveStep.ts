@@ -1,7 +1,7 @@
 // The answers view's working row, in plain words: what the bot is doing right now, from the newest thing its turn holds.
 // It names no tool and shows no command (the owner's call, 2026-11-15, on seeing "Running nohup google-chrome --no-…"
 // beside the bot): a command is "Running a command", a file or a site goes by its name, an app by its own name.
-import type { Part } from '@appubot/protocol';
+import type { Part } from '@zuby/protocol';
 import { basename, truncate } from './format';
 import { t as tr } from './i18n';
 import { bridgeTool, commandReadTargets, isMemoryTool, rawCommand, sentenceText, toolPaths, type ToolCallPart } from './toolText';

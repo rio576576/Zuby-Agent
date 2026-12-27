@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CloudRepairKind } from '@appubot/protocol';
-import { cloudText, fixText, repairOptions, unreachableFixes } from '@appubot/chat-core';
+import type { CloudRepairKind } from '@zuby/protocol';
+import { cloudText, fixText, repairOptions, unreachableFixes } from '@zuby/chat-core';
 import { Cloud, Maximize2, Moon, RefreshCw, RotateCw, Wrench } from '../../components/ui/icons';
 import { Button, Icon, Spinner, cn } from '../../components/ui';
 import { t as translate, useT } from '../../lib/i18n';

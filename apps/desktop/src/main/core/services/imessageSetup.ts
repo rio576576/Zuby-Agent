@@ -8,7 +8,7 @@
  * (`ensureDoorbell`).
  */
 import { randomBytes } from 'node:crypto';
-import { IMESSAGE_SIGNED_IN_LINK, IMESSAGE_SIGNED_IN_PATH } from '@appubot/protocol';
+import { IMESSAGE_SIGNED_IN_LINK, IMESSAGE_SIGNED_IN_PATH } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import type { StoredMessenger } from '../store';
 import { errMsg, RpcError } from '../util';
@@ -187,7 +187,7 @@ export class ImessageSetup {
    * both computers answered the same chats.
    */
   private async ensureProject(id: string, api: PhotonApi, org: string, name: string): Promise<void> {
-    const project = await api.createProject(org, name, `appubot-project-${id}-${org}`);
+    const project = await api.createProject(org, name, `zuby-project-${id}-${org}`);
     this.setTokens(id, { project: project.projectId });
   }
 
@@ -203,7 +203,7 @@ export class ImessageSetup {
     const api = this.api(auth);
     for (let i = 0; ; i++) {
       try {
-        const a = await api.assign(tk.project, handle, `appubot-line-${id}-${handle}`);
+        const a = await api.assign(tk.project, handle, `zuby-line-${id}-${handle}`);
         this.setTokens(id, { assignment: a.id, owner: a.handle || handle, line: a.assignedPhoneNumber, cursor: '0' });
         return;
       } catch (e) {

@@ -27,7 +27,7 @@ async function start(setup?: (rt: FakeRuntime) => void): Promise<{ core: Core; r
   return { core, runtime };
 }
 
-beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'appubot-keys-')); });
+beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'zuby-keys-')); });
 afterAll(async () => {
   for (const c of cores) await c.stop().catch(() => undefined);
   rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
@@ -88,7 +88,7 @@ describe('profiles of an agent added from the registry', () => {
     const { core, runtime } = await start();
     await core.services.providers.upsert({ id: 'antigravity-acp', name: 'Google Antigravity', command: '/agents/antigravity-acp/1.4.1/agy_acp_server.par', args: [], env: {} });
     const p = await core.services.providers.addProfile({ of: 'antigravity-acp', name: 'Work' });
-    expect(p).toMatchObject({ id: 'antigravity-acp@work', name: 'Google Antigravity · Work', profile: { of: 'antigravity-acp', name: 'Work', source: 'appubot' } });
+    expect(p).toMatchObject({ id: 'antigravity-acp@work', name: 'Google Antigravity · Work', profile: { of: 'antigravity-acp', name: 'Work', source: 'zuby' } });
     const spec = runtime.getProviders().find((x) => x.id === 'antigravity-acp@work')!;
     expect(spec.env.GEMINI_HOME).toBe(join(root, 'data', 'profiles', 'antigravity-acp', 'work'));
     expect(spec.command).toBe('/agents/antigravity-acp/1.4.1/agy_acp_server.par');

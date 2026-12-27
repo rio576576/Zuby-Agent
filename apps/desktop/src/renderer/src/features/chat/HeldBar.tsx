@@ -3,8 +3,8 @@
 // or lets it wait for the reset; ticking the box lets the bot switch by itself from then on.
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import type { BackupModel, Bot, Thread, ThreadHold } from '@appubot/protocol';
-import { agentDisplayName, backupsOf, holdPick, holdTime } from '@appubot/chat-core';
+import type { BackupModel, Bot, Thread, ThreadHold } from '@zuby/protocol';
+import { agentDisplayName, backupsOf, holdPick, holdTime } from '@zuby/chat-core';
 import { AlertCircle } from '../../components/ui/icons';
 import { Button, Checkbox, Icon, Spinner } from '../../components/ui';
 import { errorMessage, rpc } from '../../lib/gateway';

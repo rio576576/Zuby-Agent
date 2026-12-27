@@ -36,7 +36,7 @@ function open(s: 'left' | 'right'): void {
     onClosed: () => { win = null; side = null; },
   });
   win = w;
-  // the page shows it once there are bots to show (`appubot:floatShow`)
+  // the page shows it once there are bots to show (`zuby:floatShow`)
   const moved = (): void => {
     const cur = live();
     if (!cur || !side) return;

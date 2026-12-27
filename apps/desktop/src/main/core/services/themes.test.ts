@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { BUILT_IN_THEMES, CUSTOM_THEMES_MAX, SettingsSchema, type Settings } from '@appubot/protocol';
-import { PALETTES, contrast, linkTone, paletteCss, paletteOf, paletteProblems } from '@appubot/theme';
+import { BUILT_IN_THEMES, CUSTOM_THEMES_MAX, SettingsSchema, type Settings } from '@zuby/protocol';
+import { PALETTES, contrast, linkTone, paletteCss, paletteOf, paletteProblems } from '@zuby/theme';
 import { deepMerge } from '../util';
 import { customThemeId, setTheme } from './themes';
 
@@ -25,11 +25,11 @@ describe('the built-in themes', () => {
   });
 
   it('draw the default from tokens.css alone and the others over it, light and dark', () => {
-    expect(paletteCss(paletteOf('appubot'))).toBe('');
+    expect(paletteCss(paletteOf('zuby'))).toBe('');
     const css = paletteCss(paletteOf('ocean'));
     expect(css).toContain(':root:root{--ab-tone-side:#e6eff1;');
     expect(css).toContain(':root:root.dark{--ab-tone-side:#081011;');
-    expect(paletteOf('nope').id).toBe('appubot');
+    expect(paletteOf('nope').id).toBe('zuby');
   });
 
   it('make links that read on the page', () => {
@@ -78,7 +78,7 @@ describe('a bot setting the theme', () => {
   it('names the themes there are when asked for one that does not exist', () => {
     const s = settings();
     setTheme(s, { design: sunset });
-    expect(() => setTheme(s, { theme: 'neon' })).toThrow(/No theme "neon". Themes: appubot, mono, .*plum, Sunset/);
+    expect(() => setTheme(s, { theme: 'neon' })).toThrow(/No theme "neon". Themes: zuby, mono, .*plum, Sunset/);
     expect(() => setTheme(s, {})).toThrow(/Send a theme, a design or a mode/);
   });
 

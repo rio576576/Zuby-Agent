@@ -3,7 +3,7 @@
  * text generation uses, its plain name, and which instance is the kind's own (the built-in agent, as opposed to a
  * profile of it).
  */
-import { ProviderDriverKind, ProviderInstanceId } from "@appubot/protocol";
+import { ProviderDriverKind, ProviderInstanceId } from "@zuby/protocol";
 
 const CODEX_DRIVER_KIND = ProviderDriverKind.make("codex");
 const CLAUDE_DRIVER_KIND = ProviderDriverKind.make("claudeAgent");

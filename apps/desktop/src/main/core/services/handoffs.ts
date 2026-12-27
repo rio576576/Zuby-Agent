@@ -10,8 +10,8 @@
  * `HANDOFF_HOPS_MAX` bot messages follow the user's last, when Zuby Agent stops with a note. The answer reaches the chat
  * however long the turn takes; one cut off by Zuby Agent stopping reads as stopped.
  */
-import { newId, type Message, type Part, type Thread } from '@appubot/protocol';
-import { HANDOFF_HOPS_MAX, HANDOFF_PAUSED_NOTE, handoffContext, handoffNext, renderHandoffBack, renderHandoffPrompt, replyTextOf, type GroupBot } from '@appubot/chat-core';
+import { newId, type Message, type Part, type Thread } from '@zuby/protocol';
+import { HANDOFF_HOPS_MAX, HANDOFF_PAUSED_NOTE, handoffContext, handoffNext, renderHandoffBack, renderHandoffPrompt, replyTextOf, type GroupBot } from '@zuby/chat-core';
 import type { CoreCtx } from '../context';
 import { botMayReach } from '../memberAccess';
 import type { FileRecord } from '../store';

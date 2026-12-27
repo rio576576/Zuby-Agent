@@ -1,7 +1,7 @@
 // The answer fields' rows: the written form (a field a line) as rows of name, type and choices, and back. A text that
 // rows can't hold (a line with no valid type) has no rows, so it is edited as text.
-import type { WorkflowFieldType } from '@appubot/protocol';
-import { parseFieldsText } from '@appubot/chat-core';
+import type { WorkflowFieldType } from '@zuby/protocol';
+import { parseFieldsText } from '@zuby/chat-core';
 
 export interface AnswerRow { name: string; type: WorkflowFieldType; labels: string; optional: boolean }
 

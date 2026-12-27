@@ -9,7 +9,7 @@
  * A new port goes into `credits.json` as it is made, with its files. The speech models are credited from protocol
  * `VOICE_MODELS`.
  */
-import { VOICE_MODELS } from '@appubot/protocol';
+import { VOICE_MODELS } from '@zuby/protocol';
 import list from './credits.json';
 import { t } from './i18n';
 

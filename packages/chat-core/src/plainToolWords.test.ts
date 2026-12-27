@@ -14,7 +14,7 @@ const WORKFLOW_TOOLS = ['list_workflows', 'get_workflow', 'create_workflow', 'up
 
 describe("Zuby Agent's own tools, however an agent names them", () => {
   it('knows the bridge tool behind every raw title', () => {
-    for (const title of ['mcp__appubot__get_workflow', 'mcp.appubot.get_workflow', 'mcp/appubot/get_workflow', 'mcp:appubot:get_workflow', 'appubot.get_workflow', 'appubot__get_workflow', 'appubot_get_workflow']) {
+    for (const title of ['mcp__zuby__get_workflow', 'mcp.zuby.get_workflow', 'mcp/zuby/get_workflow', 'mcp:zuby:get_workflow', 'zuby.get_workflow', 'zuby__get_workflow', 'zuby_get_workflow']) {
       expect(bridgeTool(title), title).toBe('get_workflow');
     }
     expect(bridgeTool('mcp.linear.create_issue')).toBeUndefined();
@@ -23,21 +23,21 @@ describe("Zuby Agent's own tools, however an agent names them", () => {
 
   it('says every workflow tool in words, live and done, never by its name', () => {
     for (const name of WORKFLOW_TOOLS) {
-      for (const title of [`mcp.appubot.${name}`, `mcp__appubot__${name}`]) {
+      for (const title of [`mcp.zuby.${name}`, `mcp__zuby__${name}`]) {
         for (const running of [true, false]) {
           const words = sentenceText(trailSentence(tool(title), running));
-          expect(words, title).not.toMatch(/_|mcp|appubot/i);
+          expect(words, title).not.toMatch(/_|mcp|zuby/i);
           expect(words, title).not.toMatch(/^Us(ed|ing) /);
         }
         expect(stepLabel(tool(title)), title).toBeTruthy();
       }
     }
-    expect(stepLabel(tool('mcp.appubot.get_workflow'))).toBe('Reading a workflow');
-    expect(stepLabel(tool('mcp.appubot.run_workflow', { dry_run: true }))).toBe('Trying out a workflow');
+    expect(stepLabel(tool('mcp.zuby.get_workflow'))).toBe('Reading a workflow');
+    expect(stepLabel(tool('mcp.zuby.run_workflow', { dry_run: true }))).toBe('Trying out a workflow');
   });
 
   it('names a board edit by what it does', () => {
-    const edit = (edits: unknown[], running = true) => sentenceText(trailSentence(tool('mcp.appubot.edit_workflow', { workflow_id: 'w', edits }), running));
+    const edit = (edits: unknown[], running = true) => sentenceText(trailSentence(tool('mcp.zuby.edit_workflow', { workflow_id: 'w', edits }), running));
     expect(edit([{ op: 'add', node: { kind: 'prompt' } }])).toBe('Adding a step');
     expect(edit([{ op: 'add', node: {} }, { op: 'add', node: {} }])).toBe('Adding steps');
     expect(edit([{ op: 'connect', from: 'a', to: 'b' }])).toBe('Connecting steps');
@@ -51,7 +51,7 @@ describe("Zuby Agent's own tools, however an agent names them", () => {
     expect(edit([{ op: 'add', node: {} }, { op: 'connect', from: 'a', to: 'b' }])).toBe('Editing the workflow');
     // its input still streaming in
     expect(edit([])).toBe('Editing the workflow');
-    expect(sentenceText(trailSentence(tool('mcp.appubot.edit_workflow'), true))).toBe('Editing the workflow');
+    expect(sentenceText(trailSentence(tool('mcp.zuby.edit_workflow'), true))).toBe('Editing the workflow');
     expect(edit([{ op: 'add', node: {} }], false)).toBe('Added a step');
     expect(edit([{ op: 'connect', from: 'a', to: 'b' }], false)).toBe('Connected steps');
   });
@@ -67,12 +67,12 @@ describe('an approval for a tool known only by its raw id', () => {
   const req = (title: string, rawInput?: unknown) => ({ kind: 'other' as const, title, content: [], rawInput });
   it('says what it would do in words', () => {
     const gmail = { tools: [{ tool_slug: 'GMAIL_SEND_EMAIL' }] };
-    expect(approvalTitle('mcp__appubot__apps_execute', gmail)).toBe('Use Gmail');
-    expect(approvalTitle('mcp.appubot.apps_execute')).toBe('Use one of your apps');
-    expect(approvalTitle('mcp.appubot.mac_files_get')).toBe('Use a tool');
+    expect(approvalTitle('mcp__zuby__apps_execute', gmail)).toBe('Use Gmail');
+    expect(approvalTitle('mcp.zuby.apps_execute')).toBe('Use one of your apps');
+    expect(approvalTitle('mcp.zuby.mac_files_get')).toBe('Use a tool');
     expect(approvalTitle('mcp__linear__create_issue')).toBe('Use a tool');
     expect(approvalTitle('Run tests')).toBe('Run tests');
-    expect(wantsTo(req('mcp__appubot__apps_execute', gmail))).toBe('use Gmail');
+    expect(wantsTo(req('mcp__zuby__apps_execute', gmail))).toBe('use Gmail');
     expect(wantsTo(req('mcp.linear.create_issue'))).toBe('use a tool');
     expect(wantsTo(req('Use Gmail'))).toBe('use Gmail');
   });
@@ -96,9 +96,9 @@ describe('an answered question', () => {
     expect(answeredQuestion(allow, 'Allow')).toEqual({ kind: 'line', text: 'Allowed · Sprout wants to make a workflow, News', declined: false });
     expect(answeredQuestion(allow, 'Don\'t allow')).toEqual({ kind: 'line', text: 'Not allowed · Sprout wants to make a workflow, News', declined: true });
     expect(answeredQuestion(allow, 'not now')).toMatchObject({ kind: 'line', declined: true });
-    const mac = q('Appu wants to run this command on Ada’s MacBook Pro:\n\nnpm run build', ['Allow once', 'Allow for this chat', 'Don’t allow']);
+    const mac = q('zuby wants to run this command on Ada’s MacBook Pro:\n\nnpm run build', ['Allow once', 'Allow for this chat', 'Don’t allow']);
     expect(isAllowQuestion(mac)).toBe(true);
-    expect(answeredQuestion(mac, 'Allow for this chat')).toEqual({ kind: 'line', text: 'Allowed · Appu wants to run this command on Ada’s MacBook Pro', declined: false });
+    expect(answeredQuestion(mac, 'Allow for this chat')).toEqual({ kind: 'line', text: 'Allowed · zuby wants to run this command on Ada’s MacBook Pro', declined: false });
     expect(answeredQuestion(q('Routine?', ['Allow', 'Don’t allow']), 'Don’t allow')).toMatchObject({ kind: 'line', declined: true });
   });
 });

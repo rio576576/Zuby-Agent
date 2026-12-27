@@ -16,18 +16,18 @@
 // one leaves them all at once, news looked at on one is seen on all, and a window that opens later takes what the
 // others count as old news.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { botWorkKind, botWorkMood, liveStepLabel, wantsTo, type BotMood, type BotWork } from '@appubot/chat-core';
-import { ownThread, type Bot, type Group, type Message, type PermissionRequest, type Thread } from '@appubot/protocol';
+import { botWorkKind, botWorkMood, liveStepLabel, wantsTo, type BotMood, type BotWork } from '@zuby/chat-core';
+import { ownThread, type Bot, type Group, type Message, type PermissionRequest, type Thread } from '@zuby/protocol';
 import { loadConversation, usePendingAnswers } from '../../lib/actions';
 import { t } from '../../lib/i18n';
 import { IN_FRONT_KEY, roomKey, useStore } from '../../lib/store';
 import { besideChatInFront, chatsToLoad, glanceThread, newsReason, rankCells, rankWakes, waitingQuestion, workState, type BotState, type Cell, type Reason, type Wake } from './glanceModel';
 
 /** the main window's unread marks (lib/store.ts) */
-const UNREAD_KEY = 'appubot:unread:v1';
-const MOCK = import.meta.env.VITE_APPUBOT_MOCK === '1';
+const UNREAD_KEY = 'zuby:unread:v1';
+const MOCK = import.meta.env.VITE_ZUBY_MOCK === '1';
 /** the windows on the other screens */
-const CHANNEL = 'appubot:glance';
+const CHANNEL = 'zuby:glance';
 /** an ask answered on another screen stays gone this long, by when the computer's own copy has caught up */
 const HANDLED_MS = 30_000;
 

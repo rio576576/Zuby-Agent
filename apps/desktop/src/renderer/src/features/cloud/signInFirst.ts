@@ -5,7 +5,7 @@
  * it. The last answer is kept, so a launch that can't reach the backend still asks once the switch was seen on.
  */
 import { useEffect, useState } from 'react';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { useCloud } from './cloudAccount';
 
 /**
@@ -20,7 +20,7 @@ export type GateState = 'sign-in' | 'wait' | 'open';
 
 /** how long a launch waits for the first account read before showing what it would without the gate */
 export const GATE_WAIT_MS = 4000;
-const KEY = 'appubot:signInRequired';
+const KEY = 'zuby:signInRequired';
 
 /**
  * The gate, pure. `view`: the Mac's account view (null until its first answer, which for someone signed out comes with

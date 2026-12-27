@@ -3,7 +3,7 @@
  * added up. Buckets line up from the newest (a computer on another clock still has as many days); the same agent,
  * model, bot folder or day on two computers counts as one row; the chats that used the most over all of them.
  */
-import type { UsageSummary, UsageTotals } from '@appubot/protocol';
+import type { UsageSummary, UsageTotals } from '@zuby/protocol';
 
 const TOTALS: (keyof UsageTotals)[] = ['input', 'output', 'cacheRead', 'cacheWrite', 'tokens', 'costUsd', 'cacheSavingsUsd', 'unpricedTokens', 'requests'];
 /** as many chats as a computer lists */

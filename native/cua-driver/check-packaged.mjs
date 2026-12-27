@@ -81,7 +81,7 @@ if (expect === 'source' && sha(builtLib) === sha(npmLib)) throw new Error('the s
 const product = /^productName: (.+)$/m.exec(readFileSync(join(desktop, 'electron-builder.yml'), 'utf8'))?.[1].trim();
 const exe = process.platform === 'darwin'
   ? join(dirname(dirname(unpacked)), 'MacOS', product)
-  : join(dirname(dirname(unpacked)), process.platform === 'win32' ? product + '.exe' : 'appubot');
+  : join(dirname(dirname(unpacked)), process.platform === 'win32' ? product + '.exe' : 'zuby');
 if (!existsSync(exe)) throw new Error('no packaged executable at ' + exe);
 const probe = join(tmpdir(), 'cua-driver-probe.mjs');
 writeFileSync(probe, [

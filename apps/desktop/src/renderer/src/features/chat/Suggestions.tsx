@@ -4,14 +4,14 @@
  * reply (its follow-ups: chat-core followUps.ts), then a random few things to try next, picked by chat-core
  * `pickPills` from what this person hasn't done yet (no apps connected, no phone, no Telegram, no routine...): three
  * pills at most, two of them relevant and a setup beside them. A follow-up or an ask is sent to the bot as a message; a setup opens its
- * place in AppuBot. A pill's ✕ (under the pointer) puts the whole row of suggestions away for that reply, and pressing
+ * place in Zuby Agent. A pill's ✕ (under the pointer) puts the whole row of suggestions away for that reply, and pressing
  * a pill sends it and does the same (the owner's "if kross one dont show else", 2026-11-27); either way that pill
  * isn't offered again in this run. A short reply ("Sent!", chat-core `shortReply`) gets no suggestions at all.
  */
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import type { Bot } from '@appubot/protocol';
-import { appOn } from '@appubot/protocol';
-import { activeSlugs, cleanFollowUps, followUpKey, pickPills, shortReply, type SuggestionFacts, type SuggestionId } from '@appubot/chat-core';
+import type { Bot } from '@zuby/protocol';
+import { appOn } from '@zuby/protocol';
+import { activeSlugs, cleanFollowUps, followUpKey, pickPills, shortReply, type SuggestionFacts, type SuggestionId } from '@zuby/chat-core';
 import {
   ArrowRight, Bell, Bot as BotIcon, Brain, CalendarClock, Cloud, Download, FolderOpen, GraduationCap, Mail, MessageCircle, Mic,
   Search, Smartphone, Sparkles, Telegram, Users, X, Zap,

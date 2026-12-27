@@ -3,7 +3,7 @@
  * maps any tool whose name starts with `computer_` to ToolKind 'computer'.
  */
 import { z } from 'zod';
-import { BOT_COLORS, BOT_COLOR_NAMES, BOT_TITLE_MAX, BUILT_IN_THEMES, BotShape, DashboardTileSchema, DataSourcesSchema, DocumentFormat, machineName, SheetSpecSchema, SlideSpecSchema, SpeechLanguage, VOICE_SPEAK_MAX_CHARS } from '@appubot/protocol';
+import { BOT_COLORS, BOT_COLOR_NAMES, BOT_TITLE_MAX, BUILT_IN_THEMES, BotShape, DashboardTileSchema, DataSourcesSchema, DocumentFormat, machineName, SheetSpecSchema, SlideSpecSchema, SpeechLanguage, VOICE_SPEAK_MAX_CHARS } from '@zuby/protocol';
 
 /*
  * Computer use works on app windows and leaves the user's own mouse pointer alone (Zuby Agent brings the window to the
@@ -23,8 +23,8 @@ const MAC = process.platform === 'darwin';
 const MACHINE = machineName(process.platform);
 /** a Mac's Cmd shortcuts are Ctrl ones on Windows and Linux */
 const CMD = MAC ? 'cmd' : 'ctrl';
-/** an Zuby Agent Cloud computer (the gateway sets APPUBOT_CLOUD=1): its image has Google Chrome, Files, a terminal and Mousepad */
-const CLOUD = process.env.APPUBOT_CLOUD === '1';
+/** an Zuby Agent Cloud computer (the gateway sets ZUBY_CLOUD=1): its image has Google Chrome, Files, a terminal and Mousepad */
+const CLOUD = process.env.ZUBY_CLOUD === '1';
 const APP_EXAMPLES = MAC ? '"Safari", "Numbers", "Zoho Books") or bundle id'
   : process.platform === 'win32' ? '"Microsoft Edge", "Notepad", "Excel") or the path of its .exe'
   : CLOUD ? '"google-chrome", "Files", "Mousepad") or its command' : '"firefox", "Files", "LibreOffice Calc") or its command';
@@ -343,7 +343,7 @@ export const vaultTools = {
 };
 
 /**
- * Files on the user's own computer, for a bot on their Zuby Agent computer (the gateway sets APPUBOT_MAC_FILES to that
+ * Files on the user's own computer, for a bot on their Zuby Agent computer (the gateway sets ZUBY_MAC_FILES to that
  * computer's name while one is linked): the folders the user lent there, read-only except those the user switched to
  * take changes (`mac_files_put`). What may be read or saved is decided on that computer; these only ask.
  */

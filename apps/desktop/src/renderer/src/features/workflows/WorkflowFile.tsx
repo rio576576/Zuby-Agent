@@ -6,8 +6,8 @@
 // computer can't store them). A file that can't be used says why in one line: not a workflow file, damaged, or from a
 // newer app (with the version and the unknown steps).
 import { useState } from 'react';
-import type { Bot, FileAttachment, Workflow } from '@appubot/protocol';
-import { WORKFLOW_FILE_ASSET_MAX_BYTES, decodeWorkflowFile, encodeWorkflowFile, fileUploads, matchBots, workflowFiles, workflowFromFile, type WorkflowExportProblem, type WorkflowFile, type WorkflowImportProblem } from '@appubot/chat-core';
+import type { Bot, FileAttachment, Workflow } from '@zuby/protocol';
+import { WORKFLOW_FILE_ASSET_MAX_BYTES, decodeWorkflowFile, encodeWorkflowFile, fileUploads, matchBots, workflowFiles, workflowFromFile, type WorkflowExportProblem, type WorkflowFile, type WorkflowImportProblem } from '@zuby/chat-core';
 import { Button, Dialog, FIELD_LABEL, Select } from '../../components/ui';
 import { browserSave, fileBytes } from '../cloud/remoteFiles';
 import { canUpload, upload } from '../../lib/gateway';

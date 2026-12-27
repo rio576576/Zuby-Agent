@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { APPUBOT_AI_PROVIDER_ID, type CloudCreditSettings } from '@appubot/protocol';
+import { ZUBY_AI_PROVIDER_ID, type CloudCreditSettings } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CloudDeps } from '../context';
 import { FakeRuntime } from '../testing/fakeRuntime';
@@ -19,7 +19,7 @@ const cloud: CloudDeps = { publicUrl: 'https://abc.agent37.app', controlToken: '
 const credit = (over: Partial<CloudCreditSettings> = {}): CloudCreditSettings => ({ enabled: true, budgetCents: 1200, usedCents: 740, currency: 'USD', resetsAt: Date.now() + 86_400_000, exhausted: false, defaultModel: 'claude-haiku-5-5', baseUrl: 'https://cloud.test/v1/ai', token: 'ck_first', key: 'k1', ...over });
 
 function make(deps: { cloud?: CloudDeps }) {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-credit-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-credit-'));
   let runtime!: FakeRuntime;
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
@@ -41,7 +41,7 @@ describe('the included credit on a cloud computer', () => {
     expect(s().credit.active()).toBe(false);
     expect(s().credit.key()).toBe('');
     expect(s().system.cloudInfo()?.credit).toBeUndefined();
-    expect(s().providers.list().some((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+    expect(s().providers.list().some((p) => p.id === ZUBY_AI_PROVIDER_ID)).toBe(false);
     expect(s().settings.get().defaultProviderId).toBe('claude-code');
   });
 
@@ -57,28 +57,28 @@ describe('the included credit on a cloud computer', () => {
     const file = join(root, 'data', 'cloud-credit.json');
     expect(readFileSync(file, 'utf8')).toContain('ck_first');
     if (process.platform !== 'win32') expect(statSync(file).mode & 0o777).toBe(0o600);
-    await s().providers.refresh([APPUBOT_AI_PROVIDER_ID]);
-    const ai = s().providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)!;
+    await s().providers.refresh([ZUBY_AI_PROVIDER_ID]);
+    const ai = s().providers.list().find((p) => p.id === ZUBY_AI_PROVIDER_ID)!;
     expect(ai).toMatchObject({ name: 'Zuby Agent AI', authStatus: 'authenticated', auth: { state: 'logged_in', account: 'Claude included' }, profile: { of: 'claude-code', source: 'credit' } });
-    expect(ai.profile!.home).toBe(join(root, 'data', 'profiles', 'claude-code', 'appubot-ai'));
+    expect(ai.profile!.home).toBe(join(root, 'data', 'profiles', 'claude-code', 'zuby-ai'));
     expect(existsSync(ai.profile!.home)).toBe(true);
-    expect(s().settings.get()).toMatchObject({ defaultProviderId: APPUBOT_AI_PROVIDER_ID, defaultModelId: 'claude-haiku-5-5' });
-    expect(s().bots.list().every((b) => b.providerId === APPUBOT_AI_PROVIDER_ID && b.modelId === 'claude-haiku-5-5')).toBe(true);
+    expect(s().settings.get()).toMatchObject({ defaultProviderId: ZUBY_AI_PROVIDER_ID, defaultModelId: 'claude-haiku-5-5' });
+    expect(s().bots.list().every((b) => b.providerId === ZUBY_AI_PROVIDER_ID && b.modelId === 'claude-haiku-5-5')).toBe(true);
     // the runtime's hook: the gateway environment for Zuby Agent AI alone
-    expect(runtime().hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toEqual({ ANTHROPIC_BASE_URL: 'https://cloud.test/v1/ai', ANTHROPIC_AUTH_TOKEN: 'ck_first', CLAUDE_CODE_DISABLE_FAST_MODE: '1', ANTHROPIC_MODEL: 'claude-haiku-5-5', ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-sonnet-5-5', ANTHROPIC_DEFAULT_FABLE_MODEL: 'claude-sonnet-5-5' });
+    expect(runtime().hooks.secretEnv?.(ZUBY_AI_PROVIDER_ID)).toEqual({ ANTHROPIC_BASE_URL: 'https://cloud.test/v1/ai', ANTHROPIC_AUTH_TOKEN: 'ck_first', CLAUDE_CODE_DISABLE_FAST_MODE: '1', ANTHROPIC_MODEL: 'claude-haiku-5-5', ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-sonnet-5-5', ANTHROPIC_DEFAULT_FABLE_MODEL: 'claude-sonnet-5-5' });
     expect(runtime().hooks.secretEnv?.('claude-code')).toBeUndefined();
   });
 
   it('keeps Zuby Agent AI to Sonnet and Haiku with no fast mode: other picks refused with words, old ones dropped', async () => {
-    const bot = s().bots.create({ name: 'Picky', providerId: APPUBOT_AI_PROVIDER_ID } as never);
-    expect(bot).toMatchObject({ providerId: APPUBOT_AI_PROVIDER_ID, modelId: 'claude-haiku-5-5', fast: false });
+    const bot = s().bots.create({ name: 'Picky', providerId: ZUBY_AI_PROVIDER_ID } as never);
+    expect(bot).toMatchObject({ providerId: ZUBY_AI_PROVIDER_ID, modelId: 'claude-haiku-5-5', fast: false });
     expect(() => s().bots.update(bot.id, { modelId: 'claude-opus-5-5' })).toThrow(/Sonnet and Haiku only.*Opus 5\.5/);
     expect(() => s().bots.update(bot.id, { fast: true })).toThrow(/no fast mode/);
     expect(s().bots.update(bot.id, { modelId: 'claude-sonnet-5-5' }).modelId).toBe('claude-sonnet-5-5');
-    expect(() => s().bots.create({ name: 'Big', providerId: APPUBOT_AI_PROVIDER_ID, modelId: 'claude-fable-5-1' } as never)).toThrow(/Sonnet and Haiku only/);
+    expect(() => s().bots.create({ name: 'Big', providerId: ZUBY_AI_PROVIDER_ID, modelId: 'claude-fable-5-1' } as never)).toThrow(/Sonnet and Haiku only/);
     // moving a bot onto Zuby Agent AI: its Opus and fast mode stay behind
     const own = s().bots.create({ name: 'Own', providerId: 'claude-code', modelId: 'claude-opus-5-5', fast: true } as never);
-    expect(s().bots.update(own.id, { providerId: APPUBOT_AI_PROVIDER_ID })).toMatchObject({ providerId: APPUBOT_AI_PROVIDER_ID, fast: false });
+    expect(s().bots.update(own.id, { providerId: ZUBY_AI_PROVIDER_ID })).toMatchObject({ providerId: ZUBY_AI_PROVIDER_ID, fast: false });
     expect(s().bots.get(own.id)!.modelId).toBeUndefined();
     // a thread's pickers
     const t = s().threads.chatFor(bot.id);
@@ -96,10 +96,10 @@ describe('the included credit on a cloud computer', () => {
   it('a status-only answer updates the amounts and keeps the token; a new token restarts the agent’s chats', () => {
     s().credit.apply(credit({ token: undefined, usedCents: 900, exhausted: false }));
     expect(s().system.cloudInfo()?.credit?.usedCents).toBe(900);
-    expect(s().credit.env(APPUBOT_AI_PROVIDER_ID)?.ANTHROPIC_AUTH_TOKEN).toBe('ck_first');
+    expect(s().credit.env(ZUBY_AI_PROVIDER_ID)?.ANTHROPIC_AUTH_TOKEN).toBe('ck_first');
     s().credit.apply(credit({ token: 'ck_second', key: 'k2' }));
     expect(s().credit.key()).toBe('k2');
-    expect(s().credit.env(APPUBOT_AI_PROVIDER_ID)?.ANTHROPIC_AUTH_TOKEN).toBe('ck_second');
+    expect(s().credit.env(ZUBY_AI_PROVIDER_ID)?.ANTHROPIC_AUTH_TOKEN).toBe('ck_second');
     // a key the backend knows that isn't ours, with no token: the token is forgotten until the next answer brings one
     s().credit.apply(credit({ token: undefined, key: 'k3' }));
     expect(s().credit.key()).toBe('');
@@ -119,32 +119,32 @@ describe('the included credit on a cloud computer', () => {
   });
 
   it('payment on hold or the plan ended: the agent stays, paused and signed out; nothing of the user’s moves', async () => {
-    const other = s().bots.list().find((b) => b.providerId === APPUBOT_AI_PROVIDER_ID) ?? s().bots.create({ name: 'Ada', providerId: APPUBOT_AI_PROVIDER_ID } as never);
+    const other = s().bots.list().find((b) => b.providerId === ZUBY_AI_PROVIDER_ID) ?? s().bots.create({ name: 'Ada', providerId: ZUBY_AI_PROVIDER_ID } as never);
     s().credit.apply({ enabled: false });
     expect(s().credit.active()).toBe(false);
     expect(s().credit.offered()).toBe(true);
     expect(s().system.cloudInfo()?.credit).toBeUndefined();
-    await s().providers.refresh([APPUBOT_AI_PROVIDER_ID]);
-    expect(s().providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toMatchObject({ authStatus: 'needs_auth', auth: { state: 'logged_out', account: 'Included Claude is paused' } });
-    expect(s().bots.get(other.id)!.providerId).toBe(APPUBOT_AI_PROVIDER_ID);
-    expect(s().settings.get().defaultProviderId).toBe(APPUBOT_AI_PROVIDER_ID);
+    await s().providers.refresh([ZUBY_AI_PROVIDER_ID]);
+    expect(s().providers.list().find((p) => p.id === ZUBY_AI_PROVIDER_ID)).toMatchObject({ authStatus: 'needs_auth', auth: { state: 'logged_out', account: 'Included Claude is paused' } });
+    expect(s().bots.get(other.id)!.providerId).toBe(ZUBY_AI_PROVIDER_ID);
+    expect(s().settings.get().defaultProviderId).toBe(ZUBY_AI_PROVIDER_ID);
     // the token still goes to its sessions (the backend answers them with why), the environment stays
-    expect(s().credit.env(APPUBOT_AI_PROVIDER_ID)?.ANTHROPIC_AUTH_TOKEN).toBe('ck_third');
+    expect(s().credit.env(ZUBY_AI_PROVIDER_ID)?.ANTHROPIC_AUTH_TOKEN).toBe('ck_third');
     // it comes back (payment recovered): signed in again; the defaults aren't applied a second time (the user's choices stand)
     s().credit.apply(credit({ token: 'ck_fourth', key: 'k4' }));
-    await s().providers.refresh([APPUBOT_AI_PROVIDER_ID]);
-    expect(s().providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toMatchObject({ authStatus: 'authenticated' });
-    expect(s().settings.get().defaultProviderId).toBe(APPUBOT_AI_PROVIDER_ID);
+    await s().providers.refresh([ZUBY_AI_PROVIDER_ID]);
+    expect(s().providers.list().find((p) => p.id === ZUBY_AI_PROVIDER_ID)).toMatchObject({ authStatus: 'authenticated' });
+    expect(s().settings.get().defaultProviderId).toBe(ZUBY_AI_PROVIDER_ID);
   });
 
   it('the included Claude ended for everyone: still listed and signed in, shown as ended; bots aren’t moved', async () => {
-    const bot = s().bots.list().find((b) => b.providerId === APPUBOT_AI_PROVIDER_ID)!;
+    const bot = s().bots.list().find((b) => b.providerId === ZUBY_AI_PROVIDER_ID)!;
     s().credit.apply(credit({ token: 'ck_fourth', key: 'k4', exhausted: true, ended: true }));
     expect(s().credit.ended()).toBe(true);
     expect(s().system.cloudInfo()?.credit).toMatchObject({ exhausted: true, ended: true });
-    await s().providers.refresh([APPUBOT_AI_PROVIDER_ID]);
-    expect(s().providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toMatchObject({ authStatus: 'authenticated', auth: { account: 'Included Claude has ended' } });
-    expect(s().bots.get(bot.id)!.providerId).toBe(APPUBOT_AI_PROVIDER_ID);
+    await s().providers.refresh([ZUBY_AI_PROVIDER_ID]);
+    expect(s().providers.list().find((p) => p.id === ZUBY_AI_PROVIDER_ID)).toMatchObject({ authStatus: 'authenticated', auth: { account: 'Included Claude has ended' } });
+    expect(s().bots.get(bot.id)!.providerId).toBe(ZUBY_AI_PROVIDER_ID);
     s().credit.apply(credit({ token: 'ck_fourth', key: 'k4' }));
     expect(s().credit.ended()).toBe(false);
   });
@@ -173,8 +173,8 @@ describe('on a Mac', () => {
     try {
       core.services.credit.apply(credit());
       expect(core.services.credit.active()).toBe(false);
-      expect(core.services.credit.env(APPUBOT_AI_PROVIDER_ID)).toBeUndefined();
-      expect(core.services.providers.list().some((p) => p.id === APPUBOT_AI_PROVIDER_ID)).toBe(false);
+      expect(core.services.credit.env(ZUBY_AI_PROVIDER_ID)).toBeUndefined();
+      expect(core.services.providers.list().some((p) => p.id === ZUBY_AI_PROVIDER_ID)).toBe(false);
       expect(existsSync(join(root, 'data', 'cloud-credit.json'))).toBe(false);
     } finally { await core.stop(); rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); }
   });

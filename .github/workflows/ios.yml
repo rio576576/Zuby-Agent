@@ -131,7 +131,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @appubot/mobile... > "$RUNNER_TEMP/install.log" 2>&1 || { tail -n 20 "$RUNNER_TEMP/install.log"; exit 1; }
+      - run: pnpm install --frozen-lockfile --filter @zuby/mobile... > "$RUNNER_TEMP/install.log" 2>&1 || { tail -n 20 "$RUNNER_TEMP/install.log"; exit 1; }
       # the signing files where credentials.json (git-ignored, read by eas-cli itself) names them
       - working-directory: apps/mobile
         env:
@@ -141,12 +141,12 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/signing"
           printf '%s' "$P12" | base64 --decode > "$RUNNER_TEMP/signing/dist.p12"
-          printf '%s' "$PROFILE" | base64 --decode > "$RUNNER_TEMP/signing/AppuBot.mobileprovision"
+          printf '%s' "$PROFILE" | base64 --decode > "$RUNNER_TEMP/signing/Zuby Agent.mobileprovision"
           node -e '
             const fs = require("node:fs");
             const dir = process.env.RUNNER_TEMP + "/signing";
             fs.writeFileSync("credentials.json", JSON.stringify({ ios: {
-              provisioningProfilePath: dir + "/AppuBot.mobileprovision",
+              provisioningProfilePath: dir + "/Zuby Agent.mobileprovision",
               distributionCertificate: { path: dir + "/dist.p12", password: process.env.P12_PASSWORD },
             } }), { mode: 0o600 });
           '
@@ -156,12 +156,12 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
         run: |
-          npx --yes eas-cli@27.5.0 build --local --platform ios --profile production --non-interactive --output "$RUNNER_TEMP/AppuBot.ipa" > "$RUNNER_TEMP/build.log" 2>&1 || {
+          npx --yes eas-cli@27.5.0 build --local --platform ios --profile production --non-interactive --output "$RUNNER_TEMP/Zuby Agent.ipa" > "$RUNNER_TEMP/build.log" 2>&1 || {
             grep -E '(^|[^a-z])(error|❌|fatal)' "$RUNNER_TEMP/build.log" | grep -v -E '^\s*[0-9]+ \|' | tail -n 25
             exit 1
           }
           rm -f credentials.json
-          ls -lh "$RUNNER_TEMP/AppuBot.ipa" | awk '{print "Built AppuBot.ipa, " $5}'
+          ls -lh "$RUNNER_TEMP/Zuby Agent.ipa" | awk '{print "Built Zuby Agent.ipa, " $5}'
       - if: inputs.upload
         name: Upload to App Store Connect
         env:
@@ -174,7 +174,7 @@ jobs:
               key_id: process.env.KEY_ID, issuer_id: process.env.ISSUER, key: process.env.KEY_P8, in_house: false,
             }), { mode: 0o600 });
           '
-          fastlane run upload_to_testflight ipa:"$RUNNER_TEMP/AppuBot.ipa" api_key_path:"$RUNNER_TEMP/signing/asc.json" \
+          fastlane run upload_to_testflight ipa:"$RUNNER_TEMP/Zuby Agent.ipa" api_key_path:"$RUNNER_TEMP/signing/asc.json" \
             skip_waiting_for_build_processing:true > "$RUNNER_TEMP/upload.log" 2>&1 || {
             grep -iE 'error|invalid|refused|already' "$RUNNER_TEMP/upload.log" | tail -n 20
             exit 1
@@ -218,9 +218,9 @@ jobs:
       - if: ${{ !inputs.upload }}
         uses: actions/upload-artifact@v7
         with:
-          name: AppuBot-ios
+          name: Zuby Agent-ios
           retention-days: 1
           if-no-files-found: error
-          path: ${{ runner.temp }}/AppuBot.ipa
+          path: ${{ runner.temp }}/Zuby Agent.ipa
       - if: always()
         run: rm -rf "$RUNNER_TEMP/signing" apps/mobile/credentials.json

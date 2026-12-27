@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@appubot/protocol";
+import type { ProviderDriverKind } from "@zuby/protocol";
 
 import { resolveModelShortName } from "./providerClients";
 

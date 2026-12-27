@@ -3,8 +3,8 @@
  * person now, and with no list of its own yet, the models an agent is known to offer.
  */
 import { useMemo } from 'react';
-import { agentModels, knownModels, type AgentCatalog, type Provider } from '@appubot/protocol';
-import { pickerAgents } from '@appubot/chat-core';
+import { agentModels, knownModels, type AgentCatalog, type Provider } from '@zuby/protocol';
+import { pickerAgents } from '@zuby/chat-core';
 import { useStore } from '../../lib/store';
 import { useBrainCloud } from '../brain/BrainChatNotice';
 

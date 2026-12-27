@@ -3,8 +3,8 @@ import {
   cloudText, contactPill, customCard, freeCard, paywallIntervalLabel, paywallKindLabel,
   clampMembers, paywallCss, paywallIconPaths, paywallView, stepPeople, stepperText, trialDaysOf, trialPriceOf,
   type CurrentPlan, type PaywallMode, type PaywallCell, type PaywallIcon, type PaywallKind, type PlanGroup, type TrialPriceLine,
-} from '@appubot/chat-core';
-import { CLOUD_TEAM_MEMBERS, type CloudAccountView, type CloudCatalog, type CloudInterval } from '@appubot/protocol';
+} from '@zuby/chat-core';
+import { CLOUD_TEAM_MEMBERS, type CloudAccountView, type CloudCatalog, type CloudInterval } from '@zuby/protocol';
 import geistUrl from '../../assets/fonts/geist-latin-wght-normal.woff2?url';
 import {
   Check, Cloud, Cpu, Database, Download, InfinityIcon, KeyRound, Laptop, LayoutGrid, Minus, MoonStar, Plus, Send, ShieldCheck, Smartphone, Sparkles, Tag, Users, Zap,
@@ -17,7 +17,7 @@ import { useT } from '../../lib/i18n';
 import { soldOutText } from './names';
 
 /**
- * The plan cards (the Plans screen, Add a computer, first-run setup): THE paywall, appu.bot's plan cards, drawn from
+ * The plan cards (the Plans screen, Add a computer, first-run setup): THE paywall, zuby.bot's plan cards, drawn from
  * chat-core `paywall.ts` exactly as the backend's account page draws them (`paywallView` for the cells, `paywallCss`
  * for the site's classes, colours, type and breakpoints, Geist as the site sets it). The control row (Personal | Work
  * at the left; "− 1 person +", whose steps across 1 and 2 switch Personal and Work, and Monthly | Yearly "2 months

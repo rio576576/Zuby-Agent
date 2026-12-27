@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { FileAttachmentSchema, Timestamp } from './entities';
 
 /** a backup file's ending */
-export const BACKUP_EXT = '.appubot-backup';
+export const BACKUP_EXT = '.zuby-backup';
 /** the shortest password a backup takes */
 export const BACKUP_PASSWORD_MIN = 8;
 /** how many backups the folder may keep (the oldest go first) */

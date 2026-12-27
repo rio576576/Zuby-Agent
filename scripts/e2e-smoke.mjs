@@ -3,7 +3,7 @@
  * End-to-end smoke against a RUNNING Zuby Agent gateway (desktop app in dev or prod).
  * Usage: npx tsx scripts/e2e-smoke.mjs --url http://127.0.0.1:7890 --code 123456   (code from Settings → Devices → Pair)
  *    or: node scripts/e2e-smoke.mjs --url ... --token <device token>
- *    or: npx tsx scripts/e2e-smoke.mjs --devinfo /tmp/x.json   (dev app launched with APPUBOT_DEV_INFO=/tmp/x.json:
+ *    or: npx tsx scripts/e2e-smoke.mjs --devinfo /tmp/x.json   (dev app launched with ZUBY_DEV_INFO=/tmp/x.json:
  *        uses the owner token to start pairing, then pairs as a phone would)
  * Options: --save-token <file> (keep the paired device token, e.g. to test a packaged build), --bot <name>, --prompt, --expect <substring>, --answer <text> (reply to ask_user questions; default first option), --timeout <s>
  * Steps: health → pair → connect(hello snapshot) → list bots → chat.send "reply pong" to the bot (its one conversation) → wait completion
@@ -11,8 +11,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import WebSocket from 'ws';
-import { GatewayClient, pairWithCode, checkHealth } from '@appubot/client';
-import { SnapshotSchema } from '@appubot/protocol';
+import { GatewayClient, pairWithCode, checkHealth } from '@zuby/client';
+import { SnapshotSchema } from '@zuby/protocol';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => a.startsWith('--') ? [a.slice(2), arr[i + 1]] : []).filter(Boolean));
 const devinfo = args.devinfo ? JSON.parse(readFileSync(args.devinfo, 'utf8')) : null;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronDown, Copy, ExternalLink, Plus, X } from '../../../components/ui/icons';
-import { IMESSAGE_FEATURE, type Bot, type Channel, type ChannelPerson, type ChannelRequest, type MethodParams, type Messenger, type MessengerKind, type WhatsappMode } from '@appubot/protocol';
-import { DISCORD_DEVELOPER_URL, slackCreateAppUrl, timeAgo } from '@appubot/chat-core';
+import { IMESSAGE_FEATURE, type Bot, type Channel, type ChannelPerson, type ChannelRequest, type MethodParams, type Messenger, type MessengerKind, type WhatsappMode } from '@zuby/protocol';
+import { DISCORD_DEVELOPER_URL, slackCreatezubyrl, timeAgo } from '@zuby/chat-core';
 import { Badge, BotAvatar, Button, Icon, Input, Menu, SettingsSegmented, Spinner, StatusDot, Switch, cn } from '../../../components/ui';
 import { call, confirm } from '../../../lib/actions';
 import { native } from '../../../lib/native';
@@ -353,7 +353,7 @@ function MessengerChannel({ bot, m, open, onToggle }: { bot: Bot; m: Messenger; 
   const linkButton = (label: string, url: string) => <Button className="mt-1.5" size="sm" variant="secondary" icon={ExternalLink} onClick={() => open_(url)}>{label}</Button>;
   const setup = m.signedIn ? form : kind === 'slack' ? (
     <Steps>
-      {step(1, t('prefs.channels.slack.step1'), linkButton(t('prefs.channels.slack.create'), slackCreateAppUrl({ name: bot.name, job: bot.job, color: bot.color })))}
+      {step(1, t('prefs.channels.slack.step1'), linkButton(t('prefs.channels.slack.create'), slackCreatezubyrl({ name: bot.name, job: bot.job, color: bot.color })))}
       {step(2, t('prefs.channels.slack.step2'), <div className="mt-1.5">{form}</div>)}
     </Steps>
   ) : (

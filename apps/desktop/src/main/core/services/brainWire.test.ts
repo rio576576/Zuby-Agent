@@ -10,7 +10,7 @@ const log = { info() {}, warn() {}, debug() {} };
 
 function rig(answer: (url: string, init?: RequestInit) => Response | Promise<Response>, token: string | null = 'tok') {
   const calls: { url: string; init?: RequestInit }[] = [];
-  const w = new BrainWire({ baseUrl: 'https://appu.bot/app', token: () => token, log, fetch: (async (u: string | URL | Request, init?: RequestInit) => { calls.push({ url: String(u), init }); return answer(String(u), init); }) as typeof fetch });
+  const w = new BrainWire({ baseUrl: 'https://zuby.bot/app', token: () => token, log, fetch: (async (u: string | URL | Request, init?: RequestInit) => { calls.push({ url: String(u), init }); return answer(String(u), init); }) as typeof fetch });
   return { w, calls };
 }
 
@@ -19,7 +19,7 @@ describe('the brain’s gateway from this core', () => {
     const { w, calls } = rig(() => json({ ok: true, version: 'cloud' }));
     expect(w.on).toBeUndefined();
     expect(await w.check()).toBe(true);
-    expect(calls[0]!.url).toBe('https://appu.bot/app/v1/brain/gw/api/health');
+    expect(calls[0]!.url).toBe('https://zuby.bot/app/v1/brain/gw/api/health');
     expect(new Headers(calls[0]!.init?.headers).get('authorization')).toBe('Bearer tok');
     // within CHECK_EVERY_MS it isn't asked again
     expect(await w.check()).toBe(true);
@@ -52,9 +52,9 @@ describe('the brain’s gateway from this core', () => {
   });
 
   it('a ticket is the gateway socket’s whole address', async () => {
-    const { w, calls } = rig(() => json({ ticket: 'bt1.a.b', url: 'wss://appu.bot/app/v1/brain/socket?ticket=bt1.a.b', expiresAt: 99 }));
-    expect(await w.ticket()).toEqual({ url: 'wss://appu.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 99 });
-    expect(calls[0]!.url).toBe('https://appu.bot/app/v1/brain/ticket');
+    const { w, calls } = rig(() => json({ ticket: 'bt1.a.b', url: 'wss://zuby.bot/app/v1/brain/socket?ticket=bt1.a.b', expiresAt: 99 }));
+    expect(await w.ticket()).toEqual({ url: 'wss://zuby.bot/app/v1/brain/gw/ws?ticket=bt1.a.b', expiresAt: 99 });
+    expect(calls[0]!.url).toBe('https://zuby.bot/app/v1/brain/ticket');
     expect(calls[0]!.init?.method).toBe('POST');
   });
 
@@ -72,7 +72,7 @@ describe('the brain’s gateway from this core', () => {
     const r = await w.fetch('/files/f_1?download=1', { range: 'bytes=0-1' });
     expect(r).toMatchObject({ status: 200, type: 'image/png' });
     expect([...r.bytes]).toEqual([1, 2, 3]);
-    expect(calls[0]!.url).toBe('https://appu.bot/app/v1/brain/gw/files/f_1?download=1');
+    expect(calls[0]!.url).toBe('https://zuby.bot/app/v1/brain/gw/files/f_1?download=1');
     expect(new Headers(calls[0]!.init?.headers).get('range')).toBe('bytes=0-1');
     await w.fetch('/api/files', { method: 'POST', body: new Uint8Array([1]), type: 'multipart/form-data; boundary=x' });
     expect(calls[1]!.init?.method).toBe('POST');

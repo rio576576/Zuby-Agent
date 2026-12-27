@@ -9,15 +9,15 @@
  *   to it the next time it is on screen.
  */
 import { create } from 'zustand';
-import { moveTo, placeOf, type BotListing } from '@appubot/chat-core';
-import type { Bot } from '@appubot/protocol';
+import { moveTo, placeOf, type BotListing } from '@zuby/chat-core';
+import type { Bot } from '@zuby/protocol';
 import { optimistic } from '../../lib/optimistic';
 import { localGateway, rpc } from '../../lib/gateway';
 import { t } from '../../lib/i18n';
 import { MAC } from './rosters';
 import { watchCall } from './watchList';
 
-const STORE_KEY = 'appubot.botOrder.waiting';
+const STORE_KEY = 'zuby.botOrder.waiting';
 
 /** places waiting for their computer: by computer key, then bot id */
 export type WaitingOrders = Record<string, Record<string, number>>;

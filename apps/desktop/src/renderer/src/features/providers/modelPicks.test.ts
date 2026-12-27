@@ -1,6 +1,6 @@
 /** Each model's own options (modelPicks.ts): what is kept for a model, and what of it the model still offers. */
 import { describe, expect, it } from 'vitest';
-import { agentModels, catalogProviderModels } from '@appubot/protocol';
+import { agentModels, catalogProviderModels } from '@zuby/protocol';
 import { rememberPick, rememberedPick } from './modelPicks';
 
 const CATALOG = agentModels({ providerId: 'claude-code', rows: [] });

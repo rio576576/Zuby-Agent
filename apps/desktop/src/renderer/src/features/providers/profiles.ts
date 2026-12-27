@@ -1,4 +1,4 @@
-import { ONE_ACCOUNT_FEATURE, PROFILE_HOME_ENV, type Provider } from '@appubot/protocol';
+import { ONE_ACCOUNT_FEATURE, PROFILE_HOME_ENV, type Provider } from '@zuby/protocol';
 import { serverHas } from '../../lib/gateway';
 
 /** The agent can have more accounts than its own (profiles) on the computer on screen. */

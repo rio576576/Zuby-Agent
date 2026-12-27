@@ -9,7 +9,7 @@
  *   heartbeat older than SERVER_LATE_MS (a beat missed: the backend calls it offline only past 4 minutes).
  * - `online`: else. A paused server has no dot (its icon is amber already): null.
  */
-import type { CloudWorkspaceView } from '@appubot/protocol';
+import type { CloudWorkspaceView } from '@zuby/protocol';
 import { serverState } from './cloudPhase';
 
 /**

@@ -9,8 +9,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { unreadMark, type Bot, type Message, type Thread } from '@appubot/protocol';
-import { waitingSends } from '@appubot/chat-core';
+import { unreadMark, type Bot, type Message, type Thread } from '@zuby/protocol';
+import { waitingSends } from '@zuby/chat-core';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -41,7 +41,7 @@ async function startSlowTurn(): Promise<number> {
 }
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-steer-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-steer-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

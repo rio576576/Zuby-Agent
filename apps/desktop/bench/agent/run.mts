@@ -12,7 +12,7 @@
  * Needs a desktop session (Linux: X11 with a window manager and the accessibility bus; see bench/computer), a browser
  * (CHROME_PATH, or one of the usual places), the bridge built (packages/mcp-bridge: pnpm build) and the agent's own
  * sign-in or API key. sharp for JPEG pictures: SHARP_DIR (see codec.mts). The bot works
- * on the screen: run it with APPUBOT_BROWSER=0 so it isn't offered its own browser for the page.
+ * on the screen: run it with ZUBY_BROWSER=0 so it isn't offered its own browser for the page.
  * Results go to results/<label>-<platform>.json; report.mjs puts runs side by side.
  */
 import { spawn, type ChildProcess } from 'node:child_process';
@@ -22,8 +22,8 @@ import { arch, cpus, release, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
-import { createAgentRuntime } from '@appubot/agent-runtime';
-import { GatewayClient } from '@appubot/client';
+import { createAgentRuntime } from '@zuby/agent-runtime';
+import { GatewayClient } from '@zuby/client';
 import { createCore } from '../../src/main/core/app';
 import type { CallTiming } from '../../src/main/core/services/computerTiming';
 import type { Logger } from '../../src/main/core/util';
@@ -205,7 +205,7 @@ interface Sample {
 }
 
 async function main(): Promise<void> {
-  const root = mkdtempSync(join(tmpdir(), 'appubot-agent-bench-'));
+  const root = mkdtempSync(join(tmpdir(), 'zuby-agent-bench-'));
   const logFile = join(root, 'core.log');
   const timings: CallTiming[] = [];
   const write = (level: string) => (msg: string, meta?: unknown): void => {
@@ -215,7 +215,7 @@ async function main(): Promise<void> {
   };
   const log: Logger = { debug: write('debug'), info: write('info'), warn: write('warn'), error: write('error') } as Logger;
   const bridgePath = resolve(desktop, '../../packages/mcp-bridge/dist/bridge.mjs');
-  if (!existsSync(bridgePath)) throw new Error('build the bridge first: pnpm --filter @appubot/mcp-bridge build');
+  if (!existsSync(bridgePath)) throw new Error('build the bridge first: pnpm --filter @zuby/mcp-bridge build');
   const codec = sharpCodec();
   const core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath },

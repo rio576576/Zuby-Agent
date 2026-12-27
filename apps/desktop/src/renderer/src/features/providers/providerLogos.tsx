@@ -2,8 +2,8 @@
  * Coding agents' brand marks (path data in chat-core's PROVIDER_MARKS): Claude's starburst in its clay, the others in
  * the text colour so they flip with the theme. Custom agents get their initials.
  */
-import type { Provider } from '@appubot/protocol';
-import { CLOUD_AI_ID, connectionMark, providerInitials, providerMark, type ProviderMark as Mark } from '@appubot/chat-core';
+import type { Provider } from '@zuby/protocol';
+import { CLOUD_AI_ID, connectionMark, providerInitials, providerMark, type ProviderMark as Mark } from '@zuby/chat-core';
 import { FlatLogo, Icon, cn } from '../../components/ui';
 import { Server, Terminal } from '../../components/ui/icons';
 

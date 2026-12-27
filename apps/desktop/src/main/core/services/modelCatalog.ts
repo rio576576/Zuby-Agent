@@ -19,9 +19,9 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CATALOG_STALE_MS, agentChoices, agentModels, claudeCatalogHasModel, findCatalogModel, knownModels, modelRoute, providerBase, type AgentCatalog, type AgentModels, type CatalogModel, type Provider, type SessionModel } from '@appubot/protocol';
-import type { ProviderOptionDescriptor, ServerProviderModel } from '@appubot/protocol';
-import { acpRegistryCurrentModelOptions, acpRegistryLearnedModelOptionsBinding, makeAcpRegistryLearnedModelOptionsStore, providerModes, withAcpRegistryLearnedModelOptions, type AcpRegistryLearnedModelOptionsStore, type SessionInfo } from '@appubot/agent-runtime';
+import { CATALOG_STALE_MS, agentChoices, agentModels, claudeCatalogHasModel, findCatalogModel, knownModels, modelRoute, providerBase, type AgentCatalog, type AgentModels, type CatalogModel, type Provider, type SessionModel } from '@zuby/protocol';
+import type { ProviderOptionDescriptor, ServerProviderModel } from '@zuby/protocol';
+import { acpRegistryCurrentModelOptions, acpRegistryLearnedModelOptionsBinding, makeAcpRegistryLearnedModelOptionsStore, providerModes, withAcpRegistryLearnedModelOptions, type AcpRegistryLearnedModelOptionsStore, type SessionInfo } from '@zuby/agent-runtime';
 import type { CoreCtx } from '../context';
 import { errMsg } from '../util';
 

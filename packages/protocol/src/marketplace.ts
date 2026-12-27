@@ -1,11 +1,11 @@
 /**
- * The Marketplace: every bot and skill on appu.bot, shown in the app's Marketplace page and added from there or from the
- * site's Add. Bots come from the directory (`botFile.ts`: https://appu.bot/directory/index.json and each bot's
- * `.appubot` file); skills from https://appu.bot/skills/index.json, each an open-source skill folder on GitHub at a
+ * The Marketplace: every bot and skill on zuby.bot, shown in the app's Marketplace page and added from there or from the
+ * site's Add. Bots come from the directory (`botFile.ts`: https://zuby.bot/directory/index.json and each bot's
+ * `.zuby` file); skills from https://zuby.bot/skills/index.json, each an open-source skill folder on GitHub at a
  * pinned commit, which the computer fetches itself (`skills.install`).
  *
- * The site hands an Add to the apps two ways: the desktop app's `appubot://marketplace/add?bot=<slug>` (or
- * `?skill=<slug>`) and the web app's `https://appu.bot/app/?bot=<slug>` (or `?skill=`). Either only opens the
+ * The site hands an Add to the apps two ways: the desktop app's `zuby://marketplace/add?bot=<slug>` (or
+ * `?skill=<slug>`) and the web app's `https://zuby.bot/app/?bot=<slug>` (or `?skill=`). Either only opens the
  * item in the Marketplace; nothing is added until the person presses Add there.
  */
 import { z } from 'zod';
@@ -125,13 +125,13 @@ export type MarketItem = { kind: 'bot' | 'skill'; slug: string };
 const slugOk = (kind: MarketItem['kind'], slug: string) => (kind === 'bot' ? BOT_SLUG : SKILL_SLUG).test(slug);
 
 /**
- * An Add link for the desktop app as the item it names: `appubot://marketplace/add?bot=<slug>` or `?skill=<slug>`
- * (and `appubot://directory/add?slug=<slug>`, a bot). Null for any other link or a slug that isn't one.
+ * An Add link for the desktop app as the item it names: `zuby://marketplace/add?bot=<slug>` or `?skill=<slug>`
+ * (and `zuby://directory/add?slug=<slug>`, a bot). Null for any other link or a slug that isn't one.
  */
 export function marketplaceLink(url: string): MarketItem | null {
   let u: URL;
   try { u = new URL(url); } catch { return null; }
-  if (u.protocol !== 'appubot:') return null;
+  if (u.protocol !== 'zuby:') return null;
   // the host and the path (some platforms fold the host into the path)
   const path = (u.host + u.pathname).replace(/^\/+|\/+$/g, '').toLowerCase();
   if (path === 'directory/add') {
@@ -153,15 +153,15 @@ export function marketItemOf(q: URLSearchParams): MarketItem | null {
 }
 
 /** The desktop app's Add link for an item. */
-export const marketplaceAddLink = (item: MarketItem): string => `appubot://marketplace/add?${item.kind}=${encodeURIComponent(item.slug)}`;
+export const marketplaceAddLink = (item: MarketItem): string => `zuby://marketplace/add?${item.kind}=${encodeURIComponent(item.slug)}`;
 /** The web app's address for an item. */
 export const marketplaceWebLink = (item: MarketItem): string => `${SITE_URL}/app/?${item.kind}=${encodeURIComponent(item.slug)}`;
 
 /**
- * An Add the site handed to the web app before sign-in (localStorage, the site and the web app share appu.bot): the
+ * An Add the site handed to the web app before sign-in (localStorage, the site and the web app share zuby.bot): the
  * item and when. The web app takes it once it is on a computer, within `PENDING_ADD_MS`.
  */
-export const PENDING_ADD_KEY = 'appubot:marketplace:add';
+export const PENDING_ADD_KEY = 'zuby:marketplace:add';
 export const PENDING_ADD_MS = 30 * 60_000;
 
 export function pendingAddOf(raw: string | null, now = Date.now()): MarketItem | null {

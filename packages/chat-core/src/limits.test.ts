@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LimitSample, LimitWindow, ProviderLimits } from '@appubot/protocol';
+import type { LimitSample, LimitWindow, ProviderLimits } from '@zuby/protocol';
 import { clockTime } from './format';
 import { LIMIT_HISTORY_KEEP_MS, LIMIT_HISTORY_MAX, LIMIT_SAMPLE_GAP_MS, addLimitSamples, agentOutText, heldWindow, limitResetFromText, modelRowLimits } from './limits';
 import {
@@ -189,7 +189,7 @@ describe('OpenCode Go and the credit', () => {
     expect(limitsForModel(l, { id: 'anthropic/claude-opus-5-5' }, NOW)).toBeUndefined();
   });
   it('turns the included credit into a month window', () => {
-    const l = limitsFromCredit('claude-code@appubot-ai', { budgetCents: 1200, usedCents: 700, currency: 'USD', resetsAt: NOW + 9 * 24 * H, exhausted: false, defaultModel: 'claude-haiku-5-5' }, NOW);
+    const l = limitsFromCredit('claude-code@zuby-ai', { budgetCents: 1200, usedCents: 700, currency: 'USD', resetsAt: NOW + 9 * 24 * H, exhausted: false, defaultModel: 'claude-haiku-5-5' }, NOW);
     expect(l.plan).toBe('Claude included');
     expect(shortPlanName(l.plan!)).toBe('Claude included');
     expect(l.windows[0]).toMatchObject({ label: 'Month', usedPercent: 58.3, scope: { kind: 'all' } });
@@ -210,7 +210,7 @@ describe('OpenCode Go and the credit', () => {
 describe('model rows', () => {
   const rows = (l: ProviderLimits, ids: string[]) => ids.map((id) => modelRowLimits(l, limitsForModel(l, { id }, NOW), NOW)?.left);
   it('says a shared window once, in the plan line: no row repeats the included Claude’s Month', () => {
-    const l = limitsFromCredit('claude-code@appubot-ai', { budgetCents: 1200, usedCents: 12, currency: 'USD', resetsAt: NOW + 29 * 24 * H, exhausted: false, defaultModel: 'claude-haiku-5-5' }, NOW);
+    const l = limitsFromCredit('claude-code@zuby-ai', { budgetCents: 1200, usedCents: 12, currency: 'USD', resetsAt: NOW + 29 * 24 * H, exhausted: false, defaultModel: 'claude-haiku-5-5' }, NOW);
     expect(planLine(l, NOW)!.items).toEqual([expect.objectContaining({ label: 'Month', left: 99 })]);
     expect(rows(l, ['default', 'claude-fable-5-1', 'claude-opus-5-5', 'claude-haiku-5-5'])).toEqual([undefined, undefined, undefined, undefined]);
     const out = limitsFromCredit('x', { budgetCents: 1200, usedCents: 1200, currency: 'USD', resetsAt: NOW + 9 * 24 * H, exhausted: true, defaultModel: 'm' }, NOW);

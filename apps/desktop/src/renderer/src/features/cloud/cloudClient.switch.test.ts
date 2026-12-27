@@ -3,7 +3,7 @@
  * hello and while the newest page is read (never a blank or a spinner over them).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Message, Snapshot, Thread } from '@appubot/protocol';
+import type { Message, Snapshot, Thread } from '@zuby/protocol';
 
 // the window as the hold rules see it (no DOM here)
 (globalThis as { document?: unknown }).document ??= { visibilityState: 'visible', hasFocus: () => true, addEventListener() {}, removeEventListener() {} };

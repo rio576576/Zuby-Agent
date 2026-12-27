@@ -3,10 +3,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
-import { GatewayClient } from '@appubot/client';
-import type { Bot } from '@appubot/protocol';
-import { MEMORY_LOAD_MAX, memoryTemplate, searchWords } from '@appubot/chat-core';
-import type { McpServerStdio, PromptBlock } from '@appubot/agent-runtime';
+import { GatewayClient } from '@zuby/client';
+import type { Bot } from '@zuby/protocol';
+import { MEMORY_LOAD_MAX, memoryTemplate, searchWords } from '@zuby/chat-core';
+import type { McpServerStdio, PromptBlock } from '@zuby/agent-runtime';
 import { createCore, type Core } from './app';
 import { FakeRuntime } from './testing/fakeRuntime';
 import { silentLogger } from './util';
@@ -34,7 +34,7 @@ const MEMORY = ['# Memory - Kira', '', 'Durable facts.', '', '- [2026-02-09] Acc
 
 describe('the memory search index', () => {
   let dir: string;
-  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'appubot-memidx-')); });
+  beforeAll(() => { dir = mkdtempSync(join(tmpdir(), 'zuby-memidx-')); });
   afterAll(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
   it('follows MEMORY.md: embeds new facts once, re-embeds only edited lines, drops removed ones', async () => {
@@ -82,7 +82,7 @@ describe('the memory search index', () => {
 
 describe('the memory search worker', () => {
   it('starts on the first request, answers in order, fails what it had when it dies, and stops when idle', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-memworker-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-memworker-'));
     const worker = join(dir, 'worker.mjs');
     writeFileSync(worker, [
       "import { parentPort } from 'node:worker_threads';",
@@ -133,7 +133,7 @@ describe('a bot searching its memory', () => {
   const textOf = (b: PromptBlock | undefined) => (b?.type === 'text' ? b.text : '');
 
   beforeAll(async () => {
-    root = mkdtempSync(join(tmpdir(), 'appubot-memsearch-'));
+    root = mkdtempSync(join(tmpdir(), 'zuby-memsearch-'));
     core = createCore({
       paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
@@ -169,7 +169,7 @@ describe('a bot searching its memory', () => {
   it('recall finds entries by meaning through the bridge, and the index follows edits by hand', async () => {
     await owner.call('bots.memory.set', { id: bot.id, memory: MEMORY });
     const { threadId } = await firstPrompt('hello');
-    const token = (runtime.created.filter((c) => c.env?.APPUBOT_THREAD_ID === threadId).at(-1)!.mcpServers![0]! as McpServerStdio).env.APPUBOT_TOKEN!;
+    const token = (runtime.created.filter((c) => c.env?.ZUBY_THREAD_ID === threadId).at(-1)!.mcpServers![0]! as McpServerStdio).env.ZUBY_TOKEN!;
     const agent = await connect(token, 'agent-mem');
     const r = await agent.call('agent.memory.recall', { query: 'which days do deploys happen', limit: 1 });
     expect(r).toEqual({ how: 'search', results: [{ text: 'Deploys happen Tuesday and Thursday only.', day: '2026-06-22', pinned: false }] });

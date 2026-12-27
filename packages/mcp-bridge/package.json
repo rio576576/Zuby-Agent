@@ -1,11 +1,11 @@
 {
-  "name": "@appubot/mcp-bridge",
+  "name": "@zuby/mcp-bridge",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Stdio MCP servers: the one ACP agents spawn (computer-use and user-facing tools, through the Zuby Agent gateway), and Zuby Agent's MCP mode for MCP clients on the computer (outside.ts).",
   "bin": {
-    "appubot-mcp-bridge": "./dist/bridge.mjs"
+    "zuby-mcp-bridge": "./dist/bridge.mjs"
   },
   "scripts": {
     "build": "node build.mjs",
@@ -13,8 +13,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@appubot/client": "workspace:*",
-    "@appubot/protocol": "workspace:*",
+    "@zuby/client": "workspace:*",
+    "@zuby/protocol": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.0",
     "ws": "^8.22.0",
     "zod": "^4.1.0"

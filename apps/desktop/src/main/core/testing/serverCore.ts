@@ -3,7 +3,7 @@
  * sign pairing grants with (protocol pairGrant.ts), as the account service would.
  */
 import { join } from 'node:path';
-import { makePairGrant, pairGrantPublicKey, roomIdForPublicKey, toBase64Url, type PairGrantClaims } from '@appubot/protocol';
+import { makePairGrant, pairGrantPublicKey, roomIdForPublicKey, toBase64Url, type PairGrantClaims } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CloudDeps, CoreDeps, ServerClaim } from '../context';
 import { FakeRuntime } from './fakeRuntime';

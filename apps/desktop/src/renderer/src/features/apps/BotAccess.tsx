@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { appOn, type AppToolkit } from '@appubot/protocol';
-import { appBots } from '@appubot/chat-core';
+import { appOn, type AppToolkit } from '@zuby/protocol';
+import { appBots } from '@zuby/chat-core';
 import { ChevronDown } from '../../components/ui/icons';
 import { BotAvatar, Icon, MENU_ITEM, Popover, ROW_HOVER, ROW_PRESS, Switch, cn } from '../../components/ui';
 import { useStore } from '../../lib/store';

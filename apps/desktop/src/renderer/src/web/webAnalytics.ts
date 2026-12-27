@@ -1,12 +1,12 @@
 /**
- * The web app's own analytics client (appu.bot/app; the desktop app's goes through main): chat-core's
+ * The web app's own analytics client (zuby.bot/app; the desktop app's goes through main): chat-core's
  * `AnalyticsClient` with its ids in this browser's localStorage, app `web`. Always on and cookieless; a build without
  * a Client ID (`VITE_DATABUDDY_CLIENT_ID`, given to the release build only) sends nothing. The site's tracker on the
  * same origin keeps its visitor id in localStorage (`did`): the first use takes it as this browser's id, so a visit to
  * the site and the web app are one visitor. Signed in, events are the account's, and the site's tracker reads the
  * account kept here (`webAnalyticsKey('account')`) to count this browser's visits as that person's.
  */
-import { AnalyticsClient, type AnalyticsEvent, type AnalyticsFeature, type AnalyticsKey, ANALYTICS_FEATURES, webAnalyticsKey } from '@appubot/chat-core/analytics';
+import { AnalyticsClient, type AnalyticsEvent, type AnalyticsFeature, type AnalyticsKey, ANALYTICS_FEATURES, webAnalyticsKey } from '@zuby/chat-core/analytics';
 import type { AnalyticsBridge } from '../../../preload/api';
 
 const KEY = webAnalyticsKey;

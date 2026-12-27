@@ -1,8 +1,8 @@
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PALETTES } from '@appubot/theme';
-import { DIM_DEFAULT, WALLPAPERS, diffuse, pictureInks, placement, rgbOf, scrimAt, toneBound, toneMapRgb, wallpaperInks, type Rgb } from '@appubot/chat-core';
+import { PALETTES } from '@zuby/theme';
+import { DIM_DEFAULT, WALLPAPERS, diffuse, pictureInks, placement, rgbOf, scrimAt, toneBound, toneMapRgb, wallpaperInks, type Rgb } from '@zuby/chat-core';
 
 const channel = (c: number) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 const luminance = (c: readonly number[]) => 0.2126 * channel(c[0]!) + 0.7152 * channel(c[1]!) + 0.0722 * channel(c[2]!);

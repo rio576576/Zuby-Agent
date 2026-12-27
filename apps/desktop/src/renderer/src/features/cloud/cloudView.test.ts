@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { CloudAccountView, CloudCatalog } from '@appubot/protocol';
+import type { CloudAccountView, CloudCatalog } from '@zuby/protocol';
 
 vi.mock('../../lib/platform', () => ({ MACHINE: 'Mac', THIS_MACHINE: 'this Mac', TERMINAL: 'Terminal' }));
 
@@ -268,7 +268,7 @@ describe('the ?cloud= team mocks', async () => {
 
 describe('removing someone offers to drop their seat (the team-admin mock)', async () => {
   const { mockCloudView } = await import('../../dev/mockCloud');
-  const { seatDropOffer } = await import('@appubot/chat-core');
+  const { seatDropOffer } = await import('@zuby/chat-core');
   it('offers one seat fewer at the renewal with the catalog’s price, and not at the minimum', () => {
     const v = mockCloudView('team-admin');
     const team = v.teams![0]!.team;

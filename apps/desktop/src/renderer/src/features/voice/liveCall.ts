@@ -6,7 +6,7 @@
 // over itself, so you can cut in by talking; the orb's Interrupt stops it at once. Where a live call can't start
 // (no Codex, an old one, signed out, switched off) voice mode runs on this computer's own speech instead
 // (`useVoiceConversation.ts`).
-import type { LiveCallEvent, LiveCallStatus } from '@appubot/protocol';
+import type { LiveCallEvent, LiveCallStatus } from '@zuby/protocol';
 import { sentShown, showSending, unsentShown, loadConversation } from '../../lib/actions';
 import { errorMessage, rpc } from '../../lib/gateway';
 import { onLiveCallEvent } from '../../lib/events';

@@ -95,7 +95,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
       - run: node scripts/stamp-version.mjs "${{ needs.prepare.outputs.version }}"
-      - run: pnpm install --frozen-lockfile --filter @appubot/desktop...
+      - run: pnpm install --frozen-lockfile --filter @zuby/desktop...
       - uses: actions/cache@v4
         with:
           path: |
@@ -116,15 +116,15 @@ jobs:
       - if: runner.os == 'macOS'
         uses: actions/cache@v4
         with:
-          path: native/appubot-helper/.build
-          key: swift-${{ runner.arch }}-${{ github.repository }}-${{ steps.swift.outputs.toolchain }}-${{ hashFiles('native/appubot-helper/Package.resolved', 'native/appubot-helper/Package.swift', 'native/appubot-helper/Sources/**') }}
+          path: native/zuby-helper/.build
+          key: swift-${{ runner.arch }}-${{ github.repository }}-${{ steps.swift.outputs.toolchain }}-${{ hashFiles('native/zuby-helper/Package.resolved', 'native/zuby-helper/Package.swift', 'native/zuby-helper/Sources/**') }}
           restore-keys: swift-${{ runner.arch }}-${{ github.repository }}-${{ steps.swift.outputs.toolchain }}-
       # x86-64 links come out unsigned; electron-builder signs them again with the Developer ID
       - if: runner.os == 'macOS'
-        working-directory: native/appubot-helper
+        working-directory: native/zuby-helper
         run: |
           swift build -c release -q > "$RUNNER_TEMP/swift.log" 2>&1 || { cat "$RUNNER_TEMP/swift.log"; exit 1; }
-          codesign --force --sign - .build/release/appubot-helper .build/release/appubot-notify .build/release/appubot-spawn .build/release/libappubot-glass.dylib
+          codesign --force --sign - .build/release/zuby-helper .build/release/zuby-notify .build/release/zuby-spawn .build/release/libzuby-glass.dylib
       # the Caramel-2 voice's module (native/caramel: MLX built from source, then our port), Apple silicon only: on Intel
       # build.sh leaves its folder empty
       - if: runner.os == 'macOS'
@@ -137,10 +137,10 @@ jobs:
         run: native/caramel/build.sh
       # the build's last step fetches Electron's release from GitHub for the Chromium notices, which answers 504 now and then
       # our releases only send usage analytics: Databuddy's Client ID is built in here, never kept in the source;
-      # VITE_APPUBOT_OFFICIAL marks the official app (a build from source can be let off the sign-in screen: signInFirst.ts)
+      # VITE_ZUBY_OFFICIAL marks the official app (a build from source can be let off the sign-in screen: signInFirst.ts)
       - env:
           MAIN_VITE_DATABUDDY_CLIENT_ID: ${{ vars.DATABUDDY_CLIENT_ID }}
-          VITE_APPUBOT_OFFICIAL: '1'
+          VITE_ZUBY_OFFICIAL: '1'
         run: |
           for try in 1 2 3; do
             pnpm -C apps/desktop exec electron-vite build --logLevel warn && exit 0

@@ -3,7 +3,7 @@
 // call card (CallBar); a call with one of the account's brain's bots (`cloud`) talks to the brain's gateway instead
 // (features/brain/brainWire.ts), hearing and speaking on this Mac as with any computer on screen that has no voice of
 // its own (voiceRoute.ts). The window fits the page (`voiceBarSize`, bottom edge kept) and lets clicks through around
-// the card (`voiceBarIgnore`). An approval for the call's thread can't be answered here: a line above it opens AppuBot.
+// the card (`voiceBarIgnore`). An approval for the call's thread can't be answered here: a line above it opens Zuby Agent.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { useGatewayBoot } from '../../../lib/boot';

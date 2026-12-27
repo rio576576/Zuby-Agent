@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { BotSchema } from '@appubot/protocol';
+import { BotSchema } from '@zuby/protocol';
 
 const call = vi.hoisted(() => vi.fn(async (method: string, p: Record<string, unknown>) => (method === 'workflows.create'
   ? { id: 'wfl_made', name: p.name ?? 'New workflow', enabled: true, nodes: p.nodes, edges: p.edges, createdAt: 2, updatedAt: 2 }
@@ -27,7 +27,7 @@ beforeEach(async () => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   call.mockClear();
   forgetWorkflowSession();
-  setState({ remembered: { [WORKFLOWS_KEY]: { at: 1, value: [] } }, bots: [BotSchema.parse({ id: 'b1', slug: 'appu', name: 'Appu', providerId: 'claude-code', workspace: '/w', createdAt: 1, updatedAt: 1 })] } as never);
+  setState({ remembered: { [WORKFLOWS_KEY]: { at: 1, value: [] } }, bots: [BotSchema.parse({ id: 'b1', slug: 'zuby', name: 'zuby', providerId: 'claude-code', workspace: '/w', createdAt: 1, updatedAt: 1 })] } as never);
   host = document.createElement('div');
   document.body.appendChild(host);
   root = createRoot(host);

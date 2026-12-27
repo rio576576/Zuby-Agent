@@ -246,12 +246,12 @@ export function chatwootChatUrl(opts: { conversation?: string } = {}): string {
 }
 
 /**
- * The user agent an app's chat view sends to Chatwoot: its own, without the app's `AppuBot/<version>` token (Electron
+ * The user agent an app's chat view sends to Chatwoot: its own, without the app's `Zuby Agent/<version>` token (Electron
  * adds the app's name). Chatwoot takes a user agent with "bot" in it for a crawler and answers its chat page with an
  * empty 204, which leaves the view blank.
  */
 export function chatwootUserAgent(ua: string): string {
-  return ua.replace(/\s*\b(?:AppuBot|Zuby Agent)(?:\/\S*)?(?=\s|$)/gi, '').trim();
+  return ua.replace(/\s*\b(?:Zuby Agent|Zuby Agent)(?:\/\S*)?(?=\s|$)/gi, '').trim();
 }
 
 /** Pages the support chat may show in its own view: Chatwoot's chat page and the rest of app.chatwoot.com. */

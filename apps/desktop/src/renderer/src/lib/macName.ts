@@ -3,7 +3,7 @@
 // it is asked at start and whenever the window comes to the front (a rename in System Settings shows up then). A main
 // from before the ask, or none, leaves "This Mac". Sentences keep "this Mac" (`THIS_MACHINE`).
 import { create } from 'zustand';
-import { macDisplayName } from '@appubot/chat-core';
+import { macDisplayName } from '@zuby/chat-core';
 import { PLATFORM } from './platform';
 import { native } from './native';
 import { t, useLocale } from './i18n';

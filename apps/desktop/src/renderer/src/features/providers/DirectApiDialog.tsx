@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ModelEndpoint } from '@appubot/protocol';
+import type { ModelEndpoint } from '@zuby/protocol';
 import { Check, RefreshCw } from '../../components/ui/icons';
 import { Button, Dialog, Field, Input, SettingsSegmented } from '../../components/ui';
 import { call } from '../../lib/actions';

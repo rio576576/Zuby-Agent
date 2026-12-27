@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Bot, Provider, Thread } from '@appubot/protocol';
+import type { Bot, Provider, Thread } from '@zuby/protocol';
 import { startProblem } from './startProblemState';
 
 const agent = (more: Partial<Provider> = {}): Provider => ({

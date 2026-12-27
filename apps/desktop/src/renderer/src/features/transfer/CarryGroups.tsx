@@ -15,7 +15,7 @@
  * Each group reads both computers itself: this Mac through `localGateway()`, the other through its own client.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { VAULT_SECRETS, type Bot, type ControlLevel, type GitLocal, type GitSetup, type MacControlStatus, type MacFilesStatus, type MacLinkStatus, type MethodResult, type VaultItem, type VaultSecretField } from '@appubot/protocol';
+import { VAULT_SECRETS, type Bot, type ControlLevel, type GitLocal, type GitSetup, type MacControlStatus, type MacFilesStatus, type MacLinkStatus, type MethodResult, type VaultItem, type VaultSecretField } from '@zuby/protocol';
 import { AlertTriangle, CircleCheck, Copy, FolderOpen, RotateCw, X } from '../../components/ui/icons';
 import { BotAvatar, Button, Checkbox, Icon, SettingsSegmented, Spinner, Switch, cn } from '../../components/ui';
 import { errorMessage, localGateway, type GatewayLike } from '../../lib/gateway';

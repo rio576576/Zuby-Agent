@@ -1,6 +1,6 @@
 /** Computer use's rules that need no backend: which actions need a window, how keys and apps are named on each OS, what an action reads as. */
-import type { ComputerAction } from '@appubot/protocol';
-import { en, interpolate, type MessageKey, type MessageParams } from '@appubot/chat-core';
+import type { ComputerAction } from '@zuby/protocol';
+import { en, interpolate, type MessageKey, type MessageParams } from '@zuby/chat-core';
 import { truncate } from '../util';
 
 /** Pointer actions a bot may only aim at an app window (background delivery keeps the user's mouse free). */

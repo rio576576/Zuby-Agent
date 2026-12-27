@@ -1,5 +1,5 @@
 /**
- * Zuby Agent Connect: this computer reachable from anywhere through one relay (connect.appubot.com), so a
+ * Zuby Agent Connect: this computer reachable from anywhere through one relay (connect.zuby.com), so a
  * paired phone needs neither the same Wi-Fi nor Tailscale, and nothing on this computer listens on the internet.
  *
  * The computer dials out: one WebSocket to the relay's `/host`, where it claims its room by signing the relay's
@@ -40,7 +40,7 @@
  */
 import { join } from 'node:path';
 import { WebSocket, type RawData } from 'ws';
-import { CONNECT_PEER_HEADER, CONNECT_TICKET_RENEW_MS, RELAY_HEADER, RelayAddresses, RelayFrame, SECURE_PEER_HEADER, ackPayload, createIdentity, decodeRelayFrame, encodeRelayFrame, fromBase64Url, identityFromSecrets, parseAck, roomIdForPublicKey, signChallenge, toBase64Url, UPLOAD_MAX, writeRelayHeader, type ConnectStatus, type Identity } from '@appubot/protocol';
+import { CONNECT_PEER_HEADER, CONNECT_TICKET_RENEW_MS, RELAY_HEADER, RelayAddresses, RelayFrame, SECURE_PEER_HEADER, ackPayload, createIdentity, decodeRelayFrame, encodeRelayFrame, fromBase64Url, identityFromSecrets, parseAck, roomIdForPublicKey, signChallenge, toBase64Url, UPLOAD_MAX, writeRelayHeader, type ConnectStatus, type Identity } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { systemDirOf } from '../context';
 import { publicDoor, relayReached, serverClaim } from '../mode';
@@ -56,7 +56,7 @@ interface ConnectFile { identity?: { ed: string; x: string; createdAt: number } 
 
 /** Test hooks (`CoreDeps.connect`). */
 export interface ConnectDeps {
-  /** the relay, the only address dialled (default protocol `CONNECT_RELAY_URLS`, or APPUBOT_CONNECT_URL) */
+  /** the relay, the only address dialled (default protocol `CONNECT_RELAY_URLS`, or ZUBY_CONNECT_URL) */
   relayUrl?: string;
   /** the relay's addresses in the order they are tried, when no `relayUrl` (default protocol `CONNECT_RELAY_URLS`) */
   relayUrls?: readonly string[];
@@ -212,7 +212,7 @@ export class ConnectService {
 
   /** the relay's addresses (protocol `CONNECT_RELAY_URLS`), or the one override */
   private get relays(): RelayAddresses {
-    return (this.relayAddresses ??= new RelayAddresses(this.ctx.deps.connect?.relayUrl ?? process.env.APPUBOT_CONNECT_URL, this.ctx.deps.connect?.relayUrls));
+    return (this.relayAddresses ??= new RelayAddresses(this.ctx.deps.connect?.relayUrl ?? process.env.ZUBY_CONNECT_URL, this.ctx.deps.connect?.relayUrls));
   }
 
   /**
@@ -427,7 +427,7 @@ export class ConnectService {
     let ws: WebSocket;
     try {
       ws = new WebSocket(`${url}/host`, {
-        headers: { 'x-connect-pubkey': Buffer.from(id.edPublic).toString('base64'), 'user-agent': `AppuBot/${this.ctx.deps.version}` },
+        headers: { 'x-connect-pubkey': Buffer.from(id.edPublic).toString('base64'), 'user-agent': `Zuby Agent/${this.ctx.deps.version}` },
         handshakeTimeout: 15_000,
       });
     } catch (e) {

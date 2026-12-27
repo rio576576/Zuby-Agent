@@ -1,4 +1,4 @@
-import { serverSlot } from '@appubot/chat-core';
+import { serverSlot } from '@zuby/chat-core';
 import { Button, Dialog } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 import { busyKey, removeServer, useCloud } from './cloudAccount';

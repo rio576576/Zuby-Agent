@@ -6,7 +6,7 @@
 // stops the drag, and the click that ends one opens nothing.
 import { createContext, useContext, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
 import { createPortal } from 'react-dom';
-import type { LibraryFolder, LibraryItem } from '@appubot/protocol';
+import type { LibraryFolder, LibraryItem } from '@zuby/protocol';
 import { ArrowRight, Folder, File as FileIcon, Unavailable } from '../../components/ui/icons';
 import { Icon, cn } from '../../components/ui';
 import { t, tn, useT } from '../../lib/i18n';

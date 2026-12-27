@@ -5,7 +5,7 @@
  */
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { DASHBOARD_CARDS_MAX, DASHBOARD_CHART_ROWS_MAX, DASHBOARD_CHART_TEXT_MAX, DASHBOARD_COLUMNS, DASHBOARD_ROWS_MAX, DashboardCardKind, type MethodName } from '@appubot/protocol';
+import { DASHBOARD_CARDS_MAX, DASHBOARD_CHART_ROWS_MAX, DASHBOARD_CHART_TEXT_MAX, DASHBOARD_COLUMNS, DASHBOARD_ROWS_MAX, DashboardCardKind, type MethodName } from '@zuby/protocol';
 
 const DATA_HELP = [
   'number: {value, unit?, caption? (a line under it, e.g. "Up 12% on last week")}',

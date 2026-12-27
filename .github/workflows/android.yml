@@ -50,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      PACKAGE: com.appubot.app
+      PACKAGE: com.zuby.app
       TRACK: ${{ inputs.track || vars.PLAY_TRACK || 'production' }}
       ROLLOUT: ${{ inputs.rollout || '100' }}
     steps:
@@ -105,7 +105,7 @@ jobs:
             app.expo.android.versionCode = Number(process.env.CODE);
             fs.writeFileSync(file, JSON.stringify(app, null, 2) + "\n");
           '
-          git -c user.name=Zuby Agent -c user.email=build@appubot.invalid commit -q -m "Android version code $code" apps/mobile/app.json
+          git -c user.name=Zuby Agent -c user.email=build@zuby.invalid commit -q -m "Android version code $code" apps/mobile/app.json
           version=$(node -p "require('./apps/mobile/app.json').expo.version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -134,18 +134,18 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @appubot/mobile... > "$RUNNER_TEMP/install.log" 2>&1 || { tail -n 20 "$RUNNER_TEMP/install.log"; exit 1; }
+      - run: pnpm install --frozen-lockfile --filter @zuby/mobile... > "$RUNNER_TEMP/install.log" 2>&1 || { tail -n 20 "$RUNNER_TEMP/install.log"; exit 1; }
       - name: Build
         working-directory: apps/mobile
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
         run: |
-          npx --yes eas-cli@27.5.0 build --local --platform android --profile production --non-interactive --output "$RUNNER_TEMP/AppuBot.aab" > "$RUNNER_TEMP/build.log" 2>&1 || {
+          npx --yes eas-cli@27.5.0 build --local --platform android --profile production --non-interactive --output "$RUNNER_TEMP/Zuby Agent.aab" > "$RUNNER_TEMP/build.log" 2>&1 || {
             grep -E '(^|[^a-z])(error|e:|FAILURE|FAILED|What went wrong|Execution failed|fatal)' "$RUNNER_TEMP/build.log" | grep -v -E '^\s*[0-9]+ \|' | tail -n 30
             exit 1
           }
-          ls -lh "$RUNNER_TEMP/AppuBot.aab" | awk '{print "Built AppuBot.aab, " $5}'
+          ls -lh "$RUNNER_TEMP/Zuby Agent.aab" | awk '{print "Built Zuby Agent.aab, " $5}'
       # a fresh token: the first one lasts an hour and the build took part of it
       - if: inputs.upload && vars.PLAY_WIF_PROVIDER != ''
         id: google_again
@@ -163,13 +163,13 @@ jobs:
           PLAY_ACCESS_TOKEN: ${{ steps.google_again.outputs.access_token }}
           PLAY_SERVICE_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           VERSION_CODE: ${{ steps.version.outputs.code }}
-          AAB: ${{ runner.temp }}/AppuBot.aab
+          AAB: ${{ runner.temp }}/Zuby Agent.aab
           WHATS_NEW: ${{ inputs.whats_new || 'Fixes and improvements.' }}
         run: node "$RUNNER_TEMP/scripts/play.mjs" upload
       - if: ${{ !inputs.upload }}
         uses: actions/upload-artifact@v7
         with:
-          name: AppuBot-android
+          name: Zuby Agent-android
           retention-days: 1
           if-no-files-found: error
-          path: ${{ runner.temp }}/AppuBot.aab
+          path: ${{ runner.temp }}/Zuby Agent.aab

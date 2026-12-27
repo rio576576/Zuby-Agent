@@ -1,7 +1,7 @@
 // A chat with nothing in it whose agent can't start (startProblemState.ts): the failed turn's card under the bot, with its
 // sign-in, another model or Try again, so a new bot on a signed-out or broken agent never sits on its avatar alone.
 import { useMemo, useState } from 'react';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { rpc } from '../../lib/gateway';
 import { toastCallError } from '../../lib/actions';
 import { useT } from '../../lib/i18n';

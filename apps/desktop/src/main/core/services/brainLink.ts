@@ -1,13 +1,13 @@
 /**
  * The account's brain as this core reaches it for itself (beside the window's own connection, renderer
- * `features/brain/brainWire.ts`): the menu bar lists its bots for a voice call and Hey Appu hands work to them. While
+ * `features/brain/brainWire.ts`): the menu bar lists its bots for a voice call and Hey Zuby hands work to them. While
  * the brain answers as a gateway (`CloudAccountView.brainWire`) this holds one gateway client on the plain socket
  * (a ticket each time it opens, `brainWire.ts`), keeps the bots its hello and events name, and sends a message to
  * one of them with `chat.send` as any device does. Off, nothing is open and nothing is listed.
  */
 import { WebSocket } from 'ws';
-import { GatewayClient, TicketRefused, ticketSocket, type ConnectionState, type WebSocketLike } from '@appubot/client';
-import type { Bot, EventPayload } from '@appubot/protocol';
+import { GatewayClient, TicketRefused, ticketSocket, type ConnectionState, type WebSocketLike } from '@zuby/client';
+import type { Bot, EventPayload } from '@zuby/protocol';
 import { RpcError, errMsg } from '../util';
 import type { BrainWire } from './brainWire';
 

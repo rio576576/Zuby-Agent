@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { computerDisplayName, computerSlot, ownServers, planAlone, planGivesText, repairActive, fixOffer, serverSpecsText, serverState, type ServerState } from '@appubot/chat-core';
-import type { CloudAccountView, CloudComputer, CloudTeamView, CloudWorkspaceView } from '@appubot/protocol';
+import { computerDisplayName, computerSlot, ownServers, planAlone, planGivesText, repairActive, fixOffer, serverSpecsText, serverState, type ServerState } from '@zuby/chat-core';
+import type { CloudAccountView, CloudComputer, CloudTeamView, CloudWorkspaceView } from '@zuby/protocol';
 import { ChevronDown, ChevronRight, LogOut, Trash2 } from '../../../components/ui/icons';
 import {
   Badge, Button, Dialog, Icon, SETTINGS_ROW, SETTINGS_ROW_BUTTON, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingsCard, Spinner, cn, type BadgeTone,

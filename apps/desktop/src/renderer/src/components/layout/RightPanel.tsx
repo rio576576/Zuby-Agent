@@ -2,8 +2,8 @@ import { AlarmClock, Blocks, Brain, Folder, Globe, SlidersHorizontal, X, type Ic
 import './panelClose.css';
 import './panelBoxes.css';
 import { useEffect, useRef, useState } from 'react';
-import type { Bot } from '@appubot/protocol';
-import { botAccentVars } from '@appubot/theme';
+import type { Bot } from '@zuby/protocol';
+import { botAccentVars } from '@zuby/theme';
 import { Icon, Tooltip, cn } from '../ui';
 import { RAIL_WIDTH, selectSelectedBot, selectSelectedThread, setState, ui, useStore, type RightTab } from '../../lib/store';
 import { BotComputerRow, useBotComputers } from '../../features/bots/BotComputerRows';

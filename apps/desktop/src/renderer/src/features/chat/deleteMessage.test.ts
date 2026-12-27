@@ -1,6 +1,6 @@
 /** One message deleted: gone from its chat or room here when the computer says so, and offered only where it can go. */
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { GroupMessage, Message } from '@appubot/protocol';
+import type { GroupMessage, Message } from '@zuby/protocol';
 import { getState, setState } from '../../lib/store';
 import { applyEvent } from '../../lib/events';
 import { deletable } from './deleteMessage';

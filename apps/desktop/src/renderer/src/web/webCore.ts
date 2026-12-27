@@ -1,5 +1,5 @@
 /**
- * The web build's own "computer" (appu.bot/app): what the desktop window gets from this Mac's gateway, done in the tab.
+ * The web build's own "computer" (zuby.bot/app): what the desktop window gets from this Mac's gateway, done in the tab.
  * There are no bots here, so the window opens on the person's cloud computer and the switchers leave this one out,
  * reached as from the desktop app (features/cloud/cloudClient.ts: the end-to-end channel to its public port). What
  * the Mac's core does for the account (`cloudAccount.*`, main's services/cloudAccount.ts) is done here with the same
@@ -9,13 +9,13 @@
  * Each browser pairs once with each cloud computer as a device of its own ("Chrome on Mac"); the device token and the
  * pinned key are kept in this origin's IndexedDB under the account, and forgotten at sign-out.
  */
-import { BrainClient, CloudApi, CloudApiError, PlansApiError, PlansClient, cloudDirectUrl, directSession, relayFetch, sandboxDesktopLink, type CloudScope } from '@appubot/client';
+import { BrainClient, CloudApi, CloudApiError, PlansApiError, PlansClient, cloudDirectUrl, directSession, relayFetch, sandboxDesktopLink, type CloudScope } from '@zuby/client';
 import {
   SettingsSchema, fromBase64Url, marketItemOf, newId, setChannelCipher, webCryptoChannelCipher,
   type CloudAccountView, type CloudComputer, type CloudConnection, type CloudDevice, type CloudOverview, type CloudSupportIdentity, type CloudTeamView, type CloudWorkspace, type CloudWorkspaceView,
   type EventName, type FileAttachment, type MethodName, type MethodParams, type MethodResult, type Settings, type Snapshot,
-} from '@appubot/protocol';
-import { computerOfSlot, computerSlot, extraComputers, hasComputer, onBrain, serverOfSlot, teamOfSlot } from '@appubot/chat-core';
+} from '@zuby/protocol';
+import { computerOfSlot, computerSlot, extraComputers, hasComputer, onBrain, serverOfSlot, teamOfSlot } from '@zuby/chat-core';
 import { GatewayError, cloudGateway, type CallOptions, type ConnectionState, type GatewayLike } from '../lib/gateway';
 import { browserName, browserOs, kvGet, kvKeys, kvSet } from './webNative';
 import { isBrainWireClient, setWebBrainTransport, webTransport, webWireAnswers } from '../features/brain/brainWire';
@@ -26,7 +26,7 @@ import { loadWebBrainStatus, setWebBrainStatusSource } from '../features/brain/w
 /** where the app and the backend live: `/app` on this host (the dev server proxies it) */
 export const WEB_BASE = (import.meta.env.BASE_URL || '/app/').replace(/\/+$/, '');
 /** the header that marks the app's own requests (the backend takes the session cookie only with it) */
-export const WEB_HEADER = 'x-appubot-web';
+export const WEB_HEADER = 'x-zuby-web';
 
 /**
  * How often the account is read while the tab shows, for what nothing announces (a plan or a sign-out on another
@@ -46,11 +46,11 @@ const PAYING_MS = 3 * 60_000;
 const PAYING_EVERY_MS = 5_000;
 /** a checkout opened longer ago than this is waited for no more */
 const PAYING_FOR_MS = 60 * 60_000;
-const SETTINGS_KEY = 'appubot:web:settings';
-const DEVICE_KEY = 'appubot:web:deviceId';
-const SIGN_IN_AT_KEY = 'appubot:web:signInAt';
+const SETTINGS_KEY = 'zuby:web:settings';
+const DEVICE_KEY = 'zuby:web:deviceId';
+const SIGN_IN_AT_KEY = 'zuby:web:signInAt';
 /** written at a sign-out: this browser's other tabs hear it (`storage`) and check their session */
-const SIGNED_OUT_KEY = 'appubot:web:signedOutAt';
+const SIGNED_OUT_KEY = 'zuby:web:signedOutAt';
 const PAIR_TIMEOUT_MS = 240_000;
 /** how long the brain's gateway's answer (whether it is on for this account) holds */
 const WIRE_CHECK_MS = 10 * 60_000;
@@ -392,7 +392,7 @@ export class WebCore implements GatewayLike {
     try {
       const r = await relayFetch(session)(`${publicUrl}/api/pair`, {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code: p.code, device: { id: deviceId, name: this.device().name, platform: 'web', appVersion: import.meta.env.VITE_APPUBOT_VERSION ?? '' } }),
+        body: JSON.stringify({ code: p.code, device: { id: deviceId, name: this.device().name, platform: 'web', appVersion: import.meta.env.VITE_ZUBY_VERSION ?? '' } }),
       });
       const body = (await r.json().catch(() => ({}))) as { token?: string; deviceId?: string; hostName?: string; role?: string; error?: string };
       if (!r.ok || !body.token || !body.deviceId) throw new GatewayError(r.status === 409 ? 'device_limit' : 'pair_failed', body.error || `The computer answered ${r.status}.`);

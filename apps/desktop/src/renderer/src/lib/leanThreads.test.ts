@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ThreadSchema, leanThread, type Snapshot, type Thread } from '@appubot/protocol';
+import { ThreadSchema, leanThread, type Snapshot, type Thread } from '@zuby/protocol';
 
 vi.mock('./native', () => ({ native: () => ({ version: '1' }) }));
 vi.mock('./platform', () => ({ MACHINE: 'Mac' }));

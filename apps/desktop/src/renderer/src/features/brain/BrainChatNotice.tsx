@@ -2,8 +2,8 @@
  * Above a cloud chat's composer while the account's cloud brain is on screen: the chat's task (its state, steps and
  * time, Stop) and the prompt to choose a plan when the free week ends or a plan limit is reached.
  */
-import { brainOffer, brainTaskActive, cloudNoticeTitle, creditsOutText, formatClockDuration, onBrain, type BrainOffer } from '@appubot/chat-core';
-import type { BrainTask } from '@appubot/protocol';
+import { brainOffer, brainTaskActive, cloudNoticeTitle, creditsOutText, formatClockDuration, onBrain, type BrainOffer } from '@zuby/chat-core';
+import type { BrainTask } from '@zuby/protocol';
 import { Cloud, CreditCard } from '../../components/ui/icons';
 import { Button } from '../../components/ui';
 import { NoticeCard } from '../chat/NoticeCard';
@@ -113,7 +113,7 @@ export function BrainOfferNotice({ offer }: { offer: BrainOffer }) {
 }
 
 /** the cloud brain's own AI (Zuby Agent AI, Claude), which Usage Credits pay for */
-const BRAIN_AI_ID = 'appubot-ai';
+const BRAIN_AI_ID = 'zuby-ai';
 
 /** The chat's agent runs on Usage Credits, and none are left. Not on Free (no month of its own): its replies say to join a plan. */
 export function useCreditsOut(providerId: string | undefined): boolean {

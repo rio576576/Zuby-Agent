@@ -4,7 +4,7 @@
  * what went wrong in plain words and what puts it right (another model, a sign-in, a new thread, trying again). The
  * app draws it as a card with those fixes in it; the raw words stay available under it. Pure.
  */
-import { PLAN_REQUIRED } from '@appubot/protocol';
+import { PLAN_REQUIRED } from '@zuby/protocol';
 import { t } from './i18n';
 
 export type FailureKind = 'not-installed' | 'model' | 'limit' | 'context' | 'sign-in' | 'network' | 'stopped' | 'plan' | 'other';

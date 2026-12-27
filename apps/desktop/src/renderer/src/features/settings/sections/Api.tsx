@@ -1,7 +1,7 @@
 // Settings › API: the bots reached from outside the app (protocol `outside.ts`). A key per bot (made, shown once,
 // revoked), the MCP mode's switch and the config an MCP client takes, and whether keys count over Tailscale too.
 import { useEffect, useState } from 'react';
-import type { ApiStatus, Bot } from '@appubot/protocol';
+import type { ApiStatus, Bot } from '@zuby/protocol';
 import { BotAvatar, Button, Dialog, Switch, cn, type ButtonProps, type ButtonVariant } from '../../../components/ui';
 import { Check, Copy, ExternalLink, KeyRound } from '../../../components/ui/icons';
 import { call, confirm } from '../../../lib/actions';

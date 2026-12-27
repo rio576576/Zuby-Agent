@@ -15,9 +15,9 @@
  * A page that didn't load (no network) hides the view and tells the frame, which says so with Try again; opening the
  * panel again (or Try again) loads it afresh.
  *
- * Wire: the renderer sends `appubot:supportPanel {open, bounds (CSS px), radius, user, plan}`; main sends
- * `appubot:supportToggle {open}` (Escape in the chat, the Help menu, the tray), `appubot:supportUnread {count}` and
- * `appubot:supportFailed {failed}`.
+ * Wire: the renderer sends `zuby:supportPanel {open, bounds (CSS px), radius, user, plan}`; main sends
+ * `zuby:supportToggle {open}` (Escape in the chat, the Help menu, the tray), `zuby:supportUnread {count}` and
+ * `zuby:supportFailed {failed}`.
  */
 import { BrowserWindow, WebContentsView, app, ipcMain, nativeTheme, session, shell } from 'electron';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ import { join } from 'node:path';
 import {
   chatwootChatUrl, chatwootMessage, chatwootSetup, chatwootToken, chatwootUserAgent, isChatwootClose, isChatwootPage,
   isChatwootReply, readChatwootMessage, signedSupportUser, type CloudSupportIdentity, type SupportUser,
-} from '@appubot/protocol';
+} from '@zuby/protocol';
 import type { Logger } from '../core/util';
 import { attachEditMenu } from './editMenu';
 import { browserMayOpen, mainWindow, showMainWindow } from './window';
@@ -74,7 +74,7 @@ export function pageLoadFailed(code: number, isMainFrame: boolean): boolean {
 function setFailed(on: boolean): void {
   if (failed === on) return;
   failed = on;
-  tellPage('appubot:supportFailed', { failed: on });
+  tellPage('zuby:supportFailed', { failed: on });
 }
 
 const tokenFile = (): string => join(app.getPath('userData'), 'support-chat.json');
@@ -97,7 +97,7 @@ function supportSession(): Electron.Session {
     sessionReady = true;
     s.setPermissionRequestHandler((_wc, permission, done) => done(ALLOWED_PERMISSIONS.has(permission)));
     s.setPermissionCheckHandler((_wc, permission) => ALLOWED_PERMISSIONS.has(permission));
-    // without the app's name: Chatwoot answers a user agent with "AppuBot/…" in it as a crawler's, with an empty page
+    // without the app's name: Chatwoot answers a user agent with "Zuby Agent/…" in it as a crawler's, with an empty page
     s.setUserAgent(chatwootUserAgent(s.getUserAgent()));
   }
   return s;
@@ -154,10 +154,10 @@ function onWidgetMessage(raw: unknown): void {
     post([chatwootMessage('set-color-scheme', { darkMode: nativeTheme.shouldUseDarkColors ? 'dark' : 'light' })]);
     void tellChat();
   } else if (isChatwootClose(m)) {
-    tellPage('appubot:supportToggle', { open: false });
+    tellPage('zuby:supportToggle', { open: false });
   } else if (isChatwootReply(m) && view && !view.getVisible()) {
     unread += 1;
-    tellPage('appubot:supportUnread', { count: unread });
+    tellPage('zuby:supportUnread', { count: unread });
   }
 }
 
@@ -189,7 +189,7 @@ function makeView(win: BrowserWindow): WebContentsView {
   });
   // Escape in the chat collapses it, like Escape in the window
   wc.on('before-input-event', (e, input) => {
-    if (input.type === 'keyDown' && input.key === 'Escape') { e.preventDefault(); tellPage('appubot:supportToggle', { open: false }); }
+    if (input.type === 'keyDown' && input.key === 'Escape') { e.preventDefault(); tellPage('zuby:supportToggle', { open: false }); }
   });
   wc.on('render-process-gone', () => dropView());
   win.contentView.addChildView(v);
@@ -242,13 +242,13 @@ function applyPanel(win: BrowserWindow, state: PanelState): void {
     view.setVisible(true);
     view.webContents.focus();
   }
-  if (unread) { unread = 0; tellPage('appubot:supportUnread', { count: 0 }); }
+  if (unread) { unread = 0; tellPage('zuby:supportUnread', { count: 0 }); }
 }
 
 export function registerSupportChatIpc(logger: Logger, signer?: () => Promise<CloudSupportIdentity> | null): void {
   log = logger;
   sign = signer;
-  ipcMain.on('appubot:supportPanel', (e, raw: unknown) => {
+  ipcMain.on('zuby:supportPanel', (e, raw: unknown) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     if (!win || win !== mainWindow() || !raw || typeof raw !== 'object') return;
     const p = raw as Record<string, unknown>;
@@ -271,7 +271,7 @@ export function registerSupportChatIpc(logger: Logger, signer?: () => Promise<Cl
     });
   });
   // the chat page's messages, from its preload: only the view's own page is heard
-  ipcMain.on('appubot:supportWidget', (e, raw: unknown) => {
+  ipcMain.on('zuby:supportWidget', (e, raw: unknown) => {
     if (view && e.sender === view.webContents) onWidgetMessage(raw);
   });
 }
@@ -279,6 +279,6 @@ export function registerSupportChatIpc(logger: Logger, signer?: () => Promise<Cl
 /** The Help menu and the tray: brings the window forward and opens the chat in it. */
 export function openSupportChat(): void {
   const w = showMainWindow();
-  const send = () => { if (!w.isDestroyed()) w.webContents.send('appubot:supportToggle', { open: true }); };
+  const send = () => { if (!w.isDestroyed()) w.webContents.send('zuby:supportToggle', { open: true }); };
   if (w.webContents.isLoading()) w.webContents.once('did-finish-load', send); else send();
 }

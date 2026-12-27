@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { APPS_SIGNED_IN_LINK } from '@appubot/protocol';
+import { APPS_SIGNED_IN_LINK } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { RpcError, silentLogger } from '../util';
@@ -56,7 +56,7 @@ const opened: string[] = [];
 let shown = 0;
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-apps-cloud-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-apps-cloud-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
@@ -102,9 +102,9 @@ describe('apps on an Zuby Agent Cloud computer', () => {
     const s = await composio.signIn(APPS_SIGNED_IN_LINK);
     expect(opened).toEqual([]);
     const url = new URL(s.url!);
-    expect(url.searchParams.get('redirect_uri')).toBe('appubot://apps/signed-in');
+    expect(url.searchParams.get('redirect_uri')).toBe('zuby://apps/signed-in');
     // never the cloud's loopback page, which the user's browser can't reach
-    expect(fake.redirects).toEqual(['appubot://apps/signed-in']);
+    expect(fake.redirects).toEqual(['zuby://apps/signed-in']);
     expect(await composio.finishSignIn({ code: 'good-code', state: 'forged' })).toBe(false);
     expect(await composio.finishSignIn({ code: 'good-code', state: url.searchParams.get('state')! })).toBe(true);
     expect(composio.status()).toMatchObject({ configured: true, account: 'me@example.com' });
@@ -137,7 +137,7 @@ describe('apps on an Zuby Agent Cloud computer', () => {
 
   it('signs in for the web account on its own https page, opening nothing here', async () => {
     const composio = core.services.composio;
-    expect((await refusal(composio.signInForWeb('appubot://apps/signed-in'))).code).toBe('invalid_params');
+    expect((await refusal(composio.signInForWeb('zuby://apps/signed-in'))).code).toBe('invalid_params');
     expect((await refusal(composio.signInForWeb('http://account.example/apps/return'))).code).toBe('invalid_params');
     const { url } = await composio.signInForWeb('https://account.example/account/apps/return');
     const u = new URL(url);

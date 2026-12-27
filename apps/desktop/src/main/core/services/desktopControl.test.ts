@@ -8,8 +8,8 @@ import { existsSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { WebSocket } from 'ws';
-import { RelaySession } from '@appubot/client';
-import { fromBase64Url } from '@appubot/protocol';
+import { RelaySession } from '@zuby/client';
+import { fromBase64Url } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import type { CoreDeps } from '../context';
 import { FakeRelay } from '../testing/fakeRelay';
@@ -23,7 +23,7 @@ const SHELL_MS = 90_000;
 const cores: Core[] = [];
 const relays: FakeRelay[] = [];
 const roots: string[] = [];
-const newRoot = (name: string) => { const r = realpathSync.native(mkdtempSync(join(tmpdir(), `appubot-${name}-`))); roots.push(r); return r; };
+const newRoot = (name: string) => { const r = realpathSync.native(mkdtempSync(join(tmpdir(), `zuby-${name}-`))); roots.push(r); return r; };
 afterEach(async () => {
   for (const c of cores.splice(0)) await c.stop();
   for (const r of relays.splice(0)) await r.close();
@@ -209,7 +209,7 @@ describe('the pieces', () => {
     expect(shellFor('darwin', 'ls', {})).toEqual({ file: '/bin/zsh', args: ['-lc', 'ls'] });
     expect(shellFor('linux', 'ls', { SHELL: '/usr/bin/fish' })).toEqual({ file: '/usr/bin/fish', args: ['-lc', 'ls'] });
     expect(shellFor('linux', 'ls', { SHELL: 'fish' }).file).toBe('/bin/bash');
-    expect(commandEnv({ PATH: '/bin', APPUBOT_TOKEN: 'x', ELECTRON_RUN_AS_NODE: '1' })).toEqual({ PATH: '/bin' });
+    expect(commandEnv({ PATH: '/bin', ZUBY_TOKEN: 'x', ELECTRON_RUN_AS_NODE: '1' })).toEqual({ PATH: '/bin' });
     expect(tail('abcdef', 4)).toBe('…def');
     expect(tail('abc', 4)).toBe('abc');
     expect(openableUrl('mailto:a@b.c')).toBe(true);

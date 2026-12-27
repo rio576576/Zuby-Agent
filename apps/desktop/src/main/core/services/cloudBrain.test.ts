@@ -7,8 +7,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BRAIN_PROTOCOL, type EventName } from '@appubot/protocol';
-import type { WebSocketLike } from '@appubot/client';
+import { BRAIN_PROTOCOL, type EventName } from '@zuby/protocol';
+import type { WebSocketLike } from '@zuby/client';
 import { CloudBrain } from './cloudBrain';
 import type { NotifyOptions } from './notifications';
 
@@ -39,12 +39,12 @@ let owner: { email: string } | null;
 
 function brain() {
   return new CloudBrain({
-    baseUrl: 'https://appu.bot/app', token: () => (owner ? 'tok' : null), owner: () => owner, dataDir: dir,
+    baseUrl: 'https://zuby.bot/app', token: () => (owner ? 'tok' : null), owner: () => owner, dataDir: dir,
     emit: (event, payload) => { events.push({ event, payload }); },
     notify: (o) => { notes.push(o); }, hidden: () => hidden, downloadsDir: () => join(dir, 'dl'),
     fetch: (async (url: string | URL | Request) => {
       const u = String(url);
-      if (u.endsWith('/v1/brain/ticket')) return json({ ticket: 'tk', url: 'wss://appu.bot/app/v1/brain/socket', expiresAt: 1 });
+      if (u.endsWith('/v1/brain/ticket')) return json({ ticket: 'tk', url: 'wss://zuby.bot/app/v1/brain/socket', expiresAt: 1 });
       if (u.endsWith('/v1/brain')) return json({ enabled: true, plan: 'free', caps: null, usage: null, home: null });
       if (u.includes('/files/read')) return new Response(new Uint8Array([104, 105]));
       if (u.endsWith('/v1/plans')) return json({ plans: [{ plan: 'chatgpt', signIn: 'device', available: true, connection: null }], signIn: null });

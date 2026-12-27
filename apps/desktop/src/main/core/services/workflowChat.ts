@@ -9,8 +9,8 @@
  * change is told to the board as it lands.
  */
 import { join } from 'node:path';
-import { WORKFLOW_CHAT_KEPT, WORKFLOW_CHAT_RUN, WorkflowChatSchema, WorkflowEditSchema, type Bot, type MethodParams, type MethodResult, type Thread, type WorkflowChat, type WorkflowChatPick } from '@appubot/protocol';
-import { applyWorkflowEdits, changeItems, workflowChatPreface } from '@appubot/chat-core';
+import { WORKFLOW_CHAT_KEPT, WORKFLOW_CHAT_RUN, WorkflowChatSchema, WorkflowEditSchema, type Bot, type MethodParams, type MethodResult, type Thread, type WorkflowChat, type WorkflowChatPick } from '@zuby/protocol';
+import { applyWorkflowEdits, changeItems, workflowChatPreface } from '@zuby/chat-core';
 import type { AgentContext } from '../auth';
 import type { CoreCtx } from '../context';
 import { botsToRunOn, mayUse, personFor, workflowBots, type Caller } from '../memberAccess';

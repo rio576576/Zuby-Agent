@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { Methods, type MethodParams } from '@appubot/protocol';
+import { Methods, type MethodParams } from '@zuby/protocol';
 import { addDeviceTools } from './deviceTools';
 
 describe('the person’s devices in the bridge', () => {
   it('lists them, does one thing on one, and gives its words, picture and refusal back', async () => {
-    const server = new McpServer({ name: 'appubot', version: '0' });
+    const server = new McpServer({ name: 'zuby', version: '0' });
     const asked: MethodParams<'agent.devices.use'>[] = [];
     addDeviceTools(server, '“Studio”, on', {
       list: async () => ({ text: '“Studio”, asleep' }),

@@ -2,7 +2,7 @@
  * A bot's threads as the apps name them (the Mac titles a new one "New thread" until its first message does).
  * Shared by the Mac (auto titles), the desktop's thread switcher and the phone's threads sheet.
  */
-import { currentChat, threadActiveAt, type Message, type Thread } from '@appubot/protocol';
+import { currentChat, threadActiveAt, type Message, type Thread } from '@zuby/protocol';
 import { t as tr } from './i18n';
 
 /** What a thread is called before its first message names it. */

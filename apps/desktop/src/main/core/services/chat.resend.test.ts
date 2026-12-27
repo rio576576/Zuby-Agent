@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot, Thread } from '@appubot/protocol';
+import type { Bot, Thread } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -26,7 +26,7 @@ const makeCore = () => createCore({
 });
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-resend-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-resend-'));
   core = makeCore();
   await core.start();
   bot = core.services.bots.create({ name: 'Once', providerId: 'claude-code' } as Parameters<typeof core.services.bots.create>[0]);

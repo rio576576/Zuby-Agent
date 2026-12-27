@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { AgentCatalog } from '@appubot/protocol';
+import type { AgentCatalog } from '@zuby/protocol';
 
 vi.mock('../brain/BrainChatNotice', () => ({ useBrainCloud: () => true }));
 const { withKnownModels } = await import('./pickerAgents');
@@ -7,7 +7,7 @@ const { withKnownModels } = await import('./pickerAgents');
 const catalog = (providerId: string, more: Partial<AgentCatalog> = {}): AgentCatalog => ({ providerId, models: [], modes: [], checkedAt: 1, refreshing: false, ...more });
 
 describe('withKnownModels', () => {
-  const agents = ['appubot-ai', 'claude-code', 'grok', 'copilot'].map((id) => ({ id }));
+  const agents = ['zuby-ai', 'claude-code', 'grok', 'copilot'].map((id) => ({ id }));
 
   it('gives an agent just connected the models it is known to offer', () => {
     const out = withKnownModels({}, agents);
@@ -19,7 +19,7 @@ describe('withKnownModels', () => {
   it('makes up nothing for one without a known list', () => {
     const out = withKnownModels({}, agents);
     expect(out.copilot).toBeUndefined();
-    expect(out['appubot-ai']).toBeUndefined();
+    expect(out['zuby-ai']).toBeUndefined();
   });
 
   it('leaves what was read, and what went wrong, as they are', () => {

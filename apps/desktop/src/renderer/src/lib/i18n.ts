@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react';
-import { LOCALES, addTranslations, getLocale, hasTranslations, isLocaleCode, isRtl, localeInfo, matchLocale, onLocaleChange, resolveLocale, setLocale, t, tn, type LanguageSetting, type LocaleCode } from '@appubot/chat-core';
+import { LOCALES, addTranslations, getLocale, hasTranslations, isLocaleCode, isRtl, localeInfo, matchLocale, onLocaleChange, resolveLocale, setLocale, t, tn, type LanguageSetting, type LocaleCode } from '@zuby/chat-core';
 import { PLATFORM } from './platform';
 
 /*
@@ -9,7 +9,7 @@ import { PLATFORM } from './platform';
  * `t()`/`tn()` and, for a chosen language, the locale every date and number formatter there uses (`intlLocale`);
  * on Automatic those keep the system's own habits. `<html lang>` follows it too.
  */
-const KEY = 'appubot:language';
+const KEY = 'zuby:language';
 
 function read(): LanguageSetting {
   try {
@@ -30,7 +30,7 @@ export function systemTags(): string[] {
 export function systemLocale(): LocaleCode { return matchLocale(systemTags()); }
 
 /**
- * Every language but English is a chunk of its own (`@appubot/chat-core/locale`), and only the one the interface needs is
+ * Every language but English is a chunk of its own (`@zuby/chat-core/locale`), and only the one the interface needs is
  * loaded: before the first render when the setting or the system asks for one (`i18nReady`), and before a language
  * picked later is applied, so nothing shows in English first. One that failed to load is tried again next time.
  */
@@ -38,7 +38,7 @@ const loading = new Map<LocaleCode, Promise<void>>();
 function loadTranslations(code: LocaleCode): Promise<void> {
   let p = loading.get(code);
   if (!p) {
-    p = import('@appubot/chat-core/locale').then((m) => m.loadLocale(code)).then((strings) => { if (strings) addTranslations({ [code]: strings }); });
+    p = import('@zuby/chat-core/locale').then((m) => m.loadLocale(code)).then((strings) => { if (strings) addTranslations({ [code]: strings }); });
     p.catch(() => loading.delete(code));
     loading.set(code, p);
   }
@@ -61,7 +61,7 @@ function apply(): void {
   if (!hasTranslations(code)) { void loadTranslations(code).then(apply, () => undefined); return; }
   setLocale(code, setting !== 'auto');
   // main's tray, menus and notifications follow it
-  if (typeof window !== 'undefined') window.appubot?.setLanguage?.(code, setting !== 'auto');
+  if (typeof window !== 'undefined') window.zuby?.setLanguage?.(code, setting !== 'auto');
   if (typeof document !== 'undefined') {
     document.documentElement.lang = code;
     // Arabic reads right to left: the whole layout follows (flex rows, text alignment), as the system's apps do

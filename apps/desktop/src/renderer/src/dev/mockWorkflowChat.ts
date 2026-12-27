@@ -4,8 +4,8 @@
  * last, joined to it; then a new name for the step it followed), each told to the board as it lands, and says what it
  * did. Stop ends the turn where it is.
  */
-import { WORKFLOW_CHAT_RUN, WorkflowChatSchema, newId, type Message, type Part, type WorkflowChat, type WorkflowEdit, type WorkflowNode } from '@appubot/protocol';
-import { applyWorkflowEdits, nodeSize } from '@appubot/chat-core';
+import { WORKFLOW_CHAT_RUN, WorkflowChatSchema, newId, type Message, type Part, type WorkflowChat, type WorkflowEdit, type WorkflowNode } from '@zuby/protocol';
+import { applyWorkflowEdits, nodeSize } from '@zuby/chat-core';
 import { GatewayError } from '../lib/gateway';
 import type { MockGateway } from './MockGateway';
 import type { Handlers } from './mockHandlers';
@@ -83,9 +83,9 @@ export function createWorkflowChatHandlers(g: MockGateway, wf: WorkflowAccess): 
       const fresh = `wfn_chat_${Math.random().toString(36).slice(2, 8)}`;
       const adds: WorkflowEdit[] = [{ op: 'add', node: { id: fresh, kind: 'agent', name: 'Summarise replies', task: 'Summarise what came back in {{previous}} in three short lines.' } as never }];
       const timers = [
-        // the tools as an agent names them (`mcp.appubot.…`), so the chat says them in its own words
-        g.later(() => g.setMessagePart(threadId, replyId, 0, { type: 'tool_call', toolCallId: 'read', title: 'mcp.appubot.get_workflow', kind: 'other', status: 'completed', content: [], locations: [], rawInput: { workflow_id: p.id } } as Part), 500),
-        g.later(() => g.setMessagePart(threadId, replyId, 0, { type: 'tool_call', toolCallId: 'edit', title: 'mcp.appubot.edit_workflow', kind: 'other', status: 'in_progress', content: [], locations: [], rawInput: { workflow_id: p.id, edits: adds } } as Part), 1500),
+        // the tools as an agent names them (`mcp.zuby.…`), so the chat says them in its own words
+        g.later(() => g.setMessagePart(threadId, replyId, 0, { type: 'tool_call', toolCallId: 'read', title: 'mcp.zuby.get_workflow', kind: 'other', status: 'completed', content: [], locations: [], rawInput: { workflow_id: p.id } } as Part), 500),
+        g.later(() => g.setMessagePart(threadId, replyId, 0, { type: 'tool_call', toolCallId: 'edit', title: 'mcp.zuby.edit_workflow', kind: 'other', status: 'in_progress', content: [], locations: [], rawInput: { workflow_id: p.id, edits: adds } } as Part), 1500),
         g.later(() => void edit(p.id, [...adds, ...(after ? [{ op: 'connect' as const, from: after.id, to: fresh }] : [])]), 2300),
         g.later(() => { if (after) void edit(p.id, [{ op: 'update', id: after.id, patch: { name: after.name?.trim() || 'Find the news' } }]); }, 3500),
         g.later(() => end(p.id, threadId, replyId, 'complete', after?.name?.trim() ? `Added **Summarise replies** after **${after.name.trim()}** and connected them.` : 'Added **Summarise replies** after the news step, connected them and named that step **Find the news**.'), 4700),

@@ -93,7 +93,7 @@ describe('installing without npm or uv on the machine', () => {
     },
   };
 
-  beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'appubot-reg-')); });
+  beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'zuby-reg-')); });
   afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
   it("installs an npm agent with Zuby Agent's own Node.js and runs its script on it", async () => {

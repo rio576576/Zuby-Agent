@@ -7,7 +7,7 @@
 // Tools Inc. and Emanuele Di Pietro), their numbers unchanged; there the ink was each letter's alpha, here it is how
 // many of a spot's dots are on.
 
-import { BAYER8, hash3 } from '@appubot/chat-core';
+import { BAYER8, hash3 } from '@zuby/chat-core';
 
 export { BAYER8, hash3 };
 

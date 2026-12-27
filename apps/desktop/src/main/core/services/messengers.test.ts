@@ -6,7 +6,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Bot } from '@appubot/protocol';
+import type { Bot } from '@zuby/protocol';
 import { createCore, type Core } from '../app';
 import { FakeRuntime } from '../testing/fakeRuntime';
 import { silentLogger } from '../util';
@@ -46,7 +46,7 @@ const last = () => made.filter((t) => t.tokens.app)[made.filter((t) => t.tokens.
 const settle = () => new Promise((r) => setTimeout(r, 20));
 
 beforeAll(async () => {
-  root = mkdtempSync(join(tmpdir(), 'appubot-messengers-'));
+  root = mkdtempSync(join(tmpdir(), 'zuby-messengers-'));
   core = createCore({
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),

@@ -3,7 +3,7 @@
  * build's client needs it; main reads this Mac's own), the pages whose use is looking at them, and the window's uncaught
  * errors.
  */
-import type { AnalyticsFeature } from '@appubot/chat-core/analytics';
+import type { AnalyticsFeature } from '@zuby/chat-core/analytics';
 import { useCloud } from '../features/cloud/cloudAccount';
 import { featureUsed, watchErrors } from './analytics';
 import { native } from './native';

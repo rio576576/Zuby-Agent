@@ -1,6 +1,6 @@
 /**
  * Quitting works as in any app: Cmd+Q (Ctrl+Q on Windows and Linux), the app menu's and the tray's Quit, Dock › Quit
- * and `kill` in packaged builds all quit AppuBot. It asks first only while a bot is in the middle of a turn or waiting
+ * and `kill` in packaged builds all quit Zuby Agent. It asks first only while a bot is in the middle of a turn or waiting
  * on you, since quitting cuts that short. The window asks in its own dialog when it can (it acks at once); otherwise,
  * or without an ack in time (or once it hangs), a native dialog does. A logout or shutdown never waits on a prompt
  * (macOS would cancel it): one still open then counts as Cancel.
@@ -53,7 +53,7 @@ export function quitHintOf(core: Core): { botIds: string[]; working: number } {
 export function watchQuitKeys(core: () => Core | null, win: BrowserWindow): void {
   if (process.platform !== 'darwin') return;
   const wc = win.webContents;
-  const tell = (hint: { botIds: string[]; working: number } | null): void => { if (!wc.isDestroyed()) wc.send('appubot:quitHint', hint); };
+  const tell = (hint: { botIds: string[]; working: number } | null): void => { if (!wc.isDestroyed()) wc.send('zuby:quitHint', hint); };
   const hold = quitHold({
     show: () => { const c = core(); if (c) tell(quitHintOf(c)); },
     hide: () => tell(null),
@@ -147,23 +147,23 @@ function askWindow(win: BrowserWindow, working: number): Promise<boolean | null>
     function done(v: boolean | null, answered = false): void {
       clearTimeout(timer);
       cancelOpen = null;
-      ipcMain.off('appubot:quitAck', onAck);
-      ipcMain.off('appubot:quitAnswer', onAnswer);
+      ipcMain.off('zuby:quitAck', onAck);
+      ipcMain.off('zuby:quitAnswer', onAnswer);
       win.off('closed', gone);
       win.off('unresponsive', gone);
       wc.off('render-process-gone', gone);
       wc.off('did-start-loading', gone);
-      if (!answered && !wc.isDestroyed()) wc.send('appubot:quitCancel', id);
+      if (!answered && !wc.isDestroyed()) wc.send('zuby:quitCancel', id);
       resolve(v);
     }
     cancelOpen = () => done(false);
-    ipcMain.on('appubot:quitAck', onAck);
-    ipcMain.on('appubot:quitAnswer', onAnswer);
+    ipcMain.on('zuby:quitAck', onAck);
+    ipcMain.on('zuby:quitAnswer', onAnswer);
     win.once('closed', gone);
     win.on('unresponsive', gone);
     wc.on('render-process-gone', gone);
     wc.on('did-start-loading', gone);
-    wc.send('appubot:quitRequest', { id, working });
+    wc.send('zuby:quitRequest', { id, working });
   });
 }
 

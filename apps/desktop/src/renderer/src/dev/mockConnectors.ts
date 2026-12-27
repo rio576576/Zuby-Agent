@@ -1,9 +1,9 @@
 /**
  * Dev-only: custom connectors (Settings › Apps) in the mock gateway. `?connectors=1` starts with four: a local server
- * that is connected (one tool switched off), a remote one kept to Appu, one waiting for a sign-in and one that can't
+ * that is connected (one tool switched off), a remote one kept to zuby, one waiting for a sign-in and one that can't
  * be reached. A remote one added here connects unless its address has "down" in it.
  */
-import type { Connector } from '@appubot/protocol';
+import type { Connector } from '@zuby/protocol';
 import type { MockGateway } from './MockGateway';
 import type { Handlers } from './mockHandlers';
 import { IDS, ago, DAY } from './mockIds';
@@ -25,7 +25,7 @@ function seed(): Connector[] {
   if (typeof location === 'undefined' || !new URLSearchParams(location.search).has('connectors')) return [];
   return [
     { id: 'con_everything', name: 'Everything', transport: 'stdio', command: 'npx', args: ['-y', '@modelcontextprotocol/server-everything'], headers: [], env: [{ name: 'LOG_LEVEL', saved: true }], bots: 'all', status: 'connected', server: { name: 'example-servers/everything', version: '1.0.0' }, tools: EVERYTHING, createdAt: ago(3 * DAY) },
-    { id: 'con_docs', name: 'Docs search', transport: 'http', url: 'https://docs.example.dev/mcp', args: [], headers: [{ name: 'Authorization', saved: true }], env: [], bots: [IDS.appu], status: 'connected', server: { name: 'docs-search', version: '2.3.1' }, tools: [tool('search_docs', 'Search the documentation for a phrase'), tool('fetch_page', 'Read one page of the docs as Markdown'), tool('list_sections', 'The documentation’s table of contents')], createdAt: ago(2 * DAY) },
+    { id: 'con_docs', name: 'Docs search', transport: 'http', url: 'https://docs.example.dev/mcp', args: [], headers: [{ name: 'Authorization', saved: true }], env: [], bots: [IDS.zuby], status: 'connected', server: { name: 'docs-search', version: '2.3.1' }, tools: [tool('search_docs', 'Search the documentation for a phrase'), tool('fetch_page', 'Read one page of the docs as Markdown'), tool('list_sections', 'The documentation’s table of contents')], createdAt: ago(2 * DAY) },
     { id: 'con_tracker', name: 'Issue tracker', transport: 'sse', url: 'https://mcp.tracker.example/sse', args: [], headers: [], env: [], bots: 'all', status: 'signIn', signedIn: false, tools: [], createdAt: ago(DAY) },
     { id: 'con_home', name: 'Home server', transport: 'http', url: 'http://homeserver.local:8123/mcp', args: [], headers: [{ name: 'X-Api-Key', saved: true }], env: [], bots: 'all', status: 'error', error: 'Nothing answered at homeserver.local:8123.', tools: [], createdAt: ago(DAY / 2) },
   ];

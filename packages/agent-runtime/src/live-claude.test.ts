@@ -4,11 +4,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createAgentRuntime, type TurnOp } from './index';
 
-const LIVE = process.env.APPUBOT_LIVE === '1';
+const LIVE = process.env.ZUBY_LIVE === '1';
 
 describe.skipIf(!LIVE)('live claude-code provider', () => {
   it('answers pong', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-live-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-live-'));
     const ops: TurnOp[] = [];
     const logs: string[] = [];
     const runtime = createAgentRuntime({
@@ -47,7 +47,7 @@ describe.skipIf(!LIVE)('live claude-code provider', () => {
   }, 180_000);
 
   it('takes a message into the running turn (steering)', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'appubot-live-'));
+    const dir = mkdtempSync(join(tmpdir(), 'zuby-live-'));
     const ops: TurnOp[] = [];
     const logs: string[] = [];
     const runtime = createAgentRuntime({

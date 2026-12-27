@@ -12,7 +12,7 @@ import { createDeflateRaw, deflateRawSync } from 'node:zlib';
 import { basename, join, relative, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { Transform, Writable } from 'node:stream';
-import { newId, type FileAttachment } from '@appubot/protocol';
+import { newId, type FileAttachment } from '@zuby/protocol';
 import type { CoreCtx } from '../context';
 import { NOBODY, onTeam, personFor, type Caller } from '../memberAccess';
 import { isStoreSidecar, type FileRecord } from '../store';
@@ -43,7 +43,7 @@ export const EXCLUDED_DATA_DIRS: ReadonlySet<string> = new Set([
 /** folders inside the bots' folder that are made again by tools, never the user's work: left out (they can run to thousands of files) */
 export const EXCLUDED_BOT_DIRS: ReadonlySet<string> = new Set(['node_modules', '.git', '.venv', 'venv', '__pycache__', '.cache', '.pnpm-store']);
 /** the export's own name: the previous one is removed before a new one is made */
-const EXPORT_PREFIX = 'appubot-export-';
+const EXPORT_PREFIX = 'zuby-export-';
 /** one file this big or bigger doesn't fit a zip entry without ZIP64 sizes (only offsets and counts get ZIP64 here): left out and listed */
 const ENTRY_MAX = 0xffff_ffff;
 /** files smaller than this are stored as they are (deflate wouldn't help) */
@@ -101,7 +101,7 @@ export class CloudExportService {
       // the bots' folder: everything in it (their files, memory, skills, inboxes), except an export left there
       if (existsSync(paths.botsRoot)) {
         for (const f of walk(paths.botsRoot, (abs, _rel, isDir) => !isDir || !EXCLUDED_BOT_DIRS.has(basename(abs)) || abs.startsWith(EXPORT_PREFIX))) {
-          if (!part || part.bots(f.rel)) add(f.abs, `AppuBot/${f.rel}`, f.st);
+          if (!part || part.bots(f.rel)) add(f.abs, `Zuby Agent/${f.rel}`, f.st);
         }
       }
       // the store: Zuby Agent's own files, minus the secrets and what it makes again
@@ -123,14 +123,14 @@ export class CloudExportService {
         const mine = part ? part.data(f.rel) : true;
         if (!mine) continue;
         const text = typeof mine === 'object' ? mine.text : undefined;
-        add(f.abs, `appubot-data/${f.rel}`, f.st, f.rel === 'channels.json' ? redactChannels(text ?? readFileSync(f.abs, 'utf8'))
+        add(f.abs, `zuby-data/${f.rel}`, f.st, f.rel === 'channels.json' ? redactChannels(text ?? readFileSync(f.abs, 'utf8'))
           : f.rel === 'providers.json' ? redactEnv(readFileSync(f.abs, 'utf8')) : text);
       }
       const notes = [
         `Zuby Agent Cloud export, ${new Date().toISOString()}`,
         '',
-        'AppuBot/        your bots: their folders, files, memory (MEMORY.md), skills and inboxes',
-        'appubot-data/   Zuby Agent’s own records: bots, threads (chats), routines, settings, the chats’ files',
+        'Zuby Agent/        your bots: their folders, files, memory (MEMORY.md), skills and inboxes',
+        'zuby-data/   Zuby Agent’s own records: bots, threads (chats), routines, settings, the chats’ files',
         '',
         'Left out on purpose: your agents’ keys and logins, the Vault, your apps sign-in, Telegram, Slack and Discord tokens, WhatsApp’s sign-in, your bots’ browsers with their logins, your MCP keys, paired devices and this computer’s own keys.',
         ...(part ? ['', 'Other people’s private bots on this computer aren’t in here.'] : []),

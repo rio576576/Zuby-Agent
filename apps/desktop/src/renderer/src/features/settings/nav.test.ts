@@ -29,7 +29,7 @@ describe('settings nav', () => {
       general: ['keyboard'],
       account: ['team'],
       bots: ['global', 'instructions', 'providers'],
-      voice: ['heyAppu'],
+      voice: ['heyZuby'],
       connections: ['apps', 'vault', 'channels', 'devices', 'api'],
       data: ['storage', 'backups', 'import', 'transfer'],
       about: ['whats-new'],
@@ -224,10 +224,10 @@ describe('Bots', () => {
 });
 
 describe('voice settings', () => {
-  it('is a page, with Hey Appu a section of it', () => {
+  it('is a page, with Hey Zuby a section of it', () => {
     expect(SETTINGS_PAGES.some((p) => p.id === 'voice')).toBe(true);
-    expect(settingsPart('heyAppu')).toMatchObject({ page: 'voice', label: 'Hey Appu' });
-    expect(settingsPage('voice').description).toContain('Hey Appu');
+    expect(settingsPart('heyZuby')).toMatchObject({ page: 'voice', label: 'Hey Zuby' });
+    expect(settingsPage('voice').description).toContain('Hey Zuby');
   });
 
   it('finds its rows', () => {
@@ -259,16 +259,16 @@ describe('account, billing and team', () => {
   });
 });
 
-describe('Hey Appu out of the product', () => {
+describe('Hey Zuby out of the product', () => {
   it('is no section of Voice and nothing the search finds, and its id still opens Voice', async () => {
     vi.resetModules();
-    const { setHeyAppuAvailableForTests } = await import('@appubot/protocol');
-    setHeyAppuAvailableForTests(false);
+    const { setHeyZubyAvailableForTests } = await import('@zuby/protocol');
+    setHeyZubyAvailableForTests(false);
     const nav = await import('./nav');
     const { settingRows: rows } = await import('./settingsSearch');
-    expect(nav.settingsPart('heyAppu')).toBeUndefined();
-    expect(nav.settingsPage('voice').description).not.toContain('Hey Appu');
-    expect(rows().some((r) => r.section === 'heyAppu' || /hey appu/i.test(r.label))).toBe(false);
-    expect(nav.settingsPage('heyAppu').id).toBe('voice');
+    expect(nav.settingsPart('heyZuby')).toBeUndefined();
+    expect(nav.settingsPage('voice').description).not.toContain('Hey Zuby');
+    expect(rows().some((r) => r.section === 'heyZuby' || /hey zuby/i.test(r.label))).toBe(false);
+    expect(nav.settingsPage('heyZuby').id).toBe('voice');
   });
 });

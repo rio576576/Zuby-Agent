@@ -1,6 +1,6 @@
 /** The gateway's plain HTTP calls: pairing with a code, the health check, finding which address answers, uploading a file. */
-import type { PairRequest, PairResponse, FileAttachment } from '@appubot/protocol';
-import { hostRoute, hostUrl, orderByRoute, routeRank } from '@appubot/protocol';
+import type { PairRequest, PairResponse, FileAttachment } from '@zuby/protocol';
+import { hostRoute, hostUrl, orderByRoute, routeRank } from '@zuby/protocol';
 import { GatewayError } from './errors';
 import { multipartBody, type MultipartFile } from './connect';
 

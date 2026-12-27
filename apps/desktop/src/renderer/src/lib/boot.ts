@@ -6,7 +6,7 @@ import { watchBrain } from '../features/brain/brainStore';
 import { watchBrainToasts } from '../features/brain/BrainChatNotice';
 import { watchPlanNotices } from '../features/brain/planStore';
 import { macAway, noticeAway } from '../features/cloud/rosters';
-import type { EventPayload } from '@appubot/protocol';
+import type { EventPayload } from '@zuby/protocol';
 import { getState, isSideView, setState } from './store';
 import { LOCAL_SEND_WAIT_MS, MAC_KEY, failWaiting, pumpOutbox, setMacOutboxLink } from './outbox';
 import { t } from './i18n';

@@ -2,7 +2,7 @@
 // step mid-view; dropped from a connection drawn into empty space it is compact, lists only the kinds that can take
 // that connection, and the new step comes connected.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { WORKFLOW_NODE_KINDS, type WorkflowNode } from '@appubot/protocol';
+import { WORKFLOW_NODE_KINDS, type WorkflowNode } from '@zuby/protocol';
 import { Search } from '../../components/ui/icons';
 import { Icon, cn } from '../../components/ui';
 import { useT } from '../../lib/i18n';

@@ -5,7 +5,7 @@
  * deleted, failed, nothing set up). Only what a successful account read says counts: a failed read, or none yet, drops
  * nothing (a network blip must not wipe the copies). Pure: the same rule on the Mac's core, its window and the phone.
  */
-import type { CloudComputerState } from '@appubot/protocol';
+import type { CloudComputerState } from '@zuby/protocol';
 
 /** the person's own Zuby Agent computer */
 export const CLOUD_CACHE_OWN = 'own';

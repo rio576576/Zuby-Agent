@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@appubot/protocol";
+import { ProviderDriverKind, ProviderInstanceId } from "@zuby/protocol";
 import { describe, expect, it } from "vitest";
 
 import { lockedModelPickerInstanceTooltip } from "./ModelPickerContent";

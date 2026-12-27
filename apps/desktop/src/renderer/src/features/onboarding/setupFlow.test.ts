@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CloudAccountView } from '@appubot/protocol';
+import type { CloudAccountView } from '@zuby/protocol';
 import { mockCloudView } from '../../dev/mockCloud';
 import { lastCloudComputer } from '../cloud/cloudClient';
 import { PHASES, cloudOffered, cloudStage, knownStep, pathOf, phaseOf, setupComputers, stepsFor, type OnboardingStep } from './setupFlow';

@@ -2,7 +2,7 @@
 // that failed, a turning ring for one still being made), previous and next. Picking one shows it in the step. It shows
 // once there is more than one.
 import { useEffect, useRef } from 'react';
-import type { WorkflowNode, WorkflowRun } from '@appubot/protocol';
+import type { WorkflowNode, WorkflowRun } from '@zuby/protocol';
 import { ChevronLeft, ChevronRight, XCircle } from '../../components/ui/icons';
 import { Icon, Tooltip } from '../../components/ui';
 import { useT } from '../../lib/i18n';

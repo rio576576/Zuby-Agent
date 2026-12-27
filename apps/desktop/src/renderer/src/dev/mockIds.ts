@@ -1,5 +1,5 @@
 /** Dev-only: shared ids and constants for the mock gateway. */
-import type { SessionMode, SessionModel, SlashCommand } from '@appubot/protocol';
+import type { SessionMode, SessionModel, SlashCommand } from '@zuby/protocol';
 
 export const MIN = 60_000;
 export const HOUR = 60 * MIN;
@@ -9,31 +9,31 @@ export const T0 = Date.now();
 export const ago = (ms: number): number => T0 - ms;
 
 export const IDS = {
-  appu: 'bot_appu',
+  zuby: 'bot_zuby',
   ledger: 'bot_ledger',
-  /** Appu's current thread: the morning digest, the rich invoice turn and the pending approval at the end */
-  main: 'th_appu',
-  /** Appu's older threads: weeks of everyday errands (hundreds of messages), a Goa trip, a Desktop clean-up */
-  appuDaily: 'th_appu_daily',
-  appuGoa: 'th_appu_goa',
-  appuScreens: 'th_appu_screens',
+  /** zuby's current thread: the morning digest, the rich invoice turn and the pending approval at the end */
+  main: 'th_zuby',
+  /** zuby's older threads: weeks of everyday errands (hundreds of messages), a Goa trip, a Desktop clean-up */
+  zubyDaily: 'th_zuby_daily',
+  zubyGoa: 'th_zuby_goa',
+  zubyScreens: 'th_zuby_screens',
   /** `?thread=media`: images, a page, voice notes, a diagram, reactions, a failed turn and very long text */
-  appuMedia: 'th_appu_media',
+  zubyMedia: 'th_zuby_media',
   /** `?thread=routines`: an Asana check every 10 minutes, mostly "✓" (folded), a run with news, one that failed, one running */
-  appuRoutines: 'th_appu_routines',
+  zubyRoutines: 'th_zuby_routines',
   routineAsana: 'rt_asana',
   /** `?thread=work` (with `&work=1`): a long working turn for the work trail, then one still running */
-  appuWork: 'th_appu_work',
-  appuFailed: 'th_appu_failed',
-  appuBackup: 'th_appu_backup',
+  zubyWork: 'th_zuby_work',
+  zubyFailed: 'th_zuby_failed',
+  zubyBackup: 'th_zuby_backup',
   /** `?thread=docs`: a dashboard from a sales file, then a PDF report, a deck and a workbook with their previews */
-  appuDocs: 'th_appu_docs',
+  zubyDocs: 'th_zuby_docs',
   /** `?thread=note|question|waits`: a job in hand with the bot's notes on the way, a question asked mid-job and answered, a message waiting for the job to end */
-  appuMidJob: 'th_appu_midjob',
-  /** `?thread=handoff`: tasks handed to Ledger with @Ledger in a chat with Appu (by the user, then by Appu), Ledger's answers in its name */
-  appuHandoff: 'th_appu_handoff',
+  zubyMidJob: 'th_zuby_midjob',
+  /** `?thread=handoff`: tasks handed to Ledger with @Ledger in a chat with zuby (by the user, then by zuby), Ledger's answers in its name */
+  zubyHandoff: 'th_zuby_handoff',
   /** `?thread=report`: a finished expense report, then a clean-up waiting for your OK (the README's picture) */
-  appuReport: 'th_appu_report',
+  zubyReport: 'th_zuby_report',
   /** Ledger's one thread */
   ledgerChat: 'th_ledger',
   /** a Telegram chat with Ledger (stays a conversation of its own) */
@@ -48,8 +48,8 @@ export const IDS = {
   routineInvoices: 'rt_invoices',
 } as const;
 
-export const APPU_WS = '/Users/sarthak/AppuBot/appu';
-export const LEDGER_WS = '/Users/sarthak/AppuBot/ledger';
+export const zuby_WS = '/Users/sarthak/Zuby Agent/zuby';
+export const LEDGER_WS = '/Users/sarthak/Zuby Agent/ledger';
 export const HOST_NAME = "Sarthak's MacBook Pro";
 export const TS_IP = '100.91.133.6';
 export const TS_DNS = 'sarthaks-mbp.tail1234.ts.net';

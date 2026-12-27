@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { cloudCacheKey, trialDaysOf, trialPriceOf } from '@appubot/chat-core';
+import { cloudCacheKey, trialDaysOf, trialPriceOf } from '@zuby/chat-core';
 import { call } from '../../lib/actions';
 import { activeComputer, localGateway } from '../../lib/gateway';
 import { machineParams, t, useT } from '../../lib/i18n';
@@ -17,7 +17,7 @@ import { ComputerStep } from './ComputerStep';
 import { DemoStep } from './DemoStep';
 import { DoneStep } from './DoneStep';
 import { HeardStep } from './HeardStep';
-import { analyticsAgent } from '@appubot/chat-core/analytics';
+import { analyticsAgent } from '@zuby/chat-core/analytics';
 import { track } from '../../lib/analytics';
 import { PairStep } from './PairStep';
 import { PermissionsStep } from './PermissionsStep';
@@ -39,8 +39,8 @@ const ORDER: readonly OnboardingStep[] = ['welcome', 'tour', 'demo', 'heard', 'c
  * outlast a quit; setup carries on from the same step. Cleared when setup finishes. `?step=` picks one in a preview
  * (the renderer mock: `?onboarding=1&step=computer`, with `&cloud=<state>` for the account).
  */
-const STEP_KEY = 'appubot:onboardingStep';
-const PREVIEW_STEP = (import.meta.env.DEV || import.meta.env.VITE_APPUBOT_MOCK === '1') && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('step') : null;
+const STEP_KEY = 'zuby:onboardingStep';
+const PREVIEW_STEP = (import.meta.env.DEV || import.meta.env.VITE_ZUBY_MOCK === '1') && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('step') : null;
 /** a preview of the cloud path's waiting screen as if a plan had just been picked (`&picked=1`) */
 const PREVIEW_PICK: PlanPick | null = PREVIEW_STEP && typeof location !== 'undefined' && new URLSearchParams(location.search).get('picked') ? { plan: 'pro', interval: 'monthly' } : null;
 

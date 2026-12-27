@@ -35,7 +35,7 @@ export type { OnboardingStep };
 const ORDER: readonly OnboardingStep[] = ['welcome', 'tour', 'demo', 'heard', 'computer', 'plans', 'cloud', 'agents', 'permissions', 'pair', 'done'];
 
 /**
- * Where setup was: granting Screen Recording makes macOS offer to reopen AppuBot, and a checkout in the browser may
+ * Where setup was: granting Screen Recording makes macOS offer to reopen Zuby Agent, and a checkout in the browser may
  * outlast a quit; setup carries on from the same step. Cleared when setup finishes. `?step=` picks one in a preview
  * (the renderer mock: `?onboarding=1&step=computer`, with `&cloud=<state>` for the account).
  */
@@ -57,7 +57,7 @@ const SLIDE = {
 };
 
 /**
- * First-run setup, one step at a time. What AppuBot does first, before anything is asked: the welcome (what is free
+ * First-run setup, one step at a time. What Zuby Agent does first, before anything is asked: the welcome (what is free
  * and what is paid, the bots to play with), three slides and a demo bot. Then where the bots work (`ComputerStep`):
  * a cloud computer (the plans, the browser's sign-in and checkout, the computer being made, then the app opens on it)
  * or this computer, free (the AI its bots run on, permissions, a phone, X, done). Back on every step, the stage dots

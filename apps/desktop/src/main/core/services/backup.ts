@@ -1,17 +1,17 @@
 /**
- * Settings › Backups: everything on this computer (its bots' folders with their memory, skills and files; AppuBot's
+ * Settings › Backups: everything on this computer (its bots' folders with their memory, skills and files; Zuby Agent's
  * records of bots, chats, routines, groups and settings; the Vault) in one file sealed with the person's password
  * (`backupFile.ts`), made on Back up now and on a schedule, kept in a folder (the newest `keep`), and put back.
  *
  * What stays out is what belongs to the computer and not to the person's work: the agents' keys and logins, the apps'
  * sign-in, the Slack, Discord and WhatsApp sign-ins, the bots' browsers, the MCP keys, this computer's identity and
- * pairings, its caches and downloads (the same list as an AppuBot computer's export, `cloudExport.ts`); a restore leaves
+ * pairings, its caches and downloads (the same list as an Zuby Agent computer's export, `cloudExport.ts`); a restore leaves
  * this computer's own in place. The Vault goes in with its secrets opened from the keychain, inside the sealed file only,
  * and is sealed with the keychain of whichever computer takes it back (`VaultService` seals secrets kept as typed on
  * its first read). The password lives in `backup.json` sealed the same way, so the schedule can run alone.
  *
  * Restoring unpacks the backup beside the data (`restore-staging/`), checked all the way through first, then restarts
- * AppuBot (`CoreDeps.relaunch`); the next start puts it in place before anything reads the data
+ * Zuby Agent (`CoreDeps.relaunch`); the next start puts it in place before anything reads the data
  * (`applyPendingRestore`), moving what it replaces to `before-restore/` (one such copy, the last restore's).
  */
 import { cpSync, createReadStream, createWriteStream, existsSync, linkSync, copyFileSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, statSync, writeFileSync, type Stats } from 'node:fs';
@@ -44,19 +44,19 @@ const EVERY_MS: Record<Exclude<BackupEvery, 'off'>, number> = { day: DAY, week: 
 const RETRY_MS = 3600_000;
 /** how often the schedule looks */
 const TICK_MS = 10 * 60_000;
-/** the first look after AppuBot starts (the computer may have slept through a day) */
+/** the first look after Zuby Agent starts (the computer may have slept through a day) */
 const FIRST_TICK_MS = 2 * 60_000;
 
 /** the folders of the data folder a backup leaves out, besides the export's: its own, and what a restore keeps aside */
 const SKIP_DIRS: ReadonlySet<string> = new Set([...EXCLUDED_DATA_DIRS, 'backups', STAGING, BEFORE, COPYING, 'cloud-files']);
 /** the files left out: the export's (but the Vault, which goes in sealed), this computer's own, and the backups' settings */
 const SKIP_FILES: ReadonlySet<string> = new Set([...[...EXCLUDED_DATA_FILES].filter((f) => f !== 'vault.json'), ...SYSTEM_FILES, CONFIG, 'cloud-credit.json']);
-/** what Chromium keeps beside AppuBot's own files in the desktop's data folder (in use while the app runs): never touched */
+/** what Chromium keeps beside Zuby Agent's own files in the desktop's data folder (in use while the app runs): never touched */
 const CHROMIUM_LOWER: ReadonlySet<string> = new Set(['blob_storage', 'databases', 'shared_proto_db', 'lockfile']);
 
-/** Whether a name at the top of the data folder is AppuBot's own data that a backup carries (and a restore replaces). */
+/** Whether a name at the top of the data folder is Zuby Agent's own data that a backup carries (and a restore replaces). */
 export function carriedTop(name: string, isDir: boolean): boolean {
-  // Chromium's names start with a capital or hold a space ("Local Storage", "GPUCache", "Cookies"); AppuBot's never do
+  // Chromium's names start with a capital or hold a space ("Local Storage", "GPUCache", "Cookies"); Zuby Agent's never do
   if (!/^[a-z0-9][a-z0-9._-]*$/.test(name) || CHROMIUM_LOWER.has(name)) return false;
   if (name.endsWith('.tmp') || name.endsWith(BACKUP_EXT)) return false;
   return isDir ? !SKIP_DIRS.has(name) : !SKIP_FILES.has(name) && !name.startsWith('restore-');
@@ -208,7 +208,7 @@ export class BackupService {
   }
 
   /**
-   * Checks and unpacks a backup beside the data, then restarts AppuBot to put it in place. A wrong password, another
+   * Checks and unpacks a backup beside the data, then restarts Zuby Agent to put it in place. A wrong password, another
    * kind of file or a damaged one changes nothing.
    */
   async restore(p: MethodParams<'backup.restore'>, caller: Caller = { role: 'owner' }): Promise<{ restarting: boolean }> {
@@ -353,7 +353,7 @@ export class BackupService {
     }
   }
 
-  /** Every file a backup carries: the bots' folder (`bots/`) and AppuBot's own data (`data/`). */
+  /** Every file a backup carries: the bots' folder (`bots/`) and Zuby Agent's own data (`data/`). */
   private collect(): { abs: string; rel: string; st: Stats }[] {
     const { dataDir, botsRoot, filesDir } = this.ctx.paths;
     const out: { abs: string; rel: string; st: Stats }[] = [];
@@ -491,7 +491,7 @@ function move(from: string, to: string): void {
 }
 
 /**
- * Paths the backup's computer wrote into AppuBot's records (a bot's folder, a chat file's place), moved to this
+ * Paths the backup's computer wrote into Zuby Agent's records (a bot's folder, a chat file's place), moved to this
  * computer's: a string that is `from` or starts with it and a separator becomes `to` and the rest, in `to`'s
  * separators.
  */
@@ -516,7 +516,7 @@ export function movePaths(value: unknown, pairs: { from: string; to: string }[])
 /**
  * At start, before anything reads the data: a restore that was unpacked and checked (`restore-staging/ready.json`)
  * is put in place. What it replaces moves to `before-restore/` (the previous such copy goes); half an unpacking
- * (no `ready.json`) is thrown away. Never throws: AppuBot starts either way.
+ * (no `ready.json`) is thrown away. Never throws: Zuby Agent starts either way.
  */
 export function applyPendingRestore(paths: CorePaths, log: Logger): boolean {
   const { dataDir, botsRoot } = paths;

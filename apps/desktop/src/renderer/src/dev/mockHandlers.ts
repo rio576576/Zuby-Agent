@@ -51,10 +51,10 @@ const MOCK_PRESET_MODELS: Record<string, string[]> = {
 const mockApiParam = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('api') : null;
 const mockApiOn = mockApiParam === '1';
 let mockApi: { keys: { botId: string; hint: string; createdAt: number }[]; mcp: boolean; tailscale: boolean } = { keys: [], mcp: mockApiOn, tailscale: false };
-const MOCK_MCP_CONFIG = JSON.stringify({ mcpServers: { appubot: { command: '/Applications/AppuBot.app/Contents/MacOS/AppuBot', args: ['/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs'], env: { ELECTRON_RUN_AS_NODE: '1', APPUBOT_MCP_ACCESS: '~/Library/Application Support/AppuBot/mcp-access.json' } } } }, null, 2);
+const MOCK_MCP_CONFIG = JSON.stringify({ mcpServers: { appubot: { command: '/Applications/AppuBot.app/Contents/MacOS/Zuby Agent', args: ['/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs'], env: { ELECTRON_RUN_AS_NODE: '1', APPUBOT_MCP_ACCESS: '~/Library/Application Support/AppuBot/mcp-access.json' } } } }, null, 2);
 const mockKey = (): string => `abk_${Array.from({ length: 43 }, () => 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 56)]).join('')}`;
 
-/** AppuBot Connect in the mock: up, with an address of its own. */
+/** Zuby Agent Connect in the mock: up, with an address of its own. */
 let mockConnect: ConnectStatus = { state: 'up', connectId: 'yj5mla3axvehyrfiphyv447zuu', connectKey: 'mock-key-not-real-0000000000000000000000000', since: Date.now() - 3600_000 };
 
 export type Handlers = { [M in MethodName]: (p: MethodParams<M>) => MethodResult<M> | Promise<MethodResult<M>> };
@@ -78,7 +78,7 @@ const notFound = (what: string): GatewayError => new GatewayError('not_found', `
 
 /** teach mode records everywhere but a browser preview of Linux (`?platform=linux`), which shows the Wayland fallback */
 const mockTeachRecords = (): boolean => typeof window === 'undefined' || new URLSearchParams(window.location.search).get('platform') !== 'linux';
-const MOCK_NO_RECORDING = 'Recording needs an X11 (Xorg) session: on Wayland, AppuBot can\'t see clicks and keys in other apps.';
+const MOCK_NO_RECORDING = 'Recording needs an X11 (Xorg) session: on Wayland, Zuby Agent can\'t see clicks and keys in other apps.';
 
 export function createHandlers(g: MockGateway): Handlers {
   let registry = MOCK_REGISTRY.map((a) => ({ ...a }));
@@ -609,8 +609,8 @@ export function createHandlers(g: MockGateway): Handlers {
     'providers.update': async (p) => {
       const prev = g.db.providers.find((x) => x.id === p.id);
       if (!prev) throw notFound('Provider');
-      if (!prev.update) throw new GatewayError('invalid_params', `AppuBot can't update ${prev.name}.`);
-      if (!prev.registry && !prev.update.via) return { ok: false, output: '', message: `AppuBot can't tell how ${prev.name} was installed. Update it the way you installed it, then check again.` };
+      if (!prev.update) throw new GatewayError('invalid_params', `Zuby Agent can't update ${prev.name}.`);
+      if (!prev.registry && !prev.update.via) return { ok: false, output: '', message: `Zuby Agent can't tell how ${prev.name} was installed. Update it the way you installed it, then check again.` };
       putProvider({ ...prev, update: { ...prev.update, running: true } });
       await new Promise((r) => setTimeout(r, 2200));
       const to = prev.latestVersion ?? prev.update.current;
@@ -1193,7 +1193,7 @@ export function createHandlers(g: MockGateway): Handlers {
       return { id, token: 'mock-link-token-mock-link-token-mock', connectId: 'mockroommockroommockroom00', connectKey: 'bW9ja21vY2ttb2NrbW9ja21vY2ttb2NrbW9ja21vY2s', hostName: 'Ada’s MacBook Pro' };
     },
     'macLink.revoke': (p) => { mockLink = { ...mockLink, links: mockLink.links.filter((l) => l.id !== p.id) }; return mockLink; },
-    'macFiles.status': () => { if (g.opts.control === 'error') throw new GatewayError('unavailable', 'Your AppuBot computer didn’t answer.'); return mockMacFiles; },
+    'macFiles.status': () => { if (g.opts.control === 'error') throw new GatewayError('unavailable', 'Your Zuby Agent computer didn’t answer.'); return mockMacFiles; },
     'macFiles.link': (p) => { mockMacFiles = { linked: { linkId: p.linkId, name: p.name, since: Date.now() } }; return mockMacFiles; },
     'macFiles.unlink': () => { mockMacFiles = {}; return mockMacFiles; },
     'macFiles.check': () => (mockMacFiles.linked

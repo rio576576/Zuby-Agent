@@ -81,7 +81,7 @@ interface Page {
 const RECENT_THREADS = 5;
 /** rows picked lately, listed without a query */
 const RECENT_PICKS = 5;
-/** threads listed for a query (fewer than 20: AppuBot's rows are taller) */
+/** threads listed for a query (fewer than 20: Zuby Agent's rows are taller) */
 const THREAD_LIMIT = 12;
 const SETTINGS_LIMIT = 6;
 /** chats found by their messages, under the rest */
@@ -137,12 +137,12 @@ function pages(botId: string | null): Record<PageId, Page | null> {
   };
 }
 
-/** Everything the palette can do (its commands, in AppuBot's terms). */
+/** Everything the palette can do (its commands, in Zuby Agent's terms). */
 function actions(botId: string | null, sub: Record<PageId, Page | null>): Row[] {
   const s = getState();
   // the cloud computer has no voice or teach recording (SystemInfo.cloud)
   const lacks = cloudLacks(s.system);
-  // voice with an AppuBot computer on screen is heard by this Mac's own model (voice/voiceRoute.ts)
+  // voice with an Zuby Agent computer on screen is heard by this Mac's own model (voice/voiceRoute.ts)
   const voice = currentVoiceRoute().hear !== null;
   const background = !!s.settings?.computer.background;
   const a = (id: string, icon: LucideIcon, label: string, run: () => void, hint?: string, words?: string): Row =>

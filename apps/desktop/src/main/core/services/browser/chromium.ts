@@ -41,7 +41,7 @@ export function browserCandidates(o: BrowserEnv = here()): string[] {
       list.push(join(r, 'BraveSoftware', 'Brave-Browser', 'Application', 'brave.exe'));
     }
   } else {
-    // the real binary rather than a wrapper script (AppuBot Cloud's /usr/local/bin/google-chrome adds its own profile)
+    // the real binary rather than a wrapper script (Zuby Agent Cloud's /usr/local/bin/google-chrome adds its own profile)
     list.push('/opt/google/chrome/chrome', '/opt/google/chrome/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/google-chrome',
       '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', '/usr/bin/microsoft-edge', '/usr/bin/brave-browser');
   }
@@ -112,7 +112,7 @@ export const VIEWPORT = { width: 1280, height: 800 };
 
 /**
  * How a bot's browser starts: headless (no window on the person's screen), its own profile, driven over its own
- * pipes (no debugging port another program could reach). `container`: an AppuBot Cloud computer or a Linux
+ * pipes (no debugging port another program could reach). `container`: an Zuby Agent Cloud computer or a Linux
  * running as root, where Chromium's sandbox can't start and /dev/shm is small. `noSandbox`: a Linux whose AppArmor
  * keeps a browser it has no profile for from making its sandbox (Ubuntu 23.10 on, for a downloaded Chromium).
  */

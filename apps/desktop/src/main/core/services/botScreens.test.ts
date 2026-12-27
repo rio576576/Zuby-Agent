@@ -1,5 +1,5 @@
 /**
- * Every bot's own screen on your AppuBot computer (`botScreens.ts`): bots with a screen each act at the same time
+ * Every bot's own screen on your Zuby Agent computer (`botScreens.ts`): bots with a screen each act at the same time
  * without waiting for each other, there is no cap on how many, Take control holds one screen only, a screen that
  * can't start leaves its bot on the computer's own screen for the rest of that turn, an unused screen sleeps after
  * a while (not while watched) and wakes with the next step, and a deleted bot's screen goes for good. A host-less
@@ -81,7 +81,7 @@ async function start(world: World, host?: BotScreenHost, extra: Partial<CoreDeps
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, host: '127.0.0.1', quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, host: '127.0.0.1', quiet: true,
     computerBackends: (screen) => [backend(world, screen ?? 'shared')], helperTransport: () => null,
     cloud: { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 1 },
     ...(host ? { botScreens: host } : {}),

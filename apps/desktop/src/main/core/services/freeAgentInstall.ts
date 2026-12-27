@@ -1,6 +1,6 @@
 /**
  * Installing OpenCode by itself (the free agent, protocol `freeModels.ts`), on a person's own computer and on an
- * AppuBot Cloud one, with nothing else needed there: no Node, no npm, no Homebrew, no terminal. OpenCode 2 ships as
+ * Zuby Agent Cloud one, with nothing else needed there: no Node, no npm, no Homebrew, no terminal. OpenCode 2 ships as
  * one program per platform in npm packages (`@opencode/cli-<os>-<arch>`); `nativeInstall.ts` downloads, checks,
  * unpacks and links it into `<dataDir>/free-agent/<version>/`, as it does Codex and Copilot. OpenCode's own
  * `install` script and the `opencode-ai` package only install OpenCode 1. An OpenCode the person installed themselves

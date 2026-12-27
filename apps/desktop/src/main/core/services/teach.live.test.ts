@@ -1,6 +1,6 @@
 /**
- * Teach mode on your AppuBot computer: no helper, no hooks, but a screen source (live view). What a device does on the
- * screen through AppuBot (live view's input, the desktop viewer's mirrored input) is the recording: clicks with a
+ * Teach mode on your Zuby Agent computer: no helper, no hooks, but a screen source (live view). What a device does on the
+ * screen through Zuby Agent (live view's input, the desktop viewer's mirrored input) is the recording: clicks with a
  * picture, typed text joined up, keys, scrolls, drags; the source is held up while recording and let go after; the
  * steps reach the bot as on a Mac. `LiveRecorder` is checked on its own too.
  */
@@ -32,7 +32,7 @@ beforeAll(async () => {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     liveScreen: () => screen,
     cloud: { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 },
@@ -48,7 +48,7 @@ afterAll(async () => {
 });
 
 describe('teach mode through the screen', () => {
-  it('records what a device does on the screen through AppuBot and hands the steps to the bot', async () => {
+  it('records what a device does on the screen through Zuby Agent and hands the steps to the bot', async () => {
     const teach = core.services.teach;
     expect(await teach.support()).toEqual({ recording: true, how: 'live' });
     const bot = core.services.bots.list()[0]!;
@@ -74,7 +74,7 @@ describe('teach mode through the screen', () => {
     await vi.waitFor(() => expect(runtime.prompts.slice(before).some((p) => textOf(p.blocks).includes('Recorded steps'))).toBe(true));
     const prompt = runtime.prompts.slice(before).find((p) => textOf(p.blocks).includes('Recorded steps'))!;
     const text = textOf(prompt.blocks);
-    expect(text).toContain('my AppuBot computer, through its screen');
+    expect(text).toContain('my Zuby Agent computer, through its screen');
     expect(text).toContain('Recorded steps (4):');
     expect(text).toContain('1. Clicked at (720,450)');
     expect(text).toContain("2. Typed 'report'");

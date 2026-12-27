@@ -11,7 +11,7 @@ describe('the owner token on links', () => {
     await initGateway();
     // the window's own views load files with it (never leaving the app)
     expect(fileUrl('/files/abc')).toBe('http://127.0.0.1:7890/files/abc?token=owner-token');
-    // a tool's link to one of AppuBot's files or pages opens it by id (`files.open`), with no URL at all
+    // a tool's link to one of Zuby Agent's files or pages opens it by id (`files.open`), with no URL at all
     expect(linkTarget('/files/abc')).toEqual({ fileId: 'abc' });
     expect(linkTarget('/files/file_mx1a2b3c04?download=1')).toEqual({ fileId: 'file_mx1a2b3c04' });
     expect(linkTarget('/pages/file_p1?v=key&theme=dark')).toEqual({ fileId: 'file_p1' });

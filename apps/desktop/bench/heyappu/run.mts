@@ -64,7 +64,7 @@ const pct = (xs: number[], p: number): number => { const s = [...xs].sort((a, b)
 /* ---------- the screen the requests are made on ---------- */
 
 const TABLE: HeyAppuElementTable = {
-  id: 'bench-1', frameSeq: 1, app: { pid: 4242, name: 'Bench', bundleId: 'com.appubot.bench' },
+  id: 'bench-1', frameSeq: 1, app: { pid: 4242, name: 'Bench', bundleId: 'com.Zuby Agent.bench' },
   rows: [
     { n: 1, role: 'button', title: 'Back', enabled: true, layer: 'window', x: 12, y: 40, w: 28, h: 28 },
     { n: 2, role: 'button', title: 'Archive', enabled: true, layer: 'window', x: 52, y: 40, w: 72, h: 28 },

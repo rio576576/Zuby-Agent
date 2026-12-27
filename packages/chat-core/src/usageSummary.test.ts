@@ -32,7 +32,7 @@ describe('usage counted on a person’s wall clock', () => {
     // 20:00 UTC on 21 Dec is already the 22nd in Kolkata
     const late = Date.UTC(2026, 11, 21, 20, 0);
     expect(localDay(late, 'Asia/Kolkata')).toBe('2026-12-22');
-    const s = summarize([{ id: 'appubot-ai', name: 'AppuBot AI', records: [rec(late), rec(Date.UTC(2026, 11, 20, 12))] }], '7d', now, undefined, 'all', undefined, undefined, undefined, 'Asia/Kolkata');
+    const s = summarize([{ id: 'appubot-ai', name: 'Zuby Agent AI', records: [rec(late), rec(Date.UTC(2026, 11, 20, 12))] }], '7d', now, undefined, 'all', undefined, undefined, undefined, 'Asia/Kolkata');
     expect(s.days?.map((d) => d.date)).toEqual(['2026-12-20', '2026-12-22']);
     expect(s.totals.requests).toBe(2);
     expect(s.bots?.[0]).toMatchObject({ dir: 'ada', tokens: 300 });

@@ -1,5 +1,5 @@
 /**
- * `appubot://` scheme: the phone uses it for pairing links; on the Mac it surfaces the app, and AppuBot Cloud's browser
+ * `appubot://` scheme: the phone uses it for pairing links; on the Mac it surfaces the app, and Zuby Agent Cloud's browser
  * pages come back through it (plan §6.5, §6.6):
  *
  * - `appubot://cloud/signed-in?code=…&state=…` (or `?error=…`): the sign-in page is done; the code is swapped for a
@@ -15,7 +15,7 @@
  *   here (it returns to the gateway's loopback page);
  * - `appubot://imessage/signed-in?code=…&state=…` (protocol `IMESSAGE_SIGNED_IN_LINK`): Photon's sign-in for a bot's
  *   iMessage, started for the cloud computer; the window hands it to that computer with `messengers.finishSignIn`;
- * - `appubot://apps/open?app=<slug>`: Open in AppuBot on an app's page at appu.bot. The slug is the app's in the apps
+ * - `appubot://apps/open?app=<slug>`: Open in Zuby Agent on an app's page at appu.bot. The slug is the app's in the apps
  *   directory (`gmail`, `microsoft_teams`); the window comes forward with Connect apps on that app alone, where nothing
  *   is connected until the person presses Add. Any other path or slug is dropped;
  * - `appubot://marketplace/add?bot=<slug>` or `?skill=<slug>` (protocol `marketplaceLink`; `appubot://directory/add?slug=`
@@ -27,7 +27,7 @@
  * start a second instance with the link in its argv.
  *
  * Only the installed app answers `appubot://` (`schemePlan`). A dev build runs as Electron itself (`electron .`), and
- * taking the scheme there would hand the site's links to "Electron" instead of AppuBot, so it answers `appubot-dev://`
+ * taking the scheme there would hand the site's links to "Electron" instead of Zuby Agent, so it answers `appubot-dev://`
  * links instead (the same paths: `open appubot-dev://apps/open?app=gmail`) and gives `appubot://` back if an older
  * dev build took it.
  */
@@ -170,7 +170,7 @@ export const DEV_SCHEME = 'appubot-dev';
 /**
  * Which scheme this build answers, whether it makes itself the system's handler for it, and which scheme it gives
  * back. The installed app takes `appubot` (again at every launch it isn't the handler, so a Mac whose links went
- * elsewhere gets them back by opening AppuBot). A dev build answers `appubot-dev` and hands back an `appubot` it
+ * elsewhere gets them back by opening Zuby Agent). A dev build answers `appubot-dev` and hands back an `appubot` it
  * holds. On Linux a dev build takes nothing: the handler there is the installed app's `appubot.desktop`, never the
  * dev build.
  */

@@ -13,10 +13,10 @@
  * Changed for AppuBot: it reads protocol parts of one agent message (thoughts, tool calls, text, plans) rather than
  * a whole session's blocks; a settled turn's reply (chat-core `layoutTurn`'s answer) is left out of the trail, since
  * the chat shows it as it always does, so a settled trail folds whole; a plan is a trail item (it never folds while the
- * turn is live, so the plan stays in view); there are no subagent stacks or background tasks (AppuBot's
- * parts don't carry a delegated run's own steps), so a delegated call is one row of kind `agent`; AppuBot's own kinds of
+ * turn is live, so the plan stays in view); there are no subagent stacks or background tasks (Zuby Agent's
+ * parts don't carry a delegated run's own steps), so a delegated call is one row of kind `agent`; Zuby Agent's own kinds of
  * work have categories and words of their own (the computer, apps through Composio, the web, asking you, sending you
- * something, memory); a tool's state also knows an approval waiting in AppuBot (`awaiting`) and a turn stopped
+ * something, memory); a tool's state also knows an approval waiting in Zuby Agent (`awaiting`) and a turn stopped
  * mid-call; "the project" reads "files", since a bot's folder is no project.
  */
 import type { Part } from '@appubot/protocol';
@@ -185,7 +185,7 @@ export function needsApproval(steps: TrailStep[], awaiting?: ReadonlySet<string>
 
 /**
  * What a call was for. Reads and searches are one thing, looking around, so a search followed by the file it turned
- * up stays one clause (plus AppuBot's own kinds: the computer, apps, the web, asking, sending).
+ * up stays one clause (plus Zuby Agent's own kinds: the computer, apps, the web, asking, sending).
  */
 export type WorkKind = 'research' | 'edit' | 'run' | 'computer' | 'apps' | 'web' | 'agent' | 'ask' | 'send' | 'other';
 /** A kind of work, or a run that was only thinking. */
@@ -203,7 +203,7 @@ function isDelegation(t: ToolCallPart): boolean {
   return typeof r.subagent_type === 'string' || (typeof r.prompt === 'string' && typeof r.description === 'string');
 }
 
-/** The kind of a call, from AppuBot's tool kinds and its own bridge tools. */
+/** The kind of a call, from Zuby Agent's tool kinds and its own bridge tools. */
 export function workCategory(t: ToolCallPart): WorkKind {
   const bridge = bridgeTool(t.title);
   if (bridge) {
@@ -466,7 +466,7 @@ function boardEditKey(edits: unknown): string {
 }
 
 /**
- * A call as a row of the trail: the verb, dim, then what it acted on. AppuBot's own tools that `toolSentence` names
+ * A call as a row of the trail: the verb, dim, then what it acted on. Zuby Agent's own tools that `toolSentence` names
  * only by their raw title read as words here ("Used Gmail", "Sent you a message").
  */
 export function trailSentence(t: ToolCallPart, running: boolean): Sentence {

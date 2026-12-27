@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { HEY_APPU_QUESTIONS, HeyAppuPlanEventSchema, type HeyAppuAnswer, type HeyAppuCheckRequest, type HeyAppuImage, type HeyAppuPlanRequest, type HeyAppuQuestion, type HeyAppuQuestionKind, type HeyAppuQuestionName } from './heyAppu';
 
 /*
- * Hey Appu on AppuBot AI: how the desktop reaches the cloud's fast lane, and the Messages API requests the planner and
+ * Hey Appu on Zuby Agent AI: how the desktop reaches the cloud's fast lane, and the Messages API requests the planner and
  * the fast checks are made of. The same builders serve our cloud and a person's own Anthropic key, so both ask the same
  * way, and the same reader checks every answer strictly.
  */
@@ -17,7 +17,7 @@ export const HeyAppuCloudTokenSchema = z.object({
   token: z.string().min(8).max(200),
   expiresAt: z.number().min(0),
   baseUrl: z.string().min(1).max(500),
-  /** the model AppuBot AI plans with when none is named */
+  /** the model Zuby Agent AI plans with when none is named */
   model: z.string().max(120).optional(),
   /** the plan's credit can pay for a turn now (false: no plan, a trial, or the month's credit used up) */
   ready: z.boolean().optional(),

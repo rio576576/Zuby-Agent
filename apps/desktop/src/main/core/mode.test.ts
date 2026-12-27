@@ -1,5 +1,5 @@
 /**
- * The three questions a core asks about where it runs (`mode.ts`): a Mac answers no to all; a computer AppuBot hosts
+ * The three questions a core asks about where it runs (`mode.ts`): a Mac answers no to all; a computer Zuby Agent hosts
  * is headless with a public door, whether its wiring names the host or not; a person's own server is headless and
  * reached through the relay, and counts as claimed only once it holds everything a claim gives.
  */
@@ -17,7 +17,7 @@ describe('where a core runs', () => {
     expect(serverClaim({})).toBeUndefined();
   });
 
-  it('a computer AppuBot hosts: headless with a public door, with the host named or left out', () => {
+  it('a computer Zuby Agent hosts: headless with a public door, with the host named or left out', () => {
     for (const cloud of [wiring, { ...wiring, host: 'a37' as const }]) {
       expect([headless({ cloud }), publicDoor({ cloud }), relayReached({ cloud })]).toEqual([true, true, false]);
       expect(hosted({ cloud })).toBe(cloud);

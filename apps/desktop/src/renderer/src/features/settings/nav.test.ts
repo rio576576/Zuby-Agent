@@ -244,7 +244,7 @@ describe('voice settings', () => {
 describe('account, billing and team', () => {
   it('are pages, Team on Account, and Cloud is gone as a name', () => {
     expect(SETTINGS_PAGES.filter((p) => /account|billing|usage|team|cloud/i.test(p.id)).map((p) => p.id)).toEqual(['account', 'usage', 'billing']);
-    expect([...SETTINGS_PAGES, ...SETTINGS_PARTS].some((s) => (s.id as string) === 'cloud' || /cloud/i.test(s.label) || /AppuBot Cloud/.test(s.description))).toBe(false);
+    expect([...SETTINGS_PAGES, ...SETTINGS_PARTS].some((s) => (s.id as string) === 'cloud' || /cloud/i.test(s.label) || /Zuby Agent Cloud/.test(s.description))).toBe(false);
     expect(settingsPart('team')?.page).toBe('account');
   });
 

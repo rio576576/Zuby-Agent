@@ -1,5 +1,5 @@
 /**
- * Moving a bot between computers (this Mac ↔ your AppuBot computer, either way, or any two AppuBot computers): one bot
+ * Moving a bot between computers (this Mac ↔ your Zuby Agent computer, either way, or any two Zuby Agent computers): one bot
  * packed into a zip ("bundle") of this computer's files (`bots.export`, handed out as `/files/<id>?download=1`), which
  * a device carries to the other computer (`POST /api/files`) and unpacks there (`bots.import`). What travels: the
  * bot's setup (name, look, job, instructions, agent, model, effort, mode, computer use, which apps are off), its
@@ -10,7 +10,7 @@
  * to set up again by hand (`notes`). Chats come without their agent sessions (another computer can't resume them):
  * a thread goes on as a fresh session primed with its own recent turns, as any thread whose session is gone does.
  *
- * On a team's AppuBot computer the bot belongs to the person whose device imported it (`Bot.memberId`), so it runs on
+ * On a team's Zuby Agent computer the bot belongs to the person whose device imported it (`Bot.memberId`), so it runs on
  * their logins when the team uses "each person's own". A member may export only their own bots there.
  */
 import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';

@@ -1,5 +1,5 @@
 /**
- * AppuBot Cloud: the contract between the apps (desktop, phone), the Mac's `cloudAccount` service, the cloud
+ * Zuby Agent Cloud: the contract between the apps (desktop, phone), the Mac's `cloudAccount` service, the cloud
  * gateway and the backend (https://appu.bot/app, `ACCOUNT_URL`; the old account.appubot.com still answers),
  * §5.7, §5.8, §6.2, §6.3, §6.5, §6.6, §6.7. Three kinds of shape live here:
  *
@@ -25,7 +25,7 @@ export const CLOUD_API_URL = ACCOUNT_URL;
 export const CLOUD_API_PREFIX = '/v1';
 /**
  * The apps send their device's IANA time zone on every account request; the backend keeps the owner's and tells
- * their AppuBot computer (bootstrap, `POST /control/locale`), so its routines and clock run on the owner's day.
+ * their Zuby Agent computer (bootstrap, `POST /control/locale`), so its routines and clock run on the owner's day.
  */
 export const TIME_ZONE_HEADER = 'x-appubot-time-zone';
 /** where the apps' browser sign-in returns to (deep link; §6.5); the phone in Expo Go uses its own `exp://…/--/cloud/signed-in` */
@@ -50,7 +50,7 @@ const Email = z.string().trim().toLowerCase().email().max(254);
 // Included Claude credit: a limited-time launch bonus. Every paid plan includes
 // Claude API credit each month, `CLOUD_CREDIT_SHARE` of what it costs a month rounded to whole dollars
 // (`cloudCreditUsd`), spent through the backend's pass-through with the operator's own Anthropic key (never on the
-// user's computer). The computer runs Claude Code as the agent "AppuBot AI", a profile pointed at the pass-through;
+// user's computer). The computer runs Claude Code as the agent "Zuby Agent AI", a profile pointed at the pass-through;
 // it pays for Sonnet and Haiku only, never fast mode (`creditModelAllowed`: the backend refuses the rest, the
 // computer lists and picks only these). The backend can end it for everyone (`ended`).
 
@@ -62,12 +62,12 @@ export const cloudCreditUsd = (monthlyUsd: number): number => Math.round(monthly
 export const CLOUD_CREDIT_BOOST = 2;
 /** the Claude credit a monthly price comes with as production gives it, in whole US dollars (Starter $19 → $10, Pro $49 → $24, Ultra $109 → $54) */
 export const cloudCreditIncludedUsd = (monthlyUsd: number, boost = CLOUD_CREDIT_BOOST): number => Math.round(cloudCreditUsd(monthlyUsd) * boost);
-/** the agent that runs on the included credit: a Claude Code profile of AppuBot's own (`providerBase` = `claude-code`) */
+/** the agent that runs on the included credit: a Claude Code profile of Zuby Agent's own (`providerBase` = `claude-code`) */
 export const APPUBOT_AI_PROVIDER_ID = 'claude-code@appubot-ai';
-export const APPUBOT_AI_NAME = 'AppuBot AI';
+export const APPUBOT_AI_NAME = 'Zuby Agent AI';
 /** the model a new subscriber's bots start on: Haiku, so the credit lasts (Sonnet can be picked too) */
 export const APPUBOT_AI_DEFAULT_MODEL = 'claude-haiku-5-5';
-/** the Sonnet AppuBot AI runs where Claude Code asks for a bigger model (its `opus`/`fable` aliases, a subagent's pick) */
+/** the Sonnet Zuby Agent AI runs where Claude Code asks for a bigger model (its `opus`/`fable` aliases, a subagent's pick) */
 export const APPUBOT_AI_BIG_MODEL = 'claude-sonnet-5-5';
 /** the model families the launch bonus pays for (Fable, Opus and anything else are refused) */
 export const CREDIT_MODEL_FAMILIES = ['sonnet', 'haiku'] as const;
@@ -78,7 +78,7 @@ export const CREDIT_MODELS_TEXT = 'Claude Sonnet and Haiku';
  * Whether the launch bonus pays for a model: a Sonnet or Haiku, by its id (`claude-sonnet-5-5`, with a date, a
  * `[1m]` context suffix or a Bedrock-style prefix) or Claude Code's alias (`sonnet`, `haiku`, `sonnet[1m]`). Claude
  * Code's `default`, `opus`, `fable`, `opusplan` and every other model are not. The backend's pass-through refuses
- * the rest whoever sends them; AppuBot AI's pickers list only these.
+ * the rest whoever sends them; Zuby Agent AI's pickers list only these.
  */
 export function creditModelAllowed(model: string | null | undefined): boolean {
   if (!model) return false;
@@ -91,13 +91,13 @@ export function creditModelAllowed(model: string | null | undefined): boolean {
 }
 
 /**
- * the models an agent's pickers offer: AppuBot AI's narrowed to the ones the launch bonus pays for, any other agent's
+ * the models an agent's pickers offer: Zuby Agent AI's narrowed to the ones the launch bonus pays for, any other agent's
  * as they are, less the free models OpenCode's server has retired (a list a chat kept from before still names them)
  */
 export function offeredModels<T extends { id: string }>(providerId: string | undefined, models: readonly T[]): T[] {
   return providerId === APPUBOT_AI_PROVIDER_ID ? models.filter((m) => creditModelAllowed(m.id)) : withoutRetired([...models]);
 }
-/** whether an agent has a fast mode to offer: Claude Code and its profiles, except AppuBot AI (the launch bonus pays for the standard speed only) */
+/** whether an agent has a fast mode to offer: Claude Code and its profiles, except Zuby Agent AI (the launch bonus pays for the standard speed only) */
 export const offersFastMode = (providerId: string | undefined): boolean => !!providerId && providerId !== APPUBOT_AI_PROVIDER_ID && (providerId === 'claude-code' || providerId.startsWith('claude-code@'));
 /** the pass-through's path on the backend: Claude Code's `ANTHROPIC_BASE_URL` is `<backend>${CLOUD_AI_PATH}` and it posts to `<base>/v1/messages` */
 export const CLOUD_AI_PATH = '/v1/ai';
@@ -139,10 +139,10 @@ export const CloudCreditSettingsSchema = CloudCreditSchema.partial().extend({
 export type CloudCreditSettings = z.infer<typeof CloudCreditSettingsSchema>;
 
 // ---------------------------------------------------------------------------------------------------------------
-// The free Claude day, AppuBot's launch gift (2026-11-10, the Product Hunt launch): for a set window every signed-in
+// The free Claude day, Zuby Agent's launch gift (2026-11-10, the Product Hunt launch): for a set window every signed-in
 // person may use Claude through the pass-through at no cost, on their own computer too, paid from a pool of its own
 // (never a plan's month). It runs one model (`PROMO_DEFAULT_MODEL`, `promoModelAllowed`), which the apps never name:
-// the agent shows as "Claude" (`PROMO_AGENT_NAME`) under the profile "AppuBot Launch Gift" (`PROMO_PROFILE_NAME`) with
+// the agent shows as "Claude" (`PROMO_AGENT_NAME`) under the profile "Zuby Agent Launch Gift" (`PROMO_PROFILE_NAME`) with
 // one model row, "Claude". `GET /v1/promo` (public) says whether one is on; `POST /v1/promo/start` (signed in)
 // answers `CloudCreditSettings` with a token of the day's own (`promo` set).
 
@@ -150,7 +150,7 @@ export type CloudCreditSettings = z.infer<typeof CloudCreditSettingsSchema>;
 export const PROMO_DEFAULT_MODEL = 'claude-haiku-5-5';
 /** what the gift's agent and its one model are called, and the profile it shows under */
 export const PROMO_AGENT_NAME = 'Claude';
-export const PROMO_PROFILE_NAME = 'AppuBot Launch Gift';
+export const PROMO_PROFILE_NAME = 'Zuby Agent Launch Gift';
 /** whether the gift pays for a model: its own family only (the id, with a date, a `[1m]` suffix or a prefix, or Claude Code's alias) */
 export function promoModelAllowed(model: string | null | undefined): boolean {
   if (!model) return false;
@@ -391,7 +391,7 @@ export const CloudPriceSchema = z.object({
 export type CloudPrice = z.infer<typeof CloudPriceSchema>;
 
 /**
- * What a plan gives where its bots run in AppuBot Cloud and start a computer only for a job: Usage Credits a month and
+ * What a plan gives where its bots run in Zuby Agent Cloud and start a computer only for a job: Usage Credits a month and
  * how many computers may run at once. The plan cards then say this instead of one computer's size.
  */
 export const CloudPlanGivesSchema = z.object({ credits: z.number().int().nonnegative(), computers: z.number().int().positive() });
@@ -501,7 +501,7 @@ export type CloudPlanInfo = z.infer<typeof CloudPlanInfoSchema>;
  */
 export const CloudRepairKind = z.enum(['update', 'recover', 'reset']);
 export type CloudRepairKind = z.infer<typeof CloudRepairKind>;
-/** where it is: waiting its turn, saving a copy (bots paused first), rebuilding the system, restoring the files, starting AppuBot, done or failed */
+/** where it is: waiting its turn, saving a copy (bots paused first), rebuilding the system, restoring the files, starting Zuby Agent, done or failed */
 export const CloudRepairState = z.enum(['queued', 'backing-up', 'rebuilding', 'restoring', 'starting', 'done', 'failed']);
 export type CloudRepairState = z.infer<typeof CloudRepairState>;
 /** a saved copy of the computer's files: `nightly` (seven, rotating) or `manual` (one, taken on demand: before an update or a fix) */
@@ -568,7 +568,7 @@ export const CloudComputerSchema = z.object({
     /** always empty since 2026-11-07 (the wake history went with the meter); kept for older apps' schema */
     recentWakes: z.array(CloudWakeSchema),
   }).optional(),
-  /** `provisioning`: how far ("Creating your computer", "Starting AppuBot"…) */
+  /** `provisioning`: how far ("Creating your computer", "Starting Zuby Agent"…) */
   progress: z.string().optional(),
   /** `failed` / `provisioning`: a line for the user */
   message: z.string().optional(),
@@ -607,7 +607,7 @@ export const CloudPairedDevicesSchema = z.object({ devices: z.array(CloudPairedD
 export type CloudPairedDevices = z.infer<typeof CloudPairedDevicesSchema>;
 export const CloudDeviceRemoveRequestSchema = z.object({ id: z.string().min(1).max(80) });
 
-/** `POST /v1/connect/ticket`: a relay pass for this computer's AppuBot Connect key (protocol connectTicket.ts). */
+/** `POST /v1/connect/ticket`: a relay pass for this computer's Zuby Agent Connect key (protocol connectTicket.ts). */
 export const ConnectTicketRequestSchema = z.object({ publicKey: z.string().min(40).max(64) });
 export const ConnectTicketResponseSchema = z.object({ ticket: z.string().min(1).max(512), expiresAt: z.number() });
 export type ConnectTicketResponse = z.infer<typeof ConnectTicketResponseSchema>;
@@ -636,7 +636,7 @@ export const CloudPairResponseSchema = z.object({
 export type CloudPairResponse = z.infer<typeof CloudPairResponseSchema>;
 
 /** `POST /v1/computer/desktop`: a 60 s signed noVNC link (§4.4 Open desktop) */
-/** the screen port's VNC socket for the AppuBot apps' own viewer; there is no page for a browser */
+/** the screen port's VNC socket for the Zuby Agent apps' own viewer; there is no page for a browser */
 export const CloudDesktopLinkSchema = z.object({
   /** the VNC socket (`/websockify`) with the token */
   websocketUrl: z.string(),
@@ -725,10 +725,10 @@ export const CloudPortalResponseSchema = z.object({ url: z.string().url(), expir
 export type CloudPortalResponse = z.infer<typeof CloudPortalResponseSchema>;
 
 // ---------------------------------------------------------------------------------------------------------------
-// A person's own servers: AppuBot running on a machine of theirs, so many included with a paid plan. The person asks
+// A person's own servers: Zuby Agent running on a machine of theirs, so many included with a paid plan. The person asks
 // an app for a claim code and runs one command on the server; the server redeems the code with keys it made itself
 // and shows a check number; the app shows the same number beside the server's name and the person confirms it. A
-// server has no public address: its devices reach it through AppuBot Connect and pair with a grant the account
+// server has no public address: its devices reach it through Zuby Agent Connect and pair with a grant the account
 // service signs (pairGrant.ts), never a code. The service can pause a server; it cannot read or run anything on it.
 
 /** what a server says its machine is: processors, memory in MB, disk in GB, and the system's name ("Ubuntu 24.04") */
@@ -739,7 +739,7 @@ export const CloudServerSpecsSchema = z.object({
 export type CloudServerSpecs = z.infer<typeof CloudServerSpecsSchema>;
 /**
  * A server's own part of its entry in the person's computers (`CloudWorkspace.server`): `online` says it has been
- * heard from in the last few minutes, `lastSeenAt` when it last was, `version` the AppuBot it runs.
+ * heard from in the last few minutes, `lastSeenAt` when it last was, `version` the Zuby Agent it runs.
  */
 export const CloudServerInfoSchema = z.object({
   hostName: z.string(), specs: CloudServerSpecsSchema, online: z.boolean(),
@@ -866,7 +866,7 @@ export type CloudTeam = z.infer<typeof CloudTeamSchema>;
 
 /**
  * One more computer on a person's account, beside their first (`CloudOverview.computers`, `GET /v1/computers/:id`).
- * `id` is what every `/v1/computers/:id/...` call names it by. `kind` says what it is: `cloud`, a computer AppuBot
+ * `id` is what every `/v1/computers/:id/...` call names it by. `kind` says what it is: `cloud`, a computer Zuby Agent
  * hosts, with its own plan, billing and Claude allowance (`status`, `plan`, `interval`, `region`, `subscription`
  * as on `CloudAccount`, `computer` as the person's first one reads). `kind` is a plain word and everything after it
  * is optional, so a kind added later, with fields of its own, reads here as an entry of a kind this app doesn't
@@ -1177,7 +1177,7 @@ export type CloudConnection = z.infer<typeof CloudConnectionSchema>;
 
 /**
  * The same for one of the person's own servers (`cloudAccount.serverConnection`, owner only, never in an event). A
- * server has no public address, so there is its AppuBot Connect room in place of one: the window opens the room,
+ * server has no public address, so there is its Zuby Agent Connect room in place of one: the window opens the room,
  * pins `key` and sends the device token this Mac's pairing got.
  */
 export const CloudServerConnectionSchema = z.object({
@@ -1307,7 +1307,7 @@ export const CloudGatewayMethods = {
   'cloudAccount.serverRemove': { params: z.object({ computer: z.string().min(1).max(80) }), result: ok },
   /** how the window reaches a server's channel (null until paired); owner only */
   'cloudAccount.serverConnection': { params: z.object({ computer: z.string().min(1).max(80) }), result: CloudServerConnectionSchema.nullable() },
-  /** on the cloud gateway: a zip of `~/AppuBot` and the store (secrets left out), as a file to download over `/files/:id` */
+  /** on the cloud gateway: a zip of `~/Zuby Agent` and the store (secrets left out), as a file to download over `/files/:id` */
   'cloud.export': { params: z.object({}), result: z.object({ fileId: z.string(), name: z.string(), size: z.number().int().nonnegative() }) },
 } as const;
 

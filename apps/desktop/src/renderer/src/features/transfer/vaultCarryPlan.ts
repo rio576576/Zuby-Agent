@@ -1,8 +1,8 @@
 /**
- * This Mac's Vault carried to the AppuBot computer on screen (Settings › Transfer): which items go, and what each
+ * This Mac's Vault carried to the Zuby Agent computer on screen (Settings › Transfer): which items go, and what each
  * becomes there. Pure; the page (`VaultCarry.tsx`) reads both Vaults, has this Mac open each picked item's secrets
  * (`vault.reveal`, the Mac's own window only) and saves them on the other computer through its end-to-end channel
- * (`vault.saveMany`), where they are sealed with that computer's own key. Nothing passes through AppuBot's servers
+ * (`vault.saveMany`), where they are sealed with that computer's own key. Nothing passes through Zuby Agent's servers
  * in a form they could read, and nothing is written to disk on the way.
  *
  * An item the other Vault already has (a login for the same site and username, a key with the same variable name,

@@ -33,7 +33,7 @@ function makeCore(dir: string, hostName: string, cloud: boolean): Core {
 beforeAll(async () => {
   root = mkdtempSync(join(tmpdir(), 'appubot-bundle-'));
   a = makeCore(join(root, 'a'), 'My Mac', false);
-  b = makeCore(join(root, 'b'), 'AppuBot Cloud', true);
+  b = makeCore(join(root, 'b'), 'Zuby Agent Cloud', true);
   await a.start();
   await b.start();
 });

@@ -1,21 +1,21 @@
 /**
  * The free Claude day on a person's own computer (2026-11-10, decided by the backend): for a set
- * window everyone signed in to AppuBot may run Claude for free, here too. Never on an AppuBot Cloud computer:
- * its plan's AppuBot AI is simply paid by the day while it lasts, with nothing to do there.
+ * window everyone signed in to Zuby Agent may run Claude for free, here too. Never on an Zuby Agent Cloud computer:
+ * its plan's Zuby Agent AI is simply paid by the day while it lasts, with nothing to do there.
  *
  * - `check` asks the backend whether a day is on (`GET /v1/promo`, public: signed out too): a little after launch,
  *   every `CHECK_OPEN_MS` while one is on (it can end early: its pool, a switch) and every `CHECK_IDLE_MS` otherwise.
  * - A day that is on and not taken here is an `offer` (`SystemInfo.promo`: the window shows it once; `dismiss` puts
  *   it away for that day).
  * - `begin` (Start): the account's place in the day (`POST /v1/promo/start`: the pass-through's address and the day's
- *   token, given to `CreditService`, which offers the AppuBot AI agent) and Claude Code installed in the background
- *   where it is missing (AppuBot AI runs it). No bot moves by itself (the owner's call, 2026-11-10: every bot on it
+ *   token, given to `CreditService`, which offers the Zuby Agent AI agent) and Claude Code installed in the background
+ *   where it is missing (Zuby Agent AI runs it). No bot moves by itself (the owner's call, 2026-11-10: every bot on it
  *   would spend the gift on work nobody asked it for): the person picks it for the bots they like, in a bot's model
  *   picker or on the gift's last page (`useBot`). What a bot used before is written down as it moves (`botMoved`,
  *   from `BotsService.update`: `restore`), and forgotten when the person moves it off again.
  * - While it is on, the account's place is read again every `REFRESH_MS`: a day that closed early, or this account's
  *   fair-use limit reached, ends it here at once rather than leaving bots on an agent that refuses.
- * - `finish` (at the day's end, by a timer, or at the next launch after it): the bots still on AppuBot AI go back to
+ * - `finish` (at the day's end, by a timer, or at the next launch after it): the bots still on Zuby Agent AI go back to
  *   their agent, model and fast mode, the agent for new bots too if it was made the gift, a bot made on it during the
  *   day gets the default,
  *   and the token and agent go (`CreditService.clear`). The window says so once (`over`). A group set to the gift's
@@ -122,7 +122,7 @@ export class PromoService {
     return { ...base, state: 'offer', ...(this.error ? { error: this.error } : {}) };
   }
 
-  /** At the core's start (a person's own computer): a day that ended while AppuBot was closed is finished, then the first look. */
+  /** At the core's start (a person's own computer): a day that ended while Zuby Agent was closed is finished, then the first look. */
   start(): void {
     if (this.ctx.deps.cloud || this.running) return;
     this.running = true;
@@ -231,7 +231,7 @@ export class PromoService {
     const day: StoredPromo = { ...(this.stored?.id === credit.promo ? this.stored : {}), id: credit.promo ?? this.stored?.id ?? 'free-claude-day', model, open: true, checkedAt: Date.now(), ...(credit.endsAt !== undefined ? { endsAt: credit.endsAt } : {}) };
     delete day.finishedAt; delete day.why; delete day.overSeen;
 
-    // AppuBot AI runs Claude Code: installed here, in the background, where it is missing
+    // Zuby Agent AI runs Claude Code: installed here, in the background, where it is missing
     this.setStep('install');
     await s.providers.refresh([CLAUDE]).catch((e) => this.ctx.log.warn('promo: checking Claude Code failed', errMsg(e)));
     if (s.providers.list().find((p) => p.id === CLAUDE)?.installed === false) {
@@ -240,7 +240,7 @@ export class PromoService {
       if (!r.ok) throw new RpcError('unavailable', t('main.promo.installFailed', { reason: lastLine(r.output) ?? t('main.promo.noReason') }));
     }
 
-    // the token: AppuBot AI is offered from here on
+    // the token: Zuby Agent AI is offered from here on
     s.credit.apply(credit);
     if (!s.credit.active()) throw new RpcError('internal', t('main.promo.setupFailed'));
     await s.providers.refresh([APPUBOT_AI_PROVIDER_ID]).catch(() => undefined);
@@ -363,7 +363,7 @@ export class PromoService {
     return back;
   }
 
-  /** The day is over here: everything still on AppuBot AI goes back to what it used, then the token and the agent go. */
+  /** The day is over here: everything still on Zuby Agent AI goes back to what it used, then the token and the agent go. */
   finish(why: 'ended' | 'used-up'): void {
     const p = this.stored;
     if (!p?.startedAt || p.finishedAt) return;

@@ -284,7 +284,7 @@ export class UsageService {
     ];
     const sqlite = loadSqlite() !== null;
     for (const o of others) {
-      // a database needs node:sqlite (every Electron AppuBot ships with has it)
+      // a database needs node:sqlite (every Electron Zuby Agent ships with has it)
       if (isDb(o.kind) && !sqlite) continue;
       all.push({ ...o, name: providers.find((x) => x.id === o.id)?.name ?? o.name });
     }

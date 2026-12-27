@@ -119,7 +119,7 @@ export function uploadFile(baseUrl: string, token: string, file: Blob | { uri: s
 
 /**
  * Upload bytes the caller already holds (`POST /api/files`, the same multipart form as `uploadFile`), for transports
- * that can't stream a file by its URI: AppuBot Connect's `relayFetch` sends the body through the relay.
+ * that can't stream a file by its URI: Zuby Agent Connect's `relayFetch` sends the body through the relay.
  */
 export async function uploadBytes(baseUrl: string, token: string, file: MultipartFile, threadId?: string, fetchImpl: typeof fetch = fetch): Promise<FileAttachment> {
   const { body, contentType } = multipartBody([['file', file], ...(threadId ? [['threadId', threadId] as [string, string]] : [])]);

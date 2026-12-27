@@ -4,7 +4,7 @@
  * it as it is and never fetch it.
  *   pnpm -C apps/desktop apps-directory
  * The key (ak_…, dashboard.composio.dev → Platform → API Keys) is kept in the login Keychain, never in the repo:
- *   security add-generic-password -U -a "$USER" -s appubot-composio-api-key -w
+ *   security add-generic-password -U -a "$USER" -s Zuby Agent-composio-api-key -w
  * (it asks for the key). COMPOSIO_API_KEY overrides it for one run.
  */
 import { execFileSync } from 'node:child_process';
@@ -17,7 +17,7 @@ import { buildDirectory } from '../src/main/core/services/composioDirectory';
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, '../src/main/core/services/composioDirectory.json');
 
-export const KEYCHAIN_SERVICE = 'appubot-composio-api-key';
+export const KEYCHAIN_SERVICE = 'Zuby Agent-composio-api-key';
 
 function keychainKey(): string | undefined {
   if (process.platform !== 'darwin') return undefined;

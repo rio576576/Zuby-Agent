@@ -5,7 +5,7 @@
  * Ported from Rare UI's `components/ui/code-block.tsx` (https://rareui.com).
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution (apps/desktop/scripts/licenses/RareUI.txt).
  *
- * The frame, header, gutter, sizes, springs and the theme's sums are Rare UI's. Changed for AppuBot's chat
+ * The frame, header, gutter, sizes, springs and the theme's sums are Rare UI's. Changed for Zuby Agent's chat
  * (features/chat/Markdown.tsx): the tokens come from Shiki, which the app already loads (bash, SQL, diff and the rest
  * that Rare UI's Prism bundle lacks; highlighted off the main path and kept), so this is the frame around a body the
  * caller gives it, and the theme is CSS (`codeBlock.css`) so one highlighted block follows any accent and both colour

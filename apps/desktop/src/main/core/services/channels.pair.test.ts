@@ -46,7 +46,7 @@ async function setup() {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     fetch: telegramFetch,
     cloud: { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 },

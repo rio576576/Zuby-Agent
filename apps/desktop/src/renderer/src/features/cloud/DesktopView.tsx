@@ -15,7 +15,7 @@ import {
 import { ScreenViewerBody, ScreenViewerShell } from './ScreenViewerShell';
 
 /*
- * Open desktop (plan §4.4): your AppuBot computer's screen (a bot's own, where bots have one; or a team's computer's)
+ * Open desktop (plan §4.4): your Zuby Agent computer's screen (a bot's own, where bots have one; or a team's computer's)
  * filling the app window, on one dark surface: only ✕ at the top right (the traffic lights' row stays clear, so the
  * window still drags by its top), the screen centred as large as it fits in its own shape (`fitScreen`: a box of the
  * screen's shape that noVNC's canvas fills, rounded, so no letterbox shows), and right under it, centred, the Watching /

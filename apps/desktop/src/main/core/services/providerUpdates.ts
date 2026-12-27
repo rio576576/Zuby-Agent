@@ -3,7 +3,7 @@
  * available" offer per agent). What is compared:
  * - built-ins with a CLI of their own on PATH (Claude Code, Codex, Copilot, OpenCode): that CLI's `--version` against
  *   npm's `latest` for its package, or Homebrew's version when Homebrew installed it. The ACP adapters that drive
- *   Claude Code's and Codex's CLIs come with AppuBot; the CLIs don't, so one not on PATH isn't installed yet.
+ *   Claude Code's and Codex's CLIs come with Zuby Agent; the CLIs don't, so one not on PATH isn't installed yet.
  * - agents added from the ACP registry: the version they run against the registry's (updated through its download path).
  * Results (the newest versions) are cached in `<dataDir>/provider-updates.json` for most of an hour; the check runs
  * shortly after launch, every hour, and on demand (`providers.checkUpdates`, which always fetches again).
@@ -86,7 +86,7 @@ export function isNewer(latest: string | undefined, current: string | undefined)
 export type InstallKind = 'brew-cask' | 'brew-formula' | 'npm' | 'app' | 'other';
 
 /**
- * How the CLI at `realPath` (symlinks resolved; a Windows shim's target) was installed: `app` when AppuBot downloaded
+ * How the CLI at `realPath` (symlinks resolved; a Windows shim's target) was installed: `app` when Zuby Agent downloaded
  * it into one of `appDirs` (`nativeInstall.ts`), which its own install updates.
  */
 export function installKind(realPath: string, appDirs: readonly string[] = []): InstallKind {
@@ -108,7 +108,7 @@ export function updateCommand(u: CliUpdate, kind: InstallKind, bin: string): { c
 }
 
 /**
- * Where the newest version of a CLI installed this way is published. One AppuBot downloaded: its platform package's
+ * Where the newest version of a CLI installed this way is published. One Zuby Agent downloaded: its platform package's
  * record (`agentBuild`), its platform suffix dropped (Codex's `0.172.0-win32-x64` is 0.172.0).
  */
 export function latestSource(u: CliUpdate, kind: InstallKind, agent?: string): { url: string; pick: (body: unknown) => unknown } {
@@ -182,7 +182,7 @@ interface Entry {
   checkedAt?: number;
   via?: string;
   run?: { command: string; args: string[] };
-  /** AppuBot downloaded it: its own install (`ProvidersService.install`) fetches the newest */
+  /** Zuby Agent downloaded it: its own install (`ProvidersService.install`) fetches the newest */
   app?: boolean;
   error?: string;
 }
@@ -202,7 +202,7 @@ export class ProviderUpdatesService {
   private get io(): UpdateIo { return { ...defaultUpdateIo, ...this.ctx.deps.updateIo }; }
   private get fetchFn(): typeof fetch { return this.ctx.deps.fetch ?? fetch; }
   private get file(): string { return join(this.ctx.paths.dataDir, 'provider-updates.json'); }
-  /** the folders AppuBot downloads agents into (`ProvidersService.nativeDir`, OpenCode's `free-agent`), links resolved */
+  /** the folders Zuby Agent downloads agents into (`ProvidersService.nativeDir`, OpenCode's `free-agent`), links resolved */
   private appDirs(): string[] {
     return [join(this.ctx.paths.dataDir, 'agents'), join(this.ctx.paths.dataDir, 'free-agent')].flatMap((d) => {
       try { return [d, realpathSync(d)]; } catch { return [d]; }
@@ -296,7 +296,7 @@ export class ProviderUpdatesService {
     const base: Entry = {
       checkedAt: Date.now(),
       ...(cli.version ? { current: cli.version } : {}),
-      ...(kind === 'app' ? { via: 'AppuBot', app: true } : how ? { via: how.label, run: { command: how.command, args: how.args } } : {}),
+      ...(kind === 'app' ? { via: 'Zuby Agent', app: true } : how ? { via: how.label, run: { command: how.command, args: how.args } } : {}),
     };
     try {
       const latest = await this.fetchLatest(latestSource(u, kind, spec.id), force);
@@ -366,7 +366,7 @@ export class ProviderUpdatesService {
         output = errMsg(err);
       }
     } else if (e.app) {
-      this.ctx.log.info(`provider update: ${id}: AppuBot's own download`);
+      this.ctx.log.info(`provider update: ${id}: Zuby Agent's own download`);
       ({ ok, output } = await this.ctx.s.providers.install(id, { quiet: true }).catch((err: unknown) => ({ ok: false, output: errMsg(err) })));
     } else if (e.run) {
       this.ctx.log.info(`provider update: ${id}: ${e.via}`);

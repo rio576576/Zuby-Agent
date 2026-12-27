@@ -1,7 +1,7 @@
-// appubot-notify: AppuBot's notification permission, as macOS sees it.
+// appubot-notify: Zuby Agent's notification permission, as macOS sees it.
 //
 // Electron can show notifications but can't tell whether macOS lets them through. This tool can, because it ships in
-// AppuBot.app/Contents/MacOS signed with the app's own identifier: macOS takes it for AppuBot (Bundle.main is the app).
+// AppuBot.app/Contents/MacOS signed with the app's own identifier: macOS takes it for Zuby Agent (Bundle.main is the app).
 //
 //   appubot-notify status    → {"access":"on"|"off"|"not-asked"}
 //   appubot-notify request   → asks (macOS shows its prompt only while not asked yet), then the status as above

@@ -1,5 +1,5 @@
 /**
- * Files of a computer that isn't this one (your AppuBot computer, a team's), brought to this Mac so they can be shown,
+ * Files of a computer that isn't this one (your Zuby Agent computer, a team's), brought to this Mac so they can be shown,
  * opened in their own app and saved to Downloads. The window fetches the bytes through the computer's end-to-end
  * channel (renderer `features/cloud/remoteFiles.ts`) and hands them here; nothing here talks to the computer.
  *

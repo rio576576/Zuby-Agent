@@ -94,9 +94,9 @@ export function createAppsHandlers(g: MockGateway): Pick<Handlers, 'apps.status'
   const account = (slug: string, n: number, label: string, status = 'ACTIVE'): AppConnection => ({ slug, connectedAccountId: `ca_${slug}_${n}`, status, label });
   let connections: AppConnection[] = g.opts.appsSeed === 'none' ? [] : g.opts.appsSeed === 'one' ? [account('gmail', 1, 'sarthak@example.com')] : g.opts.appsSeed === 'accounts' ? [
     account('gmail', 1, 'sarthak@appubot.com'), account('gmail', 2, 'sarthak.personal@gmail.com'),
-    { slug: 'github', connectedAccountId: 'ca_github', status: 'ACTIVE', label: 'sarthakguptadev' },
+    { slug: 'github', connectedAccountId: 'ca_github', status: 'ACTIVE', label: '    rio576576' },
     account('googlecalendar', 1, 'sarthak@appubot.com'), account('googlecalendar', 2, 'sarthak.personal@gmail.com'), account('googlecalendar', 3, 'family@gmail.com', 'EXPIRED'),
-    { slug: 'slack', connectedAccountId: 'ca_slack', status: 'ACTIVE', label: 'AppuBot' },
+    { slug: 'slack', connectedAccountId: 'ca_slack', status: 'ACTIVE', label: 'Zuby Agent' },
   ] : [
     ...(g.opts.appsSeed === 'many' ? MANY : ['gmail', 'github']).map((slug) => ({ slug, connectedAccountId: `ca_${slug}`, status: 'ACTIVE' })),
     { slug: 'notion', connectedAccountId: 'ca_notion', status: 'EXPIRED' },

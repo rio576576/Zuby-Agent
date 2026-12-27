@@ -70,7 +70,7 @@ function CodeInput({ field, id, value, onChange, invalid, disabled }: { field: F
 
 /**
  * A file the user picks: on this Mac a path through the system dialog (the bot reads the file where it is); on a
- * remote computer (your AppuBot computer) the file is uploaded and sent as `file:<id>:<name>`, which the computer
+ * remote computer (your Zuby Agent computer) the file is uploaded and sent as `file:<id>:<name>`, which the computer
  * turns into the bot's inbox copy.
  */
 function FileInput({ field, id, value, onChange, invalid, disabled }: { field: FormField; id: string; value: string; onChange: (v: FormValue) => void; invalid: boolean; disabled: boolean }) {

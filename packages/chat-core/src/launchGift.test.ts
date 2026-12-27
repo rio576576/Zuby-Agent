@@ -78,20 +78,20 @@ describe('the launch gift card', () => {
 
 describe('the gift’s agent in the pickers', () => {
   const claude = { id: 'claude-code', name: 'Claude Code' };
-  const gift = { id: 'claude-code@appubot-ai', name: 'Claude', profile: { of: 'claude-code', name: 'AppuBot Launch Gift', home: '/x', source: 'credit' as const } };
-  const bonus = { id: 'claude-code@appubot-ai', name: 'AppuBot AI', profile: { of: 'claude-code', name: 'AppuBot AI', home: '/x', source: 'credit' as const } };
+  const gift = { id: 'claude-code@appubot-ai', name: 'Claude', profile: { of: 'claude-code', name: 'Zuby Agent Launch Gift', home: '/x', source: 'credit' as const } };
+  const bonus = { id: 'claude-code@appubot-ai', name: 'Zuby Agent AI', profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/x', source: 'credit' as const } };
 
-  it('is "Claude" under the profile "AppuBot Launch Gift", its model "Claude"', () => {
+  it('is "Claude" under the profile "Zuby Agent Launch Gift", its model "Claude"', () => {
     expect(isLaunchGift(gift)).toBe(true);
-    expect(agentProfileLabel(gift, [claude, gift])).toBe('AppuBot Launch Gift');
-    expect(agentDisplayName(gift, [claude, gift])).toBe('Claude · AppuBot Launch Gift');
+    expect(agentProfileLabel(gift, [claude, gift])).toBe('Zuby Agent Launch Gift');
+    expect(agentDisplayName(gift, [claude, gift])).toBe('Claude · Zuby Agent Launch Gift');
     expect(giftModelName(gift)).toBe('Claude');
   });
 
-  it('leaves a plan’s AppuBot AI and every other agent as they were', () => {
+  it('leaves a plan’s Zuby Agent AI and every other agent as they were', () => {
     expect(isLaunchGift(bonus)).toBe(false);
     expect(agentProfileLabel(bonus, [claude, bonus])).toBe('');
-    expect(agentDisplayName(bonus, [claude, bonus])).toBe('AppuBot AI');
+    expect(agentDisplayName(bonus, [claude, bonus])).toBe('Zuby Agent AI');
     expect(giftModelName(bonus)).toBeUndefined();
     expect(giftModelName(claude)).toBeUndefined();
     expect(agentDisplayName(claude, [claude, bonus])).toBe('Claude Code');

@@ -22,14 +22,14 @@ test('a row left unnamed gets a name; other agents are untouched', () => {
   assert.deepEqual(tidyModels(codex), codex);
 });
 
-test("an alias Claude Code names by its family alone takes the model its description names (AppuBot AI's \"Sonnet\")", () => {
+test("an alias Claude Code names by its family alone takes the model its description names (Zuby Agent AI's \"Sonnet\")", () => {
   const reported = [
     { id: 'claude-sonnet-5', name: 'Sonnet 5', description: 'Custom model (claude-sonnet-5)' },
     { id: 'sonnet', name: 'Sonnet', description: 'Sonnet 5.5 · Efficient for routine tasks · $2/$10 per Mtok' },
     { id: 'opus', name: 'Opus', description: 'Sonnet 5.5 · Best for everyday, complex tasks' },
     { id: 'haiku', name: 'Haiku 5.5', description: 'Haiku 5.5 · Fastest for quick answers' },
   ];
-  // an alias that runs another family's model (AppuBot AI's `opus` runs Sonnet) keeps its own name
+  // an alias that runs another family's model (Zuby Agent AI's `opus` runs Sonnet) keeps its own name
   assert.deepEqual(tidyModels(reported).map((m) => `${m.id}=${m.name}`), ['opus=Opus', 'sonnet=Sonnet 5.5', 'claude-sonnet-5=Sonnet 5', 'haiku=Haiku 5.5']);
 });
 

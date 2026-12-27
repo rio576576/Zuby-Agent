@@ -1,5 +1,5 @@
 /**
- * A bot's visual reply (`show_page`) on a remote computer (your AppuBot computer, a team's), shown in this window from
+ * A bot's visual reply (`show_page`) on a remote computer (your Zuby Agent computer, a team's), shown in this window from
  * this Mac's own copy, at once and whether the computer is awake or not.
  *
  * The chat frames a page from a gateway URL under the page's own policy (inline scripts allowed, nothing else), and a

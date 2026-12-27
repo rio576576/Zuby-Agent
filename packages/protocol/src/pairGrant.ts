@@ -1,6 +1,6 @@
 /**
  * The pairing grant: what lets a device pair with a computer that runs on a person's own server. The
- * AppuBot account service (`POST /v1/servers/:id/grant`) signs one for a signed-in person's device, naming the
+ * Zuby Agent account service (`POST /v1/servers/:id/grant`) signs one for a signed-in person's device, naming the
  * server, its owner, its room, the device and the role it pairs as; the device posts it to the server's `/api/pair`
  * inside the end-to-end channel (`PairGrantRequestSchema`), and the server checks it by itself, offline, against the
  * service's public keys it pinned when it was claimed. No pairing code is typed and the service never reaches the server.

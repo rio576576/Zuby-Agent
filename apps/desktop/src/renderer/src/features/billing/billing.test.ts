@@ -136,36 +136,19 @@ describe('Billing', async () => {
       expect([getState().settingsSection, getState().plans, paywallStart.kind]).toEqual([null, { kind: 'auto' }, 'personal']);
     });
 
-    it("the account menu's Upgrade plan opens the Plans screen", async () => {
-      cloudState.view = await mockView('no-plan');
+    it('the account menu omits upgrade rows for personal and team accounts', async () => {
       const { Rail } = await import('../../components/layout/Rail');
-      draw(createElement(Rail));
-      const upgrade = menus.flat().find((r): r is Exclude<Row, 'separator'> => r !== 'separator' && r.label === 'Upgrade plan');
-      expect(upgrade).toBeDefined();
-      upgrade!.onSelect();
-      // the account's mock reset the modules: the rail's store is the one imported after it
-      const { getState } = await import('../../lib/store');
-      expect([getState().settingsSection, getState().plans]).toEqual([null, { kind: 'auto' }]);
+      for (const state of ['no-plan', 'team-admin'] as const) {
+        cloudState.view = await mockView(state);
+        draw(createElement(Rail));
+        expect(menus.flat().some((r) => r !== 'separator' && r.label === 'Upgrade plan')).toBe(false);
+      }
     });
 
-    it("a team admin's Upgrade plan opens the Plans screen on their team's plan", async () => {
-      cloudState.view = await mockView('team-admin');
-      const { Rail } = await import('../../components/layout/Rail');
-      draw(createElement(Rail));
-      menus.flat().find((r): r is Exclude<Row, 'separator'> => r !== 'separator' && r.label === 'Upgrade plan')!.onSelect();
-      const { getState } = await import('../../lib/store');
-      const { plansFor } = await import('./billingRoute');
-      expect(getState().plans).toEqual({ kind: 'auto', prefer: 'team' });
-      expect(plansFor(cloudState.view as never, getState().plans!)).toEqual({ kind: 'team', team: 'team_acme' });
-    });
-
-    it("the promo card's Try 3 days for $1 opens the Plans screen", async () => {
+    it('the sidebar cloud promo is not rendered', async () => {
       cloudState.view = { ...(await mockView('no-plan')), teams: [] };
       const { CloudPromoCard } = await import('../cloud/CloudPromoCard');
-      draw(createElement(CloudPromoCard));
-      find(/Try 3 days for \$1/).click();
-      const { getState } = await import('../../lib/store');
-      expect([getState().settingsSection, getState().plans]).toEqual([null, { kind: 'auto' }]);
+      expect(draw(createElement(CloudPromoCard))).toBe('');
     });
 
     it("Add a computer's Upgrade (a server needs a bigger plan) opens the Plans screen", async () => {
@@ -236,7 +219,7 @@ describe('Billing', async () => {
       await vi.waitFor(() => expect(calls.buyCloud).toHaveBeenCalledWith('starter', 'monthly', undefined));
     });
 
-    it('setup says a plan is a computer only where the plans are one: with Usage Credits, a bot has one when a job needs it', async () => {
+    it('setup describes plans according to the catalog and offers this computer', async () => {
       const { PlansStep } = await import('../onboarding/PlansStep');
       const { ComputerStep } = await import('../onboarding/ComputerStep');
       const nop = (): void => undefined;
@@ -244,9 +227,9 @@ describe('Billing', async () => {
         + draw(createElement(ComputerStep, { stage: { kind: 'plans', invites: [] }, price: '', offered: true, onCloud: nop, onOwn: nop, onBack: nop }));
       const view = { ...(await mockView('no-plan')), teams: [] };
       cloudState.view = view;
-      expect(words()).toMatch(/Pick their computer[^]*Give your bots a computer/);
+      expect(words()).toMatch(/Pick their computer[^]*Use this (Mac|PC|computer)/);
       cloudState.view = { ...view, catalog: { ...view.catalog!, plans: view.catalog!.plans.map((p) => ({ ...p, gives: { credits: 500, computers: 3 } })) } };
-      expect(words()).toMatch(/Choose a plan[^]*Choose where your bots work/);
+      expect(words()).toMatch(/Choose a plan[^]*Use this (Mac|PC|computer)/);
       expect(words()).not.toMatch(/Pick their computer|Give your bots a computer|a computer of their own|do their work on a computer/);
     });
 

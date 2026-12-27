@@ -10,12 +10,12 @@ describe('thisComputer', () => {
   it('names this Mac on its own computer', () => {
     expect(thisComputer(false, undefined)).toEqual({ name: 'this Mac', cap: 'This Mac', of: 'this Mac’s', remote: false });
   });
-  it('names the person’s own AppuBot computer', () => {
+  it('names the person’s own Zuby Agent computer', () => {
     const c = thisComputer(true, undefined);
-    expect(c).toEqual({ name: 'your AppuBot computer', cap: 'Your AppuBot computer', of: 'your AppuBot computer’s', remote: true });
+    expect(c).toEqual({ name: 'your Zuby Agent computer', cap: 'Your Zuby Agent computer', of: 'your Zuby Agent computer’s', remote: true });
   });
   it('names no computer where the person’s bots run in the cloud itself', () => {
-    expect(thisComputer(true, undefined, undefined, true)).toEqual({ name: 'AppuBot Cloud', cap: 'AppuBot Cloud', of: 'AppuBot Cloud’s', remote: true });
+    expect(thisComputer(true, undefined, undefined, true)).toEqual({ name: 'Zuby Agent Cloud', cap: 'Zuby Agent Cloud', of: 'Zuby Agent Cloud’s', remote: true });
     expect(thisComputer(false, undefined, undefined, true).name).toBe('this Mac');
     expect(thisComputer(true, 'Acme', undefined, true).name).toBe('Acme Cloud Computer');
   });

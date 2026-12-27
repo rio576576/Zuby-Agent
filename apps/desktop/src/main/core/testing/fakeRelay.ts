@@ -1,5 +1,5 @@
 /**
- * AppuBot Connect's relay, cut down for tests: a room is claimed by the computer that signs
+ * Zuby Agent Connect's relay, cut down for tests: a room is claimed by the computer that signs
  * the relay's challenge with the room's key, and whoever joins it is multiplexed over that computer's socket (OPEN,
  * DATA, CLOSE). It copies bytes it can't read, as the real one does.
  */

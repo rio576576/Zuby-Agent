@@ -1,5 +1,5 @@
 /**
- * Phone notifications: the computer asks the AppuBot Connect relay (`POST /push` on connect.appubot.com) to send them
+ * Phone notifications: the computer asks the Zuby Agent Connect relay (`POST /push` on connect.appubot.com) to send them
  * through Firebase Cloud Messaging, so they reach a phone whose app is closed. The relay takes a request only from the
  * room's owner: the computer signs PUSH_CONTEXT, the relay's single-use nonce and SHA-256 of the body with the Ed25519
  * key its Connect room is named after (Connect on or off: only the identity is needed). `GET /push` hands out a nonce

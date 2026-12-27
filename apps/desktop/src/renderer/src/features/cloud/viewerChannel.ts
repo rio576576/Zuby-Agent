@@ -1,5 +1,5 @@
 /**
- * The VNC socket of your AppuBot computer's screen port, as noVNC's RFB wants a channel (the properties its
+ * The VNC socket of your Zuby Agent computer's screen port, as noVNC's RFB wants a channel (the properties its
  * `Websock.attach` checks), with the computer's text frames kept out of it: those are the control channel
  * (protocol `viewerControl.ts`: `hello`, then who has control), handed to `onText`. RFB bytes pass through untouched,
  * except while the channel is paced (`pace(ms)`, the side panel's small preview): then it asks the computer for a

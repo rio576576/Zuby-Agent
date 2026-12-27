@@ -4,7 +4,7 @@
 // grid in one box. A song or recording is one card with our voice note player (features/voice/VoiceNote.tsx's Rare UI
 // pill: play, a waveform to scrub, its real length) over its name and Open / Download; a clip is the same card with the
 // clip and our controls over it. The browser's own media controls never show. Other files are a tile with Open / Reveal.
-// On a remote computer (your AppuBot computer, a team's) the files are brought to this Mac (features/cloud/remoteFiles.ts):
+// On a remote computer (your Zuby Agent computer, a team's) the files are brought to this Mac (features/cloud/remoteFiles.ts):
 // pictures and clips show from its cache, Open opens the copy, and Reveal is Download (into Downloads, shown in Finder).
 // Shown at once on the way back: tiles are fixed shapes, pictures already shown this run paint in the first frame
 // (CachedImg, lib/imageCache.ts), a cloud computer's pictures come from their thumbnails on disk, and a clip's box
@@ -197,7 +197,7 @@ function FileCardBody({ file, sending }: { file: FileAttachment; sending?: strin
       ) : file.path ? <Button size="xs" variant="ghost" icon={FolderOpen} onClick={() => void native().showInFolder(file.path!)}>{t('chat.media.reveal')}</Button> : null}
     </>
   );
-  // a document AppuBot made: the file as it looks, its name and Open / Reveal under it
+  // a document Zuby Agent made: the file as it looks, its name and Open / Reveal under it
   if (file.preview && sending === undefined) {
     return (
       <DocumentCard file={file}>

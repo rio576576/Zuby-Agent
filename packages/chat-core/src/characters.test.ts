@@ -233,7 +233,7 @@ describe('wearing a character', () => {
   if (!made.ok) throw new Error(made.error);
   const ch: Character = { id: 'chr_1', name: 'Tofu', body: made.body, face: made.face, source: 'generated', createdAt: 1 };
 
-  it('draws AppuBot’s visor and eyes on it, centred on its face', () => {
+  it('draws Zuby Agent’s visor and eyes on it, centred on its face', () => {
     const look = botAvatarLook(ch, '#2E8EFF');
     expect(look.body).toBe(ch.body);
     near(look.visor.x + look.visor.w / 2, ch.face.x, 0.01);

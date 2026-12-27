@@ -624,7 +624,7 @@ function midJobThread(id: string, kind: 'note' | 'question' | 'waits'): Message[
   ];
   const fixed = call('Edit rules/categories.yaml', 'edit', t0 + 70_000, 1_100, { locations: [{ path: `${APPU_WS}/rules/categories.yaml` }] });
   if (kind === 'waits') {
-    // an agent that can't take a message into its turn: no notes of AppuBot's making, and the second message waits
+    // an agent that can't take a message into its turn: no notes of Zuby Agent's making, and the second message waits
     return [
       ask,
       msg('m_mid_2', id, 'agent', t0, [...looked, fixed, building(ago(40_000))], { status: 'streaming', updatedAt: ago(40_000) }),

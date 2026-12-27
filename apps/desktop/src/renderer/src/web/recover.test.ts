@@ -117,7 +117,7 @@ describe('a page left blank', () => {
     await wait(170_000);
     expect(said()).toBeNull();
     await wait(20_000);
-    expect(said()?.querySelector('p')?.textContent).toBe('AppuBot didn’t load');
+    expect(said()?.querySelector('p')?.textContent).toBe('Zuby Agent didn’t load');
     expect([document.getElementById('recovering'), reload.mock.calls.length]).toEqual([null, 0]);
     gone.clear();
     kept.add(PART);

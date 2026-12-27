@@ -88,7 +88,7 @@ beforeAll(async () => {
   const window = createServer((req, res) => {
     const u = new URL(req.url ?? '/', 'http://x');
     res.writeHead(200, { 'content-type': 'text/html' });
-    res.end(`<!doctype html><title>AppuBot</title><script>
+    res.end(`<!doctype html><title>Zuby Agent</title><script>
       window.api = { ownerToken: 'SECRET-OWNER-TOKEN' }; localStorage.setItem('token', 'SECRET-OWNER-TOKEN'); document.cookie = 'token=SECRET';
       window.results = null; window.beats = 0;
       addEventListener('message', (e) => { if (e.data && e.data.probe) window.results = e.data.probe; if (e.data && typeof e.data.beat === 'number') window.beats++; });

@@ -2,7 +2,7 @@
  * Where to get the phone app, as two codes a phone's camera reads: iPhone (the App Store) and Android (Google Play), the
  * links the site's phone cards use (`lib/links.ts`). Shown wherever a phone is paired: onboarding's Pair step,
  * Settings › Devices' pairing view and its empty state. Each code is also a button that opens the link here.
- * The account menu's "Get AppuBot for mobile" opens `PhoneAppDialog`: one code for the site's phone downloads, which
+ * The account menu's "Get Zuby Agent for mobile" opens `PhoneAppDialog`: one code for the site's phone downloads, which
  * offers the store of the phone that opens it, and the stores' own badges under it.
  */
 import { useEffect, useState } from 'react';
@@ -73,7 +73,7 @@ const STORES = [
   { key: 'android', url: ANDROID_APP_URL, label: 'prefs.phoneApps.badge.android', src: googlePlayBadge, height: (BADGE_H * PLAY.h) / PLAY.badge, margin: -(BADGE_H * PLAY.pad) / PLAY.badge },
 ] as const;
 
-/** Get AppuBot on a phone: a code to scan, and the two stores' badges, each opening its store. */
+/** Get Zuby Agent on a phone: a code to scan, and the two stores' badges, each opening its store. */
 export function PhoneAppDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();
   const qr = useQrDataUrl(PHONE_DOWNLOAD_URL, 528);

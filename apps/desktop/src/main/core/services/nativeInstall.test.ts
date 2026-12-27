@@ -1,5 +1,5 @@
 /**
- * The installs AppuBot runs itself (`nativeInstall.ts`): which build of Codex, Copilot and OpenCode each platform and
+ * The installs Zuby Agent runs itself (`nativeInstall.ts`): which build of Codex, Copilot and OpenCode each platform and
  * processor gets, the way every built-in agent installs on Windows, macOS and Linux with no Node, and Codex's own
  * download against a stand-in registry: checked, unpacked and linked where the runtime looks, in a folder with a space
  * in its name. On Windows, a real `.exe` goes through the `.cmd` shim the runtime reads back.
@@ -40,7 +40,7 @@ describe('which build', () => {
   });
 
   it('runs a Windows program through a shim with its full path quoted, and unpacks with System32’s tar', () => {
-    const exe = 'C:\\Users\\RISEIM~1\\AppData\\Roaming\\AppuBot\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe';
+    const exe = 'C:\\Users\\RISEIM~1\\AppData\\Roaming\\Zuby Agent\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe';
     expect(cmdShim(exe)).toBe(`@echo off\r\n"${exe}" %*\r\n`);
     expect(cmdShim('C:\\Users\\Ana Lima\\100%\\codex.exe')).toBe('@echo off\r\n"C:\\Users\\Ana Lima\\100%%\\codex.exe" %*\r\n');
     expect(tarCommand('win32', { SystemRoot: 'C:\\Windows' })).toBe(win32.join('C:\\Windows', 'System32', 'tar.exe'));

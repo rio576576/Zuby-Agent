@@ -94,7 +94,7 @@ import type { UserFiles } from './userFiles';
 export interface NotifyResult { shown: boolean; error?: string }
 
 /**
- * This core runs on an AppuBot Cloud computer (its gateway), not on the user's own machine. Present,
+ * This core runs on an Zuby Agent Cloud computer (its gateway), not on the user's own machine. Present,
  * the gateway serves only the end-to-end channel and Telegram webhooks to the internet (route `cloud`), Telegram uses
  * webhooks, Connect's relay stays off, routines and turns pause while the backend says the computer is on hold,
  * and the bots' instructions say where they run. Absent (the Mac, Windows, Linux desktops, tests), nothing changes.
@@ -107,15 +107,15 @@ export interface CloudDeps {
   publicUrl: string;
   /** what the backend must send the control API (`Authorization: Bearer`), from the instance's env */
   controlToken: string;
-  /** the AppuBot Cloud backend (`https://appu.bot/app`, or the old `https://account.appubot.com`) and what this computer sends it */
+  /** the Zuby Agent Cloud backend (`https://appu.bot/app`, or the old `https://account.appubot.com`) and what this computer sends it */
   backendUrl: string;
   backendToken: string;
   /** agent sessions kept up at once across every bot (the 4 GB computer's measured room: V2) */
   maxLiveSessions: number;
   /**
-   * Who hosts this computer: `a37` (absent reads as it), AppuBot's own hosting, with the public address above; `self`,
+   * Who hosts this computer: `a37` (absent reads as it), Zuby Agent's own hosting, with the public address above; `self`,
    * a person's own server, which has no public address and no control API (`publicUrl` and `controlToken` stay ''):
-   * its devices reach it through AppuBot Connect alone and pair with a grant. Read through `mode.ts`, never here.
+   * its devices reach it through Zuby Agent Connect alone and pair with a grant. Read through `mode.ts`, never here.
    */
   host?: 'a37' | 'self';
   /** a person's own server, once it is claimed (absent before, and on every other computer) */
@@ -131,7 +131,7 @@ export interface ServerClaim {
   computerId: string;
   /** the person it belongs to (their account id) */
   ownerId: string;
-  /** its room on AppuBot Connect (protocol `roomIdForPublicKey` of its own key) */
+  /** its room on Zuby Agent Connect (protocol `roomIdForPublicKey` of its own key) */
   room: string;
   /** the account service's public keys a grant may be signed with (Ed25519, base64url), pinned at the claim */
   grantKeys: readonly string[];
@@ -141,12 +141,12 @@ export interface CorePaths {
   /** app data (settings, threads, files registry) */
   dataDir: string;
   /**
-   * AppuBot Cloud: the computer's own state, apart from the user's data so deleting that never unpairs or disconnects
+   * Zuby Agent Cloud: the computer's own state, apart from the user's data so deleting that never unpairs or disconnects
    * the computer (`SYSTEM_FILES`: pairings, the Connect identity, the cloud state and credit, kept by the cloud
    * computer's gateway). Default `dataDir`.
    */
   systemDir?: string;
-  /** ~/AppuBot - bot workspaces live here */
+  /** ~/Zuby Agent - bot workspaces live here */
   botsRoot: string;
   /** copies of files delivered to devices */
   filesDir: string;
@@ -160,7 +160,7 @@ export interface CorePaths {
   /** the memory search worker (out/main/memoryWorker.js) and the wasm file it runs, beside it (absent in tests) */
   memoryWorkerPath?: string;
   memoryWasmPath?: string;
-  /** where the memory search model already is (the AppuBot Cloud image); else it downloads into the data folder */
+  /** where the memory search model already is (the Zuby Agent Cloud image); else it downloads into the data folder */
   memoryModelDir?: string;
 }
 
@@ -174,7 +174,7 @@ export interface ImageCodec {
 
 /**
  * A picture of the whole screen for live view (`services/liveView.ts`) where the Mac's native helper isn't there (the
- * AppuBot Cloud computer: an RFB client to its own Xvnc, in its gateway). `frame` answers the
+ * Zuby Agent Cloud computer: an RFB client to its own Xvnc, in its gateway). `frame` answers the
  * newest picture of the display when it changed since `after` (its number), at most `maxDim` px on the long edge as
  * JPEG (or PNG) at `quality` 0..1, else `{ unchanged: true }`; `bounds` is the display in the units input is given in
  * (pixels on X11). `stop` is called when the last device stops watching: nothing may keep running after it.
@@ -218,19 +218,19 @@ export interface CoreDeps {
   pageFont?: () => { family: string; woff2: string } | null;
   /** turn the ACP registry on though `ACP_REGISTRY` is off (tests) */
   acpRegistry?: boolean;
-  /** override HTTP fetches made for the ACP registry, its agents' downloads, update checks and AppuBot Connect (tests) */
+  /** override HTTP fetches made for the ACP registry, its agents' downloads, update checks and Zuby Agent Connect (tests) */
   fetch?: typeof fetch;
-  /** AppuBot Connect's service URL and connector (tests) */
+  /** Zuby Agent Connect's service URL and connector (tests) */
   connect?: ConnectDeps;
   /**
-   * Pairing a phone and AppuBot Connect need this computer signed in to AppuBot (`cloudAccount.isSignedIn`):
+   * Pairing a phone and Zuby Agent Connect need this computer signed in to Zuby Agent (`cloudAccount.isSignedIn`):
    * `pairing.start` refuses `sign_in_required` and the relay isn't dialled while signed out. Set by the app; off in tests
-   * unless they ask. An AppuBot Cloud computer is the account's own: always signed in.
+   * unless they ask. An Zuby Agent Cloud computer is the account's own: always signed in.
    */
   accountRequired?: boolean;
   /**
    * A thread never sits empty: the bot opens a new one itself with a short line (`ChatService.openThread`, a turn of
-   * AppuBot's own). Set by the apps; off in tests unless they ask (a turn per new thread would run under each of them).
+   * Zuby Agent's own). Set by the apps; off in tests unless they ask (a turn per new thread would run under each of them).
    */
   threadOpeners?: boolean;
   /** override how agent updates look at and run the CLIs on this Mac (tests) */
@@ -266,7 +266,7 @@ export interface CoreDeps {
   remoteMcp?: () => RemoteMcp;
   /** Show a path in Finder: folders open, files are revealed (never launched). Falls back to openExternal(file://). */
   openPath?: (path: string) => Promise<void> | void;
-  /** open a file in its default app (only AppuBot's own files go here: `files.open`) */
+  /** open a file in its default app (only Zuby Agent's own files go here: `files.open`) */
   openFile?: (path: string) => Promise<void> | void;
   /** moves a file to the OS's Trash (Electron `shell.trashItem`): the old version of a file a bot on another computer replaced (`macLink.put`) */
   trashItem?: (path: string) => Promise<void>;
@@ -274,11 +274,11 @@ export interface CoreDeps {
   downloadsDir?: () => string;
   /** shows a notification; resolves with whether the OS took it (`error` says why not) */
   nativeNotify: (title: string, body: string, onClick?: () => void) => Promise<NotifyResult> | void;
-  /** whether the OS shows AppuBot's notifications (absent: `unknown`) */
+  /** whether the OS shows Zuby Agent's notifications (absent: `unknown`) */
   notificationAccess?: () => Promise<NotificationAccess>;
   /** asks the OS to allow them (macOS: its prompt, while not asked yet) */
   requestNotifications?: () => Promise<NotificationAccess>;
-  /** opening AppuBot at login (absent in dev and test instances, which must not register themselves) */
+  /** opening Zuby Agent at login (absent in dev and test instances, which must not register themselves) */
   loginItem?: { get(): boolean; set(on: boolean): void };
   /**
    * How to load `@trycua/cua-driver` (`''`) or its `/electron` entry. Packaged builds load it from app.asar.unpacked:
@@ -306,7 +306,7 @@ export interface CoreDeps {
   inputWatch?: InputWatchHost;
   /** Keeps the Mac awake (Electron powerSaveBlocker/powerMonitor + pmset; macOS app only, never dev-harness instances). */
   power?: PowerHost;
-  /** AppuBot's own updates (electron-updater; the packaged real app only, and only builds that can update themselves) */
+  /** Zuby Agent's own updates (electron-updater; the packaged real app only, and only builds that can update themselves) */
   appUpdater?: AppUpdaterHost;
   /** where the version policy is read (the packaged real app only): a stopped version refuses everything but updating */
   versionPolicyUrl?: string;
@@ -342,7 +342,7 @@ export interface CoreDeps {
   /** the main window is out of sight (menu bar only): the relaunch after an update stays that way */
   windowHidden?: () => boolean;
   /**
-   * Stops AppuBot as on a quit and starts it again (a restored backup is put in place as it starts). Absent: this
+   * Stops Zuby Agent as on a quit and starts it again (a restored backup is put in place as it starts). Absent: this
    * computer can't restore one.
    */
   relaunch?: () => void;
@@ -355,17 +355,17 @@ export interface CoreDeps {
   screenLocked?: () => boolean;
   /**
    * Calls `fn` when the computer wakes from sleep or its screen is unlocked (Electron's powerMonitor `resume` and
-   * `unlock-screen`); returns the unsubscribe. AppuBot Connect checks its relay socket then (`ConnectService.nudge`).
+   * `unlock-screen`); returns the unsubscribe. Zuby Agent Connect checks its relay socket then (`ConnectService.nudge`).
    */
   onWake?: (fn: (why: string) => void) => () => void;
   /** override computer backends (tests; `screen`: a bot's own screen, `botScreens`); default: [Cua, Native] */
   computerBackends?: (screen?: string) => ComputerBackend[];
-  /** your AppuBot computer: a display of its own per bot (`services/botScreens.ts`); absent: the bots share one screen */
+  /** your Zuby Agent computer: a display of its own per bot (`services/botScreens.ts`); absent: the bots share one screen */
   botScreens?: BotScreenHost;
-  /** your AppuBot computer where it is one bot's alone: its one screen is that bot's, so its chats take no turns on it */
+  /** your Zuby Agent computer where it is one bot's alone: its one screen is that bot's, so its chats take no turns on it */
   oneBot?: boolean;
   /**
-   * Live view's pictures where there is no native helper (the AppuBot Cloud computer's screen through its own VNC
+   * Live view's pictures where there is no native helper (the Zuby Agent Cloud computer's screen through its own VNC
    * display, `ScreenSource`); input then goes through the computer-use backend's desktop scope. Made on the first
    * watch, so nothing runs until a device watches; null where the screen can't be read.
    */
@@ -391,7 +391,7 @@ export interface CoreDeps {
   memoryEmbedder?: Embedder;
   /** how long a thread is quiet before its bot is asked what to remember (20 minutes; tests shorten it) */
   memoryIdleSaveMs?: number;
-  /** how long after a goal's turn AppuBot sends it on (`GOAL_GAP_MS`, 1.5 s; tests shorten it) */
+  /** how long after a goal's turn Zuby Agent sends it on (`GOAL_GAP_MS`, 1.5 s; tests shorten it) */
   goalGapMs?: number;
   /** how long a workflow step waits before each try again (tests: short; default `WORKFLOW_RETRY_WAIT_MS`) */
   workflowRetryMs?: readonly number[];
@@ -409,17 +409,17 @@ export interface CoreDeps {
   passwordManagers?: Partial<Record<'onepassword' | 'bitwarden', ManagerBackend>>;
   /** skip starting background things like provider detection/channels (tests) */
   quiet?: boolean;
-  /** this is an AppuBot Cloud computer (see `CloudDeps`); absent everywhere else */
+  /** this is an Zuby Agent Cloud computer (see `CloudDeps`); absent everywhere else */
   cloud?: CloudDeps;
   /**
-   * The AppuBot Cloud backend the Mac's `cloudAccount` service talks to (default `https://appu.bot/app`; a staging
+   * The Zuby Agent Cloud backend the Mac's `cloudAccount` service talks to (default `https://appu.bot/app`; a staging
    * backend, or a fake in tests). Only read on the user's own computer, never on the cloud one.
    */
   cloudBackendUrl?: string;
-  /** fetch for the AppuBot Cloud backend alone (a staging backend's, a test's fake); default `fetch` */
+  /** fetch for the Zuby Agent Cloud backend alone (a staging backend's, a test's fake); default `fetch` */
   cloudFetch?: typeof fetch;
   /**
-   * A fake AppuBot Cloud backend in this process (`services/cloudFake.ts`; dev only: `APPUBOT_CLOUD_FAKE=<state>`):
+   * A fake Zuby Agent Cloud backend in this process (`services/cloudFake.ts`; dev only: `APPUBOT_CLOUD_FAKE=<state>`):
    * `state` to start in, `file` to watch for changes (default `<dataDir>/cloud-fake.json`). Never on a cloud computer.
    */
   cloudFake?: { state?: string; file?: string };
@@ -442,7 +442,7 @@ export interface Services {
   heyAppu?: HeyAppuSession;
   /** Hey Appu's Live mode call (`services/heyAppu/live/call.ts`): with the session */
   heyAppuLive?: HeyAppuLive;
-  /** which screen a bot's computer use goes to: its own (your AppuBot computer), else `computer` */
+  /** which screen a bot's computer use goes to: its own (your Zuby Agent computer), else `computer` */
   screens: BotScreens;
   liveView: LiveViewService;
   /** every bot's own browser (`services/browser/botBrowser.ts`) */
@@ -464,9 +464,9 @@ export interface Services {
   composioFor(scope: LoginScope): ComposioService;
   /** whose logins a bot or a device runs on (§6.11) */
   logins: LoginsService;
-  /** an AppuBot Cloud computer's included Claude credit and its AppuBot AI agent (`services/credit.ts`, §6.13); present everywhere, idle off the cloud */
+  /** an Zuby Agent Cloud computer's included Claude credit and its Zuby Agent AI agent (`services/credit.ts`, §6.13); present everywhere, idle off the cloud */
   credit: CreditService;
-  /** an AppuBot Cloud computer setting Claude Code up at its first start (`services/agentSetup.ts`); idle off the cloud */
+  /** an Zuby Agent Cloud computer setting Claude Code up at its first start (`services/agentSetup.ts`); idle off the cloud */
   agentSetup: AgentSetupService;
   /** the free Claude day on a person's own computer (`services/promo.ts`) */
   promo: PromoService;
@@ -521,7 +521,7 @@ export interface Services {
   machineLoad: MachineLoad;
   machineAlerts: MachineAlertsService;
   characters: CharactersService;
-  /** "Download my bots" on an AppuBot Cloud computer (a zip over the channel) */
+  /** "Download my bots" on an Zuby Agent Cloud computer (a zip over the channel) */
   cloudExport: CloudExportService;
   /** one bot packed for another computer, and unpacked from one (`bots.export` / `bots.import`) */
   botBundle: BotBundleService;
@@ -537,7 +537,7 @@ export interface Services {
   macFiles: MacFilesService;
   /** this computer used by the bots on a linked one: commands, the screen, apps (`services/desktopControl.ts`) */
   desktopControl: DesktopControlService;
-  /** the user's AppuBot Cloud account, on their own computer (sign-in, the meter, pairing, notices while hidden) */
+  /** the user's Zuby Agent Cloud account, on their own computer (sign-in, the meter, pairing, notices while hidden) */
   cloudAccount: CloudAccountService;
   /** an agent's CLI login run here for a phone (`providers.deviceLogin.*`) */
   deviceLogin: DeviceLoginService;

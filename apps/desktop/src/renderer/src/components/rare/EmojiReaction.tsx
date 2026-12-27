@@ -5,7 +5,7 @@
  * Ported from Rare UI's `components/ui/emoji-reaction.tsx` (https://rareui.com).
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution (apps/desktop/scripts/licenses/RareUI.txt).
  *
- * The pill, its tail, the springs and the burst's numbers are Rare UI's. Changed for AppuBot's chat
+ * The pill, its tail, the springs and the burst's numbers are Rare UI's. Changed for Zuby Agent's chat
  * (features/chat/Reactions.tsx): emoji are the system's own glyphs (Rare UI fetches Apple's pictures from a CDN; the
  * app loads nothing from the network); the caller places the pill (a portal kept inside the window) and owns its
  * trigger, so this exports the pill (`EmojiBar`) and the burst (`useEmojiBurst`) rather than one component; the burst

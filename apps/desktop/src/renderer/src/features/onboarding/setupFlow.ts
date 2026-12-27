@@ -1,8 +1,8 @@
 /**
  * First-run setup's shape (pure): which steps there are, in which order, on which path, which stage dot each lights,
- * and where the person stands with the cloud computer. Setup shows what AppuBot does before it asks anything: the
+ * and where the person stands with the cloud computer. Setup shows what Zuby Agent does before it asks anything: the
  * welcome (what is free and what is paid), three slides, a demo bot and one optional question (where they heard of
- * AppuBot). Then it asks one thing, where the bots work: a
+ * Zuby Agent). Then it asks one thing, where the bots work: a
  * cloud computer (the plans, the browser's sign-in and checkout, then the computer itself) or this one, free (the AI
  * its bots run on, permissions, a phone, and done).
  */
@@ -14,7 +14,7 @@ export type OnboardingStep = 'welcome' | 'tour' | 'demo' | 'heard' | 'computer' 
 /** the two ways through setup after the choice */
 export type SetupPath = 'cloud' | 'local';
 
-/** what AppuBot does, before anything is asked */
+/** what Zuby Agent does, before anything is asked */
 const INTRO_STEPS: readonly OnboardingStep[] = ['welcome', 'tour', 'demo', 'heard'];
 const CLOUD_STEPS: readonly OnboardingStep[] = ['plans', 'cloud'];
 
@@ -34,7 +34,7 @@ export function stepsFor(path: SetupPath | null, o: { offer: boolean; permission
   return [...INTRO_STEPS, 'computer', ...(path === 'cloud' ? CLOUD_STEPS : local)];
 }
 
-/** The stage dots at the top of a step: what AppuBot does, where the bots work, setting it up, a phone, done. */
+/** The stage dots at the top of a step: what Zuby Agent does, where the bots work, setting it up, a phone, done. */
 export const PHASES = ['intro', 'computer', 'setup', 'phone', 'done'] as const;
 export type Phase = (typeof PHASES)[number];
 
@@ -150,7 +150,7 @@ function brainStage(v: CloudAccountView, now: number, brain: BrainSetup): CloudS
 }
 
 /**
- * Whether setup offers the cloud computer at all: not where this AppuBot has no cloud account (an older core), and
+ * Whether setup offers the cloud computer at all: not where this Zuby Agent has no cloud account (an older core), and
  * not while sign-ups are closed for someone with nothing to open. Offered while the account is still being read.
  */
 export function cloudOffered(_supported: boolean | null, _v: CloudAccountView | null | undefined): boolean {

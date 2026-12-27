@@ -1,5 +1,5 @@
 /**
- * AppuBot's own updates: electron-updater reading the public GitHub releases repo that electron-builder.yml's `publish`
+ * Zuby Agent's own updates: electron-updater reading the public GitHub releases repo that electron-builder.yml's `publish`
  * names (built into the app as `resources/app-update.yml`). The core decides when to check (core/services/appUpdate.ts);
  * a newer release downloads at once and installs on the next quit, or now through `install` (Settings › About).
  */
@@ -37,7 +37,7 @@ export function createAppUpdaterHost(log: Logger): AppUpdaterHost | undefined {
   };
   if (!autoUpdater.isUpdaterActive()) return undefined;
   autoUpdater.autoDownload = true;
-  // a downloaded update installs whenever AppuBot quits, if it wasn't restarted for it before
+  // a downloaded update installs whenever Zuby Agent quits, if it wasn't restarted for it before
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.allowPrerelease = false;
 
@@ -60,7 +60,7 @@ export function createAppUpdaterHost(log: Logger): AppUpdaterHost | undefined {
       // silent: the Windows installer is the assisted one (nsis.oneClick false) and would show its pages; then reopen
       autoUpdater.quitAndInstall(true, true);
       // still running a while later: the install failed (the core won't try this version by itself again)
-      const t = setTimeout(() => { unmarkQuitting(); log.warn('updater: the install did not quit AppuBot'); }, INSTALL_GIVE_UP_MS);
+      const t = setTimeout(() => { unmarkQuitting(); log.warn('updater: the install did not quit Zuby Agent'); }, INSTALL_GIVE_UP_MS);
       t.unref?.();
     },
     onEvent(fn) {

@@ -1,5 +1,5 @@
 /**
- * The AppuBot computer's words and numbers, shared by the desktop and the phone: the plans ("Pro · 4 vCPU · 8 GB RAM ·
+ * The Zuby Agent computer's words and numbers, shared by the desktop and the phone: the plans ("Pro · 4 vCPU · 8 GB RAM ·
  * 20 GB disk", "$49 a month"), the awake line ("Awake this month: 37 h": information, never a limit), the computer's state
  * as the apps explain it (payment on hold, plan ended) and the notices the Mac raises for cloud bots while its window
  * is hidden ("Ada finished", "Ada needs you"). Pure functions over plain numbers and the protocol's `CloudState`.
@@ -304,7 +304,7 @@ export function botLoginsText(logins: CloudTeamLogins, owner?: { email: string }
 }
 
 /**
- * A team's tile colour, from its name (the tile wears AppuBot's mark on it, `APP_MARK`): the same team, the same colour
+ * A team's tile colour, from its name (the tile wears Zuby Agent's mark on it, `APP_MARK`): the same team, the same colour
  * on the desktop and the phone. No orange, red or amber: those would read as the app's own orange.
  */
 export const TEAM_TINTS = ['#3a6ff7', '#14a37f', '#8f5cf6', '#2b9bd8', '#c2417a', '#5856d6', '#5f6f84'] as const;
@@ -330,7 +330,7 @@ export function firstName(name: string | null | undefined): string {
 }
 
 /**
- * What every app calls an AppuBot computer in short UI (the owner's call, 2026-11-06, replacing "Sarthak’s Computer"):
+ * What every app calls an Zuby Agent computer in short UI (the owner's call, 2026-11-06, replacing "Sarthak’s Computer"):
  * the person's own is "Sarthak’s Cloud Computer" from their account's name ("My Cloud Computer" without one), a team's
  * is "Acme Cloud Computer" (the team's name as it is, no possessive; "Team Cloud Computer" without a name). Both wear a
  * cloud icon (a team's tinted with `teamTint`), beside the Macs and PCs, which go by their own names ("Sarthak’s
@@ -453,12 +453,12 @@ export function seatDropOffer(
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Included Claude credit: "AppuBot AI (included Claude credit)", a limited-time launch
-// bonus of a quarter of the plan's price every month in whole dollars, spent by bots on the AppuBot AI agent through
+// Included Claude credit: "Zuby Agent AI (included Claude credit)", a limited-time launch
+// bonus of a quarter of the plan's price every month in whole dollars, spent by bots on the Zuby Agent AI agent through
 // the backend. The same words on the desktop (Settings › Cloud, the chat's notice once it can't be spent) and the phone
 // (the account screen: usage, never a price to buy). Money in whole dollars only: no cents anywhere.
 
-/** the AppuBot AI agent (a Claude Code profile the included credit runs) */
+/** the Zuby Agent AI agent (a Claude Code profile the included credit runs) */
 export const isAppubotAi = (providerId: string | undefined): boolean => providerId === APPUBOT_AI_PROVIDER_ID;
 
 type CreditLike = Pick<CloudCredit | CloudCreditStatus, 'budgetCents' | 'usedCents' | 'currency' | 'resetsAt' | 'exhausted' | 'ended'>;
@@ -489,7 +489,7 @@ export function creditFraction(c: Pick<CreditLike, 'budgetCents' | 'usedCents' |
   return c.budgetCents > 0 ? Math.min(1, Math.max(0, c.usedCents / c.budgetCents)) : 1;
 }
 
-/** the chat's notice while the chat's agent is AppuBot AI and the credit can't be spent: the month's is used up, or the bonus has ended */
+/** the chat's notice while the chat's agent is Zuby Agent AI and the credit can't be spent: the month's is used up, or the bonus has ended */
 export function creditNotice(c: CreditLike, now = Date.now(), locale?: string): { title: string; detail: string } {
   if (c.ended) return { title: t('shared.cloud.credit.endedTitle'), detail: t('shared.cloud.credit.endedDetail') };
   return { title: t('shared.cloud.credit.usedUpTitle'), detail: t('shared.cloud.credit.usedUpDetail', { date: shortDate(c.resetsAt, now, locale) }) };
@@ -498,14 +498,14 @@ export function creditNotice(c: CreditLike, now = Date.now(), locale?: string): 
 /** what `agentSetupNotice` needs of `CloudInfo.agentSetup` */
 export interface AgentSetupLike { providerId: string; state: 'installing' | 'retrying' | 'failed'; attempt: number; retryAt?: number; error?: string }
 
-/** whether a chat on `providerId` runs Claude Code's own CLI (Claude Code, its profiles, AppuBot AI): what the setup is for */
+/** whether a chat on `providerId` runs Claude Code's own CLI (Claude Code, its profiles, Zuby Agent AI): what the setup is for */
 export function runsOnClaudeCode(providerId: string | undefined): boolean {
   return !!providerId && (providerId === 'claude-code' || providerId.startsWith('claude-code@'));
 }
 
 /**
- * The chat's notice while an AppuBot Cloud computer sets Claude Code up by itself (its first start: the launch bonus's
- * AppuBot AI runs on it) and the chat runs on Claude; null otherwise. `retry`: the apps offer Try again (it gave up).
+ * The chat's notice while an Zuby Agent Cloud computer sets Claude Code up by itself (its first start: the launch bonus's
+ * Zuby Agent AI runs on it) and the chat runs on Claude; null otherwise. `retry`: the apps offer Try again (it gave up).
  */
 export function agentSetupNotice(setup: AgentSetupLike | undefined, providerId: string | undefined, now = Date.now()): { title: string; detail: string; tone: 'info' | 'attention'; busy: boolean; retry: boolean } | null {
   if (!setup || !runsOnClaudeCode(providerId)) return null;

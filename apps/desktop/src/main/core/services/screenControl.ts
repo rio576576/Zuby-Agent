@@ -1,5 +1,5 @@
 /**
- * Live view's Watching / Take control, the same on every computer (a Mac watched from a phone, your AppuBot computer,
+ * Live view's Watching / Take control, the same on every computer (a Mac watched from a phone, your Zuby Agent computer,
  * a team's): everyone watching sees the screen, nobody's input reaches it until they take control, and one person at
  * a time has it. While someone does, every bot's computer step waits (ComputerService.gate); control goes back when
  * they choose Watching, close the view (their connection or VNC socket goes), or give no input for CONTROL_IDLE_MS.

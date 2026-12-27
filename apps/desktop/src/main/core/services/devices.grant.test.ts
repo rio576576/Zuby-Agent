@@ -3,7 +3,7 @@
  * `{ code, device }`, only there and only inside the channel over the relay; the server checks the grant by itself
  * against what it pinned at its claim, takes each one once (across restarts too), and then gives the device its token
  * as a code pairing does. A server always has an owner device, and one that is full lets the device unused longest go.
- * A Mac and a computer AppuBot hosts refuse a grant as they refuse any body without a code.
+ * A Mac and a computer Zuby Agent hosts refuse a grant as they refuse any body without a code.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -165,8 +165,8 @@ describe('pairing by grant on a person’s own server', () => {
   it('a phone the version policy stopped is told so before its grant is spent', async () => {
     const core = make('server');
     const grant = grantFor(core, 'phone');
-    const stopped = vi.spyOn(core.services.appUpdate, 'phoneStopped').mockReturnValue('Update AppuBot on this phone.');
-    expect(await pair(core, { grant, device: device('phone') })).toEqual([409, { error: 'Update AppuBot on this phone.' }]);
+    const stopped = vi.spyOn(core.services.appUpdate, 'phoneStopped').mockReturnValue('Update Zuby Agent on this phone.');
+    expect(await pair(core, { grant, device: device('phone') })).toEqual([409, { error: 'Update Zuby Agent on this phone.' }]);
     stopped.mockRestore();
     expect((await pair(core, { grant, device: device('phone') }))[0]).toBe(200);
   });
@@ -245,7 +245,7 @@ describe('a grant anywhere else', () => {
     const [status, body] = await pair(core, { code: info.code, grant: 'g1.a.b', device: device('phone') }, 'lan');
     expect(status).toBe(200);
     expect(Object.keys(body).sort()).toEqual(['deviceId', 'hostName', 'role', 'serverVersion', 'token']);
-    expect(body).toMatchObject({ role: 'full', hostName: kind === 'mac' ? 'test-mac' : 'AppuBot Cloud' });
+    expect(body).toMatchObject({ role: 'full', hostName: kind === 'mac' ? 'test-mac' : 'Zuby Agent Cloud' });
     expect(core.services.devices.list()).toHaveLength(1);
     expect(core.services.devices.pairingInfo()).toBeNull();
     expect(existsSync(seenFile(core))).toBe(false);

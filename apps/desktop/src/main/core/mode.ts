@@ -1,6 +1,6 @@
 /**
  * Where this core runs, as the questions its services ask. A computer with a window (a Mac, a PC, a Linux desktop)
- * has no `CoreDeps.cloud`; one without is either hosted by AppuBot (`CloudDeps.host` absent or `a37`) or a person's
+ * has no `CoreDeps.cloud`; one without is either hosted by Zuby Agent (`CloudDeps.host` absent or `a37`) or a person's
  * own server (`self`). The two differ in how the world reaches them, and in nothing else:
  *
  *  - `headless`: either. No window of its own, so a paired device is its owner's hand, the backend's word decides
@@ -8,14 +8,14 @@
  *  - `publicDoor`: hosted only. It has a public address (`https://<slug>.agent37.app`) behind the host's edge:
  *    the channel and Telegram's webhooks come in there, the edge's forwarded address tells peers apart, and the
  *    backend drives it over the control API (owner pairings, team members, repairs).
- *  - `relayReached`: a server only. Nothing listens beyond loopback; its devices come through AppuBot Connect, whose
+ *  - `relayReached`: a server only. Nothing listens beyond loopback; its devices come through Zuby Agent Connect, whose
  *    relay it always dials once claimed, and pair with a grant the account service signed. No control API reaches it.
  */
 import type { CloudDeps, CoreDeps, ServerClaim } from './context';
 
 type Deps = Pick<CoreDeps, 'cloud'>;
 
-/** No window of its own: an AppuBot Cloud computer or a person's own server. */
+/** No window of its own: an Zuby Agent Cloud computer or a person's own server. */
 export function headless(deps: Deps): boolean {
   return !!deps.cloud;
 }
@@ -25,7 +25,7 @@ export function publicDoor(deps: Deps): boolean {
   return !!deps.cloud && deps.cloud.host !== 'self';
 }
 
-/** A person's own server: reached through AppuBot Connect's relay and nothing else. */
+/** A person's own server: reached through Zuby Agent Connect's relay and nothing else. */
 export function relayReached(deps: Deps): boolean {
   return deps.cloud?.host === 'self';
 }

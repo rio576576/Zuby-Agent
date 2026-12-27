@@ -11,7 +11,7 @@ import { PERMISSIONS_TITLE } from '../nav';
 import { ROW_DIVIDERS, SETTINGS_CARD, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingsGroup } from './shared';
 
 /**
- * What AppuBot needs the system to allow: computer use's grants (macOS) or what it reaches apps through (Windows,
+ * What Zuby Agent needs the system to allow: computer use's grants (macOS) or what it reaches apps through (Windows,
  * Linux), on Computer use, and notifications, on Notifications. Each with its state: Grant/Allow for what's missing,
  * Allowed for what's given. While something is missing, that page's nav row carries a dot.
  */
@@ -21,15 +21,15 @@ export function useComputerMissing(): boolean {
   return useStore((s) => COMPUTER_USE && !!s.computer?.available && (!s.computer.permissions.accessibility || !s.computer.permissions.screenRecording));
 }
 
-/** notifications are on in AppuBot but the OS hides them (or hasn't been asked) */
+/** notifications are on in Zuby Agent but the OS hides them (or hasn't been asked) */
 export function useNotificationsMissing(): boolean {
   const access = useNotificationAccess();
-  // this Mac's own switch: it is this Mac that shows them, also for an AppuBot computer's bots
+  // this Mac's own switch: it is this Mac that shows them, also for an Zuby Agent computer's bots
   const wanted = useStore((s) => macSettingsOf(s)?.notifications.desktop ?? false);
   return wanted && (access === 'off' || access === 'not-asked');
 }
 
-/** Computer use's grants are missing here (its nav row shows a dot); an AppuBot computer has none of its own to grant. */
+/** Computer use's grants are missing here (its nav row shows a dot); an Zuby Agent computer has none of its own to grant. */
 export function useComputerPermissionsNeeded(): boolean {
   const computer = useComputerMissing();
   const lacks = useCloudLacks();
@@ -76,7 +76,7 @@ export function ComputerPermissionsGroup() {
 
 /**
  * Notifications › Permissions: whether the system shows this Mac's notifications, while they are on. It is this Mac
- * that shows them, also for an AppuBot computer's bots; where computer use doesn't exist it is what the old
+ * that shows them, also for an Zuby Agent computer's bots; where computer use doesn't exist it is what the old
  * Permissions page held, so its links land here (`settingsPageOf`).
  */
 export function NotificationPermissionGroup() {

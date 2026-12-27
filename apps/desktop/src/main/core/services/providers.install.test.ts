@@ -1,5 +1,5 @@
 /**
- * Settings › Agents › Install on a person's own computer (Windows, macOS and Linux alike): Codex comes as AppuBot's own
+ * Settings › Agents › Install on a person's own computer (Windows, macOS and Linux alike): Codex comes as Zuby Agent's own
  * download of its native build (no npm, no terminal), Claude Code through Anthropic's installer run in the background,
  * with `installing` on the row meanwhile and the row re-checked after, so it reads "Not logged in". Driven through a
  * fake download (`deps.nativeInstall`), a fake runner (`deps.updateIo.run`) and a fake runtime whose agents are missing
@@ -69,8 +69,8 @@ describe('providers.install on a person’s own computer', () => {
 
   const codex = () => core.services.providers.list().find((p) => p.id === 'codex')!;
 
-  it('downloads Codex’s own build into AppuBot’s folder, shows installing meanwhile, and finds it after', async () => {
-    // no npm line to show: AppuBot installs it itself
+  it('downloads Codex’s own build into Zuby Agent’s folder, shows installing meanwhile, and finds it after', async () => {
+    // no npm line to show: Zuby Agent installs it itself
     expect(codex()).toMatchObject({ installed: false, authStatus: 'not_installed' });
     expect(codex().installHint).toBeUndefined();
     const first = core.services.providers.install('codex');

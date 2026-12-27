@@ -19,7 +19,7 @@ describe('providerModes', () => {
     expect(providerModes('claude-code', CLAUDE.filter((m) => m.id !== 'bypassPermissions')).map((m) => m.id)).toEqual(['default', 'acceptEdits', 'auto']);
   });
 
-  it("offers Codex its own four, and other agents AppuBot's", () => {
+  it("offers Codex its own four, and other agents Zuby Agent's", () => {
     const codex = ['read-only', 'workspace-write', 'agent', 'agent-full-access'].map((id) => ({ id, name: id }));
     expect(providerModes('codex', codex).map((m) => [m.id, m.name])).toEqual([['read-only', 'Ask'], ['workspace-write', 'Edits'], ['agent', 'Auto'], ['agent-full-access', 'Full access']]);
     const cursor = [{ id: 'agent', name: 'Agent' }, { id: 'plan', name: 'Plan' }];
@@ -104,7 +104,7 @@ describe('profiles', () => {
 
 describe('the CLIs Claude Code and Codex drive', () => {
   const spec = (id: string, env: Record<string, string> = {}) => ({ id, name: id, command: '$node', args: [], env });
-  it("are the user's own (AppuBot ships neither): one set in the env wins", async () => {
+  it("are the user's own (Zuby Agent ships neither): one set in the env wins", async () => {
     expect(await adapterCli(spec('codex@work', { CODEX_PATH: '/opt/codex' }), {})).toBe('/opt/codex');
     expect(await adapterCli(spec('claude-code'), { CLAUDE_CODE_EXECUTABLE: '/opt/claude' })).toBe('/opt/claude');
     expect(await adapterCli(spec('cursor'), {})).toBeNull();
@@ -126,7 +126,7 @@ describe("the agents' own subagents", () => {
     expect((await providerRuntimeEnv(codex, { CODEX_PATH: '/x/codex' })).CODEX_CONFIG).toBeUndefined();
   });
 
-  it('Claude Code: waits for its MCP servers before the first turn, so AppuBot\'s tools are there from the start', async () => {
+  it('Claude Code: waits for its MCP servers before the first turn, so Zuby Agent\'s tools are there from the start', async () => {
     expect(CLAUDE_MCP_BLOCKING).toEqual({ MCP_CONNECTION_NONBLOCKING: 'false' });
     expect((await providerRuntimeEnv(claude, { CLAUDE_CODE_EXECUTABLE: '/x/claude' })).MCP_CONNECTION_NONBLOCKING).toBe('false');
     expect((await providerRuntimeEnv(claude, { CLAUDE_CODE_EXECUTABLE: '/x/claude', MCP_CONNECTION_NONBLOCKING: 'true' })).MCP_CONNECTION_NONBLOCKING).toBeUndefined();
@@ -145,7 +145,7 @@ describe('providerSessionMeta: Claude Code model catalog', () => {
     expect(CLAUDE_MODEL_CATALOG.map((r) => r.label)).toContain('Fable 5');
   });
 
-  it('gives AppuBot AI (the launch bonus) only the Sonnet and Haiku rows, none for a wider context window', () => {
+  it('gives Zuby Agent AI (the launch bonus) only the Sonnet and Haiku rows, none for a wider context window', () => {
     const rows = (providerSessionMeta({ ...claude, id: APPUBOT_AI_PROVIDER_ID }) as { claudeCode: { options: { settings: { modelPicker: { options: { model: string }[] } } } } }).claudeCode.options.settings.modelPicker.options;
     expect(rows.map((r) => r.model)).toEqual(['claude-sonnet-5', 'claude-sonnet-4-6', 'claude-haiku-4-5']);
   });
@@ -154,18 +154,18 @@ describe('providerSessionMeta: Claude Code model catalog', () => {
     expect(providerSessionMeta(codex)).toBeUndefined();
   });
 
-  it("adds the switches a session is started with to Claude Code's settings, under the catalog AppuBot sets itself", () => {
+  it("adds the switches a session is started with to Claude Code's settings, under the catalog Zuby Agent sets itself", () => {
     const catalog = { modelPicker: { options: CLAUDE_MODEL_CATALOG.map((r) => ({ ...r })) } };
     expect(providerSessionMeta(claude, { alwaysThinkingEnabled: true, ultracode: false })).toEqual({
       claudeCode: { options: { settings: { alwaysThinkingEnabled: true, ultracode: false, ...catalog } } },
     });
-    // a switch can't take the place of what AppuBot sets
+    // a switch can't take the place of what Zuby Agent sets
     expect(providerSessionMeta(claude, { modelPicker: true })).toEqual({ claudeCode: { options: { settings: catalog } } });
     expect(providerSessionMeta(claude, {})).toEqual(providerSessionMeta(claude));
     expect(providerSessionMeta(codex, { alwaysThinkingEnabled: true })).toBeUndefined();
   });
 
-  it("runs AppuBot's floor hook before Claude Code's shell commands", () => {
+  it("runs Zuby Agent's floor hook before Claude Code's shell commands", () => {
     const meta = providerSessionMeta(claude, undefined, '"/app" "/bridge.mjs" --floor-hook') as { claudeCode: { options: { settings: { hooks: unknown } } } };
     expect(meta.claudeCode.options.settings.hooks).toEqual({ PreToolUse: [{ matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: '"/app" "/bridge.mjs" --floor-hook', timeout: 10 }] }] });
     expect(providerSessionMeta(codex, undefined, 'hook')).toBeUndefined();

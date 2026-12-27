@@ -1,5 +1,5 @@
 /**
- * Apps on an AppuBot Cloud computer: its browser is on a desktop the user isn't looking at, so the device that asks
+ * Apps on an Zuby Agent Cloud computer: its browser is on a desktop the user isn't looking at, so the device that asks
  * (the desktop app switched to Cloud, or the phone) signs in with its own return address and opens every Composio page
  * itself; the cloud keeps the tokens, watches the connection and reports with `apps.updated`.
  */
@@ -65,7 +65,7 @@ beforeAll(async () => {
     showApp: () => { shown++; },
     composioConnect: () => fake,
     openTerminal: () => undefined, nativeNotify: async () => ({ shown: true }),
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     cloud: { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 },
   });
@@ -83,7 +83,7 @@ const refusal = async (p: Promise<unknown>): Promise<RpcError> => {
   return e as RpcError;
 };
 
-describe('apps on an AppuBot Cloud computer', () => {
+describe('apps on an Zuby Agent Cloud computer', () => {
   it('offers no apps on their own servers: their sign-in has no browser of the person’s to come back to', async () => {
     const composio = core.services.composio;
     expect(composio.status().direct).toBeUndefined();
@@ -127,10 +127,10 @@ describe('apps on an AppuBot Cloud computer', () => {
     expect(opened).toEqual([]);
   });
 
-  it('tells the bots to connect apps from AppuBot on the user’s phone or computer', async () => {
+  it('tells the bots to connect apps from Zuby Agent on the user’s phone or computer', async () => {
     const bot = core.services.bots.list()[0]!;
     const e = await refusal(core.services.composio.schemas(bot.id, ['GITHUB_CREATE_AN_ISSUE']));
-    expect(e.message).toMatch(/AppuBot → Apps \(on their phone or computer\)/);
+    expect(e.message).toMatch(/Zuby Agent → Apps \(on their phone or computer\)/);
     const data = core.services.composio.filterSearch({ toolkit_connection_statuses: [{ toolkit: 'github', has_active_connection: false }] }, new Set(['gmail']));
     expect(data.toolkit_connection_statuses?.[0]?.status_message).toMatch(/on their phone or computer/);
   });

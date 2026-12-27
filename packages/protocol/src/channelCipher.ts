@@ -1,5 +1,5 @@
 /**
- * The cipher of AppuBot Connect's channel (`connect.ts` `SecureChannel`): AES-256-GCM, done natively on both ends.
+ * The cipher of Zuby Agent Connect's channel (`connect.ts` `SecureChannel`): AES-256-GCM, done natively on both ends.
  *
  * Pluggable, since every runtime reaches its native AES differently and shared code can import none of them:
  *  - Node (the Mac's Electron main, and Node tests): node:crypto, looked up at run time (`process.getBuiltinModule`), so
@@ -154,7 +154,7 @@ export const jsChannelCipher: SyncChannelCipher<Uint8Array> = {
   drop: (key) => key.fill(0),
 };
 
-/* ---------- WebCrypto (the desktop renderer talking to an AppuBot Cloud computer, any browser engine) ---------- */
+/* ---------- WebCrypto (the desktop renderer talking to an Zuby Agent Cloud computer, any browser engine) ---------- */
 
 /** The part of WebCrypto's SubtleCrypto the cipher uses (typed here so this file needs no DOM lib). */
 export interface SubtleLike {
@@ -172,7 +172,7 @@ export function findSubtle(): SubtleLike | null {
 /**
  * AES-256-GCM through WebCrypto: asynchronous (every call answers a promise), native speed, the key held as a
  * non-extractable CryptoKey (nothing of ours to wipe: `drop` only lets go of it). The renderer registers it with
- * `setChannelCipher` before opening a channel to an AppuBot Cloud computer; the Mac's main process keeps node:crypto's.
+ * `setChannelCipher` before opening a channel to an Zuby Agent Cloud computer; the Mac's main process keeps node:crypto's.
  */
 export function webCryptoChannelCipher(subtle: SubtleLike | null = findSubtle()): ChannelCipher<unknown, false> | null {
   if (!subtle) return null;

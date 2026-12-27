@@ -204,7 +204,7 @@ describe('a bot from another computer', () => {
 });
 
 describe('the pieces', () => {
-  it('runs in the person’s own login shell, without AppuBot’s variables, and keeps the end of long output', () => {
+  it('runs in the person’s own login shell, without Zuby Agent’s variables, and keeps the end of long output', () => {
     expect(shellFor('win32', 'dir', { SystemRoot: 'C:\\Windows' })).toEqual({ file: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', 'dir'] });
     expect(shellFor('darwin', 'ls', {})).toEqual({ file: '/bin/zsh', args: ['-lc', 'ls'] });
     expect(shellFor('linux', 'ls', { SHELL: '/usr/bin/fish' })).toEqual({ file: '/usr/bin/fish', args: ['-lc', 'ls'] });

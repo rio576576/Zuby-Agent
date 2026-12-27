@@ -1,5 +1,5 @@
 /**
- * The gateway on an AppuBot Cloud computer: every peer but the computer itself is route `cloud` and gets only
+ * The gateway on an Zuby Agent Cloud computer: every peer but the computer itself is route `cloud` and gets only
  * /api/health, the channel (SECURE_PATH) and Telegram's webhook; the computer's own `*.agent37.app` name is a valid
  * Host; the relay is never admitted; a phone pairs and connects through the channel, as on the Wi-Fi, and the control
  * server can hand out an owner pairing.
@@ -37,7 +37,7 @@ function makeCore(extra: Partial<CoreDeps> = {}): Core {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     cloud: CLOUD,
     ...extra,
@@ -264,7 +264,7 @@ describe('an owner device', () => {
     const cx = { role: 'owner' as const, deviceId: 'dev_1' };
     const info = await h['system.info']({}, cx);
     expect(info.cloud).toMatchObject({ state: 'ok' });
-    expect(info.hostName).toBe('AppuBot Cloud');
+    expect(info.hostName).toBe('Zuby Agent Cloud');
     expect(await h['system.notificationAccess']({}, cx)).toEqual({ access: 'unknown' });
   });
 });

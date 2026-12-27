@@ -8,9 +8,9 @@ let package = Package(
         .executable(name: "appubot-helper", targets: ["appubot-helper"]),
         // ships in AppuBot.app/Contents/MacOS so macOS takes it for the app (notification permission)
         .executable(name: "appubot-notify", targets: ["appubot-notify"]),
-        // ships in AppuBot.app/Contents/MacOS: starts a bot without computer use apart from AppuBot's privacy permissions
+        // ships in AppuBot.app/Contents/MacOS: starts a bot without computer use apart from Zuby Agent's privacy permissions
         .executable(name: "appubot-spawn", targets: ["appubot-spawn"]),
-        // ships as Resources/bin/appubot-glass.node: loaded into AppuBot's main process, Liquid Glass behind the sidebar
+        // ships as Resources/bin/appubot-glass.node: loaded into Zuby Agent's main process, Liquid Glass behind the sidebar
         .library(name: "appubot-glass", type: .dynamic, targets: ["appubot-glass"]),
     ],
     targets: [

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Stop old AppuBot versions. Every installed app reads version-policy.json from the public releases repo at launch and
+ * Stop old Zuby Agent versions. Every installed app reads version-policy.json from the public releases repo at launch and
  * every half hour (chat-core VERSION_POLICY_URL; the desktop in core/services/appUpdate.ts, the phone in
  * the phone app). A stopped desktop shows "Update required" over the whole window and refuses
  * everything but updating; a stopped phone app shows only its app store, and every computer refuses it at hello and
@@ -9,14 +9,14 @@
  * `gh` login (it needs write access to the releases repo).
  *   pnpm version-policy --min 2026.1108.1
  *   pnpm version-policy --block 2026.1107.1,2026.1107.2 --message "This version can lose your bots' memory. Update now."
- *   pnpm version-policy --phone-min 2026.1108.1 --phone-message "Update the AppuBot app from the App Store."
+ *   pnpm version-policy --phone-min 2026.1108.1 --phone-message "Update the Zuby Agent app from the App Store."
  *   pnpm version-policy --min 2026.1108.1 --phone-block 2026.1107.1      (desktop and phone stops together)
  *   pnpm version-policy                     (lifts every stop)
  */
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 
-const REPO = 'sarthakguptadev/appubot';
+const REPO = '    rio576576/Zuby Agent';
 const { values } = parseArgs({ options: {
   min: { type: 'string' }, block: { type: 'string' }, message: { type: 'string' },
   'phone-min': { type: 'string' }, 'phone-block': { type: 'string' }, 'phone-message': { type: 'string' },

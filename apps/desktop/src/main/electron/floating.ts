@@ -1,5 +1,5 @@
 /**
- * The small windows AppuBot puts over other apps (push to talk, the bots at the top of the screen, the dock):
+ * The small windows Zuby Agent puts over other apps (push to talk, the bots at the top of the screen, the dock):
  * frameless, see-through, on every Space (and over full-screen apps, unless asked not to), never in the Dock or ⌘Tab. Each shows one view of
  * the renderer (`?view=<name>`), which reports its content's size (`appubot:floatSize`); the window fits it around an
  * anchor that stays put (the bottom centre, the top centre, or the middle of its left or right edge). Around the

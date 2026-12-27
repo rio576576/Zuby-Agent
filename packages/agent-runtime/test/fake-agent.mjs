@@ -15,7 +15,7 @@ function openBrowser(url) {
 }
 
 const MODELS = process.env.FAKE_CLAUDE
-  // Claude Code's own rows and two of the catalog's, with its fast mode (for AppuBot AI's narrowing)
+  // Claude Code's own rows and two of the catalog's, with its fast mode (for Zuby Agent AI's narrowing)
   ? [{ value: 'default', name: 'Default' }, { value: 'opus', name: 'Opus 5.5' }, { value: 'sonnet', name: 'Sonnet 5.5' }, { value: 'haiku', name: 'Haiku 5.5' }, { value: 'claude-fable-5-1', name: 'Fable 5.1' }, { value: 'claude-sonnet-4-6', name: 'Sonnet 4.6' }]
   : [
     { value: 'fast', name: 'Fast model' },

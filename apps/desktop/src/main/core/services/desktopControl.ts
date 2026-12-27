@@ -46,7 +46,7 @@ const ASKED_NOTICE_MS = 10 * 60_000;
 /** step kinds a bot from there may not send: the clipboard may hold what the person copied (a password) */
 const REFUSED_STEPS = new Set<ComputerAction['type']>(['clipboard']);
 
-/** The bar this computer shows while a bot from another works here (absent in tests and on an AppuBot computer). */
+/** The bar this computer shows while a bot from another works here (absent in tests and on an Zuby Agent computer). */
 export interface ControlBarHost { show(): void; hide(): void }
 
 /** The end of a stream, kept within `max` characters. */
@@ -64,7 +64,7 @@ export function shellFor(platform: string, command: string, env: NodeJS.ProcessE
   return { file: sh, args: ['-lc', command] };
 }
 
-/** AppuBot's own variables stay with AppuBot: a command gets the rest of this computer's environment. */
+/** Zuby Agent's own variables stay with AppuBot: a command gets the rest of this computer's environment. */
 export function commandEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   const out: NodeJS.ProcessEnv = {};
   for (const [k, v] of Object.entries(env)) if (!/^(APPUBOT_|ELECTRON_)/i.test(k)) out[k] = v;
@@ -173,16 +173,16 @@ export class DesktopControlService {
   async handle(link: { id: string; name: string }, req: LinkControlRequest, gone?: AbortSignal): Promise<LinkControlResult> {
     if (this.ctx.deps.cloud) throw new RpcError('forbidden', 'This computer isn’t one bots can use from another.');
     const name = req.bot.name;
-    if (this.file.get().paused) throw new RpcError('forbidden', `The user pressed Stop on ${this.hostName}, so no bot may use it now. Don’t try again unless they ask you to: they let bots back in from AppuBot on ${this.hostName}.`);
+    if (this.file.get().paused) throw new RpcError('forbidden', `The user pressed Stop on ${this.hostName}, so no bot may use it now. Don’t try again unless they ask you to: they let bots back in from Zuby Agent on ${this.hostName}.`);
     const bot = this.noted(link.id, req.bot.id, name);
     if (bot.level === 'off') {
       this.tellAsked(link, bot);
-      throw new RpcError('forbidden', `${name} isn’t allowed to use ${this.hostName}. The user can allow it in AppuBot → Settings › Transfer › Use this computer, on ${this.hostName}.`);
+      throw new RpcError('forbidden', `${name} isn’t allowed to use ${this.hostName}. The user can allow it in Zuby Agent → Settings › Transfer › Use this computer, on ${this.hostName}.`);
     }
     if (bot.level === 'ask' && !req.approved) throw new RpcError('ask', `${name} asks the user before each step on ${this.hostName}.`);
     const op = req.op;
     const floor = op.kind === 'run' ? neverAllowed(op.command, this.home) : undefined;
-    if (floor) throw new RpcError('forbidden', `AppuBot never allows this command, at any approval level: it ${FLOOR_TEXT[floor]}. Don't look for another way to do it. Tell the user what you were trying to do instead.`);
+    if (floor) throw new RpcError('forbidden', `Zuby Agent never allows this command, at any approval level: it ${FLOOR_TEXT[floor]}. Don't look for another way to do it. Tell the user what you were trying to do instead.`);
     const stopsAtStart = this.stops;
     const stopped = () => this.stops !== stopsAtStart || !!gone?.aborted;
     this.begin(link, bot, req.bot, op.kind === 'run' ? 'run' : op.kind === 'screenshot' ? 'look' : op.kind === 'open' ? 'open' : 'act', describe(op));
@@ -331,7 +331,7 @@ export class DesktopControlService {
   /** computer use's own refusals, in words for a bot on another computer */
   private computerError(e: unknown): RpcError {
     const code = e instanceof RpcError ? e.code : '';
-    if (code === 'disabled') return new RpcError('unavailable', `Computer use is turned off on ${this.hostName}, so its screen can’t be used. The user can turn it on in AppuBot → Settings › Computer use there. Commands (desktop_run) still work.`);
+    if (code === 'disabled') return new RpcError('unavailable', `Computer use is turned off on ${this.hostName}, so its screen can’t be used. The user can turn it on in Zuby Agent → Settings › Computer use there. Commands (desktop_run) still work.`);
     if (code === 'paused') return new RpcError('unavailable', `The user paused computer use on ${this.hostName}. Wait until they resume it, or ask them.`);
     if (e instanceof RpcError) return new RpcError(e.code === 'screenshot_failed' ? 'unavailable' : e.code, e.message);
     return new RpcError('unavailable', errMsg(e));

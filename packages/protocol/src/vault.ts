@@ -3,7 +3,7 @@ import { Id, Timestamp } from './entities';
 
 /**
  * The Vault (Settings › Vault): logins, cards, contact info and API keys every bot can use without seeing the secrets.
- * Passwords, card numbers and security codes are typed into an app window by AppuBot itself (`agent.vault.fill`, via
+ * Passwords, card numbers and security codes are typed into an app window by Zuby Agent itself (`agent.vault.fill`, via
  * computer use); API keys go to a private file the bot reads (`agent.vault.key`). Secrets are kept encrypted on this
  * computer and never go on the wire, except to the owner's own editor on request (`vault.reveal`).
  */

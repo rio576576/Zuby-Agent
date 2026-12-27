@@ -1,6 +1,6 @@
 /**
  * What some agents need beyond plain ACP, by agent (an ACP registry agent's provider id is its registry id; a profile
- * of one is `<id>@<slug>`): an environment of their own at every start, a sign-in page AppuBot opens itself rather
+ * of one is `<id>@<slug>`): an environment of their own at every start, a sign-in page Zuby Agent opens itself rather
  * than the agent, and their own way of asking a question. Today that is Google Antigravity
  * (`antigravity-acp`).
  */
@@ -15,7 +15,7 @@ export const AUTH_URL_MARK = '__APPUBOT_AUTH_URL__';
 
 export interface QuirkCtx {
   spec: ProviderSpec;
-  /** AppuBot's data folder (`RuntimeOptions.dataDir`): the agent's own folders go under it */
+  /** Zuby Agent's data folder (`RuntimeOptions.dataDir`): the agent's own folders go under it */
   dataDir: string;
   platform: string;
   home: string;
@@ -36,7 +36,7 @@ export interface AgentQuirks {
 
 /**
  * A `BROWSER` for an agent that opens its sign-in page through it (Python's `webbrowser`): it prints the page's URL
- * on the agent's stderr after `AUTH_URL_MARK` instead, and AppuBot opens it when the user asked to sign in (anywhere
+ * on the agent's stderr after `AUTH_URL_MARK` instead, and Zuby Agent opens it when the user asked to sign in (anywhere
  * else, a page wanting a login means the agent needs one: it is never opened behind the user's back). Python splits
  * `BROWSER` on the path separator, so the line holds no `:` on macOS/Linux; Windows runs a PowerShell script file
  * (its `-File` arguments aren't parsed again, so a URL's `&` stays put).
@@ -69,14 +69,14 @@ function antigravityHome(ctx: QuirkCtx): string {
 
 /**
  * Google Antigravity's ACP agent (`agy_acp_server`, the registry's `antigravity-acp`):
- * - its login, settings and conversations in a folder of AppuBot's (`GEMINI_HOME`), the login in a file there rather
+ * - its login, settings and conversations in a folder of Zuby Agent's (`GEMINI_HOME`), the login in a file there rather
  *   than the Keychain (`AGY_ACP_FORCE_FILE_STORAGE`); the user's own global skills are linked in;
  * - its `localharness_external` helper, shipped next to it, named (`ANTIGRAVITY_HARNESS_PATH`);
  * - its Google sign-in page caught through `BROWSER` (`captureBrowser`);
  * - which login it uses is `auth.type` in `antigravity-acp/settings.json` (with the Google Cloud project and location
  *   of a Gemini Enterprise or Agent Platform login): without it a session is refused until `authenticate`;
  * - a multiple-choice question comes as a permission request whose tool call id starts with `interaction_`;
- * - its temp files in a folder of AppuBot's, emptied at the first start of each app run.
+ * - its temp files in a folder of Zuby Agent's, emptied at the first start of each app run.
  */
 const ANTIGRAVITY: AgentQuirks = {
   env(ctx) {

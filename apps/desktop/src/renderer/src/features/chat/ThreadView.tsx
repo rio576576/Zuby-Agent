@@ -86,7 +86,7 @@ function ComputerAccessPill({ botName, onDismiss, chip, index }: { botName: stri
   );
 }
 
-/** The OS hides AppuBot's notifications: the user won't hear when a bot finishes, needs approval or asks something. */
+/** The OS hides Zuby Agent's notifications: the user won't hear when a bot finishes, needs approval or asks something. */
 function NotificationsPill({ onDismiss, chip, index }: { onDismiss: () => void; chip?: boolean; index?: number }) {
   const t = useT();
   return <SetupPill chip={chip} index={index} icon={Bell} label={t('chat.setup.notifications')} onAction={() => void turnOnNotifications()} onDismiss={onDismiss} />;
@@ -149,7 +149,7 @@ export function ThreadView() {
   // the cloud computer has no system permissions to give, and its notices are this Mac's own business
   const lacks = useCloudLacks();
   const showAccess = !!bot?.computerUse && computerOn && accessMissing && !lacks.permissions && !dismissed.has('computer');
-  // this Mac's own notifications, also with an AppuBot computer on screen (its bots' notices show here)
+  // this Mac's own notifications, also with an Zuby Agent computer on screen (its bots' notices show here)
   const showNotifications = notificationsBlocked && !dismissed.has('notifications');
   const isEmpty = useStore((s) => {
     if (!thread) return true;

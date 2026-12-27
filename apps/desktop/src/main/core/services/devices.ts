@@ -27,7 +27,7 @@ export interface PairRefusal { error: string; code?: string }
 /** What a pairing started by the cloud's control server asks for: the role the paired device gets. */
 export interface PairingOptions {
   /**
-   * `owner` only from the cloud computer's control server (the AppuBot Cloud backend pairing the Mac that bought it:
+   * `owner` only from the cloud computer's control server (the Zuby Agent Cloud backend pairing the Mac that bought it:
    * it may then set the agents' keys and change gateway settings there); the wire's `pairing.start` can't ask for it
    */
   role?: 'owner' | 'full';
@@ -71,11 +71,11 @@ export class DevicesService {
 
   async startPairing(ttlSec = 300, o: PairingOptions = {}): Promise<PairingInfo> {
     // a person's own server hands out no code: a device pairs with a grant its account signed (`pairByGrant`)
-    if (relayReached(this.ctx.deps)) throw new RpcError('unsupported', 'Sign in to AppuBot on the device to add it to this server.');
-    // an owner pairing exists only on an AppuBot Cloud computer (the backend's control API asks for it, for the phone
+    if (relayReached(this.ctx.deps)) throw new RpcError('unsupported', 'Sign in to Zuby Agent on the device to add it to this server.');
+    // an owner pairing exists only on an Zuby Agent Cloud computer (the backend's control API asks for it, for the phone
     // or computer that owns the account); on a Mac the window is the owner and every paired device is full or limited
     if (o.role === 'owner' && !publicDoor(this.ctx.deps)) throw new RpcError('forbidden', t('main.devices.ownerCloudOnly'));
-    // a phone pairs only with a computer signed in to AppuBot (the phone checks its own sign-in)
+    // a phone pairs only with a computer signed in to Zuby Agent (the phone checks its own sign-in)
     if (this.ctx.deps.accountRequired && !this.ctx.s.cloudAccount.isSignedIn()) {
       throw new RpcError('sign_in_required', t('main.devices.signInFirst', machineParams()));
     }
@@ -85,12 +85,12 @@ export class DevicesService {
     this.pairingMember = o.member ?? null;
     // the QR carries every address the gateway admits, Tailscale's and the local network's, whichever the phone
     // pairs over: so it still finds this Mac on the same Wi-Fi with Tailscale off, and over Tailscale away from home
-    // (an AppuBot Cloud computer has one address, its public URL, which the backend hands the device: none here)
+    // (an Zuby Agent Cloud computer has one address, its public URL, which the backend hands the device: none here)
     const g = this.ctx.s.settings.get().gateway;
     const remote = g.bind === 'loopback' || this.ctx.deps.cloud ? [] : await this.ctx.s.tailscale.hosts({ lan: lanAdmitted(g), fresh: true });
     const hosts = remote.map((h) => ({ ...h, port: this.ctx.gateway.port }));
     // the QR always carries this computer's key, which the phone pins for the end-to-end channel (pairing on the same
-    // Wi-Fi goes through it, as does everything after); AppuBot Connect starts with a pairing (so the phone can pair
+    // Wi-Fi goes through it, as does everything after); Zuby Agent Connect starts with a pairing (so the phone can pair
     // from anywhere), and its room joins the QR while it is on
     this.ctx.s.connect.setPairingOpen(true);
     const connect = await this.ctx.s.connect.pairInfo();
@@ -159,7 +159,7 @@ export class DevicesService {
     if (!previous && counted >= PAIRED_DEVICES_MAX) {
       this.clearPairing();
       this.ctx.log.info(`devices: pairing refused, ${counted} device(s) already paired${member ? ' for this member' : ''}`);
-      // an AppuBot Cloud computer's own words; a person's own server never comes here (it hands out no code, and a
+      // an Zuby Agent Cloud computer's own words; a person's own server never comes here (it hands out no code, and a
       // grant makes room instead: `pairByGrant`), and reads as the computer it is
       return [409, { error: deviceLimitText(member ? 'member' : publicDoor(this.ctx.deps) ? 'cloud' : 'mac') }];
     }
@@ -239,7 +239,7 @@ export class DevicesService {
     // a member paired again through the backend (re-invited after a removal) is on the team again
     this.ctx.store.devices.update((f) => ({ ...f, devices: [...f.devices, dev], ...(member && f.removedMembers?.includes(member.id) ? { removedMembers: f.removedMembers.filter((x) => x !== member.id) } : {}) }));
     if (back) this.peopleChanged();
-    // the pairing ends only now that the phone is saved: ending it first would leave nothing for AppuBot Connect to
+    // the pairing ends only now that the phone is saved: ending it first would leave nothing for Zuby Agent Connect to
     // reach, stopping it under a phone that is pairing through it before its answer got out
     this.clearPairing();
     void this.ctx.s.connect.start('paired');
@@ -269,7 +269,7 @@ export class DevicesService {
     this.online.delete(id);
     this.ctx.gateway.disconnectDevice(id);
     this.ctx.bus.emit('device.deleted', { id });
-    // the last phone gone: nothing to reach this computer through AppuBot Connect
+    // the last phone gone: nothing to reach this computer through Zuby Agent Connect
     if (!o.quiet && !this.ctx.s.connect.wanted()) void this.ctx.s.connect.stop('no phones paired');
     return { ok: true };
   }
@@ -301,13 +301,13 @@ export class DevicesService {
   }
 
   /**
-   * A repair on an AppuBot Cloud computer (Fix your computer, `/control/devices/save`): the
+   * A repair on an Zuby Agent Cloud computer (Fix your computer, `/control/devices/save`): the
    * paired devices as stored, with their tokens' hashes (never a token), the revoked hashes and the removed team
    * members. The backend holds it sealed while it puts an older copy of this computer's files back, then hands it to
    * `mergeSnapshot`.
    */
   snapshot(): ControlDevicesSnapshot {
-    if (!publicDoor(this.ctx.deps)) throw new RpcError('forbidden', 'Only an AppuBot Cloud computer hands out its device list.');
+    if (!publicDoor(this.ctx.deps)) throw new RpcError('forbidden', 'Only an Zuby Agent Cloud computer hands out its device list.');
     const f = this.ctx.store.devices.get();
     const online = f.devices.filter((d) => (this.online.get(d.id) ?? 0) > 0).map((d) => d.id);
     return { devices: f.devices.map((d) => ({ ...d }) as unknown as Record<string, unknown>), revoked: [...f.revoked], removedMembers: [...(f.removedMembers ?? [])], online, at: Date.now() };
@@ -321,7 +321,7 @@ export class DevicesService {
    * and how many went.
    */
   mergeSnapshot(snap: ControlDevicesSnapshot): { added: number; removed: number } {
-    if (!publicDoor(this.ctx.deps)) throw new RpcError('forbidden', 'Only an AppuBot Cloud computer takes a device list.');
+    if (!publicDoor(this.ctx.deps)) throw new RpcError('forbidden', 'Only an Zuby Agent Cloud computer takes a device list.');
     const f = this.ctx.store.devices.get();
     const valid = (d: Record<string, unknown>): d is Record<string, unknown> & StoredDevice =>
       typeof d.id === 'string' && !!d.id && typeof d.tokenHash === 'string' && !!d.tokenHash && typeof d.name === 'string' && (d.role === 'owner' || d.role === 'full' || d.role === 'limited');

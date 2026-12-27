@@ -239,7 +239,7 @@ const SEND_KEYS = [
 export function AppearanceSection() {
   const t = useT();
   const loaded = useStore((s) => !!s.settings);
-  // the colour scheme is this app's own (this Mac's setting), also with an AppuBot computer on screen
+  // the colour scheme is this app's own (this Mac's setting), also with an Zuby Agent computer on screen
   const scheme = useMacSetting((s) => s.theme, 'system' as Theme);
   const prefs = useAppearancePrefs();
   const systemSolid = useSystemSolid();

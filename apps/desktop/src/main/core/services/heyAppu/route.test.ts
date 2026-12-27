@@ -97,7 +97,7 @@ describe('routing a request', () => {
 });
 
 describe('the hand-off', () => {
-  it('sends to the bot by id or name, marks where it came from, and keeps AppuBot where it is', () => {
+  it('sends to the bot by id or name, marks where it came from, and keeps Zuby Agent where it is', () => {
     const h = setup({ defaultBot: 'b3' });
     expect(h.router.handoff('file my receipts', 'b1', 'voice')).toEqual({ botId: 'b1', threadId: 't-b1' });
     expect(h.router.handoff('find hotels', 'scout', 'typed')).toEqual({ botId: 'b3', threadId: 't-b3' });

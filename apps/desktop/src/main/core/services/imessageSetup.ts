@@ -1,6 +1,6 @@
 /**
  * Setting up a bot's iMessage line in the user's own Photon account, from one click: the sign-in (in a browser,
- * public OAuth client, PKCE), then the bot's own project ("AppuBot · <bot>", found again if it's there), then the
+ * public OAuth client, PKCE), then the bot's own project ("Zuby Agent · <bot>", found again if it's there), then the
  * shared line assigned to the user's own number or Apple ID. Photon allows one line per handle per project, so each
  * bot has a project and a number of its own. What it keeps sits in the channel's tokens in messengers.json
  * (owner-only, never on the wire): the client, its return address, the refresh token, the organization and project,
@@ -242,7 +242,7 @@ export class ImessageSetup {
     }
     // ours from before (another address, a lost secret, a create whose answer never came): gone, then one made afresh
     for (const d of all) if (d.destinationId === tk.hook || d.url === url) await api.deleteDestination(tk.project, d.destinationId).catch(() => undefined);
-    const made = await api.createDestination(tk.project, { url, name: 'AppuBot', events: DOORBELL_EVENTS });
+    const made = await api.createDestination(tk.project, { url, name: 'Zuby Agent', events: DOORBELL_EVENTS });
     if (!made.signingSecret) throw new Error('Photon gave no signing secret');
     this.setTokens(id, { hook: made.destination.destinationId, hookUrl: url, hookSecret: made.signingSecret });
   }

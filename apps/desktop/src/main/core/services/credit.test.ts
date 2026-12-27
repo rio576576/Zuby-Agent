@@ -1,6 +1,6 @@
 /**
  * The included Claude credit on a cloud computer (`services/credit.ts`): the backend's word
- * kept (the token on disk 0600, never in `SystemInfo`), the AppuBot AI agent offered as a Claude Code profile with
+ * kept (the token on disk 0600, never in `SystemInfo`), the Zuby Agent AI agent offered as a Claude Code profile with
  * the gateway environment, the defaults applied once (the default agent and the bots on plain Claude Code), a
  * status-only answer keeping the token, a rotated token restarting its chats, the credit going away moving the bots
  * back, and nothing of it on a Mac.
@@ -25,7 +25,7 @@ function make(deps: { cloud?: CloudDeps }) {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: async () => ({ shown: false, error: 'test' }),
-    version: '2026.11.05', hostName: deps.cloud ? 'AppuBot Cloud' : 'Test Mac', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '2026.11.05', hostName: deps.cloud ? 'Zuby Agent Cloud' : 'Test Mac', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null, ...deps,
   });
   return { root, core, runtime: () => runtime };
@@ -59,24 +59,24 @@ describe('the included credit on a cloud computer', () => {
     if (process.platform !== 'win32') expect(statSync(file).mode & 0o777).toBe(0o600);
     await s().providers.refresh([APPUBOT_AI_PROVIDER_ID]);
     const ai = s().providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)!;
-    expect(ai).toMatchObject({ name: 'AppuBot AI', authStatus: 'authenticated', auth: { state: 'logged_in', account: 'Claude included' }, profile: { of: 'claude-code', source: 'credit' } });
+    expect(ai).toMatchObject({ name: 'Zuby Agent AI', authStatus: 'authenticated', auth: { state: 'logged_in', account: 'Claude included' }, profile: { of: 'claude-code', source: 'credit' } });
     expect(ai.profile!.home).toBe(join(root, 'data', 'profiles', 'claude-code', 'appubot-ai'));
     expect(existsSync(ai.profile!.home)).toBe(true);
     expect(s().settings.get()).toMatchObject({ defaultProviderId: APPUBOT_AI_PROVIDER_ID, defaultModelId: 'claude-haiku-5-5' });
     expect(s().bots.list().every((b) => b.providerId === APPUBOT_AI_PROVIDER_ID && b.modelId === 'claude-haiku-5-5')).toBe(true);
-    // the runtime's hook: the gateway environment for AppuBot AI alone
+    // the runtime's hook: the gateway environment for Zuby Agent AI alone
     expect(runtime().hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toEqual({ ANTHROPIC_BASE_URL: 'https://cloud.test/v1/ai', ANTHROPIC_AUTH_TOKEN: 'ck_first', CLAUDE_CODE_DISABLE_FAST_MODE: '1', ANTHROPIC_MODEL: 'claude-haiku-5-5', ANTHROPIC_DEFAULT_OPUS_MODEL: 'claude-sonnet-5-5', ANTHROPIC_DEFAULT_FABLE_MODEL: 'claude-sonnet-5-5' });
     expect(runtime().hooks.secretEnv?.('claude-code')).toBeUndefined();
   });
 
-  it('keeps AppuBot AI to Sonnet and Haiku with no fast mode: other picks refused with words, old ones dropped', async () => {
+  it('keeps Zuby Agent AI to Sonnet and Haiku with no fast mode: other picks refused with words, old ones dropped', async () => {
     const bot = s().bots.create({ name: 'Picky', providerId: APPUBOT_AI_PROVIDER_ID } as never);
     expect(bot).toMatchObject({ providerId: APPUBOT_AI_PROVIDER_ID, modelId: 'claude-haiku-5-5', fast: false });
     expect(() => s().bots.update(bot.id, { modelId: 'claude-opus-5-5' })).toThrow(/Sonnet and Haiku only.*Opus 5\.5/);
     expect(() => s().bots.update(bot.id, { fast: true })).toThrow(/no fast mode/);
     expect(s().bots.update(bot.id, { modelId: 'claude-sonnet-5-5' }).modelId).toBe('claude-sonnet-5-5');
     expect(() => s().bots.create({ name: 'Big', providerId: APPUBOT_AI_PROVIDER_ID, modelId: 'claude-fable-5-1' } as never)).toThrow(/Sonnet and Haiku only/);
-    // moving a bot onto AppuBot AI: its Opus and fast mode stay behind
+    // moving a bot onto Zuby Agent AI: its Opus and fast mode stay behind
     const own = s().bots.create({ name: 'Own', providerId: 'claude-code', modelId: 'claude-opus-5-5', fast: true } as never);
     expect(s().bots.update(own.id, { providerId: APPUBOT_AI_PROVIDER_ID })).toMatchObject({ providerId: APPUBOT_AI_PROVIDER_ID, fast: false });
     expect(s().bots.get(own.id)!.modelId).toBeUndefined();

@@ -1,5 +1,5 @@
 name: Idea
-description: Something AppuBot could do, or do better.
+description: Something Zuby Agent could do, or do better.
 labels: [idea]
 body:
   - type: textarea
@@ -13,4 +13,4 @@ body:
     id: idea
     attributes:
       label: Your idea
-      description: How you'd like AppuBot to help. Sketches and examples welcome.
+      description: How you'd like Zuby Agent to help. Sketches and examples welcome.

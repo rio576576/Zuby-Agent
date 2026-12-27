@@ -20,7 +20,7 @@ export class SystemService {
   private watchTimer: ReturnType<typeof setInterval> | null = null;
   private offSettings: (() => void) | null = null;
   private lastHostsKey = '';
-  /** an AppuBot Cloud computer's state (`SystemInfo.cloud`), as the backend set it last; absent elsewhere */
+  /** an Zuby Agent Cloud computer's state (`SystemInfo.cloud`), as the backend set it last; absent elsewhere */
   private cloud: CloudStateFile | null = null;
   private cloudListeners = new Set<(info: CloudInfo, prev: CloudInfo | undefined) => void>();
 
@@ -28,7 +28,7 @@ export class SystemService {
     if (ctx.deps.cloud) this.cloud = this.readCloudState();
   }
 
-  /* ------------------------------------------------------- AppuBot Cloud */
+  /* ------------------------------------------------------- Zuby Agent Cloud */
 
   private cloudStatePath(): string { return join(systemDirOf(this.ctx.paths), 'cloud-state.json'); }
 
@@ -44,7 +44,7 @@ export class SystemService {
     return { state: 'ok', at: Date.now() };
   }
 
-  /** `SystemInfo.cloud`: on an AppuBot Cloud computer its state and public address; undefined elsewhere. */
+  /** `SystemInfo.cloud`: on an Zuby Agent Cloud computer its state and public address; undefined elsewhere. */
   cloudInfo(): CloudInfo | undefined {
     const c = this.ctx.deps.cloud;
     if (!c || !this.cloud) return undefined;
@@ -84,9 +84,9 @@ export class SystemService {
    * and to the services that pause on it (`onCloudState`: chat, routines, channels). Only on a cloud computer.
    */
   setCloudState(next: { state: CloudState; resetsAt?: number; logins?: CloudTeamLogins; credit?: CloudCreditSettings }): CloudInfo {
-    if (!this.ctx.deps.cloud) throw new RpcError('unsupported', 'Not an AppuBot Cloud computer');
+    if (!this.ctx.deps.cloud) throw new RpcError('unsupported', 'Not an Zuby Agent Cloud computer');
     const prev = this.cloudInfo();
-    // the included credit rides along (§6.13): kept by its own service, which offers or takes away the AppuBot AI agent
+    // the included credit rides along (§6.13): kept by its own service, which offers or takes away the Zuby Agent AI agent
     if (next.credit) this.ctx.s.credit?.apply(next.credit);
     const logins = next.logins ?? this.cloud?.logins;
     this.cloud = { state: next.state, ...(next.resetsAt !== undefined ? { resetsAt: next.resetsAt } : {}), ...(logins ? { logins } : {}), at: Date.now() };
@@ -118,14 +118,14 @@ export class SystemService {
   candidates(): NonNullable<SystemInfo['gateway']['candidates']> {
     const g = this.ctx.s.settings.get().gateway;
     if (g.bind === 'loopback') return [];
-    // AppuBot Connect isn't an address: its room and key ride SystemInfo.connect
+    // Zuby Agent Connect isn't an address: its room and key ride SystemInfo.connect
     return this.ctx.s.tailscale.hostsNow(lanAdmitted(g)).map((h) => ({ ...h, port: this.ctx.gateway.port }));
   }
 
   /**
    * Re-sends `system.updated` whenever this Mac's reachable addresses change (DHCP gave it a new Wi-Fi address,
    * Tailscale went on or off, local-network access was switched), so connected phones save the new list. A change also
-   * nudges AppuBot Connect: a relay socket that still looks open may have died with the old network.
+   * nudges Zuby Agent Connect: a relay socket that still looks open may have died with the old network.
    */
   watchNetwork(): void {
     if (this.watchTimer) return;

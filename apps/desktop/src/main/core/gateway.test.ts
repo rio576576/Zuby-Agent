@@ -93,9 +93,9 @@ describe('gateway', () => {
     expect(owner.role).toBe('owner');
     expect(() => SnapshotSchema.parse(owner.snapshot)).not.toThrow();
     const bots = await owner.call('bots.list');
-    expect(bots.map((b) => b.name)).toContain('Appu');
-    const appu = bots.find((b) => b.name === 'Appu')!;
-    expect(readFileSync(join(appu.workspace, 'CLAUDE.md'), 'utf8')).toContain('Appu');
+    expect(bots.map((b) => b.name)).toContain('Zuby');
+    const appu = bots.find((b) => b.name === 'Zuby')!;
+    expect(readFileSync(join(appu.workspace, 'CLAUDE.md'), 'utf8')).toContain('Zuby');
     expect(readFileSync(join(appu.workspace, 'MEMORY.md'), 'utf8')).toContain('Memory');
   });
 
@@ -242,7 +242,7 @@ describe('gateway', () => {
     ipad.close();
   });
 
-  it('keeps each phone’s AppuBot version, from pairing and from every connection', async () => {
+  it('keeps each phone’s Zuby Agent version, from pairing and from every connection', async () => {
     const info = await owner.call('pairing.start', {});
     const res = await fetch(`${base}/api/pair`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: info.code, device: { id: 'p3', name: 'Pixel', platform: 'android', appVersion: '2026.10.30' } }) });
     const body = await res.json() as { token: string; deviceId: string };
@@ -460,7 +460,7 @@ describe('gateway', () => {
     offNotes();
     expect(t).toMatchObject({ botId: helper.id, status: 'complete' });
     const intro = runtime.prompts[prompts]!.blocks.map((b) => (b.type === 'text' ? b.text : '')).join('\n');
-    expect(intro).toContain('This message is from AppuBot, not from the user');
+    expect(intro).toContain('This message is from Zuby Agent, not from the user');
     // it asks only what it doesn't know yet: a named bot with a job asks one or two questions that fit that job (never
     // its name or what it's for), then offers a first task
     expect(intro).toContain('Greet them as Helper');
@@ -499,7 +499,7 @@ describe('gateway', () => {
 
     const list = await agent.call('agent.bots.list');
     expect(list.find((b) => b.id === helper.id)).toMatchObject({ name: 'Helper', isYou: true, status: 'idle' });
-    const appu = list.find((b) => b.name === 'Appu')!;
+    const appu = list.find((b) => b.name === 'Zuby')!;
     expect(appu.isYou).toBe(false);
     const me = await agent.call('agent.bots.get', {});
     expect(me).toMatchObject({ isYou: true, bot: { id: helper.id }, models: [{ id: 'm1' }] });

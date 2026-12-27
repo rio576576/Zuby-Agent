@@ -4,14 +4,14 @@
  * way chat checks a pick: the agent installed, on and signed in, and the model in its catalog. A pick that fails the
  * check falls back for that run and the setting stays.
  *
- * - Fast paths: AppuBot AI (our cloud, the plan's credit), an Anthropic key (Messages API), an OpenAI key, an xAI key,
+ * - Fast paths: Zuby Agent AI (our cloud, the plan's credit), an Anthropic key (Messages API), an OpenAI key, an xAI key,
  *   OpenRouter, Groq and Google keys and the custom model servers (OpenAI's chat API), and the ChatGPT plan (a warm
  *   Codex app-server, Slow). A Claude subscription (`claude -p`, Slow) is built but not offered until the owner's
  *   terms call (`CLAUDE_CLI_PLANNER`). Cursor, Copilot and OpenCode's free models have no fast path.
- * - Automatic: AppuBot AI's Haiku when the plan can pay, else the first fast option the person has: an Anthropic key,
+ * - Automatic: Zuby Agent AI's Haiku when the plan can pay, else the first fast option the person has: an Anthropic key,
  *   an OpenAI key, the ChatGPT plan, an OpenRouter key.
- * - Fallback, per run: planner = the pick → AppuBot AI's Haiku → an Anthropic key's Haiku; fast checks = the pick →
- *   AppuBot AI's Haiku → the offline rules (which only ever ask more).
+ * - Fallback, per run: planner = the pick → Zuby Agent AI's Haiku → an Anthropic key's Haiku; fast checks = the pick →
+ *   Zuby Agent AI's Haiku → the offline rules (which only ever ask more).
  * - Never widen: a model whose company hasn't been agreed to (`settings.heyAppu.consent`) is left out, and named in
  *   `needsConsent` so the island can ask; a failed model never changes what the gate allows.
  */
@@ -53,7 +53,7 @@ export interface ModelDeps {
   inCatalog(agentId: string, modelId: string): boolean | undefined;
   /** the agent's own default model, when its catalog says */
   defaultModel?(agentId: string): string | undefined;
-  /** AppuBot AI's lane; null signed out */
+  /** Zuby Agent AI's lane; null signed out */
   lane: CloudLane | null;
   /** a custom model server by the provider key OpenCode knows it as, with its key */
   endpoint?(providerKey: string): { baseUrl: string; apiKey?: string; name?: string; api?: 'chat' | 'responses' | 'anthropic' } | undefined;
@@ -133,7 +133,7 @@ export async function plannerFor(pick: HeyAppuModelPick, deps: ModelDeps): Promi
   return { reason: 'no-fast-path' };
 }
 
-/** A picked agent and model as a fast check (AppuBot AI, an Anthropic key, OpenAI's Decisions), or why not. */
+/** A picked agent and model as a fast check (Zuby Agent AI, an Anthropic key, OpenAI's Decisions), or why not. */
 export function fastCheckFor(pick: HeyAppuModelPick, deps: ModelDeps): { decider: Decider; company: string } | { reason: string } {
   const base = providerBase(pick.providerId);
   if (pick.providerId === APPUBOT_AI_PROVIDER_ID) return deps.lane ? { decider: cloudDecider(deps.lane, claudeApiModel(pick.modelId)), company: 'Anthropic' } : { reason: 'signed-out' };
@@ -219,7 +219,7 @@ function anthropicKey(deps: ModelDeps): string | undefined {
 export class HeyAppuModels implements ModelResolver {
   constructor(private deps: ModelDeps) {}
 
-  /** Automatic's planner: AppuBot AI when the plan can pay, else the first fast option the person has */
+  /** Automatic's planner: Zuby Agent AI when the plan can pay, else the first fast option the person has */
   private async automatic(laneReady: boolean): Promise<PlannerModel | undefined> {
     const d = this.deps;
     if (d.lane && laneReady) return new AppubotAiPlanner(d.lane);
@@ -250,7 +250,7 @@ export class HeyAppuModels implements ModelResolver {
     const ready = await this.laneReady();
     let pickProblem: string | undefined;
 
-    // the planner: the pick (or Automatic), then AppuBot AI's Haiku, then an Anthropic key's Haiku
+    // the planner: the pick (or Automatic), then Zuby Agent AI's Haiku, then an Anthropic key's Haiku
     const chain: PlannerModel[] = [];
     if (s.planner) {
       const got = await plannerFor(s.planner, d);
@@ -269,7 +269,7 @@ export class HeyAppuModels implements ModelResolver {
       planners.push(m);
     }
 
-    // the fast checks: the pick, then AppuBot AI's Haiku, then the offline rules
+    // the fast checks: the pick, then Zuby Agent AI's Haiku, then the offline rules
     const checks: Decider[] = [];
     if (s.fastCheck) {
       const got = fastCheckFor(s.fastCheck, d);

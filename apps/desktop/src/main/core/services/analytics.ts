@@ -43,7 +43,7 @@ function stepsOf(msg: Message): { tools: number; computer: number } {
  *
  * The computer counts what runs here on its own (tasks, computer use, models and tokens, workflow and routine runs,
  * chat channels, the bot's browser, a phone's messages); the window counts what the person does in it (`trackFromWindow`
- * and `featureFromWindow`, through main's bridge). Signed in to AppuBot, the account is the profile and the paying
+ * and `featureFromWindow`, through main's bridge). Signed in to Zuby Agent, the account is the profile and the paying
  * account (their team's, else their own) the account group, so phone, web and computer are one person.
  */
 export class AnalyticsService {
@@ -128,7 +128,7 @@ export class AnalyticsService {
     if ((ANALYTICS_FEATURES as readonly string[]).includes(feature)) this.featureUsed(feature as AnalyticsFeature);
   }
 
-  /** profile traits (the onboarding's "Where did you hear about AppuBot?"), kept until the person signs in */
+  /** profile traits (the onboarding's "Where did you hear about Zuby Agent?"), kept until the person signs in */
   setTraits(traits: ProfileTraits | Record<string, unknown>): void {
     const clean = cleanProfileTraits(traits as Record<string, unknown>);
     if (!this.client || !Object.keys(clean).length) return;
@@ -182,7 +182,7 @@ export class AnalyticsService {
     this.client.featureUsed('workflows');
   }
 
-  /** the signed-in AppuBot account: the profile from here on, and the account paying for it the group */
+  /** the signed-in Zuby Agent account: the profile from here on, and the account paying for it the group */
   private account(view: CloudAccountView): void {
     const c = this.client;
     if (!c) return;

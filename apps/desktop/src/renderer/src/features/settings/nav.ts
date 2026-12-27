@@ -202,7 +202,7 @@ export let ON_DEVICE_TITLE = '';
 export let LIVE_VOICE_TITLE = '';
 export let HEAR_WITH_TITLE = '';
 export let READ_WITH_TITLE = '';
-/** Settings › Permissions: what AppuBot needs the system to allow (the chat's notices open it) */
+/** Settings › Permissions: what Zuby Agent needs the system to allow (the chat's notices open it) */
 export let PERMISSIONS_TITLE = '';
 /** Settings › Usage's groups */
 export let USAGE_TITLE = '';
@@ -240,7 +240,7 @@ export let KEEP_LOGS_TITLE = '';
 export let API_KEYS_TITLE = '';
 export let API_MCP_TITLE = '';
 /** where the API and the MCP mode are written up */
-export const API_DOCS_URL = 'https://github.com/sarthakguptadev/AppuBot/blob/main/docs/api.md';
+export const API_DOCS_URL = 'https://github.com/    rio576576/Zuby Agent/blob/main/docs/api.md';
 /** Settings › Backups' groups */
 export let BACKUPS_TITLE = '';
 export let BACKUPS_SAVED_TITLE = '';

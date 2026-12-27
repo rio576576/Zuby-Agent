@@ -147,7 +147,7 @@ export default {
   'telegram.routines.none': '{name} heeft er nog geen. Vraag hem om een, zoals „stuur me elke werkdag om 9 uur het nieuws”.',
   'telegram.routines.pause': 'Pauzeren',
   'telegram.routines.resume': 'Hervatten',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent probeert het opnieuw.',
   'telegram.error.tokenElsewhere': 'Deze Telegram-bot is verbonden met een andere Zuby Agent-computer. Ontkoppel hem daar eerst en verbind hem dan hier.',
   'telegram.error.noPublicUrl': 'Wachten op het Zuby Agent Cloud-adres van deze computer.',
@@ -615,7 +615,7 @@ export default {
   'main.github.noKeygen': 'ssh-keygen is niet geïnstalleerd op deze computer, dus er kan geen SSH-sleutel worden gemaakt.',
   'main.github.sshDir': 'Kon ~/.ssh niet aanmaken: {error}',
   'main.github.keyFailed': 'Kon geen SSH-sleutel maken: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect is nu vol. Het blijft het proberen.',
   'main.connect.relayBusy': 'Zuby Agent Connect is nu druk. Het blijft het proberen.',
   'main.connect.rateLimited': 'Zuby Agent Connect vroeg deze computer het rustiger aan te doen. Het probeert het zo opnieuw.',
@@ -664,7 +664,7 @@ export default {
   'main.deviceLogin.noToken': '{name} gaf geen token. Begin opnieuw met aanmelden.',
   'main.deviceLogin.tokenRefused': '{name} accepteerde de token niet.',
   'main.deviceLogin.keepFailed': 'Kon de token niet bewaren: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'Meld je eerst aan bij Zuby Agent.',
   'main.cloudAccount.manageElsewhere': 'Beheer je Zuby Agent-account vanuit Zuby Agent op je telefoon of computer.',
   'main.cloudAccount.signInFailed': 'Aanmelden bij Zuby Agent is niet afgerond: {error}',
@@ -684,7 +684,7 @@ export default {
   'main.authReturn.notThisSignIn': 'Dat adres hoort niet bij deze aanmelding. Begin opnieuw en plak het adres waarop de laatste pagina eindigde.',
   'main.authReturn.refused': 'De agent accepteerde deze aanmelding niet ({status}). Begin opnieuw.',
   'main.authReturn.ended': 'De aanmelding was hier al beëindigd. Begin opnieuw.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Een Zuby Agent-computer leent zijn bestanden niet op deze manier uit.',
   'main.macLink.loopback': 'Deze computer is ingesteld om alleen zichzelf te antwoorden (Instellingen › Apparaten), dus niets anders kan bij zijn bestanden.',
   'main.macLink.connectOff': 'Zuby Agent Connect staat uit op deze computer (Instellingen › Apparaten). Zet het aan zodat je Zuby Agent-computer bij deze bestanden kan.',

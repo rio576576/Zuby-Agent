@@ -119,7 +119,7 @@ export function DataPage() {
   );
 }
 
-/** About: the version and its update, where AppuBot lives outside the app, what each update brought, and the credits at the foot. */
+/** About: the version and its update, where Zuby Agent lives outside the app, what each update brought, and the credits at the foot. */
 export function AboutPage() {
   const t = useT();
   return (

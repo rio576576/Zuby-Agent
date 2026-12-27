@@ -7,7 +7,7 @@
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution (apps/desktop/scripts/licenses/RareUI.txt).
  *
  * The grid, its sweep, the tooltip, the panel, the avatars' shared-layout flight, the chevron and every spring are
- * Rare UI's. Changed for AppuBot's Usage page (features/settings/sections/Usage.tsx): nothing is fetched (Rare UI
+ * Rare UI's. Changed for Zuby Agent's Usage page (features/settings/sections/Usage.tsx): nothing is fetched (Rare UI
  * reads a GitHub user's calendar and events from the network; this takes its days and its top rows from the caller,
  * so nothing leaves the computer); the heading and each day's words are the caller's (`heading`, `describe`), a top
  * row's count is any text ("1.2M") and it has no link; a day may be `unknown` (nothing was counted then: drawn

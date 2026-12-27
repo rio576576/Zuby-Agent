@@ -81,7 +81,7 @@ describe('host lists', () => {
   });
 });
 
-describe('AppuBot Connect URLs', () => {
+describe('Zuby Agent Connect URLs', () => {
   const room = 'abcdefghijklmnopqrstuvwxyz';
   test('a room as a base URL, and back', () => {
     expect(connectUrl(room)).toBe(`connect://${room}`);

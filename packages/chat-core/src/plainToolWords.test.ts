@@ -12,7 +12,7 @@ const tool = (title: string, rawInput?: unknown, kind: ToolCallPart['kind'] = 'o
 });
 const WORKFLOW_TOOLS = ['list_workflows', 'get_workflow', 'create_workflow', 'update_workflow', 'edit_workflow', 'run_workflow', 'list_workflow_runs'];
 
-describe("AppuBot's own tools, however an agent names them", () => {
+describe("Zuby Agent's own tools, however an agent names them", () => {
   it('knows the bridge tool behind every raw title', () => {
     for (const title of ['mcp__appubot__get_workflow', 'mcp.appubot.get_workflow', 'mcp/appubot/get_workflow', 'mcp:appubot:get_workflow', 'appubot.get_workflow', 'appubot__get_workflow', 'appubot_get_workflow']) {
       expect(bridgeTool(title), title).toBe('get_workflow');

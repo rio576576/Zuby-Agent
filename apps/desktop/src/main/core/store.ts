@@ -39,7 +39,7 @@ function renameRetrying(from: string, to: string): void {
 }
 
 /**
- * Folders whose files are written only while `check()` says the folder is the right one (AppuBot Cloud's system
+ * Folders whose files are written only while `check()` says the folder is the right one (Zuby Agent Cloud's system
  * folder, `CorePaths.systemDir`: made by root at boot, so a write never makes it again, and never writes into
  * something else put in its place). A write there while `check()` is false throws (a `JsonFile` tries again later).
  */
@@ -196,7 +196,7 @@ export class JsonFile<T> {
 /** a phone's registration for notifications (`devices.setPush`): its FCM token stays here, never on the wire */
 export interface StoredPush extends PushRegistration { at: number }
 /**
- * `memberId`/`memberEmail`: on a team's AppuBot Cloud computer, the team member (the backend's account id and email)
+ * `memberId`/`memberEmail`: on a team's Zuby Agent Cloud computer, the team member (the backend's account id and email)
  * this device was paired for, so removing them revokes every device of theirs. Never sent
  * on the wire.
  */
@@ -219,7 +219,7 @@ export interface StoredMessenger extends Omit<Messenger, 'signedIn' | 'pending'>
 /** The Composio sign-in: the OAuth client it was made with and its tokens (owner-only file; never sent anywhere). */
 export interface StoredComposioAuth { clientId: string; accessToken: string; refreshToken?: string; expiresAt: number; account?: string }
 /**
- * apps.json: the OAuth client AppuBot registered with Composio (per redirect URI: the gateway's port), the sign-in,
+ * apps.json: the OAuth client Zuby Agent registered with Composio (per redirect URI: the gateway's port), the sign-in,
  * the apps with an ACTIVE connection as last seen (what the bots follow), the apps listed each refresh, and when the
  * whole directory was last looked through for connections made elsewhere.
  */
@@ -242,7 +242,7 @@ export interface StoredApps {
 /** One app on its own server: added (it needs no sign-in) or signed in with the person's own account. */
 export interface StoredDirectApp {
   addedAt: number;
-  /** AppuBot as that server's sign-in knows it, registered once per return address */
+  /** Zuby Agent as that server's sign-in knows it, registered once per return address */
   client?: { clientId: string; clientSecret?: string; authMethod: string; redirectUri: string };
   /** where to sign in and renew, as the server said when the client was registered */
   at?: { resource: string; authorizeUrl: string; tokenUrl: string; registerUrl?: string; scopes: string[] };
@@ -282,7 +282,7 @@ export interface ThreadStoreOptions {
 }
 
 /**
- * A thread's modes cut to the ones AppuBot offers for its agent (lists saved before a change keep the old ones), and
+ * A thread's modes cut to the ones Zuby Agent offers for its agent (lists saved before a change keep the old ones), and
  * its mode moved onto one of them (Auto for an older Ask permissions).
  */
 function withOfferedModes(t: Thread): Thread {
@@ -293,7 +293,7 @@ function withOfferedModes(t: Thread): Thread {
 }
 
 /**
- * AppuBot AI (the launch bonus) runs Sonnet and Haiku at the standard speed only: a thread or bot saved before that
+ * Zuby Agent AI (the launch bonus) runs Sonnet and Haiku at the standard speed only: a thread or bot saved before that
  * keeps none of the other models in its lists or pick, and no fast mode (the session would refuse them anyway).
  */
 function creditTidyThread(t: Thread): Thread {
@@ -653,7 +653,7 @@ export class Store {
   libraryFolders: JsonFile<LibraryFoldersFile>;
   threads: ThreadStore;
 
-  /** `systemDir`: where the computer's own state goes (AppuBot Cloud: `CorePaths.systemDir`); default `dataDir` */
+  /** `systemDir`: where the computer's own state goes (Zuby Agent Cloud: `CorePaths.systemDir`); default `dataDir` */
   constructor(public readonly dataDir: string, log: Logger = silentLogger, systemDir = dataDir) {
     mkdirSync(dataDir, { recursive: true });
     sweepStaleTmp(dataDir);
@@ -667,7 +667,7 @@ export class Store {
       return p.success
         ? {
           ...p.data, chatView: 'answers', defaultModeId: toOfferedMode(p.data.defaultProviderId, p.data.defaultModeId) || LEVEL_MODE_ID.ask,
-          // AppuBot AI (the launch bonus) as the default agent: Sonnet or Haiku only
+          // Zuby Agent AI (the launch bonus) as the default agent: Sonnet or Haiku only
           ...(p.data.defaultProviderId === APPUBOT_AI_PROVIDER_ID && p.data.defaultModelId && !creditModelAllowed(p.data.defaultModelId) ? { defaultModelId: '' } : {}),
         }
         : SettingsSchema.parse({});

@@ -1,4 +1,4 @@
-/** One Telegram bot wired to one AppuBot bot: long polling or a webhook, its messages into the bot's chat, replies and files back (see channels.ts). */
+/** One Telegram bot wired to one Zuby Agent bot: long polling or a webhook, its messages into the bot's chat, replies and files back (see channels.ts). */
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
@@ -87,7 +87,7 @@ export class TelegramRunner {
   }
 
   /**
-   * Start the Telegram bot. `retry` marks a start of AppuBot's own (a scheduled try, a wake): it gives way to a bot
+   * Start the Telegram bot. `retry` marks a start of Zuby Agent's own (a scheduled try, a wake): it gives way to a bot
    * already up and keeps counting tries; the user's own start counts from the first again.
    */
   start(retry = false): Promise<void> {
@@ -114,11 +114,11 @@ export class TelegramRunner {
       // the "/" menu next to the message field
       void bot.api.setMyCommands([...TELEGRAM_COMMANDS]).catch((e) => this.ctx.log.warn('telegram: setting the command menu failed', errMsg(e)));
       this.tgId = me.id;
-      // the token in use on another AppuBot computer: a Mac finds the cloud's webhook, the cloud another's; neither
+      // the token in use on another Zuby Agent computer: a Mac finds the cloud's webhook, the cloud another's; neither
       // takes it over (polling would delete the webhook silently, and a second webhook would steal the updates). It
       // looks again now and then, and listens once the other computer has let it go.
       const info = await bot.api.getWebhookInfo();
-      // only a computer AppuBot hosts has a public address for a webhook: a person's own server polls, as a Mac does
+      // only a computer Zuby Agent hosts has a public address for a webhook: a person's own server polls, as a Mac does
       const cloud = hosted(this.ctx.deps);
       if (info.url && !(cloud && cloud.publicUrl && info.url.startsWith(this.webhookUrl(cloud.publicUrl)))) {
         this.ctx.log.warn(`telegram ${this.id}: the token has a webhook elsewhere (${info.url.replace(/\/telegram\/.*$/, '/…')})`);
@@ -188,7 +188,7 @@ export class TelegramRunner {
   }
 
   /**
-   * The token is held by another AppuBot computer: the status says so, and this one looks again every
+   * The token is held by another Zuby Agent computer: the status says so, and this one looks again every
    * `ChannelsService.elsewhereRetryMs`, listening once the other has let it go (its webhook gone, its polling stopped).
    */
   private elsewhere(username?: string): void {
@@ -198,7 +198,7 @@ export class TelegramRunner {
     this.scheduleRetryIn(this.svc.elsewhereRetryMs);
   }
 
-  /** The next start of AppuBot's own, unless the bot was switched off meanwhile. */
+  /** The next start of Zuby Agent's own, unless the bot was switched off meanwhile. */
   private scheduleRetry(): boolean {
     const delays = this.svc.retryDelays;
     if (delays.length === 0) return false;
@@ -606,7 +606,7 @@ export class TelegramRunner {
     }
   }
 
-  /** One Telegram file into AppuBot's files (and the bot's inbox), by id. */
+  /** One Telegram file into Zuby Agent's files (and the bot's inbox), by id. */
   private async download(f: TgMedia, threadId: string): Promise<string> {
     const tg = this.tg;
     const token = this.stored().token;
@@ -816,7 +816,7 @@ export class TelegramRunner {
     if (!this.tg) return;
     this.stopTyping(chatId);
     if (q.form?.kind === 'vault') {
-      // a Vault card's secrets are typed into AppuBot itself, never into a chat with Telegram's servers in it
+      // a Vault card's secrets are typed into Zuby Agent itself, never into a chat with Telegram's servers in it
       const reason = q.form.vault?.reason ? `\n${q.form.vault.reason}` : '';
       await this.tg.api.sendMessage(chatId, `🔐 ${q.question}${reason}\n\n${t('telegram.ask.vault')}`).catch(() => undefined);
       return;

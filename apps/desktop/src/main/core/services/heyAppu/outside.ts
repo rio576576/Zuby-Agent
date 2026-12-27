@@ -10,7 +10,7 @@
  *   is refused (told to try again later) until the first lets go or has been idle `CONTROL_IDLE_MS` with nothing
  *   running. Looking and reading never need it.
  * - **Models stay the person's.** A caller may name a planner only when it is the one picked in Settings › Hey Appu,
- *   AppuBot AI (already the fallback), or a model server on this computer: the screen never goes anywhere the person
+ *   Zuby Agent AI (already the fallback), or a model server on this computer: the screen never goes anywhere the person
  *   didn't set up. Companies still need the person's yes, as for every run.
  * - **The screen goes out only with a yes.** Showing it to an outside agent asks once, like any company.
  */

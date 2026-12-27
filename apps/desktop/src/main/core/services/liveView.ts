@@ -5,7 +5,7 @@
  *
  * Two ways to watch. Pictures (`computer.live`, every device): each watcher gets its own JPEGs, at a size and quality
  * for its link (`TIERS`), only when the screen changed (`display_stream_frame`), and no more than `WINDOWS` ahead of
- * the pictures it has confirmed showing (`computer.liveAck`): a slow link (AppuBot Connect through its relay) gets
+ * the pictures it has confirmed showing (`computer.liveAck`): a slow link (Zuby Agent Connect through its relay) gets
  * fewer pictures instead of a queue that grows, and on `auto` a link slow to confirm steps down a size, a quick one
  * back up. Video (`computer.liveVideo`, a device that asks with `computer.watch {video}`): the helper encodes the
  * display as H.264 (`display_video_start`, LiveVideo.swift; hardware, low-latency, a still screen sends nothing) and
@@ -20,7 +20,7 @@
  * its finger at once. Pure parts (`stepTier`, `stepVideoTier`, `videoGate`, `videoBudget`, `toPoint`, `cursorOn`) are
  * tested.
  *
- * Elsewhere than a Mac the pictures come from `CoreDeps.liveScreen` (a `ScreenSource`: on the AppuBot Cloud computer
+ * Elsewhere than a Mac the pictures come from `CoreDeps.liveScreen` (a `ScreenSource`: on the Zuby Agent Cloud computer
  * an RFB client to its own Xvnc, in its gateway), paced and tiered the same way, and the
  * watcher's input goes out through the computer-use backend's desktop scope (`ComputerService.userAct`: Cua on X11),
  * pixels of the display being the picture's own coordinates. Video stays the helper's. Nothing of it runs until a
@@ -47,7 +47,7 @@ const FIXED: Record<Exclude<LiveQuality, 'auto'>, number> = { best: 0, balanced:
 /** devices always get the best picture (`settings.computer.liveQuality` is no longer offered)... */
 export const LIVE_MODE: LiveQuality = 'best';
 /**
- * ...except through AppuBot Connect's relay: a picture can't cross it faster than its round trip, and best ones
+ * ...except through Zuby Agent Connect's relay: a picture can't cross it faster than its round trip, and best ones
  * (~0.3-0.5 MB) four at a time backed it up until it closed the phone (a "network error" mid-watch). There each link
  * finds its own size from how fast it confirms (`auto`, starting at 1024 px).
  */
@@ -64,7 +64,7 @@ const START: Record<NetRoute, number> = { local: 0, lan: 0, tailscale: 1, connec
 
 /**
  * pictures sent ahead of the last one the device confirmed: more on a distant link, whose confirmations take a whole
- * round trip (over AppuBot Connect's relay, half a second or more) and would otherwise cap the pictures a second
+ * round trip (over Zuby Agent Connect's relay, half a second or more) and would otherwise cap the pictures a second
  */
 export const WINDOWS: Record<NetRoute, number> = { local: 2, lan: 2, tailscale: 3, connect: 4, cloud: 4 };
 /** at most this many pictures a second to one device */
@@ -296,7 +296,7 @@ export function cursorOn(b: Bounds, p: { x: number; y: number } | undefined): { 
 }
 
 /**
- * A bot's own screen on your AppuBot computer (`botScreens.ts`): its pictures come from that screen's source, and a
+ * A bot's own screen on your Zuby Agent computer (`botScreens.ts`): its pictures come from that screen's source, and a
  * watcher's hand and Take control are that screen's `ComputerService`'s. Never the Mac's helper.
  */
 export interface OwnScreen {
@@ -318,7 +318,7 @@ export class LiveViewService {
   private checkTimer: ReturnType<typeof setInterval> | null = null;
   /** a keyframe asked of the helper and not come yet (since when) */
   private keyAskedAt = 0;
-  /** this helper can't stream video (an older build): pictures for everyone until AppuBot restarts */
+  /** this helper can't stream video (an older build): pictures for everyone until Zuby Agent restarts */
   private videoUnsupported = false;
   /** what the helper last said stops the video (the screen locked) */
   private videoBlocked: 'locked' | null = null;

@@ -12,7 +12,7 @@ import { Cdp, launchChrome, sleep } from '../apps/desktop/bench/lib/cdp.mjs';
 const out = process.argv[2];
 if (!out) throw new Error('usage: node scripts/readme-badges.mjs <out dir>');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = process.env.GITHUB_REPOSITORY ?? 'sarthakguptadev/AppuBot';
+const REPO = process.env.GITHUB_REPOSITORY ?? '    rio576576/Zuby Agent';
 const headers = { accept: 'application/vnd.github+json', ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) };
 const api = async (path) => {
   const res = await fetch(`https://api.github.com/${path}`, { headers });
@@ -52,7 +52,7 @@ const BADGES = [
   ['downloads', { stroke: ARROW }, ['#1a7f37', '#3fb950'], 'Downloads', compact],
   ['license', { stroke: SCALES }, ['#8250df', '#a371f7'], 'Licence', 'Apache 2.0'],
   ['x-appubot', { fill: X }, null, '', '@appudotbot'],
-  ['x-sarthakguptadev', { fill: X }, null, '', '@sarthakguptadev'],
+  ['x-    rio576576', { fill: X }, null, '', '@    rio576576'],
   ['sponsor', { stroke: HEART }, ['#bf3989', '#db61a2'], '', 'Sponsor'],
 ];
 // the README's own page colours: dark buttons on the light page, light ones on the dark page

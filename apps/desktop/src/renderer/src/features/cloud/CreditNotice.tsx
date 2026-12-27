@@ -1,6 +1,6 @@
 /**
  * The included Claude credit (a limited-time launch bonus) in the chat: no meter (usage is
- * only in Settings › Cloud), just a short notice above the composer once AppuBot AI can't spend it (the month's credit
+ * only in Settings › Cloud), just a short notice above the composer once Zuby Agent AI can't spend it (the month's credit
  * is used up, or the bonus has ended for everyone), with the one thing that helps: the user's own account, signed in
  * from Settings › Agents. It reads what the cloud computer itself says (`SystemInfo.cloud.credit`, fresh every
  * heartbeat), never the token.
@@ -19,7 +19,7 @@ export function useCredit(providerId: string | undefined) {
   return isAppubotAi(providerId) && credit ? credit : undefined;
 }
 
-/** the chat shows this (ThreadView) while its agent is AppuBot AI and the credit can't be spent (used up, or the bonus ended) */
+/** the chat shows this (ThreadView) while its agent is Zuby Agent AI and the credit can't be spent (used up, or the bonus ended) */
 export function useCreditExhausted(providerId: string | undefined): boolean {
   const credit = useCredit(providerId);
   return !!credit?.exhausted || !!credit?.ended;

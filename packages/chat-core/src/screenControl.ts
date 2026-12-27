@@ -1,6 +1,6 @@
 /**
  * Live view's Watching / Take control, as every app shows it (the phone's live view, the desktop app's screen viewer;
- * only the AppuBot apps: nothing of it is drawn on the computer's own screen or served as a page): a pill at the bottom of the screen with what you
+ * only the Zuby Agent apps: nothing of it is drawn on the computer's own screen or served as a page): a pill at the bottom of the screen with what you
  * are doing and one button, and the line a chat shows while its bot's computer step waits. One person at a time has
  * control; while they do, every bot's computer use waits, and control goes back on Watching, on leaving, or after
  * CONTROL_IDLE_MS without input (the last CONTROL_WARN_MS count down, with Keep control).
@@ -9,7 +9,7 @@ import { CONTROL_WARN_MS, type ComputerStatus, type ScreenControl, type ScreenWa
 import { t } from './i18n';
 
 /**
- * The screen a thread's bot uses the computer on: its own (your AppuBot computer, `ComputerStatus.screens`) while it
+ * The screen a thread's bot uses the computer on: its own (your Zuby Agent computer, `ComputerStatus.screens`) while it
  * works or waits there, else the computer's own. A chat's "working", its wait line and who has control are that
  * screen's.
  */

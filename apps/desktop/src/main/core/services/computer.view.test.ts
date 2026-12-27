@@ -308,7 +308,7 @@ describe('what comes back after acting', () => {
     expect(r.text).not.toContain('as you last read them');
   });
 
-  it('leaves AppuBot behind when a turn Hey Appu handed over ends, and brings it forward after any other', async () => {
+  it('leaves Zuby Agent behind when a turn Hey Appu handed over ends, and brings it forward after any other', async () => {
     const deps = (core.services.computer as unknown as { ctx: { deps: { showApp?: (threadId: string) => void } } }).ctx.deps;
     const was = deps.showApp;
     const shown: string[] = [];

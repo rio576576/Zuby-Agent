@@ -348,7 +348,7 @@ export class CloudBrain {
     const chat = this.kept.chats.find((c) => c.id === n.chatId);
     const bot = this.kept.bots.find((b) => b.id === chat?.botId);
     this.deps.notify({
-      title: cloudNoticeTitle(kind, bot?.name ?? 'AppuBot'),
+      title: cloudNoticeTitle(kind, bot?.name ?? 'Zuby Agent'),
       level: kind === 'failed' ? 'error' : kind === 'needs-you' ? 'warning' : 'success',
       about: kind === 'needs-you' ? 'question' : kind,
       computer: 'cloud', threadId: n.chatId,

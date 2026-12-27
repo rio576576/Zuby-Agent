@@ -1,5 +1,5 @@
 /**
- * What the channel (SECURE_PATH, AppuBot Connect) costs a stranger, and what it holds: a stream must prove it's a
+ * What the channel (SECURE_PATH, Zuby Agent Connect) costs a stranger, and what it holds: a stream must prove it's a
  * paired phone soon after READY (its WebSocket signs in, or a request with its token succeeds) or it is let go, an idle
  * one is let go too, a request body that stops coming frees its place; an address gets a few channel sockets at once and
  * a few new ones a minute; `/api/pair` reads small bodies only and counts tries per address (an IPv6 /64 as one), an

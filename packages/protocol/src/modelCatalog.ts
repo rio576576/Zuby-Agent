@@ -32,7 +32,7 @@ export const CatalogModelSchema = z.object({
   isDefault: z.boolean().optional(),
   /** an older model its agent still offers */
   isLegacy: z.boolean().optional(),
-  /** the account's plan doesn't have it (Claude on AppuBot AI, on Free): shown as locked, and a tap shows the plans */
+  /** the account's plan doesn't have it (Claude on Zuby Agent AI, on Free): shown as locked, and a tap shows the plans */
   locked: z.literal(true).optional(),
   /**
    * The model's options that are rows of its agent's session, each choice with the id the model runs by at it

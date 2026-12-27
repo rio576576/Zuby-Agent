@@ -21,7 +21,7 @@ const steps = (who: string, Who: string) => [
   { icon: Sparkles, title: t('skills.teach.step.writes', { name: Who }), body: t('skills.teach.step.writes.body') },
 ];
 
-/** your AppuBot computer: it records what you do on its screen, shown here */
+/** your Zuby Agent computer: it records what you do on its screen, shown here */
 const screenSteps = (who: string, Who: string) => [
   { icon: PenLine, title: t('skills.teach.step.name'), body: t('skills.teach.step.name.body') },
   { icon: MousePointerClick, title: t('skills.teach.step.screen'), body: t('skills.teach.step.screen.body', { name: who }) },
@@ -50,7 +50,7 @@ export function TeachDialog({ open, onClose }: { open: boolean; onClose: () => v
   const [busy, setBusy] = useState(false);
   /** Windows/Linux: why recording can't run here (null: it can, or not asked yet) */
   const [noRecording, setNoRecording] = useState<string | null>(null);
-  /** your AppuBot computer: it records through its screen (the desktop view opens in teach mode) */
+  /** your Zuby Agent computer: it records through its screen (the desktop view opens in teach mode) */
   const [throughScreen, setThroughScreen] = useState(false);
   const onCloud = activeComputer() === 'cloud';
   const onDemand = useBrainComputer(useCloudLink((s) => s.team)) && onCloud;
@@ -68,7 +68,7 @@ export function TeachDialog({ open, onClose }: { open: boolean; onClose: () => v
     // asked again for the computer on screen each time it opens: what another one said (it can't record) doesn't carry over
     setNoRecording(null);
     setThroughScreen(false);
-    // a Mac records with its helper; any other computer (a PC, your AppuBot computer) says how it records
+    // a Mac records with its helper; any other computer (a PC, your Zuby Agent computer) says how it records
     if (!open || (IS_MAC && !onCloud)) return;
     let live = true;
     rpc('teach.support').then(
@@ -100,7 +100,7 @@ export function TeachDialog({ open, onClose }: { open: boolean; onClose: () => v
     setState({ teach: session });
     featureUsed('teach');
     onClose();
-    // the demo is given on your AppuBot computer's screen: it opens here, taken over, mirroring what you do
+    // the demo is given on your Zuby Agent computer's screen: it opens here, taken over, mirroring what you do
     if (throughScreen) void openBotComputer(botId, { teach: true });
   };
 

@@ -1,5 +1,5 @@
 /**
- * Whose logins a bot runs on, on a team's AppuBot Cloud computer (§6.11, review S7): on "each person uses their own"
+ * Whose logins a bot runs on, on a team's Zuby Agent Cloud computer (§6.11, review S7): on "each person uses their own"
  * every member's bots run their agents with that member's own home (`loginHome`), keys, Vault and apps; nobody reads
  * another's; switching to shared moves every bot onto the computer's own set with its conversation resumed, and back.
  */

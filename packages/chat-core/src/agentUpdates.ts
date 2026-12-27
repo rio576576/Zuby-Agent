@@ -1,7 +1,7 @@
 /**
  * Agent updates, told in the app: the computer checks
  * its agents' CLIs at launch and every hour (core `providerUpdates.ts`); the app raises one notice per agent whose newer
- * version AppuBot can install, which then carries the update itself (Update, Updating…, done or Try again).
+ * version Zuby Agent can install, which then carries the update itself (Update, Updating…, done or Try again).
  *
  * When it shows: on opening the app (the first list it sees), and while it's open, when an agent's offer first appears
  * or moves to a newer version. Not for every agent on the computer: only ones that are on and that a bot (or new bots)
@@ -35,7 +35,7 @@ export function agentsInUse(bots: readonly Pick<Bot, 'providerId'>[], settings: 
 }
 
 /**
- * The updates worth offering: an installed agent that is on, used here, with a newer version out that AppuBot can
+ * The updates worth offering: an installed agent that is on, used here, with a newer version out that Zuby Agent can
  * install itself (a registry agent, or a CLI whose way of updating it knows), and no update running.
  */
 export function agentUpdateOffers(

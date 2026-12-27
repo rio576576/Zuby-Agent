@@ -237,7 +237,7 @@ describe('Private mode', () => {
     return { h, helper };
   }
 
-  it('binds the stream to the app and its start time, leaving AppuBot out', async () => {
+  it('binds the stream to the app and its start time, leaving Zuby Agent out', async () => {
     const { h } = await privateHelper();
     expect(h.calls[0]).toEqual({ cmd: 'ha_stream_start', params: { see_appu: false, exclude_pids: [99], private: { pid: 42, started_at: shared.startedAt } } });
   });

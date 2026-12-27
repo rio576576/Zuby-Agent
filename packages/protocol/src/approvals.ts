@@ -5,7 +5,7 @@
  * Levels, from the most careful: Ask (asks before it changes anything or runs anything), Edits (file edits go
  * through, commands and sends are asked), Auto (the agent's own judgement, asking when unsure) and Full (nothing is
  * asked). Bots, threads and Settings' default store a level as Claude Code's mode id (`LEVEL_MODE_ID`); Codex has
- * modes of its own for each, and every other agent is on AppuBot's own approvals, which apply the level themselves.
+ * modes of its own for each, and every other agent is on Zuby Agent's own approvals, which apply the level themselves.
  */
 
 export type ApprovalLevel = 'ask' | 'edits' | 'auto' | 'full';
@@ -203,7 +203,7 @@ function check(script: string, home: string | undefined, depth: number): FloorRe
 }
 
 /**
- * Why AppuBot refuses `command` at every approval level, Full included, or undefined when it may run (as far as this
+ * Why Zuby Agent refuses `command` at every approval level, Full included, or undefined when it may run (as far as this
  * floor goes: the level decides the rest). The floor is only the unrecoverable: wiping or formatting a disk, deleting
  * the disk, a home or system folders recursively (`rm -rf ~`, `rm -rf /`, `find / -delete`, moving them away),
  * locking them with a recursive chmod or chown, fork bombs and killing every process. `home` is the user's home

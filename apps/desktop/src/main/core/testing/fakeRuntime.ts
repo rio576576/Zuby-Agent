@@ -82,7 +82,7 @@ export class FakeRuntime implements AgentRuntime {
   detections = 0;
   /** what the handshake knows of an agent's sign-in, for agents without a login check (set: overrides the fakes' `authenticated`) */
   authStatuses = new Map<string, ProviderStatus['authStatus']>();
-  /** agents whose CLI isn't on this fake computer (an AppuBot Cloud computer before `providers.install`) */
+  /** agents whose CLI isn't on this fake computer (an Zuby Agent Cloud computer before `providers.install`) */
   notInstalled = new Set<string>();
   /** what a probe says about session/load (a real probe can't tell before a session ran) */
   loadSessionCap = true;
@@ -121,7 +121,7 @@ export class FakeRuntime implements AgentRuntime {
     if (this.gate) await this.gate;
     const info: SessionInfo = {
       id, providerId: opts.providerId, cwd: opts.cwd, state: 'ready',
-      // like the real runtime: an agent without permission levels of its own is on AppuBot's two choices
+      // like the real runtime: an agent without permission levels of its own is on Zuby Agent's two choices
       ...(hasPermissionModes(opts.providerId)
         ? { modes: [{ id: 'default', name: 'Default' }, { id: 'plan', name: 'Plan' }], currentModeId: 'default' }
         : { modes: APPROVAL_MODES.map((m) => ({ ...m })), currentModeId: opts.modeId === 'auto' ? 'auto' : 'bypassPermissions' }),

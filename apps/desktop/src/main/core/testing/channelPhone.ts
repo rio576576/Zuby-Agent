@@ -1,6 +1,6 @@
 /**
  * A phone speaking the end-to-end channel (protocol connect.ts) as the phone app does, for tests: through a relay's
- * `/join/<room>` (AppuBot Connect) or straight to the gateway's SECURE_PATH (the same Wi-Fi). The hello, the Mac's
+ * `/join/<room>` (Zuby Agent Connect) or straight to the gateway's SECURE_PATH (the same Wi-Fi). The hello, the Mac's
  * reply, then sealed messages: gateway sockets and HTTP requests, bodies a window at a time.
  */
 import { WebSocket, type RawData } from 'ws';
@@ -104,7 +104,7 @@ export class TestPhone {
   /** The gateway's answer to call `reqId` on that socket (events in between are skipped). */
   async nextRes(id: number, reqId: string): Promise<{ type: string; id: string; ok: boolean; result?: unknown }> {
     for (;;) {
-      const f = JSON.parse(await this.nextText(id)) as { type: string; id: string; ok: boolean; result?: unknown };
+      const f = JSON.parse(await this.nextText(id, 15_000)) as { type: string; id: string; ok: boolean; result?: unknown };
       if (f.type === 'res' && f.id === reqId) return f;
     }
   }

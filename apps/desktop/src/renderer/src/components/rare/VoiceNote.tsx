@@ -6,7 +6,7 @@
  * Ported from Rare UI's `components/ui/voice-note.tsx` (https://rareui.com).
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution (apps/desktop/scripts/licenses/RareUI.txt).
  *
- * Its look, numbers and motion are Rare UI's. Changed for AppuBot's chat (features/voice/VoiceNote.tsx): notes that
+ * Its look, numbers and motion are Rare UI's. Changed for Zuby Agent's chat (features/voice/VoiceNote.tsx): notes that
  * aren't in a `VoiceNoteGroup` still take turns (one plays at a time in the whole window); `preload` (the chat knows a
  * recording's length, so nothing is fetched until it is played); `pending` (the file is still on its way: the note
  * shows, greyed, and can't be pressed); a file that fails to play says so through `onError`.

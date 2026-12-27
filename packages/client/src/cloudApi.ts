@@ -1,5 +1,5 @@
 /**
- * The typed client for AppuBot Cloud's backend (appu.bot/app; protocol `cloud.ts`),
+ * The typed client for Zuby Agent Cloud's backend (appu.bot/app; protocol `cloud.ts`),
  * used by the Mac's core (`services/cloudAccount.ts`) and the phone. Plain fetch, zod-checked answers, errors as
  * `CloudApiError` with the backend's own code (`CloudErrorCode`) so callers can branch (on hold, plan ended…).
  * It holds a session token; the PKCE helpers make the apps' browser sign-in (§6.5: the page signs in with Firebase).
@@ -94,7 +94,7 @@ export class CloudApi {
     try {
       res = await this.fetchFn(`${this.baseUrl}${CLOUD_API_PREFIX}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: ctl.signal });
     } catch (e) {
-      throw new CloudApiError('network', `Couldn’t reach AppuBot’s account service: ${(e as Error).message}`, 0);
+      throw new CloudApiError('network', `Couldn’t reach Zuby Agent’s account service: ${(e as Error).message}`, 0);
     } finally { clearTimeout(timer); }
     const text = await res.text();
     let json: unknown = null;
@@ -103,10 +103,10 @@ export class CloudApi {
       const err = AnyRefusalSchema.safeParse(json);
       if (res.status === 401) this.onUnauthorized?.();
       if (err.success) throw new CloudApiError(err.data.error.code, err.data.error.message, res.status, err.data.error.retryAfter);
-      throw new CloudApiError(res.status === 401 ? 'unauthorized' : 'internal', `AppuBot’s account service answered ${res.status}`, res.status);
+      throw new CloudApiError(res.status === 401 ? 'unauthorized' : 'internal', `Zuby Agent’s account service answered ${res.status}`, res.status);
     }
     const parsed = schema.safeParse(json);
-    if (!parsed.success) throw new CloudApiError('bad_answer', `AppuBot’s account service answered in a shape this app doesn’t know (update AppuBot?): ${parsed.error.issues[0]?.message ?? ''}`, res.status);
+    if (!parsed.success) throw new CloudApiError('bad_answer', `Zuby Agent’s account service answered in a shape this app doesn’t know (update Zuby Agent?): ${parsed.error.issues[0]?.message ?? ''}`, res.status);
     return parsed.data;
   }
 
@@ -169,7 +169,7 @@ export class CloudApi {
    * from before answers 404.
    */
   pairedDevices(team?: CloudScope): Promise<CloudPairedDevices> { return this.call('GET', `${computerPath(team)}/devices`, CloudPairedDevicesSchema, undefined, { timeoutMs: CLOUD_PAIR_WAIT_MS }); }
-  /** a relay pass for this computer's AppuBot Connect key (`publicKey`: base64url), protocol connectTicket.ts */
+  /** a relay pass for this computer's Zuby Agent Connect key (`publicKey`: base64url), protocol connectTicket.ts */
   connectTicket(publicKey: string): Promise<ConnectTicketResponse> { return this.call('POST', '/connect/ticket', ConnectTicketResponseSchema, { publicKey }); }
   removePairedDevice(id: string, team?: CloudScope): Promise<CloudPairedDevices> { return this.call('POST', `${computerPath(team)}/devices/remove`, CloudPairedDevicesSchema, { id }, { timeoutMs: CLOUD_PAIR_WAIT_MS }); }
   /** a 60 s signed noVNC link (counts as awake time) */
@@ -213,7 +213,7 @@ export class CloudApi {
   /** this account's place in the free day: the pass-through's address and the day's token (the same one however often it is asked) */
   startPromo(): Promise<CloudCreditSettings> { return this.call('POST', '/promo/start', CloudCreditSettingsSchema, {}); }
 
-  // --- Hey Appu on AppuBot AI ---
+  // --- Hey Appu on Zuby Agent AI ---
   /** a short-lived token for Hey Appu's fast lane (its planner and fast checks on the plan's credit), and the lane's address */
   heyAppuToken(): Promise<HeyAppuCloudToken> { return this.call('POST', '/heyappu/token', HeyAppuCloudTokenSchema, {}); }
 

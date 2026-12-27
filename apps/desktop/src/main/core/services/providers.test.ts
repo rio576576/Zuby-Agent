@@ -20,7 +20,7 @@ beforeAll(async () => {
   root = mkdtempSync(join(tmpdir(), 'appubot-providers-'));
   const data = join(root, 'data');
   mkdirSync(data, { recursive: true });
-  // what an older AppuBot left behind: Gemini's switch saved as a built-in, the default and a bot on it, a chat on it,
+  // what an older Zuby Agent left behind: Gemini's switch saved as a built-in, the default and a bot on it, a chat on it,
   // and a custom agent the user added under a now-retired id
   writeFileSync(join(data, 'providers.json'), JSON.stringify([
     { id: 'gemini', name: 'Gemini CLI', command: 'gemini', args: ['--acp'], env: {}, builtin: true, enabled: true },
@@ -89,7 +89,7 @@ describe('login status', () => {
     expect(list.find((p) => p.id === 'codex')).toMatchObject({ authStatus: 'needs_auth', auth: { state: 'logged_out' }, canLogOut: true });
   });
 
-  it('watches a login started from AppuBot until it lands', async () => {
+  it('watches a login started from Zuby Agent until it lands', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
       const res = await core.services.providers.authenticate('codex');

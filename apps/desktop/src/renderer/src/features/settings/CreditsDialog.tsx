@@ -1,4 +1,4 @@
-// Settings › About › Credits: whose work AppuBot is made with, a group at a time (chat-core `creditGroups`: the code
+// Settings › About › Credits: whose work Zuby Agent is made with, a group at a time (chat-core `creditGroups`: the code
 // and designs ported in, what the apps run on, faces and icons, and the speech models).
 // The same list feeds the notices file every build writes, which the button at the foot opens: every package the app
 // carries with its licence's text.

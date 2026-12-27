@@ -16,7 +16,7 @@ const POLICY_URL = 'https://example.test/version-policy.json';
 let core: Core;
 let base: string;
 let root: string;
-let policy: unknown = { minVersion: '2026.1101.1', phone: { minVersion: '2026.1108.1', blocked: ['2026.1109.1'], message: 'Update the AppuBot app.' } };
+let policy: unknown = { minVersion: '2026.1101.1', phone: { minVersion: '2026.1108.1', blocked: ['2026.1109.1'], message: 'Update the Zuby Agent app.' } };
 
 beforeAll(async () => {
   root = mkdtempSync(join(tmpdir(), 'appubot-gw-policy-'));
@@ -61,7 +61,7 @@ describe('version policy for phones', () => {
   it('refuses a stopped phone at hello as too old, with the policy’s words', async () => {
     expect(core.services.appUpdate.stopped).toBeUndefined();
     expect(await hello({ platform: 'ios', appVersion: '2026.1107.2' })).toMatchObject({
-      ok: false, code: 'protocol_mismatch', update: 'client', error: 'Update the AppuBot app.', protocolVersion: PROTOCOL_VERSION, minProtocolVersion: MIN_PROTOCOL_VERSION, serverVersion: '2026.1108.1',
+      ok: false, code: 'protocol_mismatch', update: 'client', error: 'Update the Zuby Agent app.', protocolVersion: PROTOCOL_VERSION, minProtocolVersion: MIN_PROTOCOL_VERSION, serverVersion: '2026.1108.1',
     });
     expect(await hello({ platform: 'android', appVersion: '2026.1109.1' })).toMatchObject({ ok: false, code: 'protocol_mismatch', update: 'client' });
     // a phone the rules allow, a phone that names no version, and the desktop window with an old version
@@ -75,7 +75,7 @@ describe('version policy for phones', () => {
     const body = (device: Record<string, unknown>) => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: info.code, device: { id: 'p1', name: 'iPhone', ...device } }) });
     const stopped = await fetch(`${base}/api/pair`, body({ platform: 'ios', appVersion: '2026.1107.2' }));
     expect(stopped.status).toBe(409);
-    expect(await stopped.json()).toEqual({ error: 'Update the AppuBot app.' });
+    expect(await stopped.json()).toEqual({ error: 'Update the Zuby Agent app.' });
     // the code still works for an app that may pair
     const ok = await fetch(`${base}/api/pair`, body({ platform: 'ios', appVersion: '2026.1108.1' }));
     expect(ok.status).toBe(200);

@@ -1,5 +1,5 @@
 /**
- * Files you attach for a bot on a remote computer (your AppuBot computer, a team's). On this Mac an attachment is its
+ * Files you attach for a bot on a remote computer (your Zuby Agent computer, a team's). On this Mac an attachment is its
  * path in the prompt (`withFileLines`: the bot reads the file where it is); a bot elsewhere can't read this Mac's disk,
  * so the file goes over first (`POST /api/files` through the computer's channel, the phone's way, uploaded in the
  * background by lib/outbox.ts) and the message carries it (`chat.send {attachments}`): the computer puts it in the

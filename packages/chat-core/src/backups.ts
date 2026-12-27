@@ -13,7 +13,7 @@ export function backupsOf(bot: Pick<Bot, 'backups'>, settings: Pick<Settings, 'd
 /**
  * An agent's plan accounts in the order a turn tries them at a usage limit (`Settings.accountPools`): the person's
  * order first, then the rest in the app's (the agent itself, then its profiles by name). API-key sign-ins and
- * AppuBot's included credit aren't plan accounts and never join.
+ * Zuby Agent's included credit aren't plan accounts and never join.
  */
 export function poolAccounts<P extends Pick<Provider, 'id' | 'name' | 'profile' | 'auth'>>(base: string, providers: readonly P[], settings: Pick<Settings, 'accountPools'> | null | undefined): P[] {
   const accounts = providers

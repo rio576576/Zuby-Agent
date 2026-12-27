@@ -1,7 +1,7 @@
 /**
- * Claude Code at an AppuBot Cloud computer's first start (`agentSetup.ts`): a computer with a plan installs it by itself
+ * Claude Code at an Zuby Agent Cloud computer's first start (`agentSetup.ts`): a computer with a plan installs it by itself
  * where it is missing (the Settings › Agents installer, through a fake runner), says so on `SystemInfo.cloud.agentSetup`
- * meanwhile, tries again when the install fails, and a turn on Claude (AppuBot AI included) waits for it instead of
+ * meanwhile, tries again when the install fails, and a turn on Claude (Zuby Agent AI included) waits for it instead of
  * failing with "claude was not found". Already there, on a Mac, or on a plan that ended: nothing runs.
  */
 import { afterEach, describe, expect, it } from 'vitest';

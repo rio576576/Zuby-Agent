@@ -1,5 +1,5 @@
 /**
- * Asking once for a star on GitHub (the window's `StarPrompt`): only where AppuBot can star the repository itself,
+ * Asking once for a star on GitHub (the window's `StarPrompt`): only where Zuby Agent can star the repository itself,
  * and only after the person has used the app for a while. Runs on this computer, whatever computer the window shows.
  *
  * Two ways to star, the first that works: the GitHub CLI signed in here (`gh auth status`, with a token whose scopes
@@ -16,8 +16,8 @@ import { JsonFile } from '../store';
 import type { Logger } from '../util';
 import { errMsg } from '../util';
 
-export const STAR_OWNER = 'sarthakguptadev';
-export const STAR_REPO = 'AppuBot';
+export const STAR_OWNER = '    rio576576';
+export const STAR_REPO = 'Zuby Agent';
 export const STAR_PATH = `/user/starred/${STAR_OWNER}/${STAR_REPO}`;
 export const STAR_PAGE = `https://github.com/${STAR_OWNER}/${STAR_REPO}`;
 /** "Not now" asks again after this long, once */

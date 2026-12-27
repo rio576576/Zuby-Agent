@@ -14,14 +14,14 @@ import { CREDITS_TITLE, LINKS_TITLE, settingAnchorId } from '../nav';
 import { CreditsDialog } from '../CreditsDialog';
 import { SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingRow, SettingsCard, SettingsGroup } from './shared';
 
-/** Where AppuBot lives outside the app (the same as the website's); a row may carry more than one link. */
+/** Where Zuby Agent lives outside the app (the same as the website's); a row may carry more than one link. */
 const links = (): { title: string; links: { label: string; url: string }[] }[] => [
   { title: t('prefs.about.website'), links: [{ label: 'appu.bot', url: SITE_URL }] },
   ...(TELEGRAM_GROUP_URL ? [{ title: t('prefs.about.telegram'), links: [{ label: TELEGRAM_GROUP_HANDLE, url: TELEGRAM_GROUP_URL }] }] : []),
   { title: t('prefs.about.email'), links: [{ label: 'sarthak@appubot.com', url: 'mailto:sarthak@appubot.com' }] },
 ];
 
-/** the line under the version: where AppuBot's own update stands */
+/** the line under the version: where Zuby Agent's own update stands */
 function updateLine(u: AppUpdateStatus | undefined): string {
   switch (u?.state) {
     case undefined: case 'idle': return '';
@@ -79,7 +79,7 @@ function CopyVersion({ version }: { version: string }) {
 
 export function AboutSection() {
   const t = useT();
-  // the app's own version and update are this Mac's, also with an AppuBot computer on screen (lib/thisMac.ts): the
+  // the app's own version and update are this Mac's, also with an Zuby Agent computer on screen (lib/thisMac.ts): the
   // app has to update there too, and it used to show no status and no button
   const update = useAppUpdate();
 
@@ -129,7 +129,7 @@ export function AboutSection() {
 }
 
 /**
- * Whose work AppuBot is made with, out of the way: one quiet button at the foot of the page that opens the list (Rare
+ * Whose work Zuby Agent is made with, out of the way: one quiet button at the foot of the page that opens the list (Rare
  * UI's licence asks for a credit people can find, with its link: it is in there, and Settings' search finds "Credits";
  * apps/desktop/scripts/licenses/RareUI.txt).
  */

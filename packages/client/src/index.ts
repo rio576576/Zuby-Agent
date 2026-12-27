@@ -1,6 +1,6 @@
 /**
  * What @appubot/client gives: the typed gateway client (gatewayClient.ts), the gateway's plain HTTP calls (http.ts),
- * AppuBot Connect's relay sessions (connect.ts) and the AppuBot Cloud API (cloudApi.ts).
+ * Zuby Agent Connect's relay sessions (connect.ts) and the Zuby Agent Cloud API (cloudApi.ts).
  */
 export { GatewayClient, type ConnectionState, type GatewayClientOptions, type CallOptions } from './gatewayClient';
 export { pairWithCode, checkHealth, probeHosts, uploadFile, uploadBytes, type ProbeOptions } from './http';

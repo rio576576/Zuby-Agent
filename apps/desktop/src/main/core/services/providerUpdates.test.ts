@@ -69,8 +69,8 @@ describe('how a CLI updates', () => {
     expect(latestSource(claude, 'other').url).toBe(`${NPM_REGISTRY}/@anthropic-ai/claude-code/latest`);
   });
 
-  it('knows a CLI AppuBot downloaded, and reads its newest version from its platform package', () => {
-    const appDirs = ['/home/me/.config/AppuBot/agents', 'C:\\Users\\Ana Lima\\AppData\\Roaming\\AppuBot\\agents'];
+  it('knows a CLI Zuby Agent downloaded, and reads its newest version from its platform package', () => {
+    const appDirs = ['/home/me/.config/AppuBot/agents', 'C:\\Users\\Ana Lima\\AppData\\Roaming\\Zuby Agent\\agents'];
     expect(installKind('/home/me/.config/AppuBot/agents/codex/0.172.0-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex', appDirs)).toBe('app');
     // Windows paths compare without case (the shim's target as the runtime reads it)
     expect(installKind('c:\\users\\ana lima\\appdata\\roaming\\appubot\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', appDirs)).toBe('app');
@@ -217,7 +217,7 @@ describe('checking and updating', () => {
     expect(p).toMatchObject({ updateAvailable: false, update: { current: '1.1.0' } });
   });
 
-  it('skips built-ins without their CLI on PATH (the bundled adapter comes with AppuBot)', async () => {
+  it('skips built-ins without their CLI on PATH (the bundled adapter comes with Zuby Agent)', async () => {
     clis.delete('codex');
     const p = find(await core.services.providerUpdates.check(['codex']), 'codex');
     expect(p.update).toBeUndefined();

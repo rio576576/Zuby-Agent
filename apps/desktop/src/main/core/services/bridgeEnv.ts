@@ -1,4 +1,4 @@
-/** Builds the stdio MCP server spec the ACP agent launches: the AppuBot MCP bridge (bridge.mjs). */
+/** Builds the stdio MCP server spec the ACP agent launches: the Zuby Agent MCP bridge (bridge.mjs). */
 import type { McpServerStdio } from '@appubot/agent-runtime';
 
 export interface BridgeOptions {
@@ -15,7 +15,7 @@ export interface BridgeOptions {
   connectors?: boolean;
   /** one of the user's own computers lends this one its files: the bridge offers the `mac_files_*` tools (`APPUBOT_MAC_FILES`: its name) */
   macFiles?: string;
-  /** an AppuBot Cloud computer: the computer tools name the apps its image has (`APPUBOT_CLOUD=1`) */
+  /** an Zuby Agent Cloud computer: the computer tools name the apps its image has (`APPUBOT_CLOUD=1`) */
   cloud?: boolean;
   launcher?: { command: string; env: Record<string, string> };
 }
@@ -25,7 +25,7 @@ export function defaultBridgeLauncher(): { command: string; env: Record<string, 
 }
 
 /**
- * The command line Claude Code runs as AppuBot's floor hook: the bridge with `--floor-hook` (floorHook.ts). Claude
+ * The command line Claude Code runs as Zuby Agent's floor hook: the bridge with `--floor-hook` (floorHook.ts). Claude
  * Code runs hooks in a POSIX shell (Git Bash on Windows), so the launcher's env goes in front of the command.
  */
 export function floorHookCommand(launcher: { command: string; env: Record<string, string> }, bridgePath: string): string {

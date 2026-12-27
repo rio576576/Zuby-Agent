@@ -56,7 +56,7 @@ export const TS_DNS = 'sarthaks-mbp.tail1234.ts.net';
 export const LAN_IP = '192.168.1.24';
 export const PORT = 7890;
 
-/** Claude Code's modes as the Mac sends them (agent-runtime `providerModes`: the four levels, with AppuBot's wording) */
+/** Claude Code's modes as the Mac sends them (agent-runtime `providerModes`: the four levels, with Zuby Agent's wording) */
 export const MODES: SessionMode[] = [
   { id: 'default', name: 'Ask', description: 'Asks before it changes anything' },
   { id: 'acceptEdits', name: 'Edits', description: 'Edits files, asks before the rest' },

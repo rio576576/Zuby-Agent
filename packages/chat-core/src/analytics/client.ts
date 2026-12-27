@@ -231,7 +231,7 @@ export class AnalyticsClient {
     });
   }
 
-  /** traits on the signed-in profile (the onboarding's "Where did you hear about AppuBot?") */
+  /** traits on the signed-in profile (the onboarding's "Where did you hear about Zuby Agent?") */
   setTraits(traits: ProfileTraits): void {
     const profile = this.profileId;
     const clean = cleanProfileTraits(traits as Record<string, unknown>);

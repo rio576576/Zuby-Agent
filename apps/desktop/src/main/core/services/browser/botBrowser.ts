@@ -910,7 +910,7 @@ export class BotBrowsers {
 
   constructor(readonly ctx: CoreCtx) {}
 
-  /** an AppuBot Cloud computer, or Linux as root: no sandbox, little shared memory */
+  /** an Zuby Agent Cloud computer, or Linux as root: no sandbox, little shared memory */
   get container(): boolean { return !!this.ctx.deps.cloud || (process.platform === 'linux' && process.getuid?.() === 0); }
   private get maxOpen(): number { return this.ctx.deps.cloud ? 2 : 6; }
 

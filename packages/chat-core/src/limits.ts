@@ -13,7 +13,7 @@
  * - Kimi: the Kimi CLI's `/usages` answer, in both of its shapes (`limitsFromKimi`)
  * - Google Antigravity: the Markdown its ACP server answers `/usage` with (`parseAntigravityUsage`,
  *   `limitsFromAntigravity`: a weekly and a 5-hour window per quota group, named models)
- * - AppuBot AI: the included credit (`limitsFromCredit`)
+ * - Zuby Agent AI: the included credit (`limitsFromCredit`)
  * The readers for Grok, Cursor, Kimi and Antigravity follow OpenBot's (nightly-labs/openbot, PolyForm Noncommercial:
  * the shapes and rules were read there and written anew here).
  *
@@ -572,7 +572,7 @@ export function limitsFromAntigravity(providerId: string, answer: string, now = 
   return { providerId, status: 'ok', windows, updatedAt: now, source: 'antigravity' };
 }
 
-/* ---------- AppuBot AI ---------- */
+/* ---------- Zuby Agent AI ---------- */
 
 /**
  * The included credit as a plan limit: one month window of every model (`CloudCredit` amounts, no cents shown). A

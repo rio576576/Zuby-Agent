@@ -5,7 +5,7 @@
  * Mac follows the brain. A message gets a streamed answer; the first chat has a task running on a cloud computer.
  * The cloud plans: ChatGPT connected, Copilot needing a new sign-in, Claude, Grok and Cursor to sign in (a Grok sign-in
  * shows its link and code and waits); every one is locked but on `pro`. `&plan=<id>` opens Settings › Agents › Add at one.
- * `&locked=1`: the agents and AppuBot AI's Claude models are locked as Free has them (`mockLocked`).
+ * `&locked=1`: the agents and Zuby Agent AI's Claude models are locked as Free has them (`mockLocked`).
  */
 import { PLAN_REQUIRED, type Bot, type BrainChat, type BrainEntry, type BrainFile, type BrainStatus, type BrainTask, type BrainView, type PlanId, type PlanOption, type PlanSignIn } from '@appubot/protocol';
 import { GatewayError } from '../lib/gateway';
@@ -25,7 +25,7 @@ const q = (): URLSearchParams => new URLSearchParams(typeof location !== 'undefi
 /** `&brain=…`: the state, or null (the switch is off) */
 export const mockBrainState = (): string | null => q().get('brain');
 export const mockStartOnBrain = (): boolean => q().get('on') === 'brain';
-/** `&locked=1`: the agents on the person's own AI plans, the ones that run on the computer, and Claude on AppuBot AI are locked */
+/** `&locked=1`: the agents on the person's own AI plans, the ones that run on the computer, and Claude on Zuby Agent AI are locked */
 export const mockLocked = (): boolean => q().get('locked') === '1';
 /** `&plan=<id>`: Settings › Agents › Add opens at that cloud plan */
 export const mockPlanAsked = (): PlanId | null => { const p = q().get('plan'); return p === 'chatgpt' || p === 'claude' || p === 'copilot' || p === 'grok' || p === 'cursor' ? p : null; };

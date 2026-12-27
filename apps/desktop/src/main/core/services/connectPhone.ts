@@ -1,5 +1,5 @@
 /**
- * AppuBot Connect, one phone: `PhoneStream` runs a paired phone's end-to-end channel (through the relay or straight on
+ * Zuby Agent Connect, one phone: `PhoneStream` runs a paired phone's end-to-end channel (through the relay or straight on
  * the Wi-Fi) and replays what it asks for against this computer's gateway; `BulkLane` is where answer bodies take turns
  * on a socket. `ConnectService` (connect.ts, which tells the whole story) owns the relay socket and the streams.
  */

@@ -91,7 +91,7 @@ describe('notification access', () => {
     expect(state.asked).toBe(1);
   });
 
-  it('doesn\'t ask when the user turned notifications off in AppuBot, or once they said no', async () => {
+  it('doesn\'t ask when the user turned notifications off in Zuby Agent, or once they said no', async () => {
     const state = { access: 'not-asked' as NotificationAccess, asked: 0 };
     const core = makeCore(newRoot(), deps(state));
     await core.start();

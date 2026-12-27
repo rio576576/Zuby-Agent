@@ -127,7 +127,7 @@ function ContentBlock({ content, part }: { content: ToolContent; part: ToolCallP
         <button
           type="button"
           onClick={() => {
-            // a web address in the browser; AppuBot's own file in its own app, never as a (tokened) gateway URL
+            // a web address in the browser; Zuby Agent's own file in its own app, never as a (tokened) gateway URL
             const to = linkTarget(content.uri);
             if (to && 'url' in to) void native().openExternal(to.url);
             else if (to) openFileById(to.fileId, content.title ?? content.name);

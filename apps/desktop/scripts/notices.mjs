@@ -2,7 +2,7 @@
 // out of app.asar), which electron-builder.yml puts in the app's
 // resources folder as a plain file (the licenses we use ask for their notice to go with every copy; the build is
 // minified, so the notices in the code itself don't survive). It holds the code we ported (CREDITS), the speech models
-// AppuBot downloads (MODELS) and every package the app carries: the ones bundled into main, preload and the renderer
+// Zuby Agent downloads (MODELS) and every package the app carries: the ones bundled into main, preload and the renderer
 // (their module ids, collected by `noticesPlugin` on each build), the bridge's (packages/mcp-bridge/build.mjs writes
 // dist/bridge.packages.json) and the dependencies that ship as is in node_modules.
 import { execFileSync } from 'node:child_process';
@@ -39,7 +39,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
 
-/** Code ported into AppuBot's own source (the list's `files` says which files hold it) and files copied in as is. */
+/** Code ported into Zuby Agent's own source (the list's `files` says which files hold it) and files copied in as is. */
 // The list itself is chat-core's `credits.json`, the one the apps show under Settings › About › Credits, so nothing is
 // credited in one place and missed in the other. Here: the code and the faces and icons the app carries, each with its
 // licence's text (an MIT one from its copyright lines, another from scripts/licenses).
@@ -73,7 +73,7 @@ const MODELS = [
   { name: 'Caramel-2', by: 'Cloudy (https://cloudy.so)', license: 'Apache 2.0', url: 'https://huggingface.co/naklecha/caramel-2', note: 'Apple-silicon Macs only. Distilled from VoxCPM2 by OpenBMB (Apache 2.0). Its NOTICE is under CODE PORTED INTO APPUBOT above.' },
 ];
 
-/** The memory search model AppuBot downloads the first time a bot searches its memory (core/services/memoryModel.ts). */
+/** The memory search model Zuby Agent downloads the first time a bot searches its memory (core/services/memoryModel.ts). */
 const MEMORY_MODELS = [
   { name: 'multilingual-e5-small', by: 'intfloat', license: 'MIT', url: 'https://huggingface.co/intfloat/multilingual-e5-small', note: 'Converted to ONNX (int8) by Xenova: https://huggingface.co/Xenova/multilingual-e5-small' },
 ];
@@ -182,7 +182,7 @@ export function writeNotices() {
   const out = [
     'AppuBot: third-party notices',
     '',
-    'AppuBot is made with the open-source software below. Thank you to everyone who wrote it.',
+    'Zuby Agent is made with the open-source software below. Thank you to everyone who wrote it.',
     'Each part keeps its own license, reproduced here.',
     '',
     RULE,

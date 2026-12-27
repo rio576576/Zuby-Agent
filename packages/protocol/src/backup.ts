@@ -2,7 +2,7 @@
  * Backups of everything on a computer (Settings › Backups): its bots, chats, memory, skills, routines, settings and the
  * Vault, in one file sealed with a password the person chooses (AES-256-GCM, a key made from the password with scrypt),
  * made when asked and on a schedule, kept in a folder (the last `keep`), and put back from one (`backup.restore`,
- * which restarts the computer's AppuBot to take it in). Methods and events only: `wire.ts` wires them in.
+ * which restarts the computer's Zuby Agent to take it in). Methods and events only: `wire.ts` wires them in.
  */
 import { z } from 'zod';
 import { FileAttachmentSchema, Timestamp } from './entities';
@@ -45,7 +45,7 @@ export const BackupStatusSchema = z.object({
   lastError: z.string().optional(),
   /** when the schedule makes the next one */
   nextAt: Timestamp.optional(),
-  /** this computer can put a backup back (it can restart its AppuBot to take it in) */
+  /** this computer can put a backup back (it can restart its Zuby Agent to take it in) */
   canRestore: z.boolean(),
   backups: z.array(BackupFileSchema),
 });
@@ -70,7 +70,7 @@ export const BackupMethods = {
   'backup.download': { params: z.object({ id: z.string().min(1) }), result: FileAttachmentSchema },
   /**
    * Puts a backup back: one in the folder (`id`), a file uploaded to this computer (`fileId`) or, from the computer's
-   * own window, a file on it (`path`). Checked and unpacked first; then AppuBot restarts and takes it in, keeping what
+   * own window, a file on it (`path`). Checked and unpacked first; then Zuby Agent restarts and takes it in, keeping what
    * it replaces aside. A wrong password changes nothing.
    */
   'backup.restore': {

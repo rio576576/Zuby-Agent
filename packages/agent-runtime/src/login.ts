@@ -422,7 +422,7 @@ const TIMEOUT = { claude: 15_000, codex: 8_000, cursor: 10_000, opencode: 10_000
 
 /**
  * Check one provider's login. `cli` runs its CLI (undefined when there is none to run); `env` is the agent's env
- * (inherited + PATH + the provider's own). Undefined for providers AppuBot has no check for (custom agents).
+ * (inherited + PATH + the provider's own). Undefined for providers Zuby Agent has no check for (custom agents).
  */
 export async function checkLogin(providerId: string, cli: CliInvocation | undefined, env: NodeJS.ProcessEnv): Promise<Login | undefined> {
   switch (providerId) {

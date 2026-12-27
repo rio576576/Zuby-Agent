@@ -1,5 +1,5 @@
 /**
- * Scheduled workflows on an AppuBot Cloud computer, which sleeps between its work: the heartbeat names when the next
+ * Scheduled workflows on an Zuby Agent Cloud computer, which sleeps between its work: the heartbeat names when the next
  * schedule trigger fires (`nextRunAt`, told as it changes), and a run whose minute passed while the computer was
  * asleep or starting runs once when it starts, as routines do. A Mac doesn't replay missed runs.
  */
@@ -26,7 +26,7 @@ function makeCore(root: string, cloud: boolean): Core {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     ...(cloud ? { cloud: CLOUD } : {}),
   });

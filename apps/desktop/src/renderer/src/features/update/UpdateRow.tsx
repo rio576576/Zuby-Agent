@@ -1,10 +1,10 @@
 /**
- * The sidebar's word on AppuBot's own update (2026-11-18, the owner's "when an update is available and downloading,
+ * The sidebar's word on Zuby Agent's own update (2026-11-18, the owner's "when an update is available and downloading,
  * show it here"), a small card over Settings and Connect apps, in their fill:
  * - downloading: a ring filling round a down arrow, "Downloading update" and the version, the percent at the right;
  * - ready: an accent tile, "Update ready" and the version, and a Restart button that restarts into it (asking first
  *   while bots work, as About does).
- * Nothing shows while AppuBot only looks for one (60 s after launch, then every 4 hours, in the background), when it is
+ * Nothing shows while Zuby Agent only looks for one (60 s after launch, then every 4 hours, in the background), when it is
  * up to date, or when a look failed (Settings › About says so). It is this app's own update, so it shows whichever
  * computer is on screen (`useAppUpdate` reads this Mac's).
  */

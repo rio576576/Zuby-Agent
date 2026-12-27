@@ -113,8 +113,8 @@ describe.skipIf(!users || process.geteuid?.() !== users.node.uid)('each person a
   });
 
   it('their files from before moved to them: sign-ins to their home, keys out of the data folder, bots’ folders home', () => {
-    expect(ada.workspace).toBe(join(users!.ada.home, 'AppuBot', 'ada-bot'));
-    expect(bo.workspace).toBe(join(users!.bo.home, 'AppuBot', 'bo-bot'));
+    expect(ada.workspace).toBe(join(users!.ada.home, 'Zuby Agent', 'ada-bot'));
+    expect(bo.workspace).toBe(join(users!.bo.home, 'Zuby Agent', 'bo-bot'));
     expect(existsSync(join(root, 'bots', 'ada-bot'))).toBe(false);
     expect(readFileSync(join(users!.ada.home, '.claude', '.credentials.json'), 'utf8')).toContain('ada');
     expect(core.services.logins.dirOf(scope.ada).startsWith(users!.systemDir)).toBe(true);

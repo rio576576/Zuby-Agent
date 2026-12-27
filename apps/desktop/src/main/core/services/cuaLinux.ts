@@ -115,7 +115,7 @@ type Bounds = { x: number; y: number; width: number; height: number };
 
 /**
  * Is the window at `at` of a front-first list of the windows on screen the one in front? A desktop's panel or dock
- * (XFCE's, KDE's, the one of an AppuBot Cloud computer) stays above every window, so the top of the stack is never
+ * (XFCE's, KDE's, the one of an Zuby Agent Cloud computer) stays above every window, so the top of the stack is never
  * an app's window there. Such a window does not count: one above the window that covers none of it and is a strip
  * along an edge of the screen, no thicker than a panel (64 px, or 8% of the screen's shorter side). Any other window
  * above it does: it may cover the window or hold the keyboard.

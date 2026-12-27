@@ -1,4 +1,4 @@
-// AppuBot's dither, shared by the desktop and the phone: the 8×8 ordered (Bayer) matrix the dotted pictures use, and
+// Zuby Agent's dither, shared by the desktop and the phone: the 8×8 ordered (Bayer) matrix the dotted pictures use, and
 // the small hash their stars and noise are seeded from.
 //
 // `hash3` is ported from Synara's AsciiWaveBackground (apps/web/src/components/chat/AsciiWaveBackground.tsx,

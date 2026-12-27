@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * AppuBot MCP bridge. Spawned by the ACP agent (per session). Env:
+ * Zuby Agent MCP bridge. Spawned by the ACP agent (per session). Env:
  *   APPUBOT_GATEWAY_URL  http://127.0.0.1:7890
  *   APPUBOT_TOKEN        per-session agent token (role 'agent')
- *   APPUBOT_THREAD_ID, APPUBOT_BOT_ID, APPUBOT_BOT_NAME, APPUBOT_COMPUTER_USE=1|0, APPUBOT_APPS=1|0, APPUBOT_CLOUD=1 (an AppuBot Cloud computer),
+ *   APPUBOT_THREAD_ID, APPUBOT_BOT_ID, APPUBOT_BOT_NAME, APPUBOT_COMPUTER_USE=1|0, APPUBOT_APPS=1|0, APPUBOT_CLOUD=1 (an Zuby Agent Cloud computer),
  *   APPUBOT_MAC_FILES=<name> (one of the user's own computers lends this one its files, and may let its bots use it),
  *   APPUBOT_CONNECTORS=1 (the bot may use some custom connector's tools), APPUBOT_BROWSER=0 (no browser tools)
  */
@@ -41,7 +41,7 @@ const log = (...a: unknown[]) => process.stderr.write(`[appubot-mcp] ${a.map(Str
 
 const client = new GatewayClient({
   baseUrl: url, token,
-  device: { id: `agent-${threadId || process.pid}`, name: 'AppuBot agent bridge', platform: 'cli' },
+  device: { id: `agent-${threadId || process.pid}`, name: 'Zuby Agent agent bridge', platform: 'cli' },
   WebSocketImpl: WebSocket as unknown as typeof globalThis.WebSocket,
   callTimeoutMs: 11 * 60 * 1000,
   log,
@@ -50,7 +50,7 @@ const client = new GatewayClient({
 function waitConnected(timeoutMs = 10_000): Promise<void> {
   if (client.state === 'connected') return Promise.resolve();
   return new Promise((resolve, reject) => {
-    const t = setTimeout(() => { off(); reject(new Error('Could not reach the AppuBot gateway at ' + url)); }, timeoutMs);
+    const t = setTimeout(() => { off(); reject(new Error('Could not reach the Zuby Agent gateway at ' + url)); }, timeoutMs);
     const off = client.onState((s, err) => {
       if (s === 'connected') { clearTimeout(t); off(); resolve(); }
       if (s === 'unauthorized') { clearTimeout(t); off(); reject(new Error('Gateway rejected the agent token: ' + err)); }
@@ -114,7 +114,7 @@ server.registerTool('start_goal', { description: U.start_goal.description, input
   try {
     await waitConnected();
     const { goal } = await client.call('agent.goal.start', { objective, ...(max_turns ? { maxTurns: max_turns } : {}), ...(hours ? { hours } : {}) });
-    return text(`The user allowed the goal: "${goal.objective}", up to ${goal.maxTurns} turns. Start on it now; after this turn AppuBot sends you on to the next step until you call finish_goal.`);
+    return text(`The user allowed the goal: "${goal.objective}", up to ${goal.maxTurns} turns. Start on it now; after this turn Zuby Agent sends you on to the next step until you call finish_goal.`);
   } catch (e) { return err(e); }
 });
 server.registerTool('finish_goal', { description: U.finish_goal.description, inputSchema: U.finish_goal.input.shape, _meta: { 'anthropic/alwaysLoad': true } }, async ({ status, note }) => {
@@ -155,7 +155,7 @@ addLibraryTools(server, async (method, params) => { await waitConnected(); retur
 server.registerTool('notify_user', { description: U.notify_user.description, inputSchema: U.notify_user.input.shape }, async (a) => {
   try { await waitConnected(); await client.call('agent.notify', a); return text('Notification sent.'); } catch (e) { return err(e); }
 });
-// the app's look is the person's own computer's: an AppuBot Cloud computer has no window of theirs to theme
+// the app's look is the person's own computer's: an Zuby Agent Cloud computer has no window of theirs to theme
 if (process.env.APPUBOT_CLOUD !== '1') {
   server.registerTool('set_theme', { description: U.set_theme.description, inputSchema: U.set_theme.input.shape }, async (a) => {
     try {
@@ -241,7 +241,7 @@ server.registerTool('save_skill', { description: U.save_skill.description, input
   try { await waitConnected(); const s = await client.call('agent.saveSkill', a); return text(`Skill "${s.name}" saved at ${s.path}.`); } catch (e) { return err(e); }
 });
 
-// the user's Vault: secrets are typed by AppuBot (vault_fill) or kept in a private file (vault_key), never shown
+// the user's Vault: secrets are typed by Zuby Agent (vault_fill) or kept in a private file (vault_key), never shown
 /** a step in the bot's own browser: the page after it (and its picture, for a screenshot) */
 async function browse(action: BrowserAction): Promise<ToolResult> {
   await waitConnected();
@@ -331,7 +331,7 @@ if (macFiles) {
     try {
       await waitConnected();
       const r = await client.call('agent.mac.list', a.path ? { path: a.path } : {});
-      if (r.folders) return text(r.folders.length ? `The folders ${r.mac} lends you:\n${r.folders.map((f) => `- ${f.path}${f.writable ? '  (takes your changes: mac_files_put may save files here)' : '  (read-only)'}`).join('\n')}\nList one with its path.` : `${r.mac} is linked but lends no folders yet. The user picks them in AppuBot → Settings › Transfer › Files on your computer, on that computer.`);
+      if (r.folders) return text(r.folders.length ? `The folders ${r.mac} lends you:\n${r.folders.map((f) => `- ${f.path}${f.writable ? '  (takes your changes: mac_files_put may save files here)' : '  (read-only)'}`).join('\n')}\nList one with its path.` : `${r.mac} is linked but lends no folders yet. The user picks them in Zuby Agent → Settings › Transfer › Files on your computer, on that computer.`);
       const entries = r.entries ?? [];
       return text(`${r.path ?? a.path} on ${r.mac}:\n${entries.length ? entries.map(entryLine).join('\n') : '(empty)'}${r.truncated ? '\n(More than this: the list is cut. Use mac_files_find for a name.)' : ''}`);
     } catch (e) { return err(e); }
@@ -355,7 +355,7 @@ if (macFiles) {
       if ((a.from === undefined) === (a.text === undefined)) return err(new Error('Give either from (a file in your folder) or text, not both.'));
       await waitConnected();
       const r = await client.call('agent.mac.put', { path: a.path, ...(a.from !== undefined ? { from: a.from } : { text: a.text! }) });
-      const old = r.replaced ? (r.oldVersion === 'trash' ? ` It replaced the file that was there, whose old version is in the Trash on ${r.mac}.` : ` It replaced the file that was there; AppuBot on ${r.mac} kept the old version.`) : '';
+      const old = r.replaced ? (r.oldVersion === 'trash' ? ` It replaced the file that was there, whose old version is in the Trash on ${r.mac}.` : ` It replaced the file that was there; Zuby Agent on ${r.mac} kept the old version.`) : '';
       return text(`Saved ${r.path} on ${r.mac} (${size(r.bytes)}).${old}`);
     } catch (e) { return err(e); }
   });
@@ -393,7 +393,7 @@ if (macFiles) {
   });
 }
 
-// the user's connected apps: AppuBot runs them through their Composio account, only this bot's apps
+// the user's connected apps: Zuby Agent runs them through their Composio account, only this bot's apps
 if (apps) {
   const A = appsTools;
   server.registerTool('apps_search', { description: A.apps_search.description, inputSchema: A.apps_search.input.shape, _meta: always }, async (a) => {
@@ -468,7 +468,7 @@ server.registerTool('list_groups', { description: B.list_groups.description, inp
   try {
     await waitConnected();
     const list = await client.call('agent.groups.list', {});
-    return text(list.length ? list.map((g) => `${g.name} (${g.id}): ${g.members.map((m) => m.name + (g.lead === m.name ? ' (lead)' : '')).join(', ')}${g.lastMessagePreview ? ` · last: ${g.lastMessagePreview}` : ''}`).join('\n') : 'No groups yet. The user makes them in AppuBot, or ask with create_group.');
+    return text(list.length ? list.map((g) => `${g.name} (${g.id}): ${g.members.map((m) => m.name + (g.lead === m.name ? ' (lead)' : '')).join(', ')}${g.lastMessagePreview ? ` · last: ${g.lastMessagePreview}` : ''}`).join('\n') : 'No groups yet. The user makes them in Zuby Agent, or ask with create_group.');
   } catch (e) { return err(e); }
 });
 server.registerTool('post_to_group', { description: B.post_to_group.description, inputSchema: B.post_to_group.input.shape }, async ({ group, text: t }) => {

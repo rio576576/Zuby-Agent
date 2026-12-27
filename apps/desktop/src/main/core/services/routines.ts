@@ -3,7 +3,7 @@
  * its own (`newThread`). A one-off (`once`) runs at its time and switches off. A schedule is read in the routine's
  * zone (`timeZone`), else the computer's. A run due while its model is at its usage limit waits for the reset or is
  * skipped (`onLimit`); one missed while the computer was off runs when it is back if asked to (`onMissed`).
- * On an AppuBot Cloud computer the schedule also drives the computer's sleep: `nextRunAt()` goes out in every heartbeat
+ * On an Zuby Agent Cloud computer the schedule also drives the computer's sleep: `nextRunAt()` goes out in every heartbeat
  * so the backend starts it a few minutes before a run (`CloudPresence`), a run whose minute passed while the computer
  * was asleep or starting is caught up on start (croner only schedules forward), and while the backend says the
  * computer is paused (`SystemService.cloudState`: payment on hold) runs are skipped and listed in one notice when it is back.
@@ -99,7 +99,7 @@ export class RoutinesService {
 
   /**
    * Schedules every routine. A run missed while the computer was off runs now when its routine asks for that
-   * (`onMissed: 'once'`, a one-off's default), once however many were missed. `catchUp` (the default on an AppuBot
+   * (`onMissed: 'once'`, a one-off's default), once however many were missed. `catchUp` (the default on an Zuby Agent
    * Cloud computer, which starts and stops with its work): one whose time passed within CATCH_UP_MS and hasn't run since
    * runs now too, since a computer asleep or starting at its minute missed croner's tick. Otherwise a laptop opened in
    * the morning doesn't replay last night's runs.
@@ -302,7 +302,7 @@ export class RoutinesService {
     }));
   }
 
-  /* ------------------------------------------------------- AppuBot Cloud */
+  /* ------------------------------------------------------- Zuby Agent Cloud */
 
   /** When the earliest enabled routine runs next (the heartbeat's `nextWakeAt`); undefined with none scheduled. */
   nextRunAt(): number | undefined {

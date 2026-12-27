@@ -1,5 +1,5 @@
 /**
- * The user's AppuBot account on their own computer (never on the cloud computer): the session (sealed with the
+ * The user's Zuby Agent account on their own computer (never on the cloud computer): the session (sealed with the
  * OS keychain where there is one, `<dataDir>/cloud-account.json` 0600), what the apps ask the backend for through this
  * core (`cloudAccount.*`, owner only: the account and the computer as last read, the catalog, checkout, portal and
  * account-page links, plan changes, pairing
@@ -18,7 +18,7 @@
  * notice mark kept under its id. Nothing asks the backend about one while the account lists none.
  *
  * The person's own servers (`computers` entries of kind `server`, only while servers are switched on): each is reached
- * through AppuBot Connect's relay, never a public address. This Mac pairs with one by a grant the backend signs
+ * through Zuby Agent Connect's relay, never a public address. This Mac pairs with one by a grant the backend signs
  * (`/v1/servers/:id/grant`): it opens the server's room, pins the key the grant's answer names and posts the grant to
  * `/api/pair` inside the channel; the token is kept under `servers[<id>]` (a slot of its own, `s:<id>`: chat-core
  * `serverSlot`). Claiming one (`serverClaim`…) and removing it go to the backend. Every call about a server is refused
@@ -390,7 +390,7 @@ export class CloudAccountService {
     const was = !!this.account;
     this.account = a;
     if (was !== !!a) {
-      // pairing and AppuBot Connect follow the sign-in (ConnectService.wanted)
+      // pairing and Zuby Agent Connect follow the sign-in (ConnectService.wanted)
       queueMicrotask(() => { this.ctx.s.connect?.accountChanged(!!a); this.ctx.s.promo?.accountChanged(); });
     }
     try {
@@ -425,7 +425,7 @@ export class CloudAccountService {
   }
 
   /**
-   * A relay pass for this computer's AppuBot Connect key (protocol connectTicket.ts): what lets it use the hosted relay.
+   * A relay pass for this computer's Zuby Agent Connect key (protocol connectTicket.ts): what lets it use the hosted relay.
    * The Mac asks with its session; a cloud computer with its backend token. Null signed out, or when none can be had.
    */
   async connectTicket(edPublic: Uint8Array): Promise<ConnectTicketResponse | null> {
@@ -450,7 +450,7 @@ export class CloudAccountService {
     }
   }
 
-  /** Signed in to AppuBot here (an AppuBot Cloud computer is the account's own: always). Pairing and AppuBot Connect need it. */
+  /** Signed in to Zuby Agent here (an Zuby Agent Cloud computer is the account's own: always). Pairing and Zuby Agent Connect need it. */
   isSignedIn(): boolean { return !!this.ctx.deps.cloud || !!this.account; }
 
   /* ---------------------------------------------------- the free Claude day */
@@ -466,8 +466,8 @@ export class CloudAccountService {
   /* ------------------------------------------------- Hey Appu's fast lane */
 
   /**
-   * A token for Hey Appu's fast lane on AppuBot AI, the plan's credit (`heyAppu/cloudLane.ts` keeps it in memory until it
-   * expires). Null signed out, and on an AppuBot Cloud computer, where Hey Appu doesn't run.
+   * A token for Hey Appu's fast lane on Zuby Agent AI, the plan's credit (`heyAppu/cloudLane.ts` keeps it in memory until it
+   * expires). Null signed out, and on an Zuby Agent Cloud computer, where Hey Appu doesn't run.
    */
   heyAppuToken(): Promise<HeyAppuCloudToken> | null {
     if (this.ctx.deps.cloud || !this.account) return null;
@@ -1197,7 +1197,7 @@ export class CloudAccountService {
 
   /**
    * Pair this Mac with one of the person's servers: a grant from the backend for this Mac's id (`/v1/servers/:id/grant`,
-   * refused while the server is paused or out of reach), then the server's room on AppuBot Connect's relay with the key
+   * refused while the server is paused or out of reach), then the server's room on Zuby Agent Connect's relay with the key
    * the grant's answer names pinned, and `POST /api/pair` with `{ grant, device }` inside the channel. The server checks
    * the grant itself and issues the device token, kept here under `servers[<id>]`.
    */

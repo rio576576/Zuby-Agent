@@ -1,6 +1,6 @@
 /**
  * Settings › Transfer, the plan and its run (pure: no React, no gateway; `TransferIo` is the two computers). One way
- * only: bots, their memory and skills, and the Mac's shared skills go from this Mac to an AppuBot computer, never back.
+ * only: bots, their memory and skills, and the Mac's shared skills go from this Mac to an Zuby Agent computer, never back.
  *
  * Planning: each picked Mac bot becomes a bundle of the parts picked (`include`). A bot of the same name already on the
  * cloud computer is a clash the person settles: skip it, replace it (the new one comes in first, then the old one goes,
@@ -69,7 +69,7 @@ export function defaultPicks(mac: Exportable, cloudBots: CloudBotRef[], limit = 
 
 /**
  * Why a part of this bot is off, when it is off for size (`BotPick.trimmed`): "Its chat history (203 MB) stays on this
- * Mac: with it, Ada is too big to send at once (your AppuBot computer takes 296 MB at a time)." Null when nothing was
+ * Mac: with it, Ada is too big to send at once (your Zuby Agent computer takes 296 MB at a time)." Null when nothing was
  * left out for size, or the person ticked it back.
  */
 export function trimmedText(item: ExportableBot, pick: BotPick, limit: number, o: { target: string; machine?: string }): string | null {
@@ -394,7 +394,7 @@ export function landedBot(list: CloudBotRef[], before: string[], name: string): 
   return list.find((b) => !had.has(b.id) && nameKey(b.name) === k);
 }
 
-/** what the Mac packed is what was asked for (an AppuBot on the Mac from before packs everything and says nothing) */
+/** what the Mac packed is what was asked for (an Zuby Agent on the Mac from before packs everything and says nothing) */
 export function includedMatches(asked: Include, sharedSkills: string[], included: BotExportIncluded | undefined): boolean {
   if (!included) return false;
   if (BOT_EXPORT_PARTS.some((p: BotExportPart) => included[p] !== asked[p])) return false;

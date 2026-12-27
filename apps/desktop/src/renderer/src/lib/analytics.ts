@@ -1,5 +1,5 @@
 /**
- * Usage analytics from the window (chat-core `analytics`, the catalog every AppuBot app shares): what the person does
+ * Usage analytics from the window (chat-core `analytics`, the catalog every Zuby Agent app shares): what the person does
  * here (bots made, onboarding, channels and apps connected, checkouts) and the features they use, once a day each. In
  * the desktop app main sends them (`native().analytics`, this app's own whichever computer is on screen); in the web
  * build its own client does. Only catalog events and properties leave, never message text, names, files or paths.
@@ -24,7 +24,7 @@ export function featureUsed(feature: AnalyticsFeature): void {
   try { native().analytics?.featureUsed(feature); } catch { /* never in the way */ }
 }
 
-/** profile traits (the onboarding's "Where did you hear about AppuBot?") */
+/** profile traits (the onboarding's "Where did you hear about Zuby Agent?") */
 export function setTraits(traits: ProfileTraits): void {
   try { native().analytics?.traits(traits as Record<string, unknown>); } catch { /* never in the way */ }
 }

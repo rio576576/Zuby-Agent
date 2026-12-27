@@ -236,7 +236,7 @@ async function main(): Promise<void> {
 
   const client = new GatewayClient({ baseUrl: 'http://127.0.0.1:' + core.gateway.port, token: core.ownerToken, device: { id: 'bench', name: 'agent bench', platform: 'desktop', appVersion: '0.0.0' }, WebSocketImpl: WebSocket as unknown as typeof globalThis.WebSocket, callTimeoutMs: 120_000 });
   await new Promise<void>((done, fail) => { client.onState((s, e) => { if (s === 'connected') done(); if (s === 'unauthorized') fail(new Error('unauthorized ' + String(e))); }); client.connect(); });
-  // the bot's steps on screen, as on an AppuBot Cloud computer, with no card to approve its first step
+  // the bot's steps on screen, as on an Zuby Agent Cloud computer, with no card to approve its first step
   await client.call('settings.update', { computer: { background: false, requireApprovalForFirstAction: false, ...(QUICK ? { quick: true } : {}) } } as never);
   client.on('permission.requested', (req: { id: string; options: { kind: string; optionId: string }[] }) => {
     const opt = req.options.find((o) => o.kind === 'allow_always') ?? req.options.find((o) => o.kind === 'allow_once') ?? req.options[0];

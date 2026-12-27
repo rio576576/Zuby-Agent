@@ -1,9 +1,9 @@
 /**
- * AppuBot's launch gift (2026-11-10, the Product Hunt launch; words and rules in chat-core `launchGift.ts`, the day
+ * Zuby Agent's launch gift (2026-11-10, the Product Hunt launch; words and rules in chat-core `launchGift.ts`, the day
  * itself in core `services/promo.ts`): a full-window screen, in the manner of setup's, that opens by itself on this
  * computer while the free Claude day is on (`SystemInfo.promo`). Your own bots stand on it as the crew. Three steps
  * on a tracker, one at a time with one button each: support the launch on Product Hunt, share it on X (one of
- * twenty written posts, picked at random for you), then the gift: signing in to AppuBot if needed and
+ * twenty written posts, picked at random for you), then the gift: signing in to Zuby Agent if needed and
  * `promo.start`, which installs Claude Code where it is missing and adds Claude to the app until the day ends. No
  * bot moves by itself: the last page lists the bots with a switch each (`promo.use`), and any bot's model picker
  * offers it too. A step counts as done once its page was opened

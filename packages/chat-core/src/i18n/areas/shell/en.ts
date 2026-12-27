@@ -977,7 +977,7 @@ export const en = {
   'agents.update.settings': 'Agents settings',
   'agents.update.updating': 'Updating {name}…',
 
-  // what else goes to the AppuBot computer
+  // what else goes to the Zuby Agent computer
   'transfer.needsRestart': 'Zuby Agent on this Mac needs a restart to do this (Settings › About).',
   'transfer.needsUpdate': 'It needs an update first (Settings › Account › Manage › Update).',
   'transfer.vault.readFailed': 'Couldn’t read the Vaults: {error}',

@@ -4,7 +4,7 @@ import type { CloudPhase } from './cloudView';
 import type { QualityLevels } from './desktopQuality';
 
 /**
- * What the side panel's Computer tab and the full-screen viewer show of your AppuBot computer's screen (or a team's),
+ * What the side panel's Computer tab and the full-screen viewer show of your Zuby Agent computer's screen (or a team's),
  * decided from the computer's state, the app's connection to it and the screen session's phase. Pure, tested.
  */
 

@@ -4,7 +4,7 @@ import { Id, Timestamp } from './entities';
 /**
  * Custom connectors (Settings › Apps › Custom connectors): MCP servers the person adds themselves, a remote one by its
  * address (streamable HTTP or SSE, with headers and the standard MCP sign-in when the server asks for one) or a local
- * one by the command that starts it. AppuBot runs them on the computer and offers their tools to the bots through its
+ * one by the command that starts it. Zuby Agent runs them on the computer and offers their tools to the bots through its
  * own bridge, so every agent gets them, each tool can be switched off, and each connector can be kept to some bots.
  * Header values, environment values and sign-in tokens stay on the computer, sealed with its keychain where it has
  * one; the wire only names them and says whether a value is saved.

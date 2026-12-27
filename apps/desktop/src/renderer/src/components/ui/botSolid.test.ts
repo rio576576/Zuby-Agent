@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /**
  * The avatar's markup (botSolid.ts): the body in its finish, the face cut to it where chat-core's botFace puts it, what
- * it wears behind and in front, the smile for AppuBot itself, a picture drawn round with no face.
+ * it wears behind and in front, the smile for Zuby Agent itself, a picture drawn round with no face.
  */
 import { describe, expect, it } from 'vitest';
 import { BOT_FACE_REST, botAvatarLook, botBoxPath, botFace, botFaceGeo } from '@appubot/chat-core';
@@ -66,7 +66,7 @@ describe('the avatar markup', () => {
     expect(faceNodes(photo.body)).toBeNull();
   });
 
-  it('closes the eyes in a smile for AppuBot itself', () => {
+  it('closes the eyes in a smile for Zuby Agent itself', () => {
     const look = botAvatarLook('circle', '#FF7A1F');
     const html = botSolidHtml({ look, middle: 50, id: 'c', pose: { ...BOT_FACE_REST, happy: 1 } });
     expect(html.match(/class="ab-bot-eye"[^>]*opacity="0"/g)).toHaveLength(2);

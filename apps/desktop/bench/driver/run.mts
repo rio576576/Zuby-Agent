@@ -112,7 +112,7 @@ function nativeWindow(role: 'target' | 'user'): WindowProcess {
   const bin = join(contents, 'MacOS/Bench');
   if (!existsSync(bin)) {
     mkdirSync(dirname(bin), { recursive: true });
-    writeFileSync(join(contents, 'Info.plist'), '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.appubot.bench</string><key>CFBundleName</key><string>Bench</string><key>CFBundleExecutable</key><string>Bench</string><key>CFBundlePackageType</key><string>APPL</string><key>NSHighResolutionCapable</key><true/></dict></plist>\n');
+    writeFileSync(join(contents, 'Info.plist'), '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.Zuby Agent.bench</string><key>CFBundleName</key><string>Bench</string><key>CFBundleExecutable</key><string>Bench</string><key>CFBundlePackageType</key><string>APPL</string><key>NSHighResolutionCapable</key><true/></dict></plist>\n');
     if (spawnSync('swiftc', ['-O', join(targets, 'mac_target.swift'), '-o', bin], { stdio: 'inherit' }).status !== 0) throw new Error('could not build the macOS bench window');
   }
   return new WindowProcess(bin, place);

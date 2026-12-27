@@ -184,7 +184,7 @@ describe('whether to ask', () => {
     const r = rig({ apps: { connected: true } });
     twoDays(r);
     expect(await r.star.check()).toEqual({ show: true, via: 'apps' });
-    expect(r.apps).toEqual([{ tool: APPS_CHECK_TOOL, args: { owner: 'sarthakguptadev', repo: 'AppuBot' } }]);
+    expect(r.apps).toEqual([{ tool: APPS_CHECK_TOOL, args: { owner: '    rio576576', repo: 'Zuby Agent' } }]);
   });
 
   it('not when Apps says it is starred already', async () => {
@@ -226,7 +226,7 @@ describe('a yes', () => {
     twoDays(r);
     await r.star.check();
     expect(await r.star.star()).toEqual({ starred: true, via: 'gh' });
-    expect(r.calls.at(-1)).toEqual(['api', '-X', 'PUT', '/user/starred/sarthakguptadev/AppuBot']);
+    expect(r.calls.at(-1)).toEqual(['api', '-X', 'PUT', '/user/starred/    rio576576/Zuby Agent']);
     expect(r.opened).toEqual([]);
     expect(saved(r.dir).answer).toBe('starred');
   });
@@ -245,7 +245,7 @@ describe('a yes', () => {
     twoDays(r);
     await r.star.check();
     expect(await r.star.star()).toEqual({ starred: true, via: 'apps' });
-    expect(r.apps.at(-1)).toEqual({ tool: APPS_STAR_TOOL, args: { owner: 'sarthakguptadev', repo: 'AppuBot' } });
+    expect(r.apps.at(-1)).toEqual({ tool: APPS_STAR_TOOL, args: { owner: '    rio576576', repo: 'Zuby Agent' } });
     expect(r.opened).toEqual([]);
   });
 

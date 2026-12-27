@@ -1,8 +1,8 @@
 /**
- * Starting a Telegram bot when Telegram can't be reached for a moment (seen on an AppuBot Cloud computer: the first
+ * Starting a Telegram bot when Telegram can't be reached for a moment (seen on an Zuby Agent Cloud computer: the first
  * `getMe` after a token was saved failed with "Network request for 'getMe' failed!" while a curl from the same
  * computer answered 200, and the bot stayed in that error until the user re-saved the token): the cause is said
- * (never the token), a cut connection is tried again at once, a passing failure gets a start of AppuBot's own later,
+ * (never the token), a cut connection is tried again at once, a passing failure gets a start of Zuby Agent's own later,
  * and a wake (a restore from sleep) starts a bot that failed and drops the kept connections.
  */
 import { afterAll, describe, expect, it } from 'vitest';
@@ -134,8 +134,8 @@ describe('starting a Telegram bot while Telegram is out of reach for a moment', 
     getMeFailures = [badGateway, badGateway];
     const c = await core.services.channels.configure({ id: ch.id, token: TOKEN, enabled: true });
     expect(c.status).toBe('error');
-    expect(c.error).toBe("Call to 'getMe' failed! (502: Bad Gateway) AppuBot will try again.");
-    // the first try of AppuBot's own meets the second 502, the next one gets through
+    expect(c.error).toBe("Call to 'getMe' failed! (502: Bad Gateway) Zuby Agent will try again.");
+    // the first try of Zuby Agent's own meets the second 502, the next one gets through
     await until(() => core.services.channels.stored(ch.id)?.status === 'running');
     expect(getMeFailures).toEqual([]);
     await core.services.channels.configure({ id: ch.id, enabled: false });

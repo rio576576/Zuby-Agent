@@ -1,5 +1,5 @@
 /**
- * Teams on the Mac's AppuBot Cloud account (Work plans) against the fake backend: the view
+ * Teams on the Mac's Zuby Agent Cloud account (Work plans) against the fake backend: the view
  * lists the teams with their computers, the team rules (a free seat to invite, seats within the plan and never below
  * the people, the last admin stays, members can't manage), seats and plan changes, pairing a team's computer beside
  * the personal one (its own connection and notice mark), leaving, accepting and declining invites, and a refused Work checkout.

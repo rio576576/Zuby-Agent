@@ -7,7 +7,7 @@
  */
 import type { CloudComputerState } from '@appubot/protocol';
 
-/** the person's own AppuBot computer */
+/** the person's own Zuby Agent computer */
 export const CLOUD_CACHE_OWN = 'own';
 
 /**

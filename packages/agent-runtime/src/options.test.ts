@@ -142,14 +142,14 @@ describe('session options against the fake ACP agent', () => {
     const planned = await runtime.setOption!(info.id, ACP_SESSION_MODE_OPTION_ID, 'plan');
     expect(current(planned, ACP_SESSION_MODE_OPTION_ID)).toBe('plan');
     expect(await said(info.id, 'which-mode')).toBe('plan');
-    // AppuBot's own permission choice is another thing, and stays
+    // Zuby Agent's own permission choice is another thing, and stays
     expect(planned.currentModeId).toBe('auto');
     // a mode the agent doesn't list is not sent; modes go through session/set_mode, never an option write
     expect(current(await runtime.setOption!(info.id, ACP_SESSION_MODE_OPTION_ID, 'nope'), ACP_SESSION_MODE_OPTION_ID)).toBe('plan');
     expect(await said(info.id, 'which-mode')).toBe('plan');
     expect(await sent(0)).toEqual([]);
 
-    // AppuBot's level never puts the agent on its no-questions mode: Full access answers its asks instead
+    // Zuby Agent's level never puts the agent on its no-questions mode: Full access answers its asks instead
     expect(current(await runtime.setMode(info.id, 'bypassPermissions'), ACP_SESSION_MODE_OPTION_ID)).toBe('plan');
   }, 30000);
 
@@ -198,9 +198,9 @@ describe('session options against the fake ACP agent', () => {
     expect(await sent(2)).toEqual(['agent="example"', 'agent=""']);
   }, 30000);
 
-  it('gives AppuBot AI no fast mode among its descriptors, and its models and fast mode keep their rules through setOption', async () => {
+  it('gives Zuby Agent AI no fast mode among its descriptors, and its models and fast mode keep their rules through setOption', async () => {
     runtime = makeRuntime({ FAKE_CLAUDE: '1' }, [
-      { id: APPUBOT_AI_PROVIDER_ID, name: 'AppuBot AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', FAKE_LOG_WRITES: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
+      { id: APPUBOT_AI_PROVIDER_ID, name: 'Zuby Agent AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', FAKE_LOG_WRITES: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
     ]);
     const plain = await runtime.createSession({ providerId: 'fake', cwd: dir });
     expect(descriptor(plain, 'fast')).toEqual({ id: 'fast', label: 'Fast mode', type: 'select', options: [{ id: 'on', label: 'On' }, { id: 'off', label: 'Off' }], currentValue: 'off' });

@@ -1,5 +1,5 @@
 /**
- * iMessage on an AppuBot Cloud computer, which sleeps when idle and wakes only on a request to its public address:
+ * iMessage on an Zuby Agent Cloud computer, which sleeps when idle and wakes only on a request to its public address:
  * its event stream is a connection the computer makes, so a message to a sleeping computer's line used to wait until
  * something else woke it. The account sets a doorbell (a Photon webhook to the public port, signed per destination);
  * a delivery wakes the computer and a stream that isn't up opens again from its cursor, bringing the message.
@@ -45,7 +45,7 @@ beforeAll(async () => {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => (runtime = new FakeRuntime(hooks)),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     photon: { oauth: photon.origin, api: photon.origin },
     cloud,

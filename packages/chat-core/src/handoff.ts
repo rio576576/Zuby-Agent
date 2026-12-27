@@ -88,7 +88,7 @@ export function renderHandoffPrompt(o: { you: GroupBot; chatBot: GroupBot; from:
     return words ? [`- ${speaker(m, o.chatBot.name)}: ${words}`] : [];
   });
   return [
-    `[A hand-off: ${where} Do it yourself, with your own tools and apps, and answer as you would in your own chat: your whole reply is shown in ${o.chatBot.name}'s chat under your name, and ${o.chatBot.name} reads it. Name another bot with @Name only to hand it a part; don't hand things back and forth: after ${HANDOFF_HOPS_MAX} messages between bots AppuBot stops passing them on until the user writes.]`,
+    `[A hand-off: ${where} Do it yourself, with your own tools and apps, and answer as you would in your own chat: your whole reply is shown in ${o.chatBot.name}'s chat under your name, and ${o.chatBot.name} reads it. Name another bot with @Name only to hand it a part; don't hand things back and forth: after ${HANDOFF_HOPS_MAX} messages between bots Zuby Agent stops passing them on until the user writes.]`,
     ...(lines.length ? ['Earlier in that chat:', ...lines] : []),
     `${asker} wrote:`,
   ].join('\n');
@@ -103,7 +103,7 @@ export function handoffContext(messages: readonly Pick<Message, 'role' | 'parts'
   const unseen: Said[] = [];
   for (let i = messages.length - 1; i >= 0; i--) {
     const m = messages[i]!;
-    // a note of AppuBot's own in the chat (stopped passing them on, a question card) says nothing of the hand-offs
+    // a note of Zuby Agent's own in the chat (stopped passing them on, a question card) says nothing of the hand-offs
     if (m.role === 'agent' && !m.from && m.parts.every((p) => p.type === 'system' || p.type === 'question')) continue;
     // its own reply: what came before it, it saw
     if (m.role === 'agent' && !m.from) break;
@@ -145,5 +145,5 @@ export function mentionChoices<B extends GroupBot>(bots: readonly B[], query: st
   return [...starts, ...holds].slice(0, max);
 }
 
-/** AppuBot's note in a bot's chat when bots have handed each other `HANDOFF_HOPS_MAX` messages since the user's last. */
+/** Zuby Agent's note in a bot's chat when bots have handed each other `HANDOFF_HOPS_MAX` messages since the user's last. */
 export const HANDOFF_PAUSED_NOTE = `Paused: the bots have handed this to each other ${HANDOFF_HOPS_MAX} times since you last wrote. Send a message to carry on.`;

@@ -85,7 +85,7 @@ describe('botFileLinkSlug', () => {
 });
 
 describe('filterDirectory', () => {
-  const bot = (slug: string, category: string, extra: object = {}) => ({ slug, name: slug, description: '', category, tags: [], look: { color: '#000000', shape: 'circle' as const }, author: { name: 'AppuBot' }, version: '1.0.0', routines: [], apps: [], approval: 'ask' as const, adds: 0, publishedAt: '', updatedAt: '', ...extra });
+  const bot = (slug: string, category: string, extra: object = {}) => ({ slug, name: slug, description: '', category, tags: [], look: { color: '#000000', shape: 'circle' as const }, author: { name: 'Zuby Agent' }, version: '1.0.0', routines: [], apps: [], approval: 'ask' as const, adds: 0, publishedAt: '', updatedAt: '', ...extra });
   const index = { bots: [bot('news-brief', 'research', { tags: ['news'] }), bot('inbox-cleaner', 'email', { apps: ['gmail'] }), bot('deal-watcher', 'shopping')] };
   it('filters by category and by every word of a search', () => {
     expect(filterDirectory(index, '', 'email').map((b) => b.slug)).toEqual(['inbox-cleaner']);

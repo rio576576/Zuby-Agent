@@ -27,7 +27,7 @@ const flag = (name: string, fallback: string): string => { const i = argv.indexO
 const label = argv[0] && !argv[0].startsWith('--') ? argv[0] : 'run';
 const N = Math.max(1, Number(flag('n', '15')) || 15);
 const verbose = argv.includes('--verbose');
-const SITES = ['https://example.com', 'https://en.wikipedia.org/wiki/Web_browser', 'https://github.com/sarthakguptadev/AppuBot'];
+const SITES = ['https://example.com', 'https://en.wikipedia.org/wiki/Web_browser', 'https://github.com/    rio576576/Zuby Agent'];
 
 interface Ev { t: number; ev: string; [k: string]: unknown }
 interface Sample { ms: number; ok: boolean; arrivedMs?: number; error?: string }

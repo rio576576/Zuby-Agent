@@ -1,6 +1,6 @@
 # appubot-helper
 
-Native macOS helper that gives the AppuBot agent computer-use abilities on the user's own Mac:
+Native macOS helper that gives the Zuby Agent agent computer-use abilities on the user's own Mac:
 screenshots, mouse and keyboard input, app and window management, the accessibility (AX) tree,
 the clipboard, and an input watcher for "teach mode".
 
@@ -109,7 +109,7 @@ request_permissions {"which":["accessibility","screen_recording","input_monitori
                              → {...same as permissions..., "requested":[...], "note":"..."}
 open_settings {"pane":"accessibility"|"screen_recording"|"input_monitoring"|"automation"} → {"opened":true}
 wait {"ms":500}              → {"waited_ms":500}
-notify {"title":"AppuBot","body":"Done!"}   → {"posted":true}      // via osascript
+notify {"title":"Zuby Agent","body":"Done!"}   → {"posted":true}      // via osascript
 quit {}                      → {"bye":true}  (then the process exits 0)
 ```
 

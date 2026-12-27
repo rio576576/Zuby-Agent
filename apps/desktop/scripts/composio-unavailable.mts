@@ -1,13 +1,13 @@
 /**
- * Finds the apps in the directory that can't be connected through AppuBot and writes them to
+ * Finds the apps in the directory that can't be connected through Zuby Agent and writes them to
  * src/main/core/services/composioUnavailable.json, which the app hides (composio.ts) and the directory build leaves
- * out of the list (composioDirectory.ts). Composio's platform lists every toolkit, but the account type AppuBot uses
+ * out of the list (composioDirectory.ts). Composio's platform lists every toolkit, but the account type Zuby Agent uses
  * ("Composio for You") only connects the ones Composio runs a sign-in for; the rest answer "no managed auth",
  * "not available" or "retired" when someone presses Add. The only way to know is to ask, so this starts a connection
  * for each app as the Add button does, notes the answer and removes what it started.
  *   pnpm -C apps/desktop apps-unavailable            apps that sign in or need nothing (OAuth, other, none)
  *   pnpm -C apps/desktop apps-unavailable --all      API-key apps too (about 1,300 more, slower)
- * It uses this Mac's own AppuBot sign-in to Composio (Apps, signed in; quit AppuBot first: it renews the sign-in and
+ * It uses this Mac's own Zuby Agent sign-in to Composio (Apps, signed in; quit Zuby Agent first: it renews the sign-in and
  * saves it the way the app does). APPUBOT_DATA_DIR points it at another data folder.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -26,9 +26,9 @@ const BATCH = 10;
 
 function dataDir(): string {
   if (process.env.APPUBOT_DATA_DIR) return process.env.APPUBOT_DATA_DIR;
-  if (process.platform === 'darwin') return join(homedir(), 'Library/Application Support/AppuBot');
-  if (process.platform === 'win32') return join(process.env.APPDATA ?? join(homedir(), 'AppData/Roaming'), 'AppuBot');
-  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'AppuBot');
+  if (process.platform === 'darwin') return join(homedir(), 'Library/Application Support/Zuby Agent');
+  if (process.platform === 'win32') return join(process.env.APPDATA ?? join(homedir(), 'AppData/Roaming'), 'Zuby Agent');
+  return join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'Zuby Agent');
 }
 
 const appsFile = join(dataDir(), 'apps.json');
@@ -38,9 +38,9 @@ const api = composioConnect();
 async function token(): Promise<string> {
   let stored: StoredApps;
   try { stored = JSON.parse(readFileSync(appsFile, 'utf8')) as StoredApps; }
-  catch { throw new Error(`No AppuBot data at ${appsFile}. Open AppuBot, sign in to Composio in Apps, quit it, and run this again.`); }
+  catch { throw new Error(`No Zuby Agent data at ${appsFile}. Open Zuby Agent, sign in to Composio in Apps, quit it, and run this again.`); }
   const auth = stored.auth;
-  if (!auth) throw new Error('AppuBot is not signed in to Composio on this computer: sign in in Apps, quit AppuBot, and run this again.');
+  if (!auth) throw new Error('Zuby Agent is not signed in to Composio on this computer: sign in in Apps, quit Zuby Agent, and run this again.');
   if (auth.expiresAt - 120_000 > Date.now()) return auth.accessToken;
   if (!auth.refreshToken) throw new Error('The Composio sign-in has run out: sign in again in Apps.');
   const next = await api.refresh({ clientId: auth.clientId, refreshToken: auth.refreshToken });

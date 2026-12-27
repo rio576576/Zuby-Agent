@@ -58,7 +58,7 @@ const liveNotifications = new Set<Notification>();
 
 /**
  * Shows a notification and resolves with what came of it: `show` once the OS took it, `failed` with its reason (macOS:
- * AppuBot isn't allowed to notify, its first one asks). No answer in 4s counts as shown.
+ * Zuby Agent isn't allowed to notify, its first one asks). No answer in 4s counts as shown.
  */
 function showNotification(title: string, body: string, onClick?: () => void): Promise<{ shown: boolean; error?: string }> {
   if (!Notification.isSupported()) return Promise.resolve({ shown: false, error: t('main.desktop.notifyUnsupported') });
@@ -96,7 +96,7 @@ function resolvePaths(): CorePaths {
   const repoRoot = resolve(app.getAppPath(), '../..');
   return {
     dataDir,
-    botsRoot: process.env.APPUBOT_BOTS_ROOT ?? join(homedir(), 'AppuBot'),
+    botsRoot: process.env.APPUBOT_BOTS_ROOT ?? join(homedir(), 'Zuby Agent'),
     filesDir: join(dataDir, 'files'),
     logsDir: process.env.APPUBOT_DATA_DIR ? join(dataDir, 'logs') : app.getPath('logs'),
     bridgePath: app.isPackaged
@@ -122,7 +122,7 @@ function unpacked(p: string): string {
 
 /**
  * The packaged Mac app: a bot without computer use starts through `appubot-spawn` (beside the app's executable), so
- * macOS doesn't give it AppuBot's Screen Recording and Accessibility (agent-runtime `apart`).
+ * macOS doesn't give it Zuby Agent's Screen Recording and Accessibility (agent-runtime `apart`).
  */
 function agentApart(): { apart?: { launcher: string } } {
   if (process.platform !== 'darwin' || !app.isPackaged) return {};
@@ -275,7 +275,7 @@ async function main(): Promise<void> {
       }
     },
     nativeNotify: (title, body, onClick) => showNotification(title, body, onClick),
-    // a restored backup is put in place as AppuBot starts again
+    // a restored backup is put in place as Zuby Agent starts again
     relaunch: () => { markQuitting(); app.relaunch(); app.quit(); },
     notificationAccess: () => notificationAccess(BUNDLE_ID, log),
     requestNotifications: () => requestNotifications(BUNDLE_ID, log),
@@ -306,7 +306,7 @@ async function main(): Promise<void> {
       let s = mod.requestMacOSPermissions();
       // A grant made for an earlier build can stay switched on in System Settings while macOS no longer trusts this
       // one, and macOS doesn't ask again while that entry is there. So the first time a grant is still missing after
-      // asking, AppuBot's own entry for it is dropped (tccutil, our bundle id only) and macOS is asked afresh. Once per
+      // asking, Zuby Agent's own entry for it is dropped (tccutil, our bundle id only) and macOS is asked afresh. Once per
       // run: Screen Recording counts only after a relaunch, so a later ask must not undo a grant just made.
       const stale = (['accessibility', 'screenRecording'] as const).filter((k) => !s[k] && !tccReset.has(k));
       if (app.isPackaged && stale.length) {
@@ -326,7 +326,7 @@ async function main(): Promise<void> {
     log,
     validate: !app.isPackaged,
     ...(process.env.APPUBOT_PORT ? { port: Number(process.env.APPUBOT_PORT) } : {}),
-    // dev only: a fake AppuBot Cloud backend in this process, never in the packaged app
+    // dev only: a fake Zuby Agent Cloud backend in this process, never in the packaged app
     ...(!app.isPackaged && process.env.APPUBOT_CLOUD_FAKE ? { cloudFake: { state: process.env.APPUBOT_CLOUD_FAKE } } : {}),
     ...(process.env.APPUBOT_CLOUD_URL ? { cloudBackendUrl: process.env.APPUBOT_CLOUD_URL } : {}),
     // local-first: pairing and all local features work without requiring a cloud account sign-in
@@ -345,7 +345,7 @@ async function main(): Promise<void> {
     // Chromium reads there) misses input to native Wayland apps: there it doesn't wait
     ...(process.platform !== 'linux' || !linuxSessionProblem(process.env) ? { systemIdleMs: () => powerMonitor.getSystemIdleTime() * 1000 } : {}),
     screenLocked: () => powerMonitor.getSystemIdleState(1) === 'locked',
-    // waking up or unlocking: AppuBot Connect checks its relay socket at once (it may have died while asleep)
+    // waking up or unlocking: Zuby Agent Connect checks its relay socket at once (it may have died while asleep)
     onWake: (fn) => {
       const resume = (): void => fn('woke from sleep');
       const unlock = (): void => fn('screen unlocked');

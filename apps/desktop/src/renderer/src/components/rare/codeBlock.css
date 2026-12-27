@@ -6,7 +6,7 @@
  *
  * Rare UI computes the shades in JavaScript and hands them to Prism. Here they are the same hue, saturation and
  * lightness sums written as CSS relative colours of `--cb-accent-src` (the bot's colour where a chat sets `--ab-bot`,
- * else AppuBot's accent), handed to Shiki's CSS-variables theme (features/chat/highlight.ts), so one highlighted
+ * else Zuby Agent's accent), handed to Shiki's CSS-variables theme (features/chat/highlight.ts), so one highlighted
  * block serves every accent and both colour schemes. Light mode flips the lightness ramp (100 - l), as Rare UI does.
  */
 .rare-code {

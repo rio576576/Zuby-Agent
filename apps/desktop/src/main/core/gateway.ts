@@ -8,14 +8,14 @@
  * The local network (route `lan`) gets nothing in the clear but /api/health and SECURE_PATH: a phone there opens the
  * end-to-end channel (protocol connect.ts) at SECURE_PATH, ConnectService replays what it asks for on loopback with
  * SECURE_PEER_HEADER, and only that reaches /ws, pairing, files, uploads and pages (Wi-Fi is the one route nothing
- * else encrypts: loopback is this computer, Tailscale is WireGuard, AppuBot Connect is the same channel).
- * `bind: loopback` admits this computer alone: no Tailscale, no Wi-Fi, no channel (SECURE_PATH, AppuBot Connect).
+ * else encrypts: loopback is this computer, Tailscale is WireGuard, Zuby Agent Connect is the same channel).
+ * `bind: loopback` admits this computer alone: no Tailscale, no Wi-Fi, no channel (SECURE_PATH, Zuby Agent Connect).
  * SECURE_PATH costs a few key exchanges per hello, so each address gets a few such sockets at once and a few new ones a
  * minute; `/api/pair` takes small bodies only, and its tries count per address (an IPv6 /64 as one).
  * Every request and upgrade must name the gateway by an address, `localhost`, a Tailscale (`.ts.net`) or mDNS (`.local`)
  * name in its Host header (`hostAllowed`): a web page in the user's browser can't reach it through a name of its own
  * (DNS rebinding), and only the app's own pages get CORS answers.
- * Batching (`BATCH_FEATURE`): every gateway frame to a phone on AppuBot Connect is a sealed channel message and a relay
+ * Batching (`BATCH_FEATURE`): every gateway frame to a phone on Zuby Agent Connect is a sealed channel message and a relay
  * message, and the relay's work per message is what limits how many phones it carries. So a connection on a route in
  * BATCH_WINDOW_MS whose client reads batches gets its events packed (`Outbox`): at most one frame per window (what comes
  * after a quiet spell goes at the end of the tick), a message's deltas merged within it, answers and URGENT_EVENTS sent
@@ -118,7 +118,7 @@ interface Outbox {
 }
 
 /**
- * Routes whose connections get batches, and their window: AppuBot Connect, where each frame costs the relay (a streaming
+ * Routes whose connections get batches, and their window: Zuby Agent Connect, where each frame costs the relay (a streaming
  * reply's deltas, 30 ms apart off the bus, become one frame per window). Every other route (this Mac, the same Wi-Fi,
  * Tailscale) gets each frame as it comes.
  */
@@ -143,7 +143,7 @@ export type PeerVerdict =
 /**
  * Whether the gateway admits a peer at `ip`, and by which route. `verify: 'whois'` means the caller must still
  * confirm with `tailscale whois` that a Tailscale-range address is a real tailnet node (100.64/10 is also used by
- * carrier-grade NAT). `cloud`: an AppuBot Cloud computer's public port; `server`: a person's own server, which has
+ * carrier-grade NAT). `cloud`: an Zuby Agent Cloud computer's public port; `server`: a person's own server, which has
  * none. Pure, for tests.
  */
 export function peerPolicy(rawIp: string | undefined, g: Settings['gateway'], cloud = false, server = false): PeerVerdict {
@@ -151,8 +151,8 @@ export function peerPolicy(rawIp: string | undefined, g: Settings['gateway'], cl
   if (isLoopback(ip)) return { ok: true, route: 'local' };
   // a person's own server: nobody but the server itself, whatever the settings (its devices come through the relay,
   // whose traffic the channel replays on loopback)
-  if (server) return { ok: false, reason: 'a server is reached through AppuBot Connect only' };
-  // an AppuBot Cloud computer: everyone else comes from the internet through its public port (route `cloud`), and
+  if (server) return { ok: false, reason: 'a server is reached through Zuby Agent Connect only' };
+  // an Zuby Agent Cloud computer: everyone else comes from the internet through its public port (route `cloud`), and
   // gets nothing but the end-to-end channel, Telegram's webhook and the health line (`plainCloud`), whatever the settings
   if (cloud) return { ok: true, route: 'cloud' };
   if (g.bind === 'loopback') return { ok: false, reason: 'gateway is loopback-only' };
@@ -169,7 +169,7 @@ export function plainLan(peer: { route?: NetRoute; secure?: boolean }): boolean 
 }
 
 /**
- * A peer of an AppuBot Cloud computer's public port that didn't come through the channel: it may reach /api/health,
+ * A peer of an Zuby Agent Cloud computer's public port that didn't come through the channel: it may reach /api/health,
  * SECURE_PATH, Telegram's webhook (`TELEGRAM_PATH`) and iMessage's doorbell (`IMESSAGE_HOOK_PATH`) only, like `plainLan`.
  */
 export function plainCloud(peer: { route?: NetRoute; secure?: boolean }): boolean {
@@ -182,7 +182,7 @@ export const TELEGRAM_PATH = '/telegram/';
 const IMESSAGE_HOOK_BODY_MAX = 512 * 1024;
 
 /**
- * The role a signed-in connection gets. A device paired as `owner` (only an AppuBot Cloud computer pairs one, through
+ * The role a signed-in connection gets. A device paired as `owner` (only an Zuby Agent Cloud computer pairs one, through
  * its control server: `DevicesService.startPairing`) is the owner there, with everything the computer's own window
  * has (agent keys, Vault secrets, model servers' keys, the gateway's settings, files to devices), since on the cloud
  * there is no window and the phone is the only hand the user has. Anywhere else such a row (a devices.json copied
@@ -209,7 +209,7 @@ function cloudOpenPath(path: string): boolean {
 }
 
 /**
- * The address a request really came from on an AppuBot Cloud computer: the platform's edge terminates TLS and forwards
+ * The address a request really came from on an Zuby Agent Cloud computer: the platform's edge terminates TLS and forwards
  * to the container, so the socket's address is the edge's, and a header has to tell the phones apart for the
  * per-address limits (pairing tries, channel sockets). The edge is Cloudflare's (`server: cloudflare` on every
  * `*.agent37.app` answer, checked 2026-11-13), which writes the address it saw into `CF-Connecting-IP` itself and
@@ -226,7 +226,7 @@ export function forwardedAddress(headers: Record<string, string | string[] | und
 }
 
 /**
- * `pairKey`: what its pairing tries count against when that isn't its address (a phone AppuBot Connect brought with no
+ * `pairKey`: what its pairing tries count against when that isn't its address (a phone Zuby Agent Connect brought with no
  * address: its own stream)
  */
 export interface PeerCheck { ok: boolean; route?: NetRoute; ip?: string; tailscaleUser?: string; reason?: string; secure?: boolean; stream?: string; pairKey?: string }
@@ -264,7 +264,7 @@ export function hostAllowed(host: string | undefined, cloud = false): boolean {
   if (!host || !HOST_RE.test(host)) return false;
   const name = host.startsWith('[') ? host.slice(1, host.indexOf(']')) : host.replace(/:\d+$/, '').replace(/\.$/, '').toLowerCase();
   if (host.startsWith('[')) return isIP(name) === 6;
-  // an AppuBot Cloud computer is named by its public port's address, `<slug>.agent37.app`
+  // an Zuby Agent Cloud computer is named by its public port's address, `<slug>.agent37.app`
   if (cloud && /\.agent37\.app$/.test(name)) return true;
   return isIP(name) === 4 || !name.includes('.') || /\.(ts\.net|local|lan|home\.arpa|internal)$/.test(name);
 }
@@ -288,7 +288,7 @@ function setMaxPayload(ws: WebSocket, bytes: number): void {
 const esc = (s: string): string => s.replace(/[<>&"]/g, '');
 
 /** Where an app sign-in lands when it ran in a browser (the Mac's in-app window closes before reaching it). */
-/** `app`: an app's own sign-in came back (its name, from AppuBot's own list); else Composio's. */
+/** `app`: an app's own sign-in came back (its name, from Zuby Agent's own list); else Composio's. */
 const SIGNED_IN_PAGE = (ok: boolean, app?: string) => `<!doctype html><html lang="${getLocale()}" dir="${isRtl(getLocale()) ? 'rtl' : 'ltr'}"><meta charset="utf-8"><title>Zuby Agent</title><meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <body style="font:15px -apple-system,system-ui,sans-serif;display:grid;place-items:center;height:90vh;margin:0"><div style="text-align:center;padding:0 24px">
@@ -348,11 +348,11 @@ export class Gateway {
       const phoneIp = normalizeIp(direct);
       return { ok: true, route: 'cloud', ip: isIP(phoneIp) ? phoneIp : 'cloud', secure: true, ...(isIP(phoneIp) ? {} : { pairKey: stream.stream ? `cloud/${stream.stream}` : 'cloud' }), ...stream };
     }
-    if (this.publicDoor && typeof via === 'string' && via && isLoopback(ip)) return { ok: false, reason: 'AppuBot Connect is off on AppuBot Cloud' };
+    if (this.publicDoor && typeof via === 'string' && via && isLoopback(ip)) return { ok: false, reason: 'Zuby Agent Connect is off on Zuby Agent Cloud' };
     // a person's own server has no channel socket of its own (`onSecureUpgrade`): nothing real carries this header there
-    if (this.relayReached && typeof direct === 'string' && direct && isLoopback(ip)) return { ok: false, reason: 'a server is reached through AppuBot Connect only' };
+    if (this.relayReached && typeof direct === 'string' && direct && isLoopback(ip)) return { ok: false, reason: 'a server is reached through Zuby Agent Connect only' };
     if (typeof via === 'string' && via && isLoopback(ip)) {
-      if (!this.connectAdmitted()) return { ok: false, reason: 'AppuBot Connect is off' };
+      if (!this.connectAdmitted()) return { ok: false, reason: 'Zuby Agent Connect is off' };
       // the phone's address counts pairing tries; a missing or loopback-looking one never passes for this computer
       const phoneIp = normalizeIp(via);
       if (isIP(phoneIp) && !isLoopback(phoneIp)) return { ok: true, route: 'connect', ip: phoneIp, secure: true, ...stream };
@@ -410,7 +410,7 @@ export class Gateway {
 
   /**
    * Local-network peers lose the connection at once when the owner turns allowLan off (their channel sockets too), and
-   * Connect peers when AppuBot Connect goes off.
+   * Connect peers when Zuby Agent Connect goes off.
    */
   private dropDisallowed(): void {
     const g = this.ctx.s.settings.get().gateway;
@@ -464,7 +464,7 @@ export class Gateway {
 
     app.get('/api/health', (c) => c.json({ ok: true, version: this.ctx.deps.version, hostName: this.ctx.deps.hostName }));
 
-    // an AppuBot Cloud computer's Telegram bots get their updates here (webhooks wake the computer; `X-Telegram-Bot-Api-
+    // an Zuby Agent Cloud computer's Telegram bots get their updates here (webhooks wake the computer; `X-Telegram-Bot-Api-
     // Secret-Token` proves them); a Mac's Telegram polls instead, and has no such route
     if (this.publicDoor) {
       app.post(`${TELEGRAM_PATH}:id`, async (c) => {
@@ -479,7 +479,7 @@ export class Gateway {
       });
     }
 
-    // the browser back from Composio's sign-in (OAuth with PKCE; the state ties it to the sign-in AppuBot started)
+    // the browser back from Composio's sign-in (OAuth with PKCE; the state ties it to the sign-in Zuby Agent started)
     app.get('/apps/signed-in', async (c) => {
       const { ok, app } = await this.ctx.s.composio.returned({ code: c.req.query('code'), state: c.req.query('state'), error: c.req.query('error') });
       return c.html(SIGNED_IN_PAGE(ok, app));
@@ -498,7 +498,7 @@ export class Gateway {
 
     // no token yet here: a few KB at most (a longer one is refused by its declared length, or as soon as it passes it)
     app.post('/api/pair', bodyLimit({ maxSize: PAIR_BODY_MAX, onError: (c) => c.json({ error: 'Pairing request too large' }, 413) }), async (c) => {
-      // AppuBot Connect puts this route on the internet: a few tries per address, on top of the code's own five
+      // Zuby Agent Connect puts this route on the internet: a few tries per address, on top of the code's own five
       if (!this.pairAllowed(c.get('pairKey'))) return c.json({ error: t('main.gateway.pairTooMany') }, 429);
       const body = await c.req.json().catch(() => null);
       const [status, out] = await this.ctx.s.devices.pair(body, c.get('ip'), c.get('tsUser'), c.get('route'), c.get('pairKey'));
@@ -680,7 +680,7 @@ export class Gateway {
       try {
         req = LinkControlRequestSchema.parse(await c.req.json());
       } catch {
-        return c.json({ error: 'That request can’t be read. AppuBot on the other computer may need an update.', code: 'invalid_params' }, 400);
+        return c.json({ error: 'That request can’t be read. Zuby Agent on the other computer may need an update.', code: 'invalid_params' }, 400);
       }
       try { return c.json(await this.ctx.s.desktopControl.handle(link, req, c.req.raw.signal)); } catch (e) { return linkError(c, e); }
     });
@@ -1245,7 +1245,7 @@ export class Gateway {
   }
 
   /**
-   * Whether a person is at a desktop app showing this computer (an AppuBot computer seen from their Mac): it said so
+   * Whether a person is at a desktop app showing this computer (an Zuby Agent computer seen from their Mac): it said so
    * (`devices.presence {desk}`) within PRESENCE_TTL_MS on a live connection. `member` is whose (a team's computer);
    * absent, anyone's on a personal one. Their phones get no pushes then: the Mac in front of them shows it.
    */

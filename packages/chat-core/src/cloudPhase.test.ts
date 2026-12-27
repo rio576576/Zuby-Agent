@@ -190,7 +190,7 @@ describe('more computers of the person’s own', () => {
     return { ...v, account: { ...v.account!, status: o.accountStatus ?? 'active', ...(o.name ? { name: o.name } : {}) }, ...(computers ? { computers } : {}) };
   };
 
-  it('lists the ones AppuBot hosts and leaves out a kind it doesn’t know; none where the account lists none', () => {
+  it('lists the ones Zuby Agent hosts and leaves out a kind it doesn’t know; none where the account lists none', () => {
     const v = withExtras([extra('ws_1'), extra('srv_1', { kind: 'server' }), extra('ws_2')]);
     expect(extraComputers(v).map((c) => c.id)).toEqual(['ws_1', 'ws_2']);
     expect(extraComputers(withExtras(undefined))).toEqual([]);

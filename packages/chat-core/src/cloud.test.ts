@@ -79,7 +79,7 @@ describe('the computer’s state', () => {
 
   it('lists skipped routines once', () => {
     expect(skippedRoutinesText([])).toBe('');
-    expect(skippedRoutinesText(['Morning brief'])).toBe('A routine didn’t run while your AppuBot computer was paused: “Morning brief”. It runs again on schedule from now.');
+    expect(skippedRoutinesText(['Morning brief'])).toBe('A routine didn’t run while your Zuby Agent computer was paused: “Morning brief”. It runs again on schedule from now.');
     expect(skippedRoutinesText(['A', 'B', 'A'])).toMatch(/^2 routines didn’t run .*“A”, “B”\. They run again/);
     expect(skippedRoutinesText(['1', '2', '3', '4', '5', '6', '7', '8'])).toMatch(/and 2 more/);
   });
@@ -151,12 +151,12 @@ describe('included Claude credit (§6.13)', () => {
     expect(creditFraction(ended)).toBe(1);
     expect(creditNotice(ended, now, 'en-US').title).toBe('Included Claude has ended');
   });
-  it('names the AppuBot AI agent as its own, not a Claude Code profile', () => {
+  it('names the Zuby Agent AI agent as its own, not a Claude Code profile', () => {
     expect(isAppubotAi('claude-code@appubot-ai')).toBe(true);
     expect(isAppubotAi('claude-code')).toBe(false);
-    const ai = { id: 'claude-code@appubot-ai', name: 'AppuBot AI', profile: { of: 'claude-code', name: 'AppuBot AI', home: '/x', source: 'credit' as const } };
+    const ai = { id: 'claude-code@appubot-ai', name: 'Zuby Agent AI', profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/x', source: 'credit' as const } };
     const claude = { id: 'claude-code', name: 'Claude Code' };
-    expect(agentDisplayName(ai, [ai, claude])).toBe('AppuBot AI');
+    expect(agentDisplayName(ai, [ai, claude])).toBe('Zuby Agent AI');
     expect(agentProfileLabel(ai, [ai, claude])).toBe('');
     // the built-in isn't "Claude Code · Main" because of it
     expect(agentDisplayName(claude, [ai, claude])).toBe('Claude Code');

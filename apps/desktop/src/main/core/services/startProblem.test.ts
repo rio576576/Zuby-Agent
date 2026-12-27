@@ -18,7 +18,7 @@ const until = async (test: () => boolean, ms = 15_000) => {
   const end = Date.now() + ms;
   while (!test()) { if (Date.now() > end) throw new Error('timed out'); await new Promise((r) => setTimeout(r, 10)); }
 };
-/** the bot's hellos: AppuBot's own turns in its chat (its prompt is never stored, its reply is) */
+/** the bot's hellos: Zuby Agent's own turns in its chat (its prompt is never stored, its reply is) */
 const greetings = (c: Core, botId: string): number => c.services.threads.history(botId, { limit: 20 }).messages.filter((m) => m.role === 'agent' && m.via === 'system' && m.status === 'complete').length;
 
 async function start(): Promise<Core> {

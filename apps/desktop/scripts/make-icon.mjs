@@ -111,7 +111,7 @@ function bodyPicture(tones, lit) {
 }
 
 /* ---------- Icon Composer bundle ---------- */
-const bundle = join(root, 'AppuBot.icon');
+const bundle = join(root, 'Zuby Agent.icon');
 rmSync(bundle, { recursive: true, force: true });
 mkdirSync(join(bundle, 'Assets'), { recursive: true });
 writeFileSync(join(bundle, 'Assets', 'body.png'), bodyPicture(BODY, { gloss: 1 }));

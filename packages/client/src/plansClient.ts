@@ -1,5 +1,5 @@
 /**
- * A person's own AI plans on AppuBot's cloud computers (protocol `planSignIn.ts`), the same on the desktop and the
+ * A person's own AI plans on Zuby Agent's cloud computers (protocol `planSignIn.ts`), the same on the desktop and the
  * phone: the plans and their connections, a sign-in (a link and a code, entered there or sent back here) followed until it ends, and
  * a disconnect. Plain `fetch`; every route answers 404 while the backend's switch is off.
  */

@@ -61,7 +61,7 @@ describe('parseImessageLink', async () => {
 
 describe('directoryLinkSlug', async () => {
   const { directoryLinkSlug } = await import('@appubot/protocol');
-  it('reads the directory\u2019s Add to AppuBot link', () => {
+  it('reads the directory\u2019s Add to Zuby Agent link', () => {
     expect(directoryLinkSlug('appubot://directory/add?slug=news-brief')).toBe('news-brief');
     expect(directoryLinkSlug('appubot://directory/add/?slug=job-scout&utm=x')).toBe('job-scout');
     expect(directoryLinkSlug('APPUBOT://Directory/Add?slug=ab')).toBe('ab');

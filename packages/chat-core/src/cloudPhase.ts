@@ -1,5 +1,5 @@
 /**
- * The account's phase (`cloudPhase`, `hasComputer`, `canWork`, `teamAsView`) and the AppuBot computers the person can
+ * The account's phase (`cloudPhase`, `hasComputer`, `canWork`, `teamAsView`) and the Zuby Agent computers the person can
  * work on, read the same way by the Mac's core and its window; the desktop's `features/cloud/cloudView.ts` re-exports
  * it.
  */
@@ -9,7 +9,7 @@ import { computerDisplayName } from './cloud';
 import { t } from './i18n';
 
 export type CloudPhase =
-  /** this Mac's AppuBot predates the cloud (`unknown_method`), or its status hasn't been read yet */
+  /** this Mac's Zuby Agent predates the cloud (`unknown_method`), or its status hasn't been read yet */
   | 'unknown'
   | 'signed-out'
   /** signed in, no subscription yet: what you get + a plan to pick */
@@ -112,7 +112,7 @@ export function teamAsView(v: CloudAccountView, t: CloudTeamView): CloudAccountV
 }
 
 /**
- * The person's computers beyond their first that this app knows how to show: the ones AppuBot hosts (`kind` cloud).
+ * The person's computers beyond their first that this app knows how to show: the ones Zuby Agent hosts (`kind` cloud).
  * An entry of a kind added later is left out of every list. None where the account lists none (`computers` absent).
  */
 export function extraComputers(v: CloudAccountView | null | undefined): CloudWorkspaceView[] {
@@ -130,7 +130,7 @@ export function firstComputerName(v: CloudAccountView | null | undefined): strin
 }
 
 /**
- * The person's own servers (`kind` server: a machine of theirs running AppuBot, reached through AppuBot Connect), in
+ * The person's own servers (`kind` server: a machine of theirs running Zuby Agent, reached through Zuby Agent Connect), in
  * the account's order. None where the account lists none, and none while servers are switched off (no `servers` in
  * the read: an entry listed then is left out, as before).
  */
@@ -243,12 +243,12 @@ export function ownPlanWorks(v: CloudAccountView | null | undefined): boolean {
 /* ------------------------------------------------------------------ the computers that can work */
 
 /**
- * An AppuBot computer: the person's own first one (no team), a team's, or one more of the person's own (its slot,
+ * An Zuby Agent computer: the person's own first one (no team), a team's, or one more of the person's own (its slot,
  * `c:<id>`, in `team`: cloudCache.ts `computerSlot`).
  */
 export interface CloudSpot { team?: string }
 
-/** The AppuBot computers the person can work on now (set up, and not on hold, ended or suspended), their own first. */
+/** The Zuby Agent computers the person can work on now (set up, and not on hold, ended or suspended), their own first. */
 export function workingClouds(v: CloudAccountView | null | undefined): CloudSpot[] {
   if (!v?.signedIn) return [];
   const out: CloudSpot[] = [];

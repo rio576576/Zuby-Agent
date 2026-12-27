@@ -27,7 +27,7 @@ const OWN_NAME_PREFIX = /^opencode\s*\/\s*/i;
 const FREE_WITHOUT_MARK: ReadonlySet<string> = new Set(['opencode/big-pickle']);
 
 /**
- * The models a chat on the free tier starts on, best first: the ones seen answering through AppuBot with no account
+ * The models a chat on the free tier starts on, best first: the ones seen answering through Zuby Agent with no account
  * (2026-11-17: Big Pickle, GLM 5.3 Flash and DeepSeek V4.1 Flash each answered; MiniMax M3.1 Flash, on this list
  * since 2026-11-14, was gone: "model not found"; 2026-11-18 GLM 5.3 Flash was retired too: "Model glm-5.3-flash-free
  * has been deprecated. Use deepseek-v4.1-flash-free instead", while OpenCode's own catalog still listed it). OpenCode's

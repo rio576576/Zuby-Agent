@@ -1,7 +1,7 @@
 /**
  * Each agent's model catalog (protocol `modelCatalog.ts`): the models the agent offers, each with its options (its
  * reasoning levels and their default, its switches). What a session lists is turned into the catalog by protocol
- * `agentModels.ts`: Claude Code's models (its profiles' and AppuBot AI's too) take their options from the bundled
+ * `agentModels.ts`: Claude Code's models (its profiles' and Zuby Agent AI's too) take their options from the bundled
  * catalog, Codex's and any other agent's from what the agent reported for each model.
  *
  * Agents list their models in a session, and most report effort levels only for the session's current model. So a read

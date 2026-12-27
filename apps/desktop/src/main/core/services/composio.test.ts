@@ -248,7 +248,7 @@ describe('apps (Composio for You)', () => {
     expect(await owner.call('apps.connections')).toEqual([]);
 
     const all = await owner.call('apps.catalog', {});
-    // without the hidden ones and the apps Composio can't connect for AppuBot, plus the ones on their own servers
+    // without the hidden ones and the apps Composio can't connect for Zuby Agent, plus the ones on their own servers
     expect(all.total).toBe(directory.toolkits.filter((t) => t.slug !== 'composio' && t.slug !== 'test_app' && !(t.slug in UNAVAILABLE)).length + DIRECT_APPS.length);
     expect(all.toolkits.map((t) => t.slug)).not.toContain('test_app');
     expect(all.toolkits.map((t) => t.slug)).not.toContain('composio');
@@ -301,7 +301,7 @@ describe('apps (Composio for You)', () => {
     const done = waitEvent('apps.updated', (p) => !p.pending.includes('gmail'));
     fake.activate('gmail');
     await done;
-    // AppuBot comes back to the front
+    // Zuby Agent comes back to the front
     expect(shown).toBe(1);
     expect(core.services.composio.connectedSlugs()).toEqual(['gmail', 'slack']);
 
@@ -343,7 +343,7 @@ describe('apps (Composio for You)', () => {
       // Composio takes seven tasks a search
       expect((await failure(agent.call('agent.apps.search', { queries: Array.from({ length: 8 }, () => ({ use_case: 'x' })) }))).message).toMatch(/At most 7/);
       expect(found.text).toContain('2) Read inputs with apps_tool_schemas, then run apps_execute');
-      expect(data.toolkit_connection_statuses.find((s) => s.toolkit === 'github')!.status_message).toMatch(/AppuBot → Apps/);
+      expect(data.toolkit_connection_statuses.find((s) => s.toolkit === 'github')!.status_message).toMatch(/Zuby Agent → Apps/);
 
       const ran = await agent.call('agent.apps.execute', { tools: [{ tool_slug: 'GMAIL_SEND_EMAIL', arguments: { to: 'a@b.c' } }] });
       expect(JSON.parse(ran.text).data.ran).toEqual(['GMAIL_SEND_EMAIL']);
@@ -388,7 +388,7 @@ describe('apps (Composio for You)', () => {
     try {
       const ran = await agent.call('agent.apps.execute', { tools: [{ tool_slug: 'GMAIL_FETCH_EMAILS', arguments: { max_results: 40 } }] });
       const data = JSON.parse(ran.text).data as { results: Record<string, unknown>[]; full_answer: { path: string; bytes: number; note: string } };
-      // AppuBot ran its own fixed code in Composio's sandbox for a link, and nothing else
+      // Zuby Agent ran its own fixed code in Composio's sandbox for a link, and nothing else
       expect(fake.calls.at(-1)).toEqual({ name: 'COMPOSIO_REMOTE_WORKBENCH', args: { code_to_execute: fileLinkCode('/mnt/files/mex/foot.json') } });
       expect(data.full_answer.path.startsWith(join(appu!.workspace, 'inbox', 'apps'))).toBe(true);
       expect(data.full_answer.path).toMatch(/gmail_fetch_emails-\d{8}-\d{6}-[0-9a-f]{4}\.json$/);
@@ -414,7 +414,7 @@ describe('apps (Composio for You)', () => {
     const e = await failure(owner.call('apps.connect', { slug: 'airtable' }));
     expect(e.code).toBe('unsupported');
     // Composio's words to an agent ("show the user this link…") are not the person's
-    expect(e.message).toBe('Airtable can\'t be connected from AppuBot yet: there is no sign-in of its own for it.');
+    expect(e.message).toBe('Airtable can\'t be connected from Zuby Agent yet: there is no sign-in of its own for it.');
     expect((await owner.call('apps.status')).pending).not.toContain('airtable');
     core.ctx.store.flush();
     expect(appsFile().unavailable).toEqual({ airtable: 'needs-setup' });
@@ -516,7 +516,7 @@ describe('apps (Composio for You)', () => {
       expect(appsFile().defaults).toEqual({});
       expect((await ranOn()).sent).toBeUndefined();
 
-      // an account connected somewhere else, which AppuBot hasn't seen: Composio runs nothing, and the bot is told
+      // an account connected somewhere else, which Zuby Agent hasn't seen: Composio runs nothing, and the bot is told
       // the accounts; the default is then Composio's (the newest), and the next call names it
       fake.accounts.push({ id: 'gmail_elsewhere', slug: 'gmail', status: 'active', email: 'third@example.com' });
       const refused = await ranOn();
@@ -714,7 +714,7 @@ describe('Composio helpers', () => {
     expect(unavailableReason("The 'composio_search' toolkit is not available in Composio For You.")).toBe('not-offered');
     expect(unavailableReason('Toolkit weathermap is retired and can no longer be connected or used.')).toBe('retired');
     expect(unavailableReason('Rate limited, try again')).toBeUndefined();
-    expect(cantConnectText('Twitter', 'needs-setup')).toMatch(/^Twitter can't be connected from AppuBot yet/);
+    expect(cantConnectText('Twitter', 'needs-setup')).toMatch(/^Twitter can't be connected from Zuby Agent yet/);
   });
 
   it('lists only the apps that can be connected, and counts categories from them', () => {

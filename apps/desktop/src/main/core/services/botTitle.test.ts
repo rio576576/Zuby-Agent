@@ -43,7 +43,7 @@ describe('a bot\'s title', () => {
 
     core = make();
     await core.start();
-    expect(core.services.bots.list().filter((b) => b.name !== 'Appu').map((b) => [b.name, b.title])).toEqual([['Ada', 'Team lead'], ['Bo', undefined]]);
+    expect(core.services.bots.list().filter((b) => b.name !== 'Zuby').map((b) => [b.name, b.title])).toEqual([['Ada', 'Team lead'], ['Bo', undefined]]);
     await core.stop();
   });
 

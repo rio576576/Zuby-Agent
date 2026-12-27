@@ -1,5 +1,5 @@
 /**
- * The bot avatar, AppuBot's own: a soft, plush body in the bot's colour (lit from above, deeper at the foot, a frosted
+ * The bot avatar, Zuby Agent's own: a soft, plush body in the bot's colour (lit from above, deeper at the foot, a frosted
  * inner edge) with two white pill eyes, and something it may wear (protocol `BotAccessory`: a cap, headphones, round
  * glasses, a beret, a bow, daisies). Pure geometry and colours in a 100×100 box, and the markup every SVG drawing of it
  * shares (botSkinSvg, botWearSvg, BOT_FILTERS); the desktop (components/ui/BotAvatar.tsx), the phone

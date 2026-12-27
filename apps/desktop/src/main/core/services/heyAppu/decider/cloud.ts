@@ -1,5 +1,5 @@
 /**
- * Fast checks on AppuBot AI: the cloud's fast lane (`../cloudLane.ts`, `POST /v1/ai/heyappu/check`), which asks Haiku
+ * Fast checks on Zuby Agent AI: the cloud's fast lane (`../cloudLane.ts`, `POST /v1/ai/heyappu/check`), which asks Haiku
  * with thinking off and answers with the strict reader's answers. At most two pictures go with a check.
  */
 import type { HeyAppuCheckRequest } from '@appubot/protocol';

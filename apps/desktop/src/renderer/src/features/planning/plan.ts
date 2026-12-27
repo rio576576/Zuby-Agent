@@ -71,7 +71,7 @@ export function sameZone(a: string, b: string, now = Date.now()): boolean {
   return true;
 }
 
-/** a routine came back without settings it was sent: the computer's AppuBot is older and dropped them */
+/** a routine came back without settings it was sent: the computer's Zuby Agent is older and dropped them */
 export function droppedSettings(sent: Pick<Routine, 'once' | 'onLimit' | 'onMissed' | 'newThread'>, got: Routine): boolean {
   return (sent.once != null && got.once == null) || (!!sent.newThread && !got.newThread)
     || (sent.onLimit === 'skip' && got.onLimit !== 'skip') || (sent.onMissed === 'once' && got.onMissed !== 'once');

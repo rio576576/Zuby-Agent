@@ -1,5 +1,5 @@
 /**
- * A fake AppuBot Cloud backend in the Mac's own process, for development of the apps' cloud screens without the real
+ * A fake Zuby Agent Cloud backend in the Mac's own process, for development of the apps' cloud screens without the real
  * backend (`APPUBOT_CLOUD_FAKE=1`, dev only): it answers the backend's `/v1/...` API in the shapes
  * of protocol `cloud.ts` for one account, in whichever state is asked for (signed out, no plan, provisioning, running,
  * asleep, waking, on hold, cancelling, a downgrade scheduled, export-only…). The state comes from `APPUBOT_CLOUD_FAKE`'s
@@ -310,8 +310,8 @@ export class CloudFakeBackend {
     const b = (body ?? {}) as { kind?: CloudRepairKind; backupId?: string; confirm?: string };
     if (!b.kind || !['update', 'recover', 'reset'].includes(b.kind)) return this.error(400, 'invalid_request', 'kind: update | recover | reset');
     const running = this.repairs.get(key);
-    if (running && running.state !== 'done' && running.state !== 'failed') return running.kind === b.kind ? this.json(200, { repair: running }) : this.error(409, 'repair_running', 'A fix is already running on your AppuBot computer. Wait for it to finish, then try again.');
-    if (b.kind === 'update' && this.fixVersion === 4) return this.json(200, { repair: null, message: 'Your AppuBot computer is already on the newest version (4). If it isn’t working, try Recover.' });
+    if (running && running.state !== 'done' && running.state !== 'failed') return running.kind === b.kind ? this.json(200, { repair: running }) : this.error(409, 'repair_running', 'A fix is already running on your Zuby Agent computer. Wait for it to finish, then try again.');
+    if (b.kind === 'update' && this.fixVersion === 4) return this.json(200, { repair: null, message: 'Your Zuby Agent computer is already on the newest version (4). If it isn’t working, try Recover.' });
     if (b.kind === 'reset' && b.confirm !== 'reset') return this.error(400, 'invalid_request', 'Reset needs confirming: type reset.');
     const backup = b.kind === 'reset' ? (this.backups().find((x) => x.id === b.backupId) ?? this.backups().find((x) => x.kind === 'nightly')) : b.kind === 'recover' ? { id: 'bk_fake_fresh', kind: 'manual' as const, createdAt: this.now() } : undefined;
     const now = this.now();
@@ -343,7 +343,7 @@ export class CloudFakeBackend {
     if (state === 'failed') out.message = 'Setting up didn’t finish. We’re on it; write to sarthak@appubot.com if it takes more than a day.';
     if (!['none', 'provisioning', 'failed', 'deleted'].includes(state)) {
       out.computer = {
-        id: 'cmp_fake', region: 'us', version: 3, shape: this.currentShape(), publicUrl: this.o.publicUrl?.() ?? 'https://ab12cd34ef.agent37.app', hostName: 'AppuBot Cloud',
+        id: 'cmp_fake', region: 'us', version: 3, shape: this.currentShape(), publicUrl: this.o.publicUrl?.() ?? 'https://ab12cd34ef.agent37.app', hostName: 'Zuby Agent Cloud',
         ...(state === 'asleep' ? { nextWakeAt: now + 50 * 60_000 } : {}), lastHeartbeatAt: now - 40_000,
         recentWakes: [{ at: now - 3 * 3_600_000, reason: 'routine', cold: false }, { at: now - 26 * 3_600_000, reason: 'telegram', cold: true }, { at: now - 2 * DAY, reason: 'client', cold: false }],
       };
@@ -448,7 +448,7 @@ export class CloudFakeBackend {
     if (path === '/computer') return this.json(200, this.computer());
     // the account views in one request, as the backend answers them
     if (path === '/overview' && method === 'GET') return this.json(200, { account: this.account(), computer: this.computer(), teams: this.teams.map((t) => ({ team: this.team(t), computer: this.teamComputer(t) })) });
-    if (path === '/computer/backups' || path === '/computer/repair') { if (!this.hasPlan()) return this.error(409, 'no_subscription', 'There’s no AppuBot computer on this account.'); return this.repairRoute('', method, path, body)!; }
+    if (path === '/computer/backups' || path === '/computer/repair') { if (!this.hasPlan()) return this.error(409, 'no_subscription', 'There’s no Zuby Agent computer on this account.'); return this.repairRoute('', method, path, body)!; }
     if (path === '/computer/start' && method === 'POST') {
       const refused = this.refusal();
       if (refused) return refused;
@@ -497,9 +497,9 @@ export class CloudFakeBackend {
       const b = (body as { plan?: CloudPlanId; interval?: CloudInterval; members?: number; teamName?: string; code?: string } | undefined) ?? {};
       const plan = b.plan && b.plan in PLANS ? b.plan : 'starter';
       const interval = b.interval ?? 'monthly';
-      if (this.state === 'sold-out') return this.error(503, 'signups_closed', 'AppuBot Cloud is sold out for now.');
+      if (this.state === 'sold-out') return this.error(503, 'signups_closed', 'Zuby Agent Cloud is sold out for now.');
       if (isWorkPlan(plan)) return this.error(409, 'conflict', WORK_NOT_SOLD);
-      if (!['no-plan', 'export-only', 'deleted'].includes(this.state)) return this.error(409, 'conflict', 'You already have an AppuBot Cloud plan. Change it from your account page.');
+      if (!['no-plan', 'export-only', 'deleted'].includes(this.state)) return this.error(409, 'conflict', 'You already have an Zuby Agent Cloud plan. Change it from your account page.');
       this.plan = { plan, interval }; this.shape = { ...PLANS[plan].shape }; this.scheduled = null;
       this.later(3000, () => this.set('provisioning'));
       this.later(11_000, () => { if (this.state === 'provisioning') this.set('running'); });
@@ -510,7 +510,7 @@ export class CloudFakeBackend {
       return this.json(200, { url: 'https://cloud.fake/portal', expiresAt: this.now() + DAY });
     }
     if ((path === '/billing/change-plan' || path === '/billing/change-plan/preview') && method === 'POST') {
-      if (!this.hasPlan()) return this.error(409, 'no_subscription', 'There’s no AppuBot Cloud plan to change on this account.');
+      if (!this.hasPlan()) return this.error(409, 'no_subscription', 'There’s no Zuby Agent Cloud plan to change on this account.');
       if (this.state === 'on-hold') return this.error(409, 'on_hold', 'Settle the last payment first (Manage billing), then change the plan.');
       if (this.state === 'past-due') return this.error(409, 'conflict', 'Settle the last payment first (Manage billing), then change the plan.');
       const b = (body as { plan?: CloudPlanId; interval?: CloudInterval } | undefined) ?? {};
@@ -762,7 +762,7 @@ export class CloudFakeBackend {
       case 'provisioning': return this.error(409, 'not_ready', 'Your cloud computer is still being set up.');
       case 'failed': return this.error(409, 'not_ready', 'Setting up didn’t finish; support is on it.');
       case 'on-hold': return this.error(409, 'on_hold', 'Your payment is on hold; update your card from Manage billing.');
-      case 'export-only': return this.error(409, 'export_only', 'This plan has ended, so your AppuBot computer is stopped. Subscribe again from Settings › Billing to bring it back.');
+      case 'export-only': return this.error(409, 'export_only', 'This plan has ended, so your Zuby Agent computer is stopped. Subscribe again from Settings › Billing to bring it back.');
       case 'suspended': return this.error(409, 'suspended', 'This computer is paused; write to sarthak@appubot.com.');
       default: return null;
     }

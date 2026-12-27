@@ -1,6 +1,6 @@
 /**
  * An agent's own login run on this computer for a device that isn't at it: a phone, or the desktop app on another
- * computer (an AppuBot Cloud computer's agents signed in from the Mac or phone). Nobody needs
+ * computer (an Zuby Agent Cloud computer's agents signed in from the Mac or phone). Nobody needs
  * this computer's screen: what the login shows comes back as `DeviceLogin` (`provider.login` events follow it).
  *
  * Three kinds of login:
@@ -256,7 +256,7 @@ export class DeviceLoginService {
     for (const run of this.runs.values()) this.end(run, 'failed', t('main.deviceLogin.appStopped'), true);
   }
 
-  /** The `agent`-kind login (ACP `authenticate`) of an agent AppuBot doesn't build in: the one asked for, else its first. */
+  /** The `agent`-kind login (ACP `authenticate`) of an agent Zuby Agent doesn't build in: the one asked for, else its first. */
   private agentLoginOf(id: string, methodId: string | undefined, scope: string): string | undefined {
     const builtin = this.ctx.runtime.getProviders().some((s) => s.id === providerBase(id) && s.builtin);
     if (builtin) return undefined;

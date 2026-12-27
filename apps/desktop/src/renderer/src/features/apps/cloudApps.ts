@@ -1,5 +1,5 @@
 /**
- * Apps while the window shows the user's AppuBot Cloud computer (features/cloud). The cloud's own browser is on a
+ * Apps while the window shows the user's Zuby Agent Cloud computer (features/cloud). The cloud's own browser is on a
  * desktop nobody is looking at, so every Composio page opens here, in this computer's browser, the way the phone does
  * it (CLAUDE.md "Apps"):
  *
@@ -8,7 +8,7 @@
  *   (`electron/deeplinks.ts` `parseAppsLink`) and hands it here (`onAppsSignedIn`), and it goes to the cloud's client
  *   with `apps.finishSignIn`, never this Mac's;
  * - connecting one app: `apps.connect {open: 'caller'}`; its link page opens here while the cloud watches the account
- *   and reports with `apps.updated`, and AppuBot comes back to the front once that sign-in has ended.
+ *   and reports with `apps.updated`, and Zuby Agent comes back to the front once that sign-in has ended.
  *
  * The tokens stay on the cloud computer (its bots use them). This Mac's own Apps (local) keep the loopback sign-in and
  * the computer opening its own browser, unchanged.
@@ -94,7 +94,7 @@ export async function finishCloudSignIn(back: { code?: string; state?: string; e
 
 /**
  * Starts connecting an app on the cloud computer: Composio's link page in this computer's browser. The cloud watches
- * the account; once that sign-in has ended AppuBot comes back to the front, where the app shows as added (or a toast
+ * the account; once that sign-in has ended Zuby Agent comes back to the front, where the app shows as added (or a toast
  * says why not). Whether it started.
  */
 export async function startCloudConnect(t: Pick<AppToolkit, 'slug' | 'name'>): Promise<boolean> {

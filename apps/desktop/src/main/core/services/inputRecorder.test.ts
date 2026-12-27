@@ -1,6 +1,6 @@
 /**
  * Teach mode's recorder on Windows and Linux: synthetic hook events in, the macOS helper's InputEvents out (clicks with
- * their counts, drags, right clicks, typed text, shortcuts, scrolls), AppuBot's own windows left out.
+ * their counts, drags, right clicks, typed text, shortcuts, scrolls), Zuby Agent's own windows left out.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -304,10 +304,10 @@ describe('scrolling', () => {
   });
 });
 
-describe('AppuBot\'s own windows', () => {
+describe('Zuby Agent\'s own windows', () => {
   it('leaves out what happens in them', async () => {
     await startRec();
-    host.fg = (at) => ({ app: 'AppuBot', self: !!at && at.x > 1000 });
+    host.fg = (at) => ({ app: 'Zuby Agent', self: !!at && at.x > 1000 });
     click(1200, 50);
     click(10, 50);
     await settle();

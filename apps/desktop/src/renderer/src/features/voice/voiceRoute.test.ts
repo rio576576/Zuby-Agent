@@ -6,7 +6,7 @@ const model = (id: string, kind: 'stt' | 'tts', phase: VoiceModelStatus['phase']
   ({ id, kind, name: id, bytes: 100, phase }) as VoiceModelStatus;
 const mac = (stt: VoiceModelStatus['phase'] = 'ready', tts: VoiceModelStatus['phase'] = 'ready'): VoiceStatus =>
   ({ supported: true, models: [model(DEFAULT_VOICE_STT_MODEL, 'stt', stt), model(DEFAULT_VOICE_TTS_MODEL, 'tts', tts)] }) as VoiceStatus;
-/** an AppuBot computer: it hears nothing, and reads aloud once its voice is downloaded */
+/** an Zuby Agent computer: it hears nothing, and reads aloud once its voice is downloaded */
 const cloud = (tts: VoiceModelStatus['phase'] | null): VoiceStatus =>
   ({ supported: false, ...(tts ? { speaks: true, models: [model(DEFAULT_VOICE_TTS_MODEL, 'tts', tts)] } : { models: [] }) }) as VoiceStatus;
 
@@ -18,7 +18,7 @@ describe('where voice runs', () => {
     expect(voiceRouteFor({ remote: false, screen: null, screenSettings: null, mac: null }).hear).toBeNull();
   });
 
-  it('an AppuBot computer on screen: this Mac hears, and that computer reads once its voice is there', () => {
+  it('an Zuby Agent computer on screen: this Mac hears, and that computer reads once its voice is there', () => {
     expect(voiceRouteFor({ remote: true, screen: cloud('ready'), screenSettings: null, mac: mac() })).toEqual({ hear: 'mac', speak: 'screen' });
     // its voice still downloading, or a computer from before it spoke: this Mac reads too
     expect(voiceRouteFor({ remote: true, screen: cloud('downloading'), screenSettings: null, mac: mac() })).toEqual({ hear: 'mac', speak: 'mac' });

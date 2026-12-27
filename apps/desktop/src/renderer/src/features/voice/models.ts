@@ -46,7 +46,7 @@ export function readiness(status: VoiceStatus | null, settings: Pick<Settings, '
 
 /**
  * A computer's voice (the one its Settings › Voice picks) is downloaded: what one that only reads aloud needs before
- * it reads (your AppuBot computer, `VoiceStatus.speaks`; voiceRoute.ts).
+ * it reads (your Zuby Agent computer, `VoiceStatus.speaks`; voiceRoute.ts).
  */
 export function voiceModelReady(status: VoiceStatus | null | undefined, settings: Pick<Settings, 'voice'> | null | undefined): boolean {
   const id = settings?.voice.ttsModel ?? DEFAULT_VOICE_TTS_MODEL;

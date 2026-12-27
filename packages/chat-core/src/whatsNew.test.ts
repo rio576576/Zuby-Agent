@@ -93,7 +93,7 @@ describe('whatsNew', () => {
 
   it('announces a release once', () => {
     expect(whatsNewToShow(ALL, '2026.10.29', '2026.10.21')?.version).toBe('2026.10.27');
-    // used AppuBot before What's new existed
+    // used Zuby Agent before What's new existed
     expect(whatsNewToShow(ALL, '2026.10.29', null)?.version).toBe('2026.10.27');
     // already seen: on this version, or on an earlier one that shipped the same notes
     expect(whatsNewToShow(ALL, '2026.10.29', '2026.10.29')).toBeUndefined();

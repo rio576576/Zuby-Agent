@@ -418,7 +418,7 @@ function applyServerEvent(event: EventName | 'hello', payload: unknown): void {
       setState({ pairing: payload as P<'pairing.updated'> });
       return;
     case 'connect.status':
-      // AppuBot Connect's state also rides system.updated; this keeps the Devices row fresh between those
+      // Zuby Agent Connect's state also rides system.updated; this keeps the Devices row fresh between those
       setState((s) => (s.system ? { system: { ...s.system, connect: payload as P<'connect.status'> } } : {}));
       return;
 
@@ -485,7 +485,7 @@ function applyServerEvent(event: EventName | 'hello', payload: unknown): void {
       const id = pushToast({ id: n.id, title: n.title, body: n.body, level: n.level, ...(wf ? { workflowId: wf, ...(n.workflowStep ? { workflowStep: n.workflowStep } : {}) } : { threadId: n.threadId }), ...(n.groupId ? { groupId: n.groupId } : {}), ...(wf ? { actions: [{ label: tr('workflows.open'), primary: true, onClick: () => { dismissToast(id); openWorkflow(wf, n.workflowStep); } }] } : {}) });
       return;
     }
-    /* ---------- AppuBot Cloud: the Mac's account (features/cloud keeps it; main raises the notices) ---------- */
+    /* ---------- Zuby Agent Cloud: the Mac's account (features/cloud keeps it; main raises the notices) ---------- */
     case 'cloudAccount.updated':
     case 'cloudAccount.notice':
       return;

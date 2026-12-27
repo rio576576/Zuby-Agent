@@ -27,7 +27,7 @@ export function coreOf(kind: Kind, root: string, extra: Partial<CoreDeps> = {}):
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: kind === 'server' ? 'hetzner-box' : kind === 'hosted' ? 'AppuBot Cloud' : 'test-mac', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: kind === 'server' ? 'hetzner-box' : kind === 'hosted' ? 'Zuby Agent Cloud' : 'test-mac', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     ...(kind === 'server' ? { cloud: serverCloud() } : kind === 'hosted' ? { cloud: { ...HOSTED } } : {}),
     ...extra,

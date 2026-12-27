@@ -1,6 +1,6 @@
 /**
  * Picker choices (model, effort, fast, permission mode, agent, the defaults for new bots) that show at once and stay
- * put, however slowly or out of order the computer answers (a round trip to your AppuBot computer is ~0.65 s).
+ * put, however slowly or out of order the computer answers (a round trip to your Zuby Agent computer is ~0.65 s).
  *
  * Two parts, both UI-free:
  *  - `ChoiceQueue`: requests in one lane (a chat, a bot, the settings) go to the computer one at a time, in the order

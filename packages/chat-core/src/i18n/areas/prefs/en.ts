@@ -588,7 +588,7 @@ export const en = {
   'prefs.vault.managers.disconnectTitle': 'Disconnect {name}?',
   'prefs.vault.managers.disconnectBody': 'Bots stop using its logins.',
 
-  // Settings › Transfer: {mac} is the Mac's name, {target} the AppuBot computer's
+  // Settings › Transfer: {mac} is the Mac's name, {target} the Zuby Agent computer's
   'prefs.transfer.n.skill_one': '{count} skill',
   'prefs.transfer.n.skill_other': '{count} skills',
   'prefs.transfer.n.file_one': '{count} file',
@@ -624,7 +624,7 @@ export const en = {
   'prefs.transfer.selectNone': 'Select none',
   'prefs.transfer.selectAll': 'Select all',
   'prefs.transfer.noBots': '{mac} has no bots yet.',
-  // {target}: as “Your AppuBot computer”
+  // {target}: as “Your Zuby Agent computer”
   'prefs.transfer.skills.give': 'Give them to the bots you bring',
   'prefs.transfer.skills.give.desc': 'The whole skill, with its files, in each bot’s own skills.',
   'prefs.transfer.skills.existing': 'Also give them to the bots already on {target}',

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in AppuBot doesn't work as it should.
+description: Something in Zuby Agent doesn't work as it should.
 labels: [bug]
 body:
   - type: textarea
@@ -22,7 +22,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: AppuBot version
+      label: Zuby Agent version
       description: Settings › About
       placeholder: 2026.1123.1
     validations:
@@ -38,7 +38,7 @@ body:
         - Linux
         - iPhone app
         - Android app
-        - AppuBot Cloud
+        - Zuby Agent Cloud
         - Telegram
         - WhatsApp
         - Slack

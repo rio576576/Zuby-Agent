@@ -10,7 +10,7 @@ import { t } from '../core/i18n';
 /** the flag a login launch passes on Windows and Linux (macOS says so itself: `wasOpenedAtLogin`) */
 export const HIDDEN_ARG = '--hidden';
 
-/** AppuBot was started by the OS at login: it stays in the menu bar / tray instead of opening its window. */
+/** Zuby Agent was started by the OS at login: it stays in the menu bar / tray instead of opening its window. */
 export function openedAtLogin(): boolean {
   if (process.argv.includes(HIDDEN_ARG)) return true;
   if (process.platform !== 'darwin') return false;
@@ -56,7 +56,7 @@ async function regDword(key: string, value: string): Promise<number | undefined>
   }
 }
 
-/** Windows: all toasts off (Settings › System › Notifications), or AppuBot's own switch off there. */
+/** Windows: all toasts off (Settings › System › Notifications), or Zuby Agent's own switch off there. */
 async function windowsAccess(appId: string): Promise<NotificationAccess> {
   const base = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion';
   if ((await regDword(`${base}\\PushNotifications`, 'ToastEnabled')) === 0) return 'off';
@@ -65,7 +65,7 @@ async function windowsAccess(appId: string): Promise<NotificationAccess> {
 }
 
 /**
- * Whether the OS shows AppuBot's notifications: macOS through appubot-notify (packaged only), Windows from the
+ * Whether the OS shows Zuby Agent's notifications: macOS through appubot-notify (packaged only), Windows from the
  * registry, Linux can't say (notification daemons have no per-app switch to read).
  */
 export function notificationAccess(appId: string, log: Logger): Promise<NotificationAccess> {
@@ -93,7 +93,7 @@ export interface LoginItem {
 }
 
 /**
- * Opening AppuBot at login, hidden: macOS's login items (SMAppService), Windows' Run key (with `--hidden`), Linux's XDG
+ * Opening Zuby Agent at login, hidden: macOS's login items (SMAppService), Windows' Run key (with `--hidden`), Linux's XDG
  * autostart entry (with `--hidden`; an AppImage starts from its own file, not the mounted copy).
  */
 export function loginItem(appId: string): LoginItem {

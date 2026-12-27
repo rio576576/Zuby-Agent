@@ -1,5 +1,5 @@
 /**
- * The window's second gateway client: the user's AppuBot Cloud computer, reached over AppuBot Connect's end-to-end
+ * The window's second gateway client: the user's Zuby Agent Cloud computer, reached over Zuby Agent Connect's end-to-end
  * channel straight to its public port (`wss://<slug>.agent37.app/secure`, client `directSession` with the key pinned
  * at pairing; WebCrypto's AES-GCM does the sealing in the renderer). Plan §4.4, §5.7, §5.8.
  *
@@ -153,7 +153,7 @@ function dropBlobs(): void {
 
 /* ---------- the client ---------- */
 
-/** how the window reaches the computer: a cloud computer's public address, or a server's room on AppuBot Connect */
+/** how the window reaches the computer: a cloud computer's public address, or a server's room on Zuby Agent Connect */
 export type ClientInfo = (CloudConnection | CloudServerConnection) & { team?: string };
 /** the account's cloud brain in place of the person's own cloud computer (features/brain, while the account's switch is on) */
 interface BrainInfo { brain: true; team?: undefined }
@@ -193,7 +193,7 @@ export function blobPieces(blob: Blob): BodySource {
 /**
  * The cloud's GatewayLike: GatewayClient over the channel, with files and uploads through it too. A cloud computer's
  * channel runs straight to its public port (a sleeping one is woken by it, so its first answer may take minutes); a
- * server's runs through AppuBot Connect's relay to its room (`connect://<room>`), never asleep, so the ordinary
+ * server's runs through Zuby Agent Connect's relay to its room (`connect://<room>`), never asleep, so the ordinary
  * timeouts apply. `watch`: a connection that only follows the computer's list (watchList.ts), which never waits for a
  * computer to wake: the computer was awake when it was opened.
  */
@@ -982,7 +982,7 @@ export function whenPlaced(fn: () => void): void {
 }
 /**
  * Once per launch: onto a cloud computer whenever the person has one that can work, whichever computer was on screen
- * when AppuBot was last used (chat-core `launchCloud`: the cloud computer used last, else their own before a
+ * when Zuby Agent was last used (chat-core `launchCloud`: the cloud computer used last, else their own before a
  * team's). A plan that ended, a sign-out or a team left: this computer stays on screen. The account is this Mac's
  * own copy of it, which the window reads at start anyway. A launch expected to end on a cloud computer keeps the
  * splash up until it has (`placing`), so this computer's bots never show for a moment first.

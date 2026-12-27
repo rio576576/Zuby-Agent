@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chatInFront, readingInFront, roomKey } from '../../lib/store';
 import { besideChatInFront } from './glanceModel';
 
-// The island at the top of the screen shows whether AppuBot's window is hidden, open or in front; only the chat the
+// The island at the top of the screen shows whether Zuby Agent's window is hidden, open or in front; only the chat the
 // person is reading (on screen in the focused window) is left out, since they have it in front of them already.
 
 const screen = (selectedThreadId: string | null, more: Partial<{ settingsSection: string; mainPage: 'search' }> = {}) => ({

@@ -9,7 +9,7 @@
  * On the computer that takes them (`setup`): `git config --global user.name/email`; the token checked with GitHub
  * (`GET /user`, which also names the account), then kept where git reads it for `https://github.com`
  * (`~/.git-credentials`, 0600, with `credential.https://github.com.helper store`), and SSH-style GitHub remotes
- * (`git@github.com:…`) pointed at https so they use it too; the GitHub CLI's `hosts.yml` gets it where AppuBot wrote
+ * (`git@github.com:…`) pointed at https so they use it too; the GitHub CLI's `hosts.yml` gets it where Zuby Agent wrote
  * that file or none is there. The bots there run git as the same user, so the token is theirs to use: that is the
  * point, and why the person's private SSH key is never carried. `sshKey` makes the computer a key of its own
  * (`~/.ssh/id_ed25519`, no passphrase) whose public half the person adds wherever they want it trusted.
@@ -38,7 +38,7 @@ export interface GitIo {
 
 const GITHUB_HOST = 'github.com';
 const GITHUB_API = 'https://api.github.com';
-const GH_HOSTS_MARK = '# Written by AppuBot (Settings › Transfer). Sign in with `gh auth login` to replace it.';
+const GH_HOSTS_MARK = '# Written by Zuby Agent (Settings › Transfer). Sign in with `gh auth login` to replace it.';
 /** SSH-style GitHub remotes that go over https instead, so they use the saved sign-in */
 const SSH_PREFIXES = ['git@github.com:', 'ssh://git@github.com/'];
 
@@ -176,7 +176,7 @@ export class GitHubService {
   }
 
   /**
-   * Who git signs in to GitHub as here, by the sign-in AppuBot saved (`setup`): what the bots are told on a cloud
+   * Who git signs in to GitHub as here, by the sign-in Zuby Agent saved (`setup`): what the bots are told on a cloud
    * computer (`BotsService.instructionsOptions`), so they use it instead of asking the user for a token. No process runs.
    */
   signedInAs(scope = ''): string | undefined {
@@ -253,7 +253,7 @@ export class GitHubService {
     return login;
   }
 
-  /** The GitHub CLI's sign-in file, where there is none or it is one AppuBot wrote: a person's own `gh auth login` is never replaced. */
+  /** The GitHub CLI's sign-in file, where there is none or it is one Zuby Agent wrote: a person's own `gh auth login` is never replaced. */
   private writeGhHosts(home: string, env: NodeJS.ProcessEnv, login: string, token: string): void {
     const dir = env.XDG_CONFIG_HOME ? join(env.XDG_CONFIG_HOME, 'gh') : join(home, '.config', 'gh');
     const file = join(dir, 'hosts.yml');

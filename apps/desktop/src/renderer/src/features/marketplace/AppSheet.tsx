@@ -1,6 +1,6 @@
 // A Marketplace app before Add: what it is and its categories, then Add, which is the app's own connect flow. Once
 // connected: Added with its menu, and the bots that may use it. Opened by a link that asked to add the app (Open in
-// AppuBot on its page at appu.bot), its Add starts by itself once the app and what's connected are known.
+// Zuby Agent on its page at appu.bot), its Add starts by itself once the app and what's connected are known.
 import { useEffect, useMemo } from 'react';
 import { AlertCircle } from '../../components/ui/icons';
 import { Button, Dialog, EmptyState, SettingsCard } from '../../components/ui';

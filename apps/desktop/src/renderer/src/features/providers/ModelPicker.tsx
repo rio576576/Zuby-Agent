@@ -700,7 +700,7 @@ export function modelInWords(models: readonly ServerProviderModel[], pick: { mod
 }
 
 /**
- * An agent's models as the picker's logic reads them: its catalog's (AppuBot AI's narrowed to what its credit pays
+ * An agent's models as the picker's logic reads them: its catalog's (Zuby Agent AI's narrowed to what its credit pays
  * for). A chat's own lists stand in while its agent's catalog has nothing, and give the model it runs its levels
  * where the catalog has none for it yet.
  */
@@ -826,7 +826,7 @@ export function ModelPicker({
   const allLimits = useStore((s) => s.limits);
   const agents = useAgents(providerId, allowAgentSwitch);
   const cloud = useBrainCloud();
-  // AppuBot AI's credit profile is no second account of the person's there
+  // Zuby Agent AI's credit profile is no second account of the person's there
   const providers = useMemo(() => (cloud ? every.filter(offeredInCloud) : every), [every, cloud]);
   const catalogs = useMemo(() => (cloud ? withKnownModels(read, agents) : read), [cloud, read, agents]);
   const agent = agents.find((a) => a.id === providerId) ?? { id: providerId, name: providerId };

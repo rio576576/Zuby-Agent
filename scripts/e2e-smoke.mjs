@@ -1,6 +1,6 @@
 #!/usr/bin/env -S npx tsx
 /**
- * End-to-end smoke against a RUNNING AppuBot gateway (desktop app in dev or prod).
+ * End-to-end smoke against a RUNNING Zuby Agent gateway (desktop app in dev or prod).
  * Usage: npx tsx scripts/e2e-smoke.mjs --url http://127.0.0.1:7890 --code 123456   (code from Settings → Devices → Pair)
  *    or: node scripts/e2e-smoke.mjs --url ... --token <device token>
  *    or: npx tsx scripts/e2e-smoke.mjs --devinfo /tmp/x.json   (dev app launched with APPUBOT_DEV_INFO=/tmp/x.json:

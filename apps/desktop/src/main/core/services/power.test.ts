@@ -469,7 +469,7 @@ describe('power helpers', () => {
   it('writes a LaunchAgent that runs the recovery once at login, paths as plain arguments', () => {
     const plist = recoveryPlist({
       label: 'ai.appubot.desktop.power-recovery', script: 'echo "a" && b < c',
-      markerDir: '/Users/x/Library/Application Support/AppuBot', plistPath: '/Users/x/Library/LaunchAgents/ai.appubot.desktop.power-recovery.plist',
+      markerDir: '/Users/x/Library/Application Support/Zuby Agent', plistPath: '/Users/x/Library/LaunchAgents/ai.appubot.desktop.power-recovery.plist',
     });
     expect(plist).toContain('<key>Label</key><string>ai.appubot.desktop.power-recovery</string>');
     expect(plist).toContain('<key>RunAtLoad</key><true/>');
@@ -478,7 +478,7 @@ describe('power helpers', () => {
       '    <string>-c</string>',
       '    <string>echo &quot;a&quot; &amp;&amp; b &lt; c</string>',
       '    <string>ai.appubot.desktop.power-recovery</string>',
-      '    <string>/Users/x/Library/Application Support/AppuBot</string>',
+      '    <string>/Users/x/Library/Application Support/Zuby Agent</string>',
       '    <string>/Users/x/Library/LaunchAgents/ai.appubot.desktop.power-recovery.plist</string>',
     ].join('\n'));
     expect(plist).not.toContain('KeepAlive');

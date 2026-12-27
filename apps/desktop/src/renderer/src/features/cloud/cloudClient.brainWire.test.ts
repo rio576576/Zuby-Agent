@@ -65,7 +65,7 @@ class FakeSocket {
   hello() {
     this.onmessage?.({ data: JSON.stringify({
       type: 'hello', ok: true, serverVersion: 'cloud', protocolVersion: PROTOCOL_VERSION, deviceId: 'dev_mac1', role: 'owner', seq: 3, bootId: 'b', features: ['batch', 'brain'],
-      snapshot: { bots: [{ id: 'b1', name: 'Ada', providerId: 'appubot', shape: 'circle', color: '#000', workspace: '', effort: 'medium', fast: false, computerUse: false, pinned: false, appsOff: [], autoApprove: false }], threads: [], providers: [], pendingPermissions: [], computer: { backend: 'none', available: false, permissions: { accessibility: false, screenRecording: false } }, settings: {}, system: { version: 'cloud', hostName: 'AppuBot Cloud' }, devices: [], routines: [], channels: [], skills: [] },
+      snapshot: { bots: [{ id: 'b1', name: 'Ada', providerId: 'appubot', shape: 'circle', color: '#000', workspace: '', effort: 'medium', fast: false, computerUse: false, pinned: false, appsOff: [], autoApprove: false }], threads: [], providers: [], pendingPermissions: [], computer: { backend: 'none', available: false, permissions: { accessibility: false, screenRecording: false } }, settings: {}, system: { version: 'cloud', hostName: 'Zuby Agent Cloud' }, devices: [], routines: [], channels: [], skills: [] },
     }) });
   }
 }

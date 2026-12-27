@@ -7,8 +7,8 @@
  * chat's working row, in Ledger's avatar), filled with the answer when the turn ends. Ada reads what it missed with
  * its next prompt (`contextFor`). A reply of Ada's that names another bot hands off the same way; that bot's answer
  * then goes back to Ada as a turn of its own (it asked), and an answer naming another bot goes on to it, until
- * `HANDOFF_HOPS_MAX` bot messages follow the user's last, when AppuBot stops with a note. The answer reaches the chat
- * however long the turn takes; one cut off by AppuBot stopping reads as stopped.
+ * `HANDOFF_HOPS_MAX` bot messages follow the user's last, when Zuby Agent stops with a note. The answer reaches the chat
+ * however long the turn takes; one cut off by Zuby Agent stopping reads as stopped.
  */
 import { newId, type Message, type Part, type Thread } from '@appubot/protocol';
 import { HANDOFF_HOPS_MAX, HANDOFF_PAUSED_NOTE, handoffContext, handoffNext, renderHandoffBack, renderHandoffPrompt, replyTextOf, type GroupBot } from '@appubot/chat-core';
@@ -58,7 +58,7 @@ export class HandoffService {
     });
   }
 
-  /** AppuBot stops: answers still on their way read as stopped (the turns that would carry them are stopping too). */
+  /** Zuby Agent stops: answers still on their way read as stopped (the turns that would carry them are stopping too). */
   shutdown(): void {
     this.off();
     for (const p of this.pending.values()) this.settle(p, [], 'cancelled');
@@ -190,7 +190,7 @@ export class HandoffService {
 
   /**
    * The chat's bot messages since the user's last (answers on their way and turns carrying on included), and whether
-   * AppuBot already said it stopped passing them on. Counted across every branch, so a message naming several bots
+   * Zuby Agent already said it stopped passing them on. Counted across every branch, so a message naming several bots
    * can't multiply the turns one message of the user's sets off: `HANDOFF_HOPS_MAX` in all.
    */
   private sinceUser(threadId: string): { bots: number; paused: boolean } {

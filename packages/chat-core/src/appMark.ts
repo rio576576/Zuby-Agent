@@ -1,7 +1,7 @@
 /**
- * AppuBot's logo mark: the app icon's two white pill eyes (apps/desktop/scripts/make-icon.mjs `EYE`), in tile units
+ * Zuby Agent's logo mark: the app icon's two white pill eyes (apps/desktop/scripts/make-icon.mjs `EYE`), in tile units
  * (1024 = the tile edge to edge). Both apps draw it over their own fill: a team's tile wears it on the team's colour
- * (`teamTint`), so every team reads as AppuBot's and still tells apart from the others and from the orange app icon
+ * (`teamTint`), so every team reads as Zuby Agent's and still tells apart from the others and from the orange app icon
  * itself; the flat logo wears it on the icon's orange.
  */
 export const APP_MARK = {

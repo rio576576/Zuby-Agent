@@ -1,5 +1,5 @@
 /**
- * Photon (photon.codes), the service behind a bot's iMessage channel, on its Beta API (2.0). AppuBot signs in to the
+ * Photon (photon.codes), the service behind a bot's iMessage channel, on its Beta API (2.0). Zuby Agent signs in to the
  * user's own Photon account as a public OAuth client (dynamic client registration, PKCE, no secret), so each user
  * stays on their own plan and the tokens stay on the computer that runs the bot. This is the slice of the API the
  * channel uses: the sign-in and its tokens, the bot's project, the shared iMessage line assigned to the user's own
@@ -41,11 +41,11 @@ async function problem(res: Response): Promise<PhotonError> {
 export class PhotonOAuth {
   constructor(private origins: PhotonOrigins = PHOTON_ORIGINS, private fetcher: typeof fetch = fetch) {}
 
-  /** registers AppuBot as a public client coming back to `redirectUri` */
+  /** registers Zuby Agent as a public client coming back to `redirectUri` */
   async register(redirectUri: string): Promise<string> {
     const res = await this.fetcher(`${this.origins.oauth}/oauth2/register`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ client_name: 'AppuBot', client_uri: 'https://appu.bot', redirect_uris: [redirectUri] }),
+      body: JSON.stringify({ client_name: 'Zuby Agent', client_uri: 'https://appu.bot', redirect_uris: [redirectUri] }),
     });
     if (!res.ok) throw await problem(res);
     const out = await res.json() as { client_id?: string };

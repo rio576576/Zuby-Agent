@@ -254,7 +254,7 @@ export function createWindowsPowerHost(dataDir: string): PowerHost {
 
 /**
  * Linux: lid mode is a systemd-logind inhibitor lock (block the lid switch and sleep), allowed for the active session
- * without a password, held by `systemd-inhibit` whose child waits for this app to end: it can't outlive AppuBot, so
+ * without a password, held by `systemd-inhibit` whose child waits for this app to end: it can't outlive Zuby Agent, so
  * there is no watchdog or login-time recovery. Without systemd-logind there is no lid mode.
  */
 export function createLinuxPowerHost(): PowerHost {

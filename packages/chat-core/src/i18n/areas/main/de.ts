@@ -147,7 +147,7 @@ export default {
   'telegram.routines.none': '{name} hat noch keine. Bitte ihn um eine, etwa „an jedem Werktag um 9 schick mir die Nachrichten“.',
   'telegram.routines.pause': 'Pausieren',
   'telegram.routines.resume': 'Fortsetzen',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent versucht es erneut.',
   'telegram.error.tokenElsewhere': 'Dieser Telegram-Bot ist mit einem anderen Zuby Agent-Computer verbunden. Trenne ihn dort zuerst und verbinde ihn dann hier.',
   'telegram.error.noPublicUrl': 'Warte auf die Zuby Agent-Cloud-Adresse dieses Computers.',

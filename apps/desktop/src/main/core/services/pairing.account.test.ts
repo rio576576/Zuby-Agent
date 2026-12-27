@@ -1,6 +1,6 @@
 /**
- * Pairing needs this computer signed in to AppuBot (`CoreDeps.accountRequired`): `pairing.start` refuses
- * `sign_in_required` while signed out, and works once signed in; an AppuBot Cloud computer is always signed in.
+ * Pairing needs this computer signed in to Zuby Agent (`CoreDeps.accountRequired`): `pairing.start` refuses
+ * `sign_in_required` while signed out, and works once signed in; an Zuby Agent Cloud computer is always signed in.
  */
 import { afterAll, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -47,7 +47,7 @@ describe('pairing needs this computer signed in', () => {
     await expect(makeCore().services.devices.startPairing(300)).rejects.toMatchObject({ code: 'sign_in_required' });
   });
 
-  it('pairs once signed in, and on an AppuBot Cloud computer always', async () => {
+  it('pairs once signed in, and on an Zuby Agent Cloud computer always', async () => {
     for (const core of [makeCore({ signedIn: true }), makeCore({ cloud: true })]) {
       const info = await core.services.devices.startPairing(300);
       const [status] = await core.services.devices.pair({ code: info.code, device: { id: 'phone', name: 'Phone', platform: 'ios' } }, '192.168.1.5', undefined, 'lan');

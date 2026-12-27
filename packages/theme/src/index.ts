@@ -1,5 +1,5 @@
 /**
- * AppuBot design tokens: near-neutral surfaces, a warm coral-orange accent, filled squircle controls (no pills
+ * Zuby Agent design tokens: near-neutral surfaces, a warm coral-orange accent, filled squircle controls (no pills
  * since 2026-11-14), thin 1.5px line icons. Shared by desktop (via tokens.css)
  * and mobile (via these TS objects).
  */

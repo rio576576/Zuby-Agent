@@ -274,7 +274,7 @@ export function Composer({ thread, bot, draftKey, placeholder, onSend, autoFocus
   const [text, setText] = useState(() => drafts.get(draftKey) ?? '');
   const [images, setImages] = useState<PendingImage[]>([]);
   const [paths, setPaths] = useState<string[]>([]);
-  /** on a remote computer (your AppuBot computer, a team's): the files themselves, since a path here means nothing there */
+  /** on a remote computer (your Zuby Agent computer, a team's): the files themselves, since a path here means nothing there */
   const [files, setFiles] = useState<File[]>([]);
   const remote = !!useRemoteComputer();
   const [quotes, setQuotes] = useState<string[]>([]);
@@ -287,7 +287,7 @@ export function Composer({ thread, bot, draftKey, placeholder, onSend, autoFocus
   const running = thread?.status === 'running' || thread?.status === 'waiting';
   // a question waiting on an answer in this chat: what's typed answers it (lib/actions.ts `sendMessage`), so the box says so
   const asking = useStore((s) => !!thread && !!questionWaitingIn(s.convo[thread.id]));
-  // speech runs on this computer where its models can (a server that predates voice offers none); with an AppuBot
+  // speech runs on this computer where its models can (a server that predates voice offers none); with an Zuby Agent
   // computer on screen (no speech models there, plan §4.2) this Mac's own model hears instead (voice/voiceRoute.ts)
   const voice = useVoiceRoute().hear !== null;
   /** the mic is dictating (or writing down what it heard): voice mode would take the microphone from it */

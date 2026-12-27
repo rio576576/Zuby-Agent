@@ -1,5 +1,5 @@
 /**
- * The cloud brain: one per account, on AppuBot's servers. It keeps the account's cloud chats, memory, routines and
+ * The cloud brain: one per account, on Zuby Agent's servers. It keeps the account's cloud chats, memory, routines and
  * tasks, answers in the chat itself, and starts a cloud computer only for a task that needs one (the computer is
  * created for the task, its home restored, and removed when the task ends). Apps reach it over one socket per device:
  *
@@ -89,7 +89,7 @@ export type BrainPlan = z.infer<typeof BrainPlan>;
 /** What an account's plan allows on the brain and its computer. `null`: no limit. */
 export const BrainCapsSchema = z.object({
   messagesPerDay: z.number().int().nullable(),
-  /** messages a day on AppuBot's own model; own keys and plans aren't counted */
+  /** messages a day on Zuby Agent's own model; own keys and plans aren't counted */
   aiMessagesPerDay: z.number().int().nullable(),
   historyDays: z.number().int().nullable(),
   brainStorageBytes: z.number().int(),

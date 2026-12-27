@@ -1,5 +1,5 @@
 /**
- * Pure normalization of ACP `session/update` payloads into AppuBot `TurnOp`s.
+ * Pure normalization of ACP `session/update` payloads into Zuby Agent `TurnOp`s.
  * No I/O; unit-tested in normalize.test.ts.
  */
 import type { ContentBlock, SessionConfigOption, SessionUpdate, ToolCallContent, ToolCallUpdate } from '@agentclientprotocol/sdk';
@@ -31,7 +31,7 @@ function looksLikeComputerTool(name: unknown, title: unknown, rawInput: unknown)
   return false;
 }
 
-/** Human labels for AppuBot's own MCP bridge tools (agents report them as e.g. `mcp__appubot__send_file`). */
+/** Human labels for Zuby Agent's own MCP bridge tools (agents report them as e.g. `mcp__appubot__send_file`). */
 const APPUBOT_TOOL_TITLES: Record<string, string> = {
   send_file: 'Send file to you',
   show_page: 'Show you a page',
@@ -102,7 +102,7 @@ const APPUBOT_TOOL_TITLES: Record<string, string> = {
 };
 
 /**
- * The AppuBot bridge tool a raw tool title names (`mcp__appubot__ask_user`, `mcp.appubot.ask_user`, `appubot.ask_user`, OpenCode's
+ * The Zuby Agent bridge tool a raw tool title names (`mcp__appubot__ask_user`, `mcp.appubot.ask_user`, `appubot.ask_user`, OpenCode's
  * `appubot_ask_user`, Cursor's `appubot-ask_user: ask_user` → `ask_user`), if any.
  */
 export function bridgeToolName(title: string | null | undefined): string | undefined {
@@ -360,7 +360,7 @@ export function extractConfig(configOptions: SessionConfigOption[] | null | unde
     }));
     const current = typeof o.currentValue === 'string' ? o.currentValue : undefined;
     if (isModel && !result.models) {
-      // rows the agent couldn't name (Claude Code's older versions from AppuBot's lineup) get a readable one
+      // rows the agent couldn't name (Claude Code's older versions from Zuby Agent's lineup) get a readable one
       result.models = tidyModels(items);
       for (const x of flat) {
         const levels = advertisedEfforts(x.meta);
@@ -403,7 +403,7 @@ export class TurnAssembler {
   private planIndex: number | undefined;
   private terminalOutput = new Map<string, string>();
   private terminalExit = new Map<string, number | null>();
-  /** the AppuBot bridge tool behind a tool call (its part only keeps the friendly title) */
+  /** the Zuby Agent bridge tool behind a tool call (its part only keeps the friendly title) */
   private bridgeTools = new Map<string, string>();
   /** the same for the `botfiles` server's */
   private workspaceTools = new Map<string, string>();
@@ -432,7 +432,7 @@ export class TurnAssembler {
     return this.parts.map((p) => structuredClone(p));
   }
 
-  /** The AppuBot bridge tool a tool call is (`ask_user`…), if it is one. */
+  /** The Zuby Agent bridge tool a tool call is (`ask_user`…), if it is one. */
   getBridgeTool(toolCallId: string): string | undefined {
     return this.bridgeTools.get(toolCallId);
   }

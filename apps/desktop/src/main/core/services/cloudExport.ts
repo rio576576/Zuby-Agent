@@ -1,7 +1,7 @@
 /**
- * "Download my bots" on an AppuBot Cloud computer: one zip of the bots' folder (`~/AppuBot`) and AppuBot's store
+ * "Download my bots" on an Zuby Agent Cloud computer: one zip of the bots' folder (`~/Zuby Agent`) and Zuby Agent's store
  * (threads, bots, routines, settings, the chats' files), made here and handed to the owner over the end-to-end channel
- * as an ordinary file (`/files/:id?download=1`), so neither AppuBot's backend nor Agent37's files API ever carries it.
+ * as an ordinary file (`/files/:id?download=1`), so neither Zuby Agent's backend nor Agent37's files API ever carries it.
  * Secrets stay out: the agents' keys, the Vault, the bots' key files, Composio's tokens, this computer's identity,
  * paired devices, Slack, Discord and WhatsApp sign-ins, the bots' browsers, the MCP keys, and Telegram tokens
  * (channels.json goes in with its tokens blanked). The zip is written as a stream
@@ -31,7 +31,7 @@ export const EXCLUDED_DATA_FILES: ReadonlySet<string> = new Set([
   'messengers.json', 'api.json', 'mcp-access.json', 'password-managers.json', 'backup.json', 'cloud-account.json', 'cloud-device.json',
   'mac-link.json', 'desktop-control.json',
 ]);
-/** folders of the data folder left out: what AppuBot can download or make again, and what is secret */
+/** folders of the data folder left out: what Zuby Agent can download or make again, and what is secret */
 export const EXCLUDED_DATA_DIRS: ReadonlySet<string> = new Set([
   'vault-keys', 'logs', 'agents', 'agent-tmp', 'agent-homes', 'agent-probe', 'character-studio', 'profiles', 'voice-models', 'npm', 'uv', 'electron',
   // this computer's own analytics ids
@@ -104,7 +104,7 @@ export class CloudExportService {
           if (!part || part.bots(f.rel)) add(f.abs, `AppuBot/${f.rel}`, f.st);
         }
       }
-      // the store: AppuBot's own files, minus the secrets and what it makes again
+      // the store: Zuby Agent's own files, minus the secrets and what it makes again
       const dataRoot = paths.dataDir;
       const filesDir = paths.filesDir;
       const keep = (abs: string, rel: string, isDir: boolean): boolean => {
@@ -127,10 +127,10 @@ export class CloudExportService {
           : f.rel === 'providers.json' ? redactEnv(readFileSync(f.abs, 'utf8')) : text);
       }
       const notes = [
-        `AppuBot Cloud export, ${new Date().toISOString()}`,
+        `Zuby Agent Cloud export, ${new Date().toISOString()}`,
         '',
         'AppuBot/        your bots: their folders, files, memory (MEMORY.md), skills and inboxes',
-        'appubot-data/   AppuBot’s own records: bots, threads (chats), routines, settings, the chats’ files',
+        'appubot-data/   Zuby Agent’s own records: bots, threads (chats), routines, settings, the chats’ files',
         '',
         'Left out on purpose: your agents’ keys and logins, the Vault, your apps sign-in, Telegram, Slack and Discord tokens, WhatsApp’s sign-in, your bots’ browsers with their logins, your MCP keys, paired devices and this computer’s own keys.',
         ...(part ? ['', 'Other people’s private bots on this computer aren’t in here.'] : []),

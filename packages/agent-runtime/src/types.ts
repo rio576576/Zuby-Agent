@@ -23,11 +23,11 @@ export interface ProviderSpec {
   builtin?: boolean;
   enabled?: boolean;
   installHint?: string;
-  /** added from the ACP registry: its entry and version (AppuBot's bookkeeping; the runtime ignores it) */
+  /** added from the ACP registry: its entry and version (Zuby Agent's bookkeeping; the runtime ignores it) */
   registry?: { id: string; version: string };
   /** the registry's monochrome SVG icon */
   iconSvg?: string;
-  /** a custom agent's usage command (AppuBot's bookkeeping; the runtime ignores it) */
+  /** a custom agent's usage command (Zuby Agent's bookkeeping; the runtime ignores it) */
   usageCommand?: string;
   /**
    * A profile of a built-in (protocol ProviderProfileSchema): it runs `of`'s command with `home` as its config folder
@@ -37,7 +37,7 @@ export interface ProviderSpec {
   /** a built-in that has profiles: the name of its default one (the user's; absent = "Default") */
   profileName?: string;
   /**
-   * The agent offers exactly this model, under this name (AppuBot's launch gift: "Claude"): its own list is replaced by
+   * The agent offers exactly this model, under this name (Zuby Agent's launch gift: "Claude"): its own list is replaced by
    * the one row, nothing is set on the agent (its environment picks the model) and no other can be picked.
    */
   oneModel?: { id: string; name: string };
@@ -63,7 +63,7 @@ export interface McpServerHttp { type: 'http'; name: string; url: string; header
 export type McpServer = McpServerStdio | McpServerHttp;
 
 /**
- * Whose logins an agent process runs with (a team's AppuBot Cloud computer on "each person uses their own"): a home
+ * Whose logins an agent process runs with (a team's Zuby Agent Cloud computer on "each person uses their own"): a home
  * folder of that person's, which becomes `HOME` and the XDG folders of the process (every CLI keeps its login under its
  * home: `~/.claude`, `~/.codex`, `~/.config/opencode`, `~/.gemini`…), with the agent's own config-folder variable
  * (`PROFILE_HOME_ENV`) cleared so its default under that home applies (a profile keeps its own folder); and a `loginScope`
@@ -96,13 +96,13 @@ export interface CreateSessionOptions extends LoginEnv {
   fast?: boolean;
   /**
    * Switches of the agent's own settings the session starts with (Claude Code's `alwaysThinkingEnabled`): they go
-   * beside what AppuBot itself starts the agent with (`providerSessionMeta`), which wins where both name a setting.
+   * beside what Zuby Agent itself starts the agent with (`providerSessionMeta`), which wins where both name a setting.
    * Only Claude Code takes them; other agents start as they are.
    */
   sessionSettings?: Record<string, boolean>;
   /**
-   * The command line of AppuBot's floor hook (the MCP bridge's `--floor-hook`): Claude Code runs it before each shell
-   * command at every permission mode and refuses what it refuses. Other agents' actions reach AppuBot's approvals.
+   * The command line of Zuby Agent's floor hook (the MCP bridge's `--floor-hook`): Claude Code runs it before each shell
+   * command at every permission mode and refuses what it refuses. Other agents' actions reach Zuby Agent's approvals.
    */
   floorHook?: string;
   /**
@@ -200,7 +200,7 @@ export interface PermissionAsk {
   sessionId: string;
   toolCallId?: string;
   title: string;
-  /** the AppuBot bridge tool it is for (`ask_user`, `remember`…): `title` is its friendly label */
+  /** the Zuby Agent bridge tool it is for (`ask_user`, `remember`…): `title` is its friendly label */
   bridgeTool?: string;
   /** a question in a permission request's clothes (Antigravity's): `title` asks it, the options' names answer it */
   question?: boolean;
@@ -233,7 +233,7 @@ export interface Hands {
     /** the agent's own arguments, changed */
     args?(own: string[]): string[];
     mcpServers?(own: McpServer[]): McpServer[];
-    /** Claude Code's session options (`_meta.claudeCode.options`), beside AppuBot's own settings */
+    /** Claude Code's session options (`_meta.claudeCode.options`), beside Zuby Agent's own settings */
     claudeOptions?: Record<string, unknown>;
   };
   /** the agent is gone (once or more) */
@@ -369,7 +369,7 @@ export interface RuntimeOptions {
   extraPath?: string[];
   dataDir?: string;
   /**
-   * Variables of this process's environment that no agent (nor a login or logout it runs) may inherit: an AppuBot
+   * Variables of this process's environment that no agent (nor a login or logout it runs) may inherit: an Zuby Agent
    * Cloud computer's control and backend tokens. Dropped from the base environment of every spawn.
    */
   hideEnv?: readonly string[];

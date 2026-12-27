@@ -16,7 +16,7 @@ import { errMsg } from '../util';
 
 /**
  * The overlay window's title. Windows and Linux list it among the app windows (it is always on top), so the computer
- * backend leaves the window with this title out of AppuBot's own process when it asks which window is in front.
+ * backend leaves the window with this title out of Zuby Agent's own process when it asks which window is in front.
  */
 export const AGENT_CURSOR_TITLE = 'Zuby Agent agent cursor';
 

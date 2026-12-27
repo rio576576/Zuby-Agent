@@ -25,7 +25,7 @@ const rowKey = (r: LoginPlanRow, i: number) => `${i}:${r.login.site}:${r.login.u
 export function ImportPasswordsDialog({ items, where, onClose, onDone }: {
   /** the Vault as it stands (to find the logins already saved) */
   items: VaultItem[];
-  /** "this Mac" / "your AppuBot computer" */
+  /** "this Mac" / "your Zuby Agent computer" */
   where: string;
   onClose: () => void;
   onDone: () => void;

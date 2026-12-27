@@ -1,5 +1,5 @@
 /**
- * Asking once for a star on GitHub: a small dialog, only where AppuBot can star the repository itself (the GitHub CLI
+ * Asking once for a star on GitHub: a small dialog, only where Zuby Agent can star the repository itself (the GitHub CLI
  * signed in on this computer, or GitHub connected in Apps; main's `githubStar` decides, and keeps the answer across
  * updates). It waits for a quiet moment: a while into the app, nothing else on screen, no bot working or asking.
  * A click on "Star on GitHub" stars it with no browser; when that fails the repository's page opens instead.
@@ -17,7 +17,7 @@ import { useApprovalsOnScreen } from '../chat/approvalsOnScreen';
 import { useInFront } from '../whatsNew/WhatsNew';
 import { STAR_OPEN_DELAY_MS, STAR_SETTLE_MS, STAR_THANKS_MS, starPromptOpensNow } from './starMoment';
 
-const STAR_PAGE = 'https://github.com/sarthakguptadev/AppuBot';
+const STAR_PAGE = 'https://github.com/    rio576576/Zuby Agent';
 /** the mocks' page shows it at once: `?star=ask|thanks|opened` */
 const PREVIEW = import.meta.env.VITE_APPUBOT_MOCK === '1' && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('star') : null;
 

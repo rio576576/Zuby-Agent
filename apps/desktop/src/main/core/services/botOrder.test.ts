@@ -36,7 +36,7 @@ describe('a bot\'s place', () => {
 
     core = make();
     await core.start();
-    expect(core.services.bots.list().filter((b) => b.name !== 'Appu').map((b) => [b.name, b.order])).toEqual([['Alpha', 12.5], ['Beta', undefined]]);
+    expect(core.services.bots.list().filter((b) => b.name !== 'Zuby').map((b) => [b.name, b.order])).toEqual([['Alpha', 12.5], ['Beta', undefined]]);
     await core.stop();
   });
 });

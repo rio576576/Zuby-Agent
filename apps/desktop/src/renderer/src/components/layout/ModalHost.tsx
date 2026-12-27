@@ -98,7 +98,7 @@ function ConfirmDialog({ modal }: { modal: Extract<Modal, { kind: 'confirm' }> |
   );
 }
 
-/** Main's "Quit AppuBot?": Cancel, Esc, the backdrop and X all answer no. */
+/** Main's "Quit Zuby Agent?": Cancel, Esc, the backdrop and X all answer no. */
 function QuitDialog() {
   const prompt = useStore((s) => s.quitPrompt);
   const t = useT();

@@ -10,7 +10,7 @@ import { activeComputer, type ConnectionState } from './gateway';
 import { markOnce } from './perfMarks';
 import { COMPUTER_USE } from './platform';
 
-/** `overview`: the bot and its boxes, none open; `computer`: your AppuBot computer's screen (only while the app is on a remote computer) */
+/** `overview`: the bot and its boxes, none open; `computer`: your Zuby Agent computer's screen (only while the app is on a remote computer) */
 export type RightTab = 'overview' | 'bot' | 'skills' | 'memory' | 'routines' | 'files' | 'computer' | 'browser';
 /** The sidebar's width as it opens, and what a double-click on its edge returns it to (the owner's own, 2026-11-14; 288 before). */
 export const SIDEBAR_WIDTH = 308;
@@ -84,9 +84,9 @@ export type Modal =
   | { kind: 'new-bot' }
   | { kind: 'teach' }
   | { kind: 'pair' }
-  /** where to get the phone app: a code to scan and the stores' badges (the account menu's Get AppuBot for mobile) */
+  /** where to get the phone app: a code to scan and the stores' badges (the account menu's Get Zuby Agent for mobile) */
   | { kind: 'phone-app' }
-  /** the first time an AppuBot computer is on screen here (CloudWelcome: the full-window first visit) */
+  /** the first time an Zuby Agent computer is on screen here (CloudWelcome: the full-window first visit) */
   | { kind: 'cloud-welcome'; teamName?: string; /** one more computer of the person's own: its name */ name?: string }
   /** Add a computer: one more of the person's own, where the account sells them (features/billing/AddComputer.tsx) */
   | { kind: 'add-computer' }
@@ -196,7 +196,7 @@ export interface AppState {
   settings: Settings | null;
   computer: ComputerStatus | null;
   /**
-   * whether the OS shows AppuBot's notifications (null until read; re-read when the window comes back): always this
+   * whether the OS shows Zuby Agent's notifications (null until read; re-read when the window comes back): always this
    * Mac's own answer, whichever computer is on screen (features/notifications/access.ts asks this Mac's gateway)
    */
   notificationAccess: NotificationAccess | null;
@@ -297,7 +297,7 @@ export interface AppState {
   /** an agent whose sign-in starts once Settings › Bots shows its row (a failed turn's Sign in: `ui.signInToAgent`) */
   agentSignIn: string | null;
   modal: Modal | null;
-  /** main's "Quit AppuBot?" (its own dialog, so it stacks over an open editor instead of replacing it) */
+  /** main's "Quit Zuby Agent?" (its own dialog, so it stacks over an open editor instead of replacing it) */
   quitPrompt: { id: number; working: number } | null;
   toasts: Toast[];
   nativeDark: boolean;
@@ -325,7 +325,7 @@ function loadUnread(): Record<string, Unread> {
 export const isVoiceBarView = (): boolean =>
   typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'voicebar';
 /**
- * Any window of AppuBot's but the main one (the call bar, push to talk, the bots at the top of the screen, the dock):
+ * Any window of Zuby Agent's but the main one (the call bar, push to talk, the bots at the top of the screen, the dock):
  * it talks to this Mac only and leaves the main window's marks, outbox and cloud link alone.
  */
 export const isSideView = (): boolean =>
@@ -431,7 +431,7 @@ export function seenOnScreen(s: Screen, threadId: string): boolean {
 
 /**
  * Whether a notice is a toast here: the app is in front of the user, or the OS notification can't go out instead
- * (AppuBot's switch is off, or the OS hides them). Otherwise it is only an OS notification, sent by main
+ * (Zuby Agent's switch is off, or the OS hides them). Otherwise it is only an OS notification, sent by main
  * (`NotificationsService.notify`, the same rule).
  */
 export function toastHere(s: Pick<AppState, 'settings' | 'macSettings' | 'notificationAccess'>): boolean {

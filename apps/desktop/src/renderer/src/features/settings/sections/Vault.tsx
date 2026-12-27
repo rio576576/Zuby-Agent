@@ -16,7 +16,7 @@ import { SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SettingsCar
 
 /*
  * Settings › Vault: logins, cards, contact info and API keys every bot can use without seeing the secrets (core
- * `VaultService`: AppuBot types passwords and card details into the window itself, API keys go to a private file the
+ * `VaultService`: Zuby Agent types passwords and card details into the window itself, API keys go to a private file the
  * bot reads). The list filters by kind; an item opens in its editor, where a saved secret only shows on request.
  */
 
@@ -72,7 +72,7 @@ export function VaultSection() {
   const kinds = useCloudLacks().vaultCards ? KINDS.filter((k) => k.kind !== 'card') : KINDS;
   const computer = useThisComputer();
   const upToDate = useCloudUpToDate();
-  // an AppuBot computer from before it had a key of its own (cloud-gateway `secretBox.ts`)
+  // an Zuby Agent computer from before it had a key of its own (cloud-gateway `secretBox.ts`)
   const unsealedRemote = computer.remote && !encrypted;
 
   const load = useCallback(async () => {

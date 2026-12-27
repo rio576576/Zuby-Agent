@@ -1,6 +1,6 @@
 /**
  * The approval level as a menu: the shared two-line menu row per level (its icon, title and a short line), the
- * current one with a ✓. AppuBot offers four (Ask, Edits, Auto, Full access); their names and lines are the agent runtime's
+ * current one with a ✓. Zuby Agent offers four (Ask, Edits, Auto, Full access); their names and lines are the agent runtime's
  * (`PROVIDER_MODES`, through the modes a session or `providers.choices` reports), only the icons are chosen here.
  * Used by the composer (the running thread, changeable mid-turn), the bot editor and Settings' default. A bot's Details
  * end the menu with "Default": the level Settings › Global has, which the bot follows again once it is picked.
@@ -21,7 +21,7 @@ const LEVEL_FALLBACK = { ask: 'shared.mode.ask', edits: 'shared.mode.edits', aut
 
 const iconOf = (id: string): IconComponent => LEVEL_ICON[permissionModeKind(id) ?? 'auto'];
 
-/** A mode as AppuBot's own level, stored as Claude Code's id (`default`, `acceptEdits`, `auto`, `bypassPermissions`); '' when it is none. */
+/** A mode as Zuby Agent's own level, stored as Claude Code's id (`default`, `acceptEdits`, `auto`, `bypassPermissions`); '' when it is none. */
 export function genericMode(id: string): string {
   return permissionModeKind(id) ? genericModeId(id) : '';
 }

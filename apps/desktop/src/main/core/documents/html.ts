@@ -1,5 +1,5 @@
 /**
- * Documents as HTML: the page a PDF is printed from, and the previews the chat shows of every file AppuBot makes (a
+ * Documents as HTML: the page a PDF is printed from, and the previews the chat shows of every file Zuby Agent makes (a
  * document's pages, a deck's slides, a workbook's sheets), drawn as the file looks: white paper in either theme.
  */
 import type { SheetSpec } from '@appubot/protocol';

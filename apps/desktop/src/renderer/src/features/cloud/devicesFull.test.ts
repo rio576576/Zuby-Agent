@@ -29,16 +29,16 @@ describe('the devices of a cloud computer that is full', () => {
   });
 
   it('says which device made room', () => {
-    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios', lastSeenAt: NOW - 3 * DAY }], 3, 'Your AppuBot computer', NOW))
-      .toEqual({ title: '“iPhone” was removed to make room', body: 'Your AppuBot computer keeps 3 devices. It was last used 3d ago.' });
-    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios' }], 3, 'Your AppuBot computer', NOW).body).toBe('Your AppuBot computer keeps 3 devices. It was never used.');
+    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios', lastSeenAt: NOW - 3 * DAY }], 3, 'Your Zuby Agent computer', NOW))
+      .toEqual({ title: '“iPhone” was removed to make room', body: 'Your Zuby Agent computer keeps 3 devices. It was last used 3d ago.' });
+    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios' }], 3, 'Your Zuby Agent computer', NOW).body).toBe('Your Zuby Agent computer keeps 3 devices. It was never used.');
     // a date keeps its capital
-    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios', lastSeenAt: NOW - 12 * DAY }], 3, 'Your AppuBot computer', NOW).body).toMatch(/It was last used [A-Z0-9]/);
-    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios' }, { id: 'b', name: '', platform: 'desktop' }], 3, 'Acme’s AppuBot computer', NOW))
-      .toEqual({ title: '2 devices were removed to make room', body: 'Acme’s AppuBot computer keeps 3 devices: “iPhone” and “Device” went.' });
+    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios', lastSeenAt: NOW - 12 * DAY }], 3, 'Your Zuby Agent computer', NOW).body).toMatch(/It was last used [A-Z0-9]/);
+    expect(madeRoomNotice([{ id: 'a', name: 'iPhone', platform: 'ios' }, { id: 'b', name: '', platform: 'desktop' }], 3, 'Acme’s Zuby Agent computer', NOW))
+      .toEqual({ title: '2 devices were removed to make room', body: 'Acme’s Zuby Agent computer keeps 3 devices: “iPhone” and “Device” went.' });
   });
 
   it('words the line under the title', () => {
-    expect(devicesFullLine(3, 3, 'Your AppuBot computer', 'this Mac')).toBe('Your AppuBot computer keeps 3 devices at most, and 3 are paired. Remove one to connect this Mac; it can be paired again later.');
+    expect(devicesFullLine(3, 3, 'Your Zuby Agent computer', 'this Mac')).toBe('Your Zuby Agent computer keeps 3 devices at most, and 3 are paired. Remove one to connect this Mac; it can be paired again later.');
   });
 });

@@ -1,5 +1,5 @@
 /**
- * Settings › Transfer (shown while an AppuBot computer is on screen, the person's own or a team's): copy bots, their
+ * Settings › Transfer (shown while an Zuby Agent computer is on screen, the person's own or a team's): copy bots, their
  * memory, skills and chats, and this Mac's shared skills from this Mac to it. It opens with every bot ticked and
  * opened, all of its parts with it (a bot whose name is already there starts unticked). One way only, Mac → cloud; the Mac keeps
  * everything it has. The Mac packs each bot (`bots.export` with the parts picked), this window carries the bundle over

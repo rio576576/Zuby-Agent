@@ -140,7 +140,7 @@ export const SCROLL_LAG_STEP_MS = 200;
 /**
  * A browser tells where a page's elements are from a copy it keeps of the page, brought up to date a while after the
  * page has moved (half a second and more, measured). So in a window with web content, an element's place is only
- * taken from a read begun this long after AppuBot's own last scroll of the window.
+ * taken from a read begun this long after Zuby Agent's own last scroll of the window.
  */
 export const WEB_PLACES_MS = 800;
 /** JPEG quality when a backend only gives JPEG (the native helper) */

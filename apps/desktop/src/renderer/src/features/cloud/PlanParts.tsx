@@ -6,7 +6,7 @@ import { Icon, LogoMark, SETTINGS_CARD, SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, 
 /*
  * The pieces Settings › Billing and Settings › Team are built from (the 2026-11-05 revamp, direction A "Plan cards":
  * a card per plan): every computer has a tile (a cloud for a cloud computer, your own on the quiet
- * fill, a team's tinted with its colour; a laptop for this Mac), a team itself AppuBot's mark on its colour, every plan is a card (a coloured band when something needs
+ * fill, a team's tinted with its colour; a laptop for this Mac), a team itself Zuby Agent's mark on its colour, every plan is a card (a coloured band when something needs
  * the person, the head with the tile, name, badges and one action, then a strip of facts with meters), and plain
  * rows link out (payments, starting a team).
  */
@@ -37,7 +37,7 @@ export function CloudTile({ team, size = 40, warn, className }: { team?: string 
 }
 
 /**
- * A team itself (its page's header, an invite, its payments): AppuBot's mark (chat-core `APP_MARK`: the app icon's eyes) on the
+ * A team itself (its page's header, an invite, its payments): Zuby Agent's mark (chat-core `APP_MARK`: the app icon's eyes) on the
  * team's own colour (`teamTint`, from its name), the tile's shape, so each team has its own colour. Its computer is a
  * `CloudTile` in that colour.
  * `warn` rings it amber (on hold or suspended: the switcher).

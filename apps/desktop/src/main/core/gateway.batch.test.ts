@@ -1,5 +1,5 @@
 /**
- * Batches on AppuBot Connect's route: a phone that reads them gets a streaming reply in a few frames per second instead
+ * Batches on Zuby Agent Connect's route: a phone that reads them gets a streaming reply in a few frames per second instead
  * of one per event (every frame is a relay message), with no more delay than the window, while answers, urgent events
  * and live pictures don't wait; older phones and other routes get every frame as before; a resume replays across
  * batches with the same seqs. `APPUBOT_BENCH=1` prints the measurements.
@@ -55,7 +55,7 @@ class Phone {
   private waiters: (() => void)[] = [];
   private constructor(readonly ws: WebSocket) {}
 
-  /** `connect`: through AppuBot Connect (as its channel replays a phone on this computer); `features`: what it reads */
+  /** `connect`: through Zuby Agent Connect (as its channel replays a phone on this computer); `features`: what it reads */
   static open(o: { connect?: boolean; features?: string[]; lastSeq?: number; bootId?: string } = {}): Promise<Phone> {
     const ws = new WebSocket(`${base.replace('http', 'ws')}/ws`, o.connect ? { headers: { [CONNECT_PEER_HEADER]: '203.0.113.7' } } : {});
     const p = new Phone(ws);
@@ -125,7 +125,7 @@ beforeAll(async () => {
     computerBackends: () => [], helperTransport: () => null,
   });
   await core.start();
-  // AppuBot Connect is up (no relay here: its phones are replayed on loopback with the header, as the channel does)
+  // Zuby Agent Connect is up (no relay here: its phones are replayed on loopback with the header, as the channel does)
   vi.spyOn(core.services.connect, 'active').mockReturnValue(true);
   base = `http://127.0.0.1:${core.gateway.port}`;
   bot = core.services.bots.create({ name: 'Streamer', providerId: 'claude-code' } as Parameters<typeof core.services.bots.create>[0]);
@@ -151,8 +151,8 @@ async function startTurn(p: Phone): Promise<{ sid: string; messageId: string }> 
   return { sid: runtime.prompts.at(-1)!.sessionId, messageId };
 }
 
-describe('a streaming reply over AppuBot Connect', () => {
-  // skipped on Windows CI runners, which stall longer than the window (AppuBot#256)
+describe('a streaming reply over Zuby Agent Connect', () => {
+  // skipped on Windows CI runners, which stall longer than the window (Zuby Agent#256)
   it.skipIf(process.platform === 'win32' && !!process.env.CI)('reaches a phone that reads batches in several times fewer frames, no later than the window, everything in order', async () => {
     const legacy = await Phone.open({ connect: true });
     const batched = await Phone.open({ connect: true, features: [BATCH_FEATURE] });

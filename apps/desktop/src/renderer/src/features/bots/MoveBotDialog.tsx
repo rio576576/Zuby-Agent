@@ -1,7 +1,7 @@
 /**
- * Move a bot between this Mac and your AppuBot computer (either way, and to a team's). The computer it's on packs
+ * Move a bot between this Mac and your Zuby Agent computer (either way, and to a team's). The computer it's on packs
  * it (`bots.export`: its setup, memory, skills, files, routines and chats; no secret), this window carries the bundle
- * over (the Mac's gateway on one side, the cloud's end-to-end channel on the other: nothing passes AppuBot's
+ * over (the Mac's gateway on one side, the cloud's end-to-end channel on the other: nothing passes Zuby Agent's
  * servers) and the other computer unpacks it (`bots.import`). A move then removes it here; "Keep a copy here" makes
  * it a copy. Logins, the Vault, connected apps and Telegram never travel: the result lists what to set up again.
  * A bundle bigger than the other computer takes at once (`SystemInfo.transfer`, `transferLimit`) isn't sent: the
@@ -23,7 +23,7 @@ import { forgetBot } from '../../lib/botRemoval';
 import { useCloud } from '../cloud/cloudAccount';
 import { cloudClientReady, cloudFileBlob, switchComputer, useCloudLink } from '../cloud/cloudClient';
 
-/** a computer a bot can live on: this Mac, the person's own AppuBot computer, or a team's */
+/** a computer a bot can live on: this Mac, the person's own Zuby Agent computer, or a team's */
 export type ComputerKey = 'local' | 'cloud' | `cloud:${string}`;
 
 export const useMoveBot = create<{ bot: Bot | null; from: ComputerKey }>()(() => ({ bot: null, from: 'local' }));
@@ -33,12 +33,12 @@ export function openMoveBot(bot: Bot): void {
   useMoveBot.setState({ bot, from });
 }
 
-/** `label` on its own (a list), `inText` inside a sentence ("From this Mac to your AppuBot computer") */
+/** `label` on its own (a list), `inText` inside a sentence ("From this Mac to your Zuby Agent computer") */
 export interface MoveTarget { key: ComputerKey; label: string; inText: string; team?: string }
 
-/** Every computer a bot could move to from `from`: this Mac, your AppuBot computer (once paired or bought, or the account's cloud where it answers as a computer), each more of your own by its name, each of your servers online, each team's. */
+/** Every computer a bot could move to from `from`: this Mac, your Zuby Agent computer (once paired or bought, or the account's cloud where it answers as a computer), each more of your own by its name, each of your servers online, each team's. */
 export function moveTargets(from: ComputerKey, view: { paired?: boolean; brain?: boolean | undefined; brainWire?: boolean | undefined; computer?: { state?: string } | null; teams?: { team: { id: string; name: string }; paired?: boolean }[]; computers?: { id: string; name: string; kind: string; computer?: { state?: string; computer?: unknown } | undefined }[] | undefined } | null | undefined): MoveTarget[] {
-  // moving is one way: a bot on an AppuBot computer goes only to another one, never back to this Mac (as Transfer)
+  // moving is one way: a bot on an Zuby Agent computer goes only to another one, never back to this Mac (as Transfer)
   const here = t(PLATFORM === 'darwin' ? 'app.thisMac' : PLATFORM === 'win32' ? 'app.thisPc' : 'app.thisComputer');
   const out: MoveTarget[] = from === 'local' ? [{ key: 'local', label: here, inText: machineParams().thisMachine }] : [];
   if (view && (view.paired || (view.brain && view.brainWire) || (view.computer?.state && view.computer.state !== 'none' && view.computer.state !== 'deleted'))) out.push({ key: 'cloud', label: t('bots.move.yourCloud'), inText: t('machine.yourCloud') });

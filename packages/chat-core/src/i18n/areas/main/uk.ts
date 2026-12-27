@@ -151,7 +151,7 @@ export default {
   'telegram.routines.none': 'У {name} їх поки немає. Попросіть якусь, наприклад «щобудня о 9 надсилай мені новини».',
   'telegram.routines.pause': 'Пауза',
   'telegram.routines.resume': 'Відновити',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent спробує знову.',
   'telegram.error.tokenElsewhere': 'Цей Telegram-бот під’єднано до іншого комп’ютера Zuby Agent. Спочатку від’єднайте його там, потім під’єднайте тут.',
   'telegram.error.noPublicUrl': 'Чекаємо адресу Zuby Agent Cloud цього комп’ютера.',
@@ -621,7 +621,7 @@ export default {
   'main.github.noKeygen': 'На цьому комп’ютері не встановлено ssh-keygen, тому SSH-ключ створити не можна.',
   'main.github.sshDir': 'Не вдалося створити ~/.ssh: {error}',
   'main.github.keyFailed': 'Не вдалося створити SSH-ключ: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect зараз переповнений. Спроби триватимуть.',
   'main.connect.relayBusy': 'Zuby Agent Connect зараз зайнятий. Спроби триватимуть.',
   'main.connect.rateLimited': 'Zuby Agent Connect попросив цей комп’ютер пригальмувати. Незабаром буде нова спроба.',
@@ -676,7 +676,7 @@ export default {
   'main.deviceLogin.noToken': '{name} не видав токен. Почніть вхід знову.',
   'main.deviceLogin.tokenRefused': '{name} не прийняв токен.',
   'main.deviceLogin.keepFailed': 'Не вдалося зберегти токен: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'Спершу увійдіть в Zuby Agent.',
   'main.cloudAccount.manageElsewhere': 'Керуйте обліковим записом Zuby Agent у застосунку Zuby Agent на телефоні чи комп’ютері.',
   'main.cloudAccount.signInFailed': 'Вхід в Zuby Agent не завершився: {error}',
@@ -696,7 +696,7 @@ export default {
   'main.authReturn.notThisSignIn': 'Ця адреса належить іншому входу. Почніть знову й вставте адресу, якою завершилася його остання сторінка.',
   'main.authReturn.refused': 'Агент не прийняв цей вхід ({status}). Почніть знову.',
   'main.authReturn.ended': 'Цей вхід тут уже завершився. Почніть знову.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Комп’ютер Zuby Agent не надає свої файли в такий спосіб.',
   'main.macLink.loopback': 'Цей комп’ютер відповідає лише самому собі (Налаштування › Пристрої), тому до його файлів більше ніхто не дістанеться.',
   'main.macLink.connectOff': 'Zuby Agent Connect на цьому комп’ютері вимкнено (Налаштування › Пристрої). Увімкніть його, щоб ваш комп’ютер Zuby Agent мав доступ до цих файлів.',

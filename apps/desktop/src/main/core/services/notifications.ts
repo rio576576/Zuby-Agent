@@ -39,7 +39,7 @@ export interface NotifyOptions {
 }
 
 /**
- * A notice an AppuBot Cloud computer counts for the user's Mac (`CloudNotice`): only the bot's name and the kind, no
+ * A notice an Zuby Agent Cloud computer counts for the user's Mac (`CloudNotice`): only the bot's name and the kind, no
  * text, like a phone push with previews off. The heartbeat carries them to the backend, the Mac's `cloudAccount`
  * service reads them there while its window is hidden and raises OS notifications ("Ada finished", "Ada needs you").
  * `owners`: whose private bots it is about (`noticeOwners`), so each person reads only the ones they may hear.
@@ -57,7 +57,7 @@ export class NotificationsService {
 
   constructor(private ctx: CoreCtx) {}
 
-  /* ------------------------------------------------------- AppuBot Cloud */
+  /* ------------------------------------------------------- Zuby Agent Cloud */
 
   /** How many notices this computer has counted since it started (the heartbeat's `noticeSeq`). */
   noticeSeq(): number { return this.cloudSeq; }
@@ -89,7 +89,7 @@ export class NotificationsService {
     // is easy to miss, and judging whether someone is at the computer dropped routines' notices for people who weren't
     if (o.push) {
       const p = o.push;
-      // on an AppuBot Cloud computer every such notice is counted for the user's Mac too (no text goes with it)
+      // on an Zuby Agent Cloud computer every such notice is counted for the user's Mac too (no text goes with it)
       if (this.ctx.deps.cloud) this.countCloudNotice({ kind: p.kind, botId: p.botId, botName: p.botName, threadId: given.threadId, owners: noticeOwners(this.ctx, { botIds: [p.botId, ...(o.botIds ?? [])], threadId: given.threadId, groupId: o.groupId, workflowId: o.workflow }) });
       try {
         this.ctx.s.push?.notice({ nid: payload.id, kind: p.kind, botName: p.botName, botId: p.botId, threadId: given.threadId, groupId: o.groupId, workflowId: o.workflow, title: p.title ?? p.botName, text: p.text });
@@ -136,9 +136,9 @@ export class NotificationsService {
   }
 
   /**
-   * Whether the user is at this computer: AppuBot's window in front, or the keyboard or mouse used in the last
+   * Whether the user is at this computer: Zuby Agent's window in front, or the keyboard or mouse used in the last
    * `AT_COMPUTER_MS` with the screen unlocked. Where neither can be read (Linux without X11), they're taken as away.
-   * The window asks (`appubot:atComputer`) to tell an AppuBot computer it shows (`devices.presence {desk}`); pushes no
+   * The window asks (`appubot:atComputer`) to tell an Zuby Agent computer it shows (`devices.presence {desk}`); pushes no
    * longer depend on it (a phone hears of every notice).
    */
   atComputer(): boolean {
@@ -173,8 +173,8 @@ export class NotificationsService {
   }
 
   /**
-   * First launch (or any launch while macOS hasn't asked yet): ask now, so the user decides with AppuBot in front of
-   * them rather than when the first bot finishes. Not when they switched notifications off in AppuBot itself.
+   * First launch (or any launch while macOS hasn't asked yet): ask now, so the user decides with Zuby Agent in front of
+   * them rather than when the first bot finishes. Not when they switched notifications off in Zuby Agent itself.
    */
   async askIfNotAsked(): Promise<void> {
     if (!this.ctx.s.settings.get().notifications.desktop) return;

@@ -275,7 +275,7 @@ describe('RelaySession', () => {
     const err = await s.ready.then(() => null, (e: GatewayError) => e);
     expect(err).toBeInstanceOf(GatewayError);
     expect(err?.code).toBe('no_host');
-    expect(err?.message).toMatch(/isn’t on AppuBot Connect right now/);
+    expect(err?.message).toMatch(/isn’t on Zuby Agent Connect right now/);
     await expect(s.request({ method: 'GET', path: '/api/health' })).rejects.toMatchObject({ code: 'no_host' });
   });
 
@@ -646,7 +646,7 @@ describe('relayFetch', () => {
   });
 });
 
-describe('GatewayClient over AppuBot Connect', () => {
+describe('GatewayClient over Zuby Agent Connect', () => {
   test('connect:// URLs, and a hello and a call through a RelaySocket', async () => {
     const w = world();
     const s = session(w);
@@ -757,7 +757,7 @@ describe('direct sessions (the same Wi-Fi, no relay)', () => {
     named.close();
   });
 
-  test('an AppuBot Cloud computer is reached by its public address over wss, and given minutes to wake', async () => {
+  test('an Zuby Agent Cloud computer is reached by its public address over wss, and given minutes to wake', async () => {
     expect(cloudDirectUrl('https://ab12cd34ef.agent37.app')).toBe('wss://ab12cd34ef.agent37.app/secure');
     expect(cloudDirectUrl('https://x7.agent37.app/some/path')).toBe('wss://x7.agent37.app/secure');
     expect(cloudDirectUrl('http://127.0.0.1:7443')).toBe('ws://127.0.0.1:7443/secure');
@@ -783,7 +783,7 @@ describe('direct sessions (the same Wi-Fi, no relay)', () => {
       await vi.advanceTimersByTimeAsync(CLOUD_READY_TIMEOUT_MS - 1000);
       expect(c.state).toBe('connecting');
       await vi.advanceTimersByTimeAsync(2000);
-      expect(await failed).toMatchObject({ code: 'connect_failed', message: expect.stringMatching(/AppuBot computer/) });
+      expect(await failed).toMatchObject({ code: 'connect_failed', message: expect.stringMatching(/Zuby Agent computer/) });
     } finally {
       vi.useRealTimers();
     }

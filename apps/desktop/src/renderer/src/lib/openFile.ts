@@ -5,7 +5,7 @@ import { openRemoteFile, remoteComputer } from '../features/cloud/remoteFiles';
 
 /**
  * Open a file in its own Mac app (Preview, QuickTime, the PDF reader…), the way a double-click in Finder would. A
- * remote computer's (your AppuBot computer, a team's) is brought to this Mac first (features/cloud/remoteFiles.ts):
+ * remote computer's (your Zuby Agent computer, a team's) is brought to this Mac first (features/cloud/remoteFiles.ts):
  * `files.open` there would open it on that computer's own screen.
  */
 export function openFile(f: FileAttachment): void {

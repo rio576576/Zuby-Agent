@@ -17,7 +17,7 @@ export type FormValues = Record<string, FormValue>;
 /** What a bot's Vault card starts filled in with (its own guesses; never a secret). */
 export interface VaultFormPrefill { name?: string; site?: string; username?: string; envName?: string }
 
-/** The fields of a Vault card for a kind: AppuBot's own, so a bot can't ask for a secret in a field of its making. */
+/** The fields of a Vault card for a kind: Zuby Agent's own, so a bot can't ask for a secret in a field of its making. */
 export function vaultFormFields(kind: VaultFormKind, prefill: VaultFormPrefill = {}): FormField[] {
   const f = (id: string, label: string, type: FormField['type'], more: Partial<FormField> = {}): FormField => ({ id, label, type, required: false, options: [], ...more });
   const name = f('name', t('shared.form.vault.name'), 'text', { required: true, value: prefill.name, placeholder: 'GitHub' });

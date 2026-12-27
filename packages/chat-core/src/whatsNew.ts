@@ -95,7 +95,7 @@ export function notesFor(notes: readonly ReleaseNotes[], version: string): Relea
 
 /**
  * The notes to announce, if any: those of the installed version, unless the version seen last already had them.
- * `seen` is null when nothing was recorded (someone who used AppuBot before What's new existed; a new install
+ * `seen` is null when nothing was recorded (someone who used Zuby Agent before What's new existed; a new install
  * records its version during onboarding, so it never gets one).
  */
 export function whatsNewToShow(notes: readonly ReleaseNotes[], installed: string, seen: string | null): ReleaseNotes | undefined {
@@ -113,7 +113,7 @@ export interface WhatsNewOpenState {
   pending: boolean;
   /** first-run setup is over (onboarding marks the version it starts on as seen, so a new install never has notes) */
   onboarded: boolean;
-  /** hydrated and connected to AppuBot */
+  /** hydrated and connected to Zuby Agent */
   loaded: boolean;
   /** the window is shown and focused (not a hidden relaunch after an update, nor a login start) */
   inFront: boolean;

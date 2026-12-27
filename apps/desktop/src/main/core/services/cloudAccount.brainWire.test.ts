@@ -42,7 +42,7 @@ const backend: typeof fetch = async (input, init) => {
   }
   if (path.startsWith('/brain')) {
     asked.push(`${method} ${path}${url.searchParams.has('account') ? url.search : ''}`);
-    if (path === '/brain/gw/api/health') return st.wire === 200 ? json(200, { ok: true, version: 'cloud', hostName: 'AppuBot Cloud' }) : json(st.wire, { error: { code: st.wire === 404 ? 'not_found' : 'brain_off', message: 'no' } });
+    if (path === '/brain/gw/api/health') return st.wire === 200 ? json(200, { ok: true, version: 'cloud', hostName: 'Zuby Agent Cloud' }) : json(st.wire, { error: { code: st.wire === 404 ? 'not_found' : 'brain_off', message: 'no' } });
     if (path === '/brain/ticket' && method === 'POST') ticketsFor.push(JSON.parse(String(init?.body ?? '{}')));
     if (path === '/brain/ticket' && method === 'POST') return st.ticket === 200 ? json(200, { ticket: 'bt1.x.y', url: 'wss://cloud.test/v1/brain/socket?ticket=bt1.x.y', expiresAt: Date.now() + 60_000 }) : json(403, { error: { code: 'free_ended', message: 'Choose a plan to keep your bots running in the cloud.' } });
     if (path === '/brain' && method === 'GET') return json(200, { enabled: true, plan: 'free', caps: null, usage: null, home: null });

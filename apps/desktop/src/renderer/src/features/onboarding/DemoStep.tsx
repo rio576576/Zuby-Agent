@@ -22,7 +22,7 @@ const SCREEN_WIDTH = 420;
  * The demo bot: a chat to try before anything is set up. It says it's a demo at the top and in its first words; its
  * replies are written in demoScript.ts and nothing is sent anywhere. Click a job (or type it) and the bot works through
  * it: its status line, a replay of its computer's screen doing the job (mocks.tsx `MockScreen`), then its reply.
- * Anything else typed gets an honest "this is a demo". Set up AppuBot goes on to where the bots work.
+ * Anything else typed gets an honest "this is a demo". Set up Zuby Agent goes on to where the bots work.
  */
 export function DemoStep({ onNext, onBack }: { onNext: () => void; onBack: () => void }) {
   const t = useT();

@@ -26,7 +26,7 @@ export function goalPrompt(goal: Pick<Goal, 'objective' | 'turns' | 'maxTurns'>)
   const next = goal.turns + 1;
   const left = goal.maxTurns - goal.turns;
   return [
-    `(Goal, turn ${next} of ${goal.maxTurns}: nobody wrote this, AppuBot sends it after each of your turns while the goal is on.)`,
+    `(Goal, turn ${next} of ${goal.maxTurns}: nobody wrote this, Zuby Agent sends it after each of your turns while the goal is on.)`,
     `Keep working toward the goal: ${goal.objective}`,
     'Do the next step yourself; say what you did in a line or two. Don\'t ask the user to confirm routine steps.',
     'When the goal is achieved, call finish_goal with status "done" and a short note of what you did.',

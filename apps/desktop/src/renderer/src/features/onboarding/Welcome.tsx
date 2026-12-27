@@ -30,7 +30,7 @@ function LinkText({ title, url }: { title: string; url: string }) {
 }
 
 /**
- * The first screen: what AppuBot does and, right under it, what is free and what is paid ("Free on this Mac · Cloud
+ * The first screen: what Zuby Agent does and, right under it, what is free and what is paid ("Free on this Mac · Cloud
  * computer from $19/mo", the price from the catalog: offer.ts). The bots heap at the bottom of the window, to pick up
  * and throw (Playground.tsx). Continue goes on to the three slides and the demo bot, before anything is asked;
  * someone who has an account signs in from the small link instead (the browser's sign-in, then their cloud computer).

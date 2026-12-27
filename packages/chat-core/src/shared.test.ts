@@ -112,7 +112,7 @@ describe('messages and tools', () => {
     }
   });
 
-  it('picks a row glyph by kind, then by AppuBot tool title', () => {
+  it('picks a row glyph by kind, then by Zuby Agent tool title', () => {
     const t = (kind: ToolCallPart['kind'], title = 'x'): ToolCallPart => ({ type: 'tool_call', toolCallId: 'i', title, kind, status: 'completed', content: [], locations: [] });
     expect(toolIconKey(t('execute'))).toBe('command');
     expect(toolIconKey(t('delete'))).toBe('edit');

@@ -1,5 +1,5 @@
 /**
- * Your AppuBot computer: every bot gets a screen of its own (a display of its own on the computer, with its own
+ * Your Zuby Agent computer: every bot gets a screen of its own (a display of its own on the computer, with its own
  * pointer and keyboard focus), so several bots use their computers at the same time instead of taking turns on the
  * one screen. The host (`CoreDeps.botScreens`: the cloud gateway's displays) starts and stops the displays; this
  * decides which screen a bot's computer use goes to, and when a screen sleeps.

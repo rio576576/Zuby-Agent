@@ -2,7 +2,7 @@
 // floats there as a bot does in its chat (its picture in a glass orb, its name in a pill; pressing it opens its threads,
 // New thread, Find, Settings, the screen and Delete), then one
 // thread's messages spaced as a chat's (yours at the right; each bot's at the left in grouped bubbles, its avatar beside
-// the run's last one, who and when behind a ⋯; AppuBot's notes centred), who is working in this thread (a row per
+// the run's last one, who and when behind a ⋯; Zuby Agent's notes centred), who is working in this thread (a row per
 // member under the messages), and the chat's composer (Stop in Send's place while members work): @Name picks who answers, else the lead (or everyone).
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { currentGroupChat, groupChatOf, groupChats, stripMarkdown, type Bot, type Group, type GroupChat, type GroupMessage, type Part, type Thread } from '@appubot/protocol';
@@ -131,7 +131,7 @@ function roomMessageMenu(m: GroupMessage, copy: 'chat.message.copyMessage' | 'ch
 /**
  * One room message, in the bubbles of a chat with one bot (`SENT_BUBBLE`, `REPLY_BUBBLE` and its run corners): yours
  * at the right in the group's colour; each bot's at the left, its picture beside the first bubble of its run and its
- * name (in its colour) over it; the ⋯ beside it for who and when, and Copy. AppuBot's notes centred.
+ * name (in its colour) over it; the ⋯ beside it for who and when, and Copy. Zuby Agent's notes centred.
  */
 function RoomMessage({ m, prev, next, members, mine }: { m: GroupMessage; prev: GroupMessage | undefined; next: GroupMessage | undefined; members: readonly Bot[]; mine: { fill: string; ink: string } }) {
   const bot = useStore((s) => (m.from.kind === 'bot' ? s.bots.find((b) => b.id === m.from.botId) : undefined));

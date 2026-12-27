@@ -260,7 +260,7 @@ export interface SlackAppFace { name: string; job?: string; color?: string }
  * replies, reactions, files both ways and people's names.
  */
 export function slackManifest(face: SlackAppFace): Record<string, unknown> {
-  const name = face.name.trim().slice(0, 35) || 'AppuBot';
+  const name = face.name.trim().slice(0, 35) || 'Zuby Agent';
   const description = (face.job ?? '').replace(/\s+/g, ' ').trim().slice(0, 139);
   const color = /^#[0-9a-f]{6}$/i.test(face.color ?? '') ? face.color! : '#1f1f1f';
   const handle = name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'appubot';

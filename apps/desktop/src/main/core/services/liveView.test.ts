@@ -199,7 +199,7 @@ describe('live view', () => {
   });
 });
 
-/* ---------- without a helper: a screen source (the AppuBot Cloud computer) and input through the computer backend ---------- */
+/* ---------- without a helper: a screen source (the Zuby Agent Cloud computer) and input through the computer backend ---------- */
 
 function fakeScreen() {
   let seq = 0;

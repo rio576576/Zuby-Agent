@@ -1,7 +1,7 @@
 /**
  * Several accounts of one app (two Gmails, a work and a personal calendar). Composio keeps every account the user
  * connects, and a call that names none goes to the one it picks itself: the newest, which is how a second Gmail
- * seemed to replace the first. So for an app with several working accounts AppuBot names the account on every call:
+ * seemed to replace the first. So for an app with several working accounts Zuby Agent names the account on every call:
  * the one the bot asked for (by its address, name or id), or the user's default. An app with one account is left as
  * it was: nothing is named, and whatever the bot wrote goes through.
  */

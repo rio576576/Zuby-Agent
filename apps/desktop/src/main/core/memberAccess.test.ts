@@ -1,5 +1,5 @@
 /**
- * A team's AppuBot Cloud computer keeps each member's bots to that member (memberAccess.ts): another member's device
+ * A team's Zuby Agent Cloud computer keeps each member's bots to that member (memberAccess.ts): another member's device
  * can't chat with them, read their chats, answer their cards, change them or hear their events, and a bot can't reach
  * another member's bots. A bot its owner shares is open to every member's chats and still runs on its owner's logins.
  */

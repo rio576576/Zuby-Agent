@@ -10,10 +10,10 @@ import { useT } from '../../lib/i18n';
 const DOWNLOAD_PAGE = siteUrl('/download');
 
 /**
- * This version was stopped (the version policy in the releases repo): AppuBot refuses everything but updating, so the
+ * This version was stopped (the version policy in the releases repo): Zuby Agent refuses everything but updating, so the
  * whole window says so and offers the update. It downloads by itself as soon as the stop arrives; a build that can't
  * update itself sends you to the download page. The stop is this app's own (this Mac's), so it shows whichever
- * computer is on screen: with an AppuBot computer there the window read that computer's status and never said so.
+ * computer is on screen: with an Zuby Agent computer there the window read that computer's status and never said so.
  */
 export function UpdateRequired() {
   const t = useT();

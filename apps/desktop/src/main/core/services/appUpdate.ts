@@ -18,13 +18,13 @@ export type AppUpdaterEvent =
   | { type: 'error'; message: string };
 
 /**
- * AppuBot's own updates (electron-updater in the packaged app: `electron/appUpdater.ts`; absent in dev builds, test
+ * Zuby Agent's own updates (electron-updater in the packaged app: `electron/appUpdater.ts`; absent in dev builds, test
  * instances and builds that can't update themselves). A newer release is downloaded as soon as it's found.
  */
 export interface AppUpdaterHost {
   /** looks for a newer release (and starts downloading it); resolves once the check is done, rejects when it failed */
   check(): Promise<void>;
-  /** quits AppuBot without asking, installs the downloaded update and opens AppuBot again */
+  /** quits Zuby Agent without asking, installs the downloaded update and opens Zuby Agent again */
   install(): void;
   /** returns an unsubscribe */
   onEvent(fn: (e: AppUpdaterEvent) => void): () => void;
@@ -71,7 +71,7 @@ export class AppUpdateService {
   /** a downloaded update looking for a moment to restart (`restartTick`) */
   private restartTimer: NodeJS.Timeout | null = null;
   private readySince = 0;
-  /** the last call that means someone is using AppuBot (`noteActivity`) */
+  /** the last call that means someone is using Zuby Agent (`noteActivity`) */
   private lastActivity = 0;
   /** the restart has begun (the notification is out, the quit follows) */
   private restarting = false;
@@ -139,7 +139,7 @@ export class AppUpdateService {
     if (!host) throw new RpcError('unsupported', t('main.appUpdate.noSelfUpdate'));
     if (this.state.state !== 'ready') throw new RpcError('unavailable', t('main.appUpdate.notDownloaded'));
     const version = this.state.version ?? '';
-    this.ctx.log.info(`installing AppuBot ${version}`);
+    this.ctx.log.info(`installing Zuby Agent ${version}`);
     try { noteInstallAttempt(this.ctx.paths.dataDir, version); } catch (e) { this.ctx.log.warn('noting the install failed', errMsg(e)); }
     this.saveResume(version);
     this.restarting = true;
@@ -147,17 +147,17 @@ export class AppUpdateService {
     // still here a while later: the install failed (the host lets the quit prompt work again); the user may retry
     const giveUp = setTimeout(() => {
       this.restarting = false;
-      this.ctx.log.warn(`installing AppuBot ${version} didn't restart it`);
+      this.ctx.log.warn(`installing Zuby Agent ${version} didn't restart it`);
     }, INSTALL_GIVE_UP_MS);
     giveUp.unref?.();
     return { ok: true };
   }
 
-  /** Someone is using AppuBot (gateway: a call in `ACTIVITY_METHODS`): a downloaded update waits for them. */
+  /** Someone is using Zuby Agent (gateway: a call in `ACTIVITY_METHODS`): a downloaded update waits for them. */
   noteActivity(at = Date.now()): void { this.lastActivity = at; }
 
   /**
-   * A downloaded update restarts AppuBot by itself once nothing is going on (`shouldRestart`), checked every 30 s;
+   * A downloaded update restarts Zuby Agent by itself once nothing is going on (`shouldRestart`), checked every 30 s;
    * the work the restart stops is written down first and picked up after it (`resumeAfterUpdate`).
    */
   restartTick(now = Date.now()): boolean {
@@ -165,7 +165,7 @@ export class AppUpdateService {
     this.restarting = true;
     const version = this.state.version ?? '';
     const busy = this.ctx.s.chat.busyThreads();
-    this.ctx.log.info(`restarting for AppuBot ${version}${busy ? ` with ${busy} busy thread(s)` : ''}`);
+    this.ctx.log.info(`restarting for Zuby Agent ${version}${busy ? ` with ${busy} busy thread(s)` : ''}`);
     this.ctx.s.notifications.notify({ title: t('notify.appUpdate.restartingTitle', { version }), body: t('notify.appUpdate.restartingBody'), level: 'info' });
     // a moment for the notice to show; whatever changed meanwhile (the user came back, a message went out) wins
     const timer = setTimeout(() => {
@@ -266,10 +266,10 @@ export class AppUpdateService {
     const was = !!this.required;
     this.required = message ? { message } : undefined;
     if (this.required && !was) {
-      this.ctx.log.warn(`AppuBot ${this.ctx.deps.version} was stopped: ${message}`);
+      this.ctx.log.warn(`Zuby Agent ${this.ctx.deps.version} was stopped: ${message}`);
       void this.onStopped(this.required.message);
     } else if (!this.required) {
-      this.ctx.log.info(`AppuBot ${this.ctx.deps.version} works again`);
+      this.ctx.log.info(`Zuby Agent ${this.ctx.deps.version} works again`);
     }
     this.ctx.bus.emit('system.updated', this.ctx.s.system.info());
   }
@@ -306,7 +306,7 @@ export class AppUpdateService {
         this.state = { state: 'up-to-date', checkedAt: Date.now() };
         break;
       case 'available':
-        this.ctx.log.info(`AppuBot ${e.version} is available: downloading`);
+        this.ctx.log.info(`Zuby Agent ${e.version} is available: downloading`);
         this.state = { state: 'downloading', version: e.version, percent: 0, checkedAt: Date.now() };
         break;
       case 'progress': {
@@ -317,7 +317,7 @@ export class AppUpdateService {
       }
       case 'downloaded':
         this.state = { state: 'ready', version: e.version, checkedAt: prev.checkedAt ?? Date.now() };
-        this.ctx.log.info(`AppuBot ${e.version} downloaded`);
+        this.ctx.log.info(`Zuby Agent ${e.version} downloaded`);
         if (!this.readySince) this.readySince = Date.now();
         if (this.told !== e.version) {
           this.told = e.version;

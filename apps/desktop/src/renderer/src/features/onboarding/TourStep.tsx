@@ -14,7 +14,7 @@ const SLIDES = [
 const MOCK_WIDTH = 420;
 
 /**
- * What AppuBot does, in three slides, each one outcome drawn with the app's own parts (mocks.tsx): give a bot a job
+ * What Zuby Agent does, in three slides, each one outcome drawn with the app's own parts (mocks.tsx): give a bot a job
  * and get it done; watch its computer's screen live and take over; it keeps working while you're away. Stepped with
  * Next or the arrow keys; dots at the top; Skip on the right. Then the demo bot.
  */

@@ -310,7 +310,7 @@ describe('a full pool makes room for a new phone', () => {
   });
 });
 
-describe('pairing tries over AppuBot Connect with no address', () => {
+describe('pairing tries over Zuby Agent Connect with no address', () => {
   it('count per stream, apart from phones whose address is known', () => {
     const core = makeCore();
     const g = core.gateway;

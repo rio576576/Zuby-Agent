@@ -1,5 +1,5 @@
 /**
- * A person's own server in the services: what a computer AppuBot hosts does that a server does differently (the relay
+ * A person's own server in the services: what a computer Zuby Agent hosts does that a server does differently (the relay
  * always wanted once claimed, Telegram polling, no pairing code, `SystemInfo.cloud` saying `self`) and what belongs
  * to the hosted computer alone (webhooks, team members, what its control API calls). Each beside the same call on a
  * hosted computer and on a Mac, which answer as they always did.
@@ -40,7 +40,7 @@ const until = async (test: () => boolean, ms = 15_000) => {
 const settle = (ms = 150) => new Promise((r) => setTimeout(r, ms));
 const device = (id: string) => ({ id, name: id, platform: 'ios' as const });
 
-describe('AppuBot Connect on a server (connect.ts: wanted, set, reset)', () => {
+describe('Zuby Agent Connect on a server (connect.ts: wanted, set, reset)', () => {
   it('dials the relay from the claim on, with no device paired and whatever the settings say', async () => {
     const relay = await newRelay();
     const core = make('server', { connect: { relayUrl: relay.url, spreadMs: 0 } });
@@ -232,8 +232,8 @@ describe('devices on a server (devices.ts)', () => {
     for (const kind of ['server', 'mac'] as const) {
       const core = make(kind);
       if (kind === 'server') claim(core);
-      expect(() => core.services.devices.snapshot()).toThrow(/Only an AppuBot Cloud computer/);
-      expect(() => core.services.devices.mergeSnapshot({ devices: [], revoked: [], removedMembers: [], at: 1 })).toThrow(/Only an AppuBot Cloud computer/);
+      expect(() => core.services.devices.snapshot()).toThrow(/Only an Zuby Agent Cloud computer/);
+      expect(() => core.services.devices.mergeSnapshot({ devices: [], revoked: [], removedMembers: [], at: 1 })).toThrow(/Only an Zuby Agent Cloud computer/);
       expect(() => core.services.devices.setMemberRole('acc_bob', 'owner')).toThrow(/owner devices/);
     }
     const hosted = make('hosted');
@@ -243,9 +243,9 @@ describe('devices on a server (devices.ts)', () => {
   });
 
   it('the limit’s words: a hosted computer’s are its own, a server reads as the computer it is', () => {
-    expect(deviceLimitText('cloud')).toMatch(/^Your AppuBot computer already has 3 devices paired/);
+    expect(deviceLimitText('cloud')).toMatch(/^Your Zuby Agent computer already has 3 devices paired/);
     expect(deviceLimitText('mac')).toMatch(/^This \S+ already has 3 devices paired/);
-    expect(deviceLimitText('mac')).not.toMatch(/AppuBot computer|Cloud/);
+    expect(deviceLimitText('mac')).not.toMatch(/Zuby Agent computer|Cloud/);
   });
 });
 
@@ -270,9 +270,9 @@ describe('what a server says of itself (system.ts, teach.ts)', () => {
     expect('cloud' in mac.services.system.info()).toBe(false);
   });
 
-  it('a recording was made on "this server" there, on the AppuBot computer when hosted, on the Mac by name', () => {
+  it('a recording was made on "this server" there, on the Zuby Agent computer when hosted, on the Mac by name', () => {
     expect(taughtOn({ cloud: serverCloud() })).toBe('server (my own server, through its screen)');
-    expect(taughtOn({ cloud: HOSTED })).toBe('computer (my AppuBot computer, through its screen)');
+    expect(taughtOn({ cloud: HOSTED })).toBe('computer (my Zuby Agent computer, through its screen)');
     expect(taughtOn({}, 'darwin')).toBe('Mac');
     expect(taughtOn({}, 'win32')).toBe('PC');
   });
@@ -295,7 +295,7 @@ describe('a paused server answers a message (chat.ts)', () => {
     hosted.services.system.setCloudState({ state: 'on-hold' });
     const other = hosted.services.bots.create({ name: 'Ada', job: 'Tests', providerId: 'claude-code', computerUse: false });
     const h = hosted.services.chat.send({ botId: other.id, text: 'hello?', attachments: [], images: [] }, 'channel');
-    expect(hosted.services.threads.messages(h.userMessage.threadId).find((m) => m.id === h.agentMessageId)!.parts[0]).toMatchObject({ text: expect.stringMatching(/^Your AppuBot computer is paused: the payment didn’t go through/) });
+    expect(hosted.services.threads.messages(h.userMessage.threadId).find((m) => m.id === h.agentMessageId)!.parts[0]).toMatchObject({ text: expect.stringMatching(/^Your Zuby Agent computer is paused: the payment didn’t go through/) });
   });
 });
 

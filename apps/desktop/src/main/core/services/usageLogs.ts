@@ -8,7 +8,7 @@
  * whole `usage`, so lines are deduplicated by message id + request id; Codex's `token_count` events carry no model
  * (it comes from the latest `turn_context`) and its `input_tokens` include the cached ones; Grok's `turn_completed`
  * updates carry a turn's usage per model with xAI's own cost; OpenCode's assistant messages and Pi's entries may carry
- * a cost of their own (zero means unknown). Gemini CLI's and Copilot's readers are AppuBot's own.
+ * a cost of their own (zero means unknown). Gemini CLI's and Copilot's readers are Zuby Agent's own.
  */
 import type { UsageRecord } from '@appubot/chat-core';
 

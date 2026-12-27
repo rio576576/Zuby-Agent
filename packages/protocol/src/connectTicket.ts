@@ -1,6 +1,6 @@
 /**
- * The relay pass (2026-11-23): what lets a computer use the hosted AppuBot Connect relay (connect.appubot.com). The
- * AppuBot account service (`POST /v1/connect/ticket`) signs one for a signed-in account's computer, naming
+ * The relay pass (2026-11-23): what lets a computer use the hosted Zuby Agent Connect relay (connect.appubot.com). The
+ * Zuby Agent account service (`POST /v1/connect/ticket`) signs one for a signed-in account's computer, naming
  * its room and when it runs out; the relay (which checks the same bytes without this package)
  * only needs the service's public key, so it never calls the service. The app's own sign-in check can be taken out of
  * a copy of the source; this can't.

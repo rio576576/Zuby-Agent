@@ -1,8 +1,8 @@
 /**
- * Settings › Storage (`storage.summary` / `storage.clean`): how much room AppuBot takes, and clearing out what's old
+ * Settings › Storage (`storage.summary` / `storage.clean`): how much room Zuby Agent takes, and clearing out what's old
  * (files and logs past their age). Every file a chat shows lives in `<filesDir>/<id>/` (FilesService); one older
  * than `settings.storage.filesDays` is deleted with its record (0 keeps them), and so is a folder no record names any
- * more (the registry keeps the newest 5000, so the gateway can't serve an older one anyway). AppuBot's own daily log
+ * more (the registry keeps the newest 5000, so the gateway can't serve an older one anyway). Zuby Agent's own daily log
  * files (`appubot-YYYY-MM-DD.log`) go after `logsDays`. Runs a few minutes after launch, twice a day, and when the
  * settings change. `storage.list` / `storage.remove` show what a part holds and delete what's picked there: files
  * and downloaded agents through their own services (the Library's delete, Agents' remove), voice models through
@@ -83,7 +83,7 @@ export class StorageService {
     ];
     // the files item counts what chats show, not the files inside their folders
     items[0] = { ...items[0]!, count: this.ctx.store.files.get().length };
-    // the pages and files kept of AppuBot computers (only where there are some: a cloud computer keeps none)
+    // the pages and files kept of Zuby Agent computers (only where there are some: a cloud computer keeps none)
     const cloudRoot = join(dataDir, CLOUD_FILES_DIR);
     const cloud = cloudFilesSize(cloudRoot);
     return { items, ...(cloud.count ? { cloudCopies: { ...cloud, path: cloudRoot } } : {}), cleanedAt: this.cleanedAt, freedBytes: this.freedBytes };

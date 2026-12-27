@@ -602,7 +602,7 @@ export class MessengersService {
     tr.working(turn.place, false);
     const key = `${turn.runnerId}|${turn.place.conv}`;
     const form = q.form;
-    // secrets and tokens are typed into AppuBot itself, never into a chat with another company's servers in it
+    // secrets and tokens are typed into Zuby Agent itself, never into a chat with another company's servers in it
     if (form?.kind === 'vault') { await tr.sendText(turn.place, `🔐 ${q.question}${form.vault?.reason ? `\n${form.vault.reason}` : ''}\n\n${t('telegram.ask.vault')}`); return; }
     if (form?.kind === 'telegram') { await tr.sendText(turn.place, `🤖 ${q.question}\n\n${t('telegram.ask.token')}`); return; }
     if (form?.kind === 'app' && form.app) {

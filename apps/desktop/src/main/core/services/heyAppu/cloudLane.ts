@@ -1,5 +1,5 @@
 /**
- * Hey Appu's fast lane on AppuBot AI (the cloud's `/v1/ai/heyappu`): planner turns streamed back as they are written,
+ * Hey Appu's fast lane on Zuby Agent AI (the cloud's `/v1/ai/heyappu`): planner turns streamed back as they are written,
  * and fast checks answered as JSON, both paid from the account's plan credit. It holds a short-lived token in memory
  * (fetched with the account's session, `cloudAccount.heyAppuToken`), fetches a new one before it expires or when the
  * lane refuses it, and opens the connection ahead of the first turn (`warm`: the island opened or the talk key went
@@ -12,7 +12,7 @@ import {
 import { DecisionUnavailable, MalformedDecision, PlannerError, type PlannerErrorCode } from './contracts';
 
 export interface CloudLaneDeps {
-  /** a fresh token from the backend; null when signed out (no AppuBot AI here) */
+  /** a fresh token from the backend; null when signed out (no Zuby Agent AI here) */
   token(): Promise<HeyAppuCloudToken> | null;
   fetch?: typeof fetch;
   now?: () => number;
@@ -49,7 +49,7 @@ export class CloudLane {
     this.now = deps.now ?? Date.now;
   }
 
-  /** the model AppuBot AI plans with when none is named, once a token said */
+  /** the model Zuby Agent AI plans with when none is named, once a token said */
   get defaultModel(): string | undefined { return this.held?.model; }
 
   /** a token that isn't about to expire; `fresh` drops the one held (the lane refused it) */
@@ -59,13 +59,13 @@ export class CloudLane {
     this.pending ??= (async () => {
       try {
         const asked = this.deps.token();
-        if (!asked) throw new PlannerError('auth', 'Sign in to AppuBot to use AppuBot AI.');
+        if (!asked) throw new PlannerError('auth', 'Sign in to Zuby Agent to use Zuby Agent AI.');
         const t = await asked;
         this.held = t;
         return t;
       } catch (e) {
         if (e instanceof PlannerError) throw e;
-        throw new PlannerError('unavailable', `AppuBot AI couldn’t be reached: ${(e as Error).message}`);
+        throw new PlannerError('unavailable', `Zuby Agent AI couldn’t be reached: ${(e as Error).message}`);
       } finally { this.pending = null; }
     })();
     return this.pending;
@@ -92,7 +92,7 @@ export class CloudLane {
     const json: unknown = await res.json().catch(() => null);
     const p = HeyAppuCloudErrorSchema.safeParse(json);
     if (p.success) return p.data;
-    return { type: 'error', code: res.status === 401 ? 'auth' : res.status === 429 ? 'rate-limited' : res.status >= 500 ? 'unavailable' : 'bad-request', message: `AppuBot AI answered ${res.status}.` };
+    return { type: 'error', code: res.status === 401 ? 'auth' : res.status === 429 ? 'rate-limited' : res.status >= 500 ? 'unavailable' : 'bad-request', message: `Zuby Agent AI answered ${res.status}.` };
   }
 
   /** the last planner turn's usage, once its stream ended */
@@ -116,7 +116,7 @@ export class CloudLane {
       clearTimeout(timer);
       if (e instanceof PlannerError) throw e;
       if (signal.aborted) throw e;
-      throw new PlannerError(aborted(e) ? 'timeout' : 'unavailable', aborted(e) ? 'AppuBot AI took too long to answer.' : `AppuBot AI couldn’t be reached: ${(e as Error).message}`);
+      throw new PlannerError(aborted(e) ? 'timeout' : 'unavailable', aborted(e) ? 'Zuby Agent AI took too long to answer.' : `Zuby Agent AI couldn’t be reached: ${(e as Error).message}`);
     }
     clearTimeout(timer);
     if (!res.ok || !res.body) {
@@ -140,9 +140,9 @@ export class CloudLane {
       }
     } catch (e) {
       if (e instanceof PlannerError || signal.aborted) throw e;
-      throw new PlannerError('unavailable', `AppuBot AI’s answer was cut off: ${(e as Error).message}`);
+      throw new PlannerError('unavailable', `Zuby Agent AI’s answer was cut off: ${(e as Error).message}`);
     }
-    if (!ended) throw new PlannerError('unavailable', 'AppuBot AI’s answer ended before it finished.');
+    if (!ended) throw new PlannerError('unavailable', 'Zuby Agent AI’s answer ended before it finished.');
   }
 
   /**
@@ -155,12 +155,12 @@ export class CloudLane {
       res = await this.post('/check', request, linked(signal, timeoutMs), 'application/json');
     } catch (e) {
       if (signal.aborted) throw e;
-      throw new DecisionUnavailable(e instanceof PlannerError ? e.message : aborted(e) ? 'AppuBot AI took too long to answer.' : 'AppuBot AI couldn’t be reached.');
+      throw new DecisionUnavailable(e instanceof PlannerError ? e.message : aborted(e) ? 'Zuby Agent AI took too long to answer.' : 'Zuby Agent AI couldn’t be reached.');
     }
     if (!res.ok) throw new DecisionUnavailable((await this.refusal(res)).message);
     const json: unknown = await res.json().catch(() => null);
     const p = HeyAppuCheckResultSchema.safeParse(json);
-    if (!p.success) throw new MalformedDecision('AppuBot AI answered a check in a shape this app doesn’t know.');
+    if (!p.success) throw new MalformedDecision('Zuby Agent AI answered a check in a shape this app doesn’t know.');
     return p.data;
   }
 

@@ -1,6 +1,6 @@
 /**
  * The check before a person's own server comes on screen, and what it measured (chat-core `serverSignal` reads it for
- * the server's dot). A server is reached only through AppuBot Connect, so it may be in the account's list and still
+ * the server's dot). A server is reached only through Zuby Agent Connect, so it may be in the account's list and still
  * not answer: picking it first asks its /api/health through the relay (the channel the switch then uses, warmed),
  * within SERVER_CHECK_TIMEOUT_MS. While that runs the computers button spins and says Connecting…; with no answer the
  * person stays where they were, and a toast says so with Try again.

@@ -1,7 +1,7 @@
 /**
  * Apps on their own servers: the ones Composio has no sign-in for (or doesn't list at all) whose makers run an MCP
  * server of their own. The person signs in to the app itself, with their own account, in the browser (the standard
- * MCP sign-in, `mcpRemote.ts`); AppuBot keeps the tokens in apps.json and runs the app's tools for the bots through
+ * MCP sign-in, `mcpRemote.ts`); Zuby Agent keeps the tokens in apps.json and runs the app's tools for the bots through
  * the same three apps tools (`apps_search`, `apps_tool_schemas`, `apps_execute`), so a bot never sees a token and
  * needs nothing new. No Composio sign-in is needed for them.
  *
@@ -106,7 +106,7 @@ export class DirectApps {
   /** `changed`: an app was connected, disconnected or its sign-in ended (the service tells the bots and the apps). */
   constructor(private ctx: CoreCtx, private file: JsonFile<StoredApps>, private changed: () => void) {
     this.api = ctx.deps.remoteMcp?.() ?? remoteMcp(ctx.deps.fetch ?? fetch);
-    // an AppuBot Cloud computer has no browser of the person's for the sign-in to come back to: none there yet
+    // an Zuby Agent Cloud computer has no browser of the person's for the sign-in to come back to: none there yet
     this.bySlug = new Map((ctx.deps.cloud ? [] : DIRECT_APPS).map((d) => [d.slug, d]));
   }
 
@@ -268,13 +268,13 @@ export class DirectApps {
       this.ctx.s.notifications.notify({ title: t('notify.directApps.reconnectTitle', { name: d.name }), body: t('notify.directApps.reconnectBody'), level: 'warning', native: false });
       this.changed();
     }
-    return new RpcError('apps_unavailable', `${d.name}'s sign-in ended: ask the user to connect it again in AppuBot → Apps.`);
+    return new RpcError('apps_unavailable', `${d.name}'s sign-in ended: ask the user to connect it again in Zuby Agent → Apps.`);
   }
 
   /** A valid access token (none for an app that needs no sign-in), renewed when it is about to run out. */
   private token(d: DirectAppDef, force = false): Promise<string | undefined> {
     const s = this.stored(d.slug);
-    if (!this.usable(d, s)) return Promise.reject(new RpcError('apps_unavailable', `${d.name} isn't connected: ask the user to connect it in AppuBot → Apps.`));
+    if (!this.usable(d, s)) return Promise.reject(new RpcError('apps_unavailable', `${d.name} isn't connected: ask the user to connect it in Zuby Agent → Apps.`));
     const t = s!.tokens;
     if (!t) return Promise.resolve(undefined);
     if (!force && (!t.expiresAt || t.expiresAt - REFRESH_EARLY_MS > Date.now())) return Promise.resolve(t.accessToken);
@@ -432,7 +432,7 @@ export class DirectApps {
       } catch { /* nothing to tidy */ }
       return {
         data: `${text.slice(0, PREVIEW_CHARS)}…`,
-        full_answer: { path, bytes: Buffer.byteLength(text), note: 'The whole answer was too large to return here, so AppuBot saved all of it at `path`; `data` above is only its beginning. Read what you need from the file with your own tools; never print it whole.' },
+        full_answer: { path, bytes: Buffer.byteLength(text), note: 'The whole answer was too large to return here, so Zuby Agent saved all of it at `path`; `data` above is only its beginning. Read what you need from the file with your own tools; never print it whole.' },
       };
     } catch (e) {
       this.ctx.log.warn('apps: could not keep a large answer', errMsg(e));

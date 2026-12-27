@@ -234,7 +234,7 @@ describe('memory', () => {
     expect(isMemoryNotice({ parts: [{ type: 'system', text: "Appu has 1 suggestion to tidy its memory: they're in its Memory tab" }] })).toBe(true);
     expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Mon Bot a 3 suggestions pour ranger sa mémoire : elles sont dans son onglet Mémoire' }] })).toBe(true);
     expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Appu 有 2 条整理记忆的建议：在“记忆”标签页中' }] })).toBe(true);
-    expect(isMemoryNotice({ parts: [{ type: 'system', text: 'AppuBot updated to 2026.1201.1' }] })).toBe(false);
+    expect(isMemoryNotice({ parts: [{ type: 'system', text: 'Zuby Agent updated to 2026.1201.1' }] })).toBe(false);
     expect(isMemoryNotice({ parts: [{ type: 'text', text: "Appu has 1 suggestion to tidy its memory: they're in its Memory tab" }] })).toBe(false);
     expect(isMemoryNotice({ parts: [] })).toBe(false);
   });

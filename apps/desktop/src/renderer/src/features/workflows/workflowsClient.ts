@@ -28,7 +28,7 @@ interface RunsState {
   older: Record<string, boolean>;
 }
 
-/** the computers whose AppuBot is too old for workflows (they don't know `workflows.list`) */
+/** the computers whose Zuby Agent is too old for workflows (they don't know `workflows.list`) */
 export const useWorkflowSupport = create<{ old: readonly ComputerId[] }>(() => ({ old: [] }));
 function markOld(on: ComputerId, old: boolean): void {
   const list = useWorkflowSupport.getState().old;
@@ -60,7 +60,7 @@ function runsHere(): RunsState['byWorkflow'] {
 
 /** workflows read without the steps this version can't place at all: shown to look at, never saved over */
 const fromNewer = new WeakSet<Workflow>();
-/** the workflow has steps from a later version of AppuBot (kept as they came, or left off): its board is only to look at */
+/** the workflow has steps from a later version of Zuby Agent (kept as they came, or left off): its board is only to look at */
 export const needsNewerApp = (w: Workflow): boolean => fromNewer.has(w) || w.nodes.some((n) => n.kind === 'unknown');
 
 /** a workflow as read, in today's shape (without steps from a later version), or undefined when it can't be read */

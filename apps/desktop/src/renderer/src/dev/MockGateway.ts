@@ -11,11 +11,11 @@
  *               ?unread=1 (Ledger pinned, its GSTR-1 reply not seen yet: the tile's blue dot, the chat's NEW line)
  *               ?threadlist=1 (Appu in the list with more threads: two unread, one waiting on you)
  *               ?editor=1 (the bot's side panel open on Details, where it is set up)
- *               ?botscreens=1 (your AppuBot computer's bots with screens of their own: a bot's Computer tab opens its own)
+ *               ?botscreens=1 (your Zuby Agent computer's bots with screens of their own: a bot's Computer tab opens its own)
  *               ?characters=off|fail|worn (a computer without characters / Generate failing / Ledger wearing one)
  *               ?fail=skills.list,files.list (those calls refused, as a computer that can't read them)  ?computeruse=off (Settings › Computer use › Allow off)
  *               ?cloud=signed-out|no-plan|sold-out|provisioning|running|asleep|waking|on-hold|past-due|ending|scheduled|export-only|failed|suspended
- *               (AppuBot Cloud's account, dev/mockCloud.ts; &on=cloud starts on the cloud computer's bots, &catalog=0 hides the plans' prices,
+ *               (Zuby Agent Cloud's account, dev/mockCloud.ts; &on=cloud starts on the cloud computer's bots, &catalog=0 hides the plans' prices,
  *               &teamcloud=<state> puts the team's shared computer in that state; teams: team-admin|team-member|team-invite|personal-team,
  *               &signedinto=<state> is where a sign-in lands (personal-team: a returning account with two computers),
  *               &billing=y opens the paywall on yearly, &members=<n> a team's plan cards for n people,
@@ -79,7 +79,7 @@ export class MockGateway implements GatewayLike {
   private readonly handlers: Handlers;
   private frameCounter = 0;
 
-  /** the stand-in for the user's AppuBot Cloud computer (features/cloud), not this Mac */
+  /** the stand-in for the user's Zuby Agent Cloud computer (features/cloud), not this Mac */
   readonly cloud: boolean;
 
   /** `?role=full|limited` previews another device's access (the window itself is the owner) */
@@ -118,7 +118,7 @@ export class MockGateway implements GatewayLike {
   }
 
   /** A Linux computer in a data centre with bots of its own (renamed copies of the Mac's), its state from `?cloud=`. */
-  private becomeCloud(hostName = 'AppuBot computer'): void {
+  private becomeCloud(hostName = 'Zuby Agent computer'): void {
     const s = mockCloudState();
     const state = s === 'on-hold' ? 'on-hold' as const : s === 'export-only' ? 'export-only' as const : 'ok' as const;
     const resetsAt = Date.now() + 9 * 86_400_000;
@@ -136,7 +136,7 @@ export class MockGateway implements GatewayLike {
       [['Nova', '#EF4444', 'Researches leads every morning'], ['Sage', '#84CC16', 'Writes the weekly newsletter']],
     ];
     const q = new URLSearchParams(location.search);
-    const at = !q.has('copies') || hostName === mockHostOf({}) || hostName === 'AppuBot computer' ? 0 : hostName === mockHostOf({ team: 'team' }) ? 1 : /^[a-z0-9-]+$/.test(hostName) ? 2 : 3;
+    const at = !q.has('copies') || hostName === mockHostOf({}) || hostName === 'Zuby Agent computer' ? 0 : hostName === mockHostOf({ team: 'team' }) ? 1 : /^[a-z0-9-]+$/.test(hostName) ? 2 : 3;
     const set = sets[at]!;
     const names: Record<string, { name: string; color: string; job: string }> = {
       [IDS.appu]: { name: set[0]![0], color: set[0]![1], job: set[0]![2] },
@@ -171,7 +171,7 @@ export class MockGateway implements GatewayLike {
   }
 
   async call<M extends MethodName>(method: M, params?: MethodParams<M>): Promise<MethodResult<M>> {
-    if (this.state !== 'connected') throw new GatewayError('not_connected', 'Not connected to AppuBot');
+    if (this.state !== 'connected') throw new GatewayError('not_connected', 'Not connected to Zuby Agent');
     await new Promise<void>((r) => setTimeout(r, 150 + Math.random() * 250));
     if (!Object.hasOwn(this.handlers, method)) throw new GatewayError('unknown_method', `Unknown method: ${String(method)}`);
     if (FAILING.has(method)) throw new GatewayError('internal', 'The computer couldn’t read it.');

@@ -265,7 +265,7 @@ export function memoryPreface(memory: string, o: { botName: string; max?: number
 export type MemoryChange = { kind: 'add'; text: string } | { kind: 'pin'; text: string } | { kind: 'about'; text: string } | { kind: 'replace'; n: number; text: string } | { kind: 'drop'; n: number };
 
 /**
- * The changes in a reply to AppuBot's capture turn: `ADD …`, `PIN …`, `ABOUT …`, `REPLACE n …`, `DROP n` lines (a bullet in
+ * The changes in a reply to Zuby Agent's capture turn: `ADD …`, `PIN …`, `ABOUT …`, `REPLACE n …`, `DROP n` lines (a bullet in
  * front is fine; a plain bulleted line counts as ADD, as replies once were), cleaned, at most `max`, one per
  * numbered fact. None when it said NONE or asked for nothing.
  */
@@ -420,7 +420,7 @@ export function groupLabel(i: number): string {
 }
 
 /**
- * What a reply to AppuBot's clean-up turn proposes for the `groups` it was shown (A1, A2, … B1, …): `MERGE A: <fact>`
+ * What a reply to Zuby Agent's clean-up turn proposes for the `groups` it was shown (A1, A2, … B1, …): `MERGE A: <fact>`
  * (all of group A becomes that one line), `DROP A2` (that line goes), `KEEP A` (nothing). One proposal per group at
  * most for MERGE, which wins over DROPs in the same group. A DROP stands only while a fact that stays in its group is at
  * least as new (a newer fact replaced it), and never takes the whole group. A pinned fact is never merged or dropped.

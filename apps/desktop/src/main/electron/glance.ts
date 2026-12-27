@@ -9,12 +9,12 @@
  * Each window is fixed and see-through, sized for the open panel: only the island draws in it, and clicks go through
  * everywhere else. Its page hit-tests its own animated shape (`appubot:glanceHit`), says while it is in use, from the
  * pointer arriving until its close has settled (`appubot:glanceActive`: it isn't moved meanwhile, isn't throttled,
- * and on a Mac holds the keyboard without bringing AppuBot forward), and shows its window only while there are bots
+ * and on a Mac holds the keyboard without bringing Zuby Agent forward), and shows its window only while there are bots
  * (`appubot:floatShow`). The windows sit above the menu bar but under system alerts, and step aside for full-screen
- * apps on their screen, but not for AppuBot's own: with its window full screen they join every full-screen Space.
+ * apps on their screen, but not for Zuby Agent's own: with its window full screen they join every full-screen Space.
  *
  * With Hey Appu on (`settings.heyAppu.enabled`) the islands are there even when the bots aren't asked for (then they
- * show Hey Appu alone), they are kept out of screen captures unless the person lets the model see AppuBot
+ * show Hey Appu alone), they are kept out of screen captures unless the person lets the model see Zuby Agent
  * (`seeAppu`), and its open shortcut opens the island under the pointer with the keyboard in its ask box. Its talk key
  * makes the island under the pointer listen (`heyAppuTalk`); that island is Hey Appu's voice from then on, the one that
  * reads answers aloud (at first the main screen's).
@@ -52,12 +52,12 @@ let notches = new Map<number, NotchSize | null>();
 let measuredFor = '';
 let ipcReady = false;
 let pointerTimer: NodeJS.Timeout | null = null;
-/** AppuBot's own window is full screen: the islands show over full-screen Spaces too */
+/** Zuby Agent's own window is full screen: the islands show over full-screen Spaces too */
 let overFullScreen = false;
 let offFullScreen: (() => void) | null = null;
 /** the bots show on the islands (off: Hey Appu alone) */
 let bots = true;
-/** kept out of screen captures: Hey Appu is on and its model may not see AppuBot's own windows */
+/** kept out of screen captures: Hey Appu is on and its model may not see Zuby Agent's own windows */
 let hidden = false;
 /** the screen whose island is Hey Appu's voice (the last one talked to; at first the main screen): it reads answers aloud */
 let voiceDisplay: number | null = null;
@@ -185,7 +185,7 @@ function settle(island: Island): void {
   if (w.isDestroyed()) return;
   const busy = island.active || island.talking;
   w.webContents.setBackgroundThrottling(!busy);
-  // a panel takes the keyboard without bringing AppuBot forward (Escape, a typed answer); elsewhere it never takes it
+  // a panel takes the keyboard without bringing Zuby Agent forward (Escape, a typed answer); elsewhere it never takes it
   // on its own. On Windows the ask box takes it when opened (the open shortcut, a click), and once the panel closes
   // the keyboard goes back to the window the person was in, so Hey Appu's next line lands where they were
   if (process.platform === 'darwin') {
@@ -275,7 +275,7 @@ export function openHeyAppuBox(): boolean {
 
 /**
  * Hey Appu's talk key went down: the island on the pointer's screen listens (its page opens the mic) and becomes Hey
- * Appu's voice. On a Mac it takes the keyboard without bringing AppuBot forward, so its page hears the keys come up;
+ * Appu's voice. On a Mac it takes the keyboard without bringing Zuby Agent forward, so its page hears the keys come up;
  * elsewhere a press listens until the speech ends or the key comes again.
  */
 export function heyAppuTalk(): boolean {

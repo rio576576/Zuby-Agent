@@ -1,5 +1,5 @@
 // The empty chat's dithered field, its pure parts: value noise, the drifting looks it cycles through and how much ink a
-// spot of it carries (credited below), then how that ink becomes 1-bit dots (AppuBot's: an 8×8 ordered dither) and
+// spot of it carries (credited below), then how that ink becomes 1-bit dots (Zuby Agent's: an 8×8 ordered dither) and
 // how a click's ripple rings out through them. DitherBackground.tsx draws it.
 //
 // The noise, the looks and the ink are ported from Synara's AsciiWaveBackground
@@ -84,7 +84,7 @@ export function inkLevel(patch: number, wave: number, x: number, y: number, widt
   return patch * patch * (0.4 + 0.6 * wave) * centerFade;
 }
 
-/* ---------- the dither (AppuBot's) ---------- */
+/* ---------- the dither (Zuby Agent's) ---------- */
 
 /** The level a dot at grid cell (col, row) needs to come on, in (0, 1): the matrix tiled over the grid. */
 export function bayerThreshold(col: number, row: number): number {

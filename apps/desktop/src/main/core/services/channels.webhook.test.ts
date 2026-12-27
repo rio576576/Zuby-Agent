@@ -1,5 +1,5 @@
 /**
- * Telegram on an AppuBot Cloud computer: a channel sets a webhook on the computer's public port (with a secret
+ * Telegram on an Zuby Agent Cloud computer: a channel sets a webhook on the computer's public port (with a secret
  * Telegram sends back on every delivery) instead of polling; the gateway's /telegram/:id hands deliveries to it;
  * a stop removes the webhook keeping Telegram's pending updates and a resume sets it again; and a token whose webhook
  * belongs to another computer (a Mac finding the cloud's, or the other way round) is refused, never taken over.
@@ -54,7 +54,7 @@ function makeCore(extra: Partial<CoreDeps> = {}): Core {
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     fetch: telegramFetch,
     ...extra,
@@ -155,7 +155,7 @@ describe('Telegram webhooks on the cloud', () => {
     await unknown.start();
     const c3 = unknown.services.channels.add({ botId: unknown.services.bots.list()[0]!.id });
     await unknown.services.channels.configure({ id: c3.id, token: '555:yyy', enabled: true });
-    expect(unknown.services.channels.list().find((c) => c.id === c3.id)).toMatchObject({ status: 'error', error: expect.stringMatching(/Waiting for this computer’s AppuBot Cloud address/) });
+    expect(unknown.services.channels.list().find((c) => c.id === c3.id)).toMatchObject({ status: 'error', error: expect.stringMatching(/Waiting for this computer’s Zuby Agent Cloud address/) });
   });
 
   it('a Mac polling a token the cloud then takes waits, and listens again once the cloud lets it go', async () => {

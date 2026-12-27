@@ -3,8 +3,8 @@
  * the host's global hooks, `deps.inputWatch`), then ask the bot to turn the recording into a reusable SKILL.md (saved
  * via the `save_skill` tool). Where nothing can record, it is manual: the bot writes the skill from the description.
  *
- * Your AppuBot computer has neither a helper nor hooks, but everything the user does on its screen comes through
- * AppuBot itself: live view's input (`computer.liveInput`, the phone and the desktop app) and what the desktop app's
+ * Your Zuby Agent computer has neither a helper nor hooks, but everything the user does on its screen comes through
+ * Zuby Agent itself: live view's input (`computer.liveInput`, the phone and the desktop app) and what the desktop app's
  * noVNC view mirrors (`teach.input`). `LiveRecorder` turns those into the same events (clicks with a picture of the
  * screen from the live source, typed text joined up, keys, scrolls, drags), so a bot there learns from a demo given
  * through the screen (`teach.support` says `how: 'live'`, and the apps open the screen to show it on).
@@ -77,7 +77,7 @@ export function evenlySpaced<T>(items: T[], n: number): T[] {
  */
 export function taughtOn(deps: Pick<CoreDeps, 'cloud'>, platform: string = process.platform): string {
   if (relayReached(deps)) return 'server (my own server, through its screen)';
-  return headless(deps) ? 'computer (my AppuBot computer, through its screen)' : machineName(platform);
+  return headless(deps) ? 'computer (my Zuby Agent computer, through its screen)' : machineName(platform);
 }
 
 export class TeachService {
@@ -86,7 +86,7 @@ export class TeachService {
   private unsub: (() => void) | null = null;
   /** Windows and Linux: the hooks' recorder while recording */
   private recorder: InputRecorder | null = null;
-  /** your AppuBot computer: the recorder over live view's and the viewer's input, while recording */
+  /** your Zuby Agent computer: the recorder over live view's and the viewer's input, while recording */
   private liveRecorder: LiveRecorder | null = null;
   private offLive: (() => void) | null = null;
   /** agent message that turns the recording into a skill (the bot's chat may have other turns queued) */
@@ -104,7 +104,7 @@ export class TeachService {
 
   status(): TeachSession | null { return this.session ? structuredClone(this.session) : null; }
 
-  /** Whether `start` records here or falls back to manual mode, and why not; `how: 'live'`: through the screen (your AppuBot computer). */
+  /** Whether `start` records here or falls back to manual mode, and why not; `how: 'live'`: through the screen (your Zuby Agent computer). */
   async support(): Promise<{ recording: boolean; reason?: string; how?: 'input' | 'live' }> {
     if (this.ctx.s.computer.helper()) return { recording: true, how: 'input' };
     const watch = this.ctx.deps.inputWatch;
@@ -119,12 +119,12 @@ export class TeachService {
   }
   isTeachThread(threadId: string): boolean { return !!this.session && this.session.threadId === threadId; }
 
-  /** the screen can be read and driven through AppuBot (a screen source: your AppuBot computer) */
+  /** the screen can be read and driven through Zuby Agent (a screen source: your Zuby Agent computer) */
   private liveRecordable(): boolean {
     return !this.ctx.s.computer.helper() && !!this.ctx.s.liveView?.supported;
   }
 
-  /** A viewer driving the screen another way (the desktop app's noVNC view of your AppuBot computer) says what it did. */
+  /** A viewer driving the screen another way (the desktop app's noVNC view of your Zuby Agent computer) says what it did. */
   viewerInput(i: TeachInput): { ok: true } {
     const live = this.liveRecorder;
     if (live) {
@@ -171,7 +171,7 @@ export class TeachService {
       }
     }
     if (this.liveRecordable()) {
-      // through the screen: whatever a device does on it through AppuBot is the recording
+      // through the screen: whatever a device does on it through Zuby Agent is the recording
       const live = this.ctx.s.liveView;
       this.liveRecorder = new LiveRecorder({
         emit: (ev) => this.onInput(ev),

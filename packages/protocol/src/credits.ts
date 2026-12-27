@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { Id, Timestamp } from './entities';
 
 /*
- * Usage Credits: one balance per account, for what AppuBot runs for it (the computers its bots start, Claude on
- * AppuBot AI, more later), shown in credits and nothing else. There are three buckets, spent in this order: the
+ * Usage Credits: one balance per account, for what Zuby Agent runs for it (the computers its bots start, Claude on
+ * Zuby Agent AI, more later), shown in credits and nothing else. There are three buckets, spent in this order: the
  * month's (a plan's, renewed with it, what is unused then goes), restricted ones (good for named kinds only: the free
  * plan's one credit pays for a computer), bought ones (they never end).
  *
@@ -44,7 +44,7 @@ export type Credits = z.infer<typeof CreditsSchema>;
 /**
  * One line of the history. `use`: what one computer, or one reply of a bot, has used so far. The rest move the balance
  * without use: `month` (a month's credits came, or more of them with a bigger plan), `free` (the free plan's credit),
- * `bought`, `added` and `removed` (AppuBot's support), `ended` (a month's unused ones went).
+ * `bought`, `added` and `removed` (Zuby Agent's support), `ended` (a month's unused ones went).
  */
 export const CreditEntrySchema = z.object({
   id: z.string(),

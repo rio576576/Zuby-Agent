@@ -291,7 +291,7 @@ describe('saving back to a computer’s folders', () => {
     } finally { agent.close(); }
   });
 
-  it('keeps the old version in AppuBot’s own folder where there is no Trash', async () => {
+  it('keeps the old version in Zuby Agent’s own folder where there is no Trash', async () => {
     const { mac, cloud, home, relay, ctx } = await pair();
     const docs = join(home, 'Documents');
     mac.services.macLink.setFolders([docs]);

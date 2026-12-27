@@ -161,7 +161,7 @@ describe('Hey Appu put together', () => {
 });
 
 describe('Hey Appu hands over', () => {
-  it('gives a job named for a bot to its chat, marked from Hey Appu, and leaves AppuBot behind when its turn ends', async () => {
+  it('gives a job named for a bot to its chat, marked from Hey Appu, and leaves Zuby Agent behind when its turn ends', async () => {
     const { ctx, states } = core();
     const sent: Array<{ p: Record<string, unknown>; via: string; o: Record<string, unknown> }> = [];
     const behind: string[] = [];

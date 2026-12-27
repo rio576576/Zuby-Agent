@@ -35,7 +35,7 @@ export class ComposioHttpError extends Error {
 }
 
 export interface ComposioConnect {
-  /** registers AppuBot as an OAuth client sending the browser back to `redirectUri` */
+  /** registers Zuby Agent as an OAuth client sending the browser back to `redirectUri` */
   register(redirectUri: string): Promise<{ clientId: string }>;
   authorizeUrl(p: { clientId: string; redirectUri: string; challenge: string; state: string }): string;
   exchange(p: { clientId: string; redirectUri: string; code: string; verifier: string }): Promise<ComposioTokens>;
@@ -121,7 +121,7 @@ export function composioConnect(fetchImpl: typeof fetch = fetch): ComposioConnec
     if (!s) {
       s = (async () => {
         const id = nextId++;
-        const r = await post(token, { jsonrpc: '2.0', id, method: 'initialize', params: { protocolVersion: PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'AppuBot', version: '1' } } }, undefined, CALL_TIMEOUT_MS);
+        const r = await post(token, { jsonrpc: '2.0', id, method: 'initialize', params: { protocolVersion: PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'Zuby Agent', version: '1' } } }, undefined, CALL_TIMEOUT_MS);
         if (!r.ok) throw await failure(r, t('main.composioConnect.unreachable'));
         const sid = r.headers.get('mcp-session-id') ?? undefined;
         await r.text().catch(() => '');
@@ -148,7 +148,7 @@ export function composioConnect(fetchImpl: typeof fetch = fetch): ComposioConnec
       const r = await fetchImpl(REGISTER_URL, {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ client_name: 'AppuBot', redirect_uris: [redirectUri], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none' }),
+        body: JSON.stringify({ client_name: 'Zuby Agent', redirect_uris: [redirectUri], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none' }),
         signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
       });
       if (!r.ok) throw await failure(r, t('main.composioConnect.noRegister'));

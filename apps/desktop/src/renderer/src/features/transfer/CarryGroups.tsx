@@ -1,5 +1,5 @@
 /**
- * Settings › Transfer, beside the bots: what else this Mac hands the AppuBot computer on screen (protocol `carry.ts`).
+ * Settings › Transfer, beside the bots: what else this Mac hands the Zuby Agent computer on screen (protocol `carry.ts`).
  *
  *  - `VaultCarryGroup`: this Mac's Vault items, saved there (`vaultCarryPlan.ts`). This Mac opens each picked secret
  *    (`vault.reveal`, its own window only) and the other computer seals it with its own key; a computer whose Vault
@@ -8,7 +8,7 @@
  *    computer makes an SSH key of its own rather than getting this Mac's.
  *  - `MacFilesGroup`: the folders on this Mac that the bots there may read while it is on (`macLink.*` here,
  *    `macFiles.*` there), and, per folder, a switch letting them save changes there (`macLink.setWritable`, off by
- *    default). A person's own AppuBot computer only, never a team's.
+ *    default). A person's own Zuby Agent computer only, never a team's.
  *  - `DesktopControlGroup`: over that same link, which of the bots there may use this Mac (commands, its screen, its
  *    apps) and how: off, asking in the chat first, or fully (`macLink.setControl`); and Resume after Stop.
  *

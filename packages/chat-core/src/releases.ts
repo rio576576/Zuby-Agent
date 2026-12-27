@@ -20,7 +20,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'search',
         title: 'Every agent and every model provider, in one list',
         summary: 'Settings › Bots › Add lists every ACP agent and model provider. Search, pick one, add it.',
-        description: 'Settings › Bots › Add is one searchable list of every agent in the ACP registry and every model provider AppuBot connects to, each with its logo. Pick an agent and AppuBot downloads it and asks you to sign in. Pick a provider, paste its key, and its models are found for you to choose from. Claude, OpenAI, Gemini, Kimi, OpenCode and Ollama each have one row for both their agent and their key or plan.',
+        description: 'Settings › Bots › Add is one searchable list of every agent in the ACP registry and every model provider Zuby Agent connects to, each with its logo. Pick an agent and Zuby Agent downloads it and asks you to sign in. Pick a provider, paste its key, and its models are found for you to choose from. Claude, OpenAI, Gemini, Kimi, OpenCode and Ollama each have one row for both their agent and their key or plan.',
       },
       {
         id: 'providers',
@@ -34,7 +34,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'computer',
         title: 'Registry agents run without Node.js or uv',
         summary: 'An agent installed from npm or Python gets its own Node.js or uv, on a Mac, a PC or a cloud computer.',
-        description: 'AppuBot downloads the Node.js or uv an agent needs when the computer has none, so agents from the ACP registry install on any Mac, PC or cloud computer. When the registry can’t be reached, the list that ships with the app is used, and an agent with no build for your computer says so.',
+        description: 'Zuby Agent downloads the Node.js or uv an agent needs when the computer has none, so agents from the ACP registry install on any Mac, PC or cloud computer. When the registry can’t be reached, the list that ships with the app is used, and an agent with no build for your computer says so.',
       },
     ],
   },
@@ -53,14 +53,14 @@ export const RELEASES: readonly ReleaseNotes[] = [
   },
   {
     version: '2026.1218.2',
-    headline: 'AppuBot\'s new look on film, quicker pages and three new bot shapes',
+    headline: 'Zuby Agent\'s new look on film, quicker pages and three new bot shapes',
     features: [
       {
         id: 'new-look-film',
         icon: 'sparkles',
-        title: 'AppuBot\'s new look, on film',
+        title: 'Zuby Agent\'s new look, on film',
         summary: 'A short film of the new AppuBot: Appu, the new bot faces and the things a bot can wear.',
-        description: 'A short film shows AppuBot\'s new look: Appu, the orange app icon, the new bot faces and the things a bot can wear, and appu.bot. In the app it plays at the top of this release\'s notes, muted until you turn the sound on.',
+        description: 'A short film shows Zuby Agent\'s new look: Appu, the orange app icon, the new bot faces and the things a bot can wear, and appu.bot. In the app it plays at the top of this release\'s notes, muted until you turn the sound on.',
       },
       {
         id: 'quicker-pages',
@@ -92,9 +92,9 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'new-look',
         icon: 'bot',
-        title: 'A new look for AppuBot and your bots',
+        title: 'A new look for Zuby Agent and your bots',
         summary: 'A new app icon, soft new bot faces with things to wear, and a chat where the bot floats at the top.',
-        description: 'AppuBot has a new icon: Appu, the orange bot with two white eyes, which turns black in dark mode on its own, so the icon picker is gone. Bots have soft, rounded new faces with white eyes, and you can give one a cap, headphones, glasses, a beret, a bow or daisies from its look picker. The chat\'s top bar is gone: the bot floats at the top of its chat, and clicking it opens its side panel, where its settings, skills, memory, routines, files and chats sit in boxes that open in place. Groups float at the top the same way. On a Mac, the sidebar and the rail are one see-through glass frame, and the bot\'s circle and name are glass too.',
+        description: 'Zuby Agent has a new icon: Appu, the orange bot with two white eyes, which turns black in dark mode on its own, so the icon picker is gone. Bots have soft, rounded new faces with white eyes, and you can give one a cap, headphones, glasses, a beret, a bow or daisies from its look picker. The chat\'s top bar is gone: the bot floats at the top of its chat, and clicking it opens its side panel, where its settings, skills, memory, routines, files and chats sit in boxes that open in place. Groups float at the top the same way. On a Mac, the sidebar and the rail are one see-through glass frame, and the bot\'s circle and name are glass too.',
       },
       {
         id: 'caramel-voice',
@@ -115,13 +115,13 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'bolt',
         title: 'Faster typing, scrolling and motion',
         summary: 'Typing and streaming are much faster in long chats, and messages spring into place.',
-        description: 'Typing and streaming replies are much faster, especially in long chats, long chats scroll more smoothly, and AppuBot uses less battery while it waits in the background. The command palette and Find in chat appear the moment you press their keys. Messages spring into place when sent and received, and dialogs, menus and popovers fade out when they close.',
+        description: 'Typing and streaming replies are much faster, especially in long chats, long chats scroll more smoothly, and Zuby Agent uses less battery while it waits in the background. The command palette and Find in chat appear the moment you press their keys. Messages spring into place when sent and received, and dialogs, menus and popovers fade out when they close.',
       },
       {
         id: 'computer-use',
         icon: 'computer',
         title: 'Computer use takes fewer steps',
-        description: 'A bot can go straight to a window by its name, a wait ends as soon as the window shows something new, and search results on their way come back with the step instead of costing another turn. Quick turns is a switch of its own in Settings › Computer use. On a Mac, AppuBot\'s Dock icon stays while a bot uses the computer.',
+        description: 'A bot can go straight to a window by its name, a wait ends as soon as the window shows something new, and search results on their way come back with the step instead of costing another turn. Quick turns is a switch of its own in Settings › Computer use. On a Mac, Zuby Agent\'s Dock icon stays while a bot uses the computer.',
       },
       {
         id: 'library',
@@ -145,7 +145,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'calmer-details',
         icon: 'sparkles',
         title: 'Calmer details',
-        description: 'Buttons and fields no longer show a ring when focused. A working bot shows a quiet grey spinner, the app icon comes alive while AppuBot starts, new messages are marked with short wavy lines either side of NEW, and the buttons at the foot of the side bar light up as circles.',
+        description: 'Buttons and fields no longer show a ring when focused. A working bot shows a quiet grey spinner, the app icon comes alive while Zuby Agent starts, new messages are marked with short wavy lines either side of NEW, and the buttons at the foot of the side bar light up as circles.',
       },
     ],
   },
@@ -198,8 +198,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'cloud-pages',
         icon: 'cloud',
         title: 'The new pages on cloud computers',
-        summary: 'Library, Workflows, Dashboard and Usage now open on an AppuBot Cloud computer too.',
-        description: 'AppuBot Cloud computers are updated, so the Library, Workflows, Dashboard and Usage pages open on them just as they do on your own computer, instead of asking you to update it.',
+        summary: 'Library, Workflows, Dashboard and Usage now open on an Zuby Agent Cloud computer too.',
+        description: 'Zuby Agent Cloud computers are updated, so the Library, Workflows, Dashboard and Usage pages open on them just as they do on your own computer, instead of asking you to update it.',
       },
       {
         id: 'usage-notice-once',
@@ -254,21 +254,21 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'bolt',
         title: 'See and stretch your AI plans',
         summary: 'A Usage page and rings in the rail show what\'s left of each plan, and bots switch accounts at a limit.',
-        description: 'Usage is now a page of its own: cost and tokens by bot, chat, model and day, how fast each plan limit is going and when it resets. The rail shows a ring per signed-in AI with what is left. AppuBot warns at 80% and 95%, and when a Claude Code or Codex account hits its limit, bots carry on with your other accounts, or a message waits for the reset or another model.',
+        description: 'Usage is now a page of its own: cost and tokens by bot, chat, model and day, how fast each plan limit is going and when it resets. The rail shows a ring per signed-in AI with what is left. Zuby Agent warns at 80% and 95%, and when a Claude Code or Codex account hits its limit, bots carry on with your other accounts, or a message waits for the reset or another model.',
       },
       {
         id: 'planning',
         icon: 'clock',
         title: 'Planning and better routines',
         summary: 'Every routine on a day, week or month calendar, with past runs, next runs and one-off routines.',
-        description: 'A new Planning page shows every routine on a calendar in its bot\'s colour, with the runs that went well or failed and what runs next. Click a day or hour to make a routine there. Routines can run once at a set time, keep their time zone, run inside a window of hours, catch up a run missed while AppuBot was closed, and list their last ten runs.',
+        description: 'A new Planning page shows every routine on a calendar in its bot\'s colour, with the runs that went well or failed and what runs next. Click a day or hour to make a routine there. Routines can run once at a set time, keep their time zone, run inside a window of hours, catch up a run missed while Zuby Agent was closed, and list their last ten runs.',
       },
       {
         id: 'imessage-web',
         icon: 'globe',
-        title: 'iMessage, and AppuBot in your browser',
+        title: 'iMessage, and Zuby Agent in your browser',
         summary: 'Text your bots on iMessage, and open your cloud computer\'s bots in any browser at appu.bot/app.',
-        description: 'Bots can answer on iMessage: Add channel › iMessage, sign in to your free Photon account, enter your number and text your bot from your iPhone or Mac. AppuBot also runs in the browser at appu.bot/app, with your cloud computer\'s bots, chats, approvals and settings.',
+        description: 'Bots can answer on iMessage: Add channel › iMessage, sign in to your free Photon account, enter your number and text your bot from your iPhone or Mac. Zuby Agent also runs in the browser at appu.bot/app, with your cloud computer\'s bots, chats, approvals and settings.',
       },
       {
         id: 'plans-people',
@@ -324,7 +324,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'key',
         title: 'A switch for anonymous usage',
         summary: 'Settings › General › Privacy turns off anonymous usage sharing. Setup asks where you heard of AppuBot.',
-        description: 'AppuBot shares anonymous usage, never your messages, names or files, so we can see what to make better. Settings › General › Privacy has a switch to stop it, which also forgets this install\'s id. Setup asks where you heard about AppuBot, and you can skip it.',
+        description: 'Zuby Agent shares anonymous usage, never your messages, names or files, so we can see what to make better. Settings › General › Privacy has a switch to stop it, which also forgets this install\'s id. Setup asks where you heard about Zuby Agent, and you can skip it.',
       },
     ],
   },
@@ -371,7 +371,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'cloud',
         title: 'Cloud computers sleep sooner',
         summary: 'A cloud computer you switched away from no longer stays awake for up to half an hour while you use AppuBot.',
-        description: 'A cloud computer you switched away from no longer stays awake for up to half an hour while AppuBot is in front. It goes back to sleeping as usual a minute after you leave it.',
+        description: 'A cloud computer you switched away from no longer stays awake for up to half an hour while Zuby Agent is in front. It goes back to sleeping as usual a minute after you leave it.',
       },
     ],
   },
@@ -398,7 +398,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
         icon: 'shield',
         title: 'Backups leave out your sign-ins',
         summary: 'Downloads and backups of a cloud computer no longer carry your chat app sign-ins, browser logins or MCP keys.',
-        description: 'Downloading your bots from an AppuBot Cloud computer, and its backups, no longer include your Slack, Discord and WhatsApp sign-ins, your bots\' browser logins or your MCP keys. Restoring one keeps this computer\'s own sign-ins instead of replacing them.',
+        description: 'Downloading your bots from an Zuby Agent Cloud computer, and its backups, no longer include your Slack, Discord and WhatsApp sign-ins, your bots\' browser logins or your MCP keys. Restoring one keeps this computer\'s own sign-ins instead of replacing them.',
       },
     ],
   },
@@ -479,8 +479,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'appu-bot',
         icon: 'globe',
-        title: 'AppuBot is at appu.bot',
-        description: 'AppuBot\'s website is now appu.bot, and links in the app go there. Signing in and your account page open at appu.bot/app.',
+        title: 'Zuby Agent is at appu.bot',
+        description: 'Zuby Agent\'s website is now appu.bot, and links in the app go there. Signing in and your account page open at appu.bot/app.',
       },
     ],
   },
@@ -492,8 +492,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
         id: 'computer-rail',
         icon: 'computer',
         title: 'Your account on the left',
-        summary: 'A column on the left holds AppuBot\'s icon and your account. Connect apps sits under your bots.',
-        description: 'A narrow column at the window\'s left edge holds AppuBot\'s icon and your account, with Settings in its menu. Connect apps is a full-width button under your bots.',
+        summary: 'A column on the left holds Zuby Agent\'s icon and your account. Connect apps sits under your bots.',
+        description: 'A narrow column at the window\'s left edge holds Zuby Agent\'s icon and your account, with Settings in its menu. Connect apps is a full-width button under your bots.',
       },
       {
         id: 'settings-global',
@@ -568,9 +568,9 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'notch-app-open',
         icon: 'bell',
-        title: 'The notch shows with AppuBot open',
-        summary: 'Replies and questions come out of the notch while AppuBot is open, except for the chat you are reading.',
-        description: 'The bots at the top of the screen now come out while AppuBot is open too, also when its window is full screen on a Mac. Only the chat you are reading stays quiet there, since you can already see it.',
+        title: 'The notch shows with Zuby Agent open',
+        summary: 'Replies and questions come out of the notch while Zuby Agent is open, except for the chat you are reading.',
+        description: 'The bots at the top of the screen now come out while Zuby Agent is open too, also when its window is full screen on a Mac. Only the chat you are reading stays quiet there, since you can already see it.',
       },
     ],
   },
@@ -605,12 +605,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'computer-use-linux-panel',
         title: 'Quicker clicks on Linux desktops with a panel',
-        description: 'On Linux desktops with a panel or dock (XFCE, KDE) and on AppuBot Cloud computers, a bot\'s clicks, keys and scrolls no longer wait a quarter of a second each for a window that was already in front.',
+        description: 'On Linux desktops with a panel or dock (XFCE, KDE) and on Zuby Agent Cloud computers, a bot\'s clicks, keys and scrolls no longer wait a quarter of a second each for a window that was already in front.',
       },
       {
         id: 'computer-use-steadier-steps',
         title: 'Scrolls and clicks that land where they should',
-        description: 'On Linux desktops and AppuBot Cloud computers, a long scroll now arrives whole instead of stopping short. A click on something by its name finds it when the browser was behind another window, and a click right after a look no longer goes to a window you brought forward in between.',
+        description: 'On Linux desktops and Zuby Agent Cloud computers, a long scroll now arrives whole instead of stopping short. A click on something by its name finds it when the browser was behind another window, and a click right after a look no longer goes to a window you brought forward in between.',
       },
       {
         id: 'computer-use-faster-looks',
@@ -710,7 +710,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'password-managers',
         title: 'Logins from 1Password and Bitwarden',
-        description: 'Connect 1Password or Bitwarden in Settings › Vault, then pick which of their vaults each bot may use in its Details. Bots sign in with those logins and their one-time codes, typed by AppuBot, so they never see the password.',
+        description: 'Connect 1Password or Bitwarden in Settings › Vault, then pick which of their vaults each bot may use in its Details. Bots sign in with those logins and their one-time codes, typed by Zuby Agent, so they never see the password.',
       },
       {
         id: 'backups',
@@ -890,7 +890,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'sonnet-5-5-name',
         title: 'Sonnet 5.5 by its name',
-        description: 'AppuBot AI’s Sonnet row in the model picker is now named Sonnet 5.5.',
+        description: 'Zuby Agent AI’s Sonnet row in the model picker is now named Sonnet 5.5.',
       },
     ],
   },
@@ -899,7 +899,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
     features: [
       {
         id: 'all-languages',
-        title: 'AppuBot in all 20 of its languages',
+        title: 'Zuby Agent in all 20 of its languages',
         description: 'The desktop app now speaks all 20 of its languages everywhere, from onboarding and Settings to Billing, menus, notifications and errors. Arabic reads right to left.',
       },
       {
@@ -915,7 +915,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'claude-included-name',
         title: '“Claude included”',
-        description: 'Billing, the AppuBot AI agent and usage limits now call the Claude your plan includes “Claude included”, in every language.',
+        description: 'Billing, the Zuby Agent AI agent and usage limits now call the Claude your plan includes “Claude included”, in every language.',
       },
     ],
   },
@@ -925,7 +925,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'first-run-intro',
         title: 'A new first run',
-        description: 'A new install now shows what AppuBot does before it asks anything: bots to pick up and throw, three short slides and a demo bot to try. Then you choose where your bots work: a cloud computer, or this computer for free.',
+        description: 'A new install now shows what Zuby Agent does before it asks anything: bots to pick up and throw, three short slides and a demo bot to try. Then you choose where your bots work: a cloud computer, or this computer for free.',
       },
     ],
   },
@@ -990,12 +990,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'discount-code',
         title: 'Have a code? Enter it before checkout',
-        description: 'Got a discount code for AppuBot Cloud? Under the plans, in Settings › Billing or while setting up, choose Have a code? and type it in before you pick a plan. The code takes the place of the $1 trial: a code for the whole price starts your plan at once with nothing to pay, and any other code gives you its price from the first day.',
+        description: 'Got a discount code for Zuby Agent Cloud? Under the plans, in Settings › Billing or while setting up, choose Have a code? and type it in before you pick a plan. The code takes the place of the $1 trial: a code for the whole price starts your plan at once with nothing to pay, and any other code gives you its price from the first day.',
       },
       {
         id: 'trial-costs-one-dollar',
         title: 'The trial says what it costs',
-        description: 'Wherever AppuBot offers the trial, it now says it is 3 days for $1, on the plan cards, the sidebar card and the setup steps. A plan on its trial shows Trial in Billing.',
+        description: 'Wherever Zuby Agent offers the trial, it now says it is 3 days for $1, on the plan cards, the sidebar card and the setup steps. A plan on its trial shows Trial in Billing.',
       },
     ],
   },
@@ -1059,8 +1059,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
       },
       {
         id: 'phone-app-code',
-        title: 'Get AppuBot on your phone',
-        description: 'Get AppuBot for mobile in the account menu shows a code to scan with your phone’s camera, with the App Store and Google Play buttons under it.',
+        title: 'Get Zuby Agent on your phone',
+        description: 'Get Zuby Agent for mobile in the account menu shows a code to scan with your phone’s camera, with the App Store and Google Play buttons under it.',
       },
       {
         id: 'tidier-menus',
@@ -1075,7 +1075,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'bot-screen-desktop',
         title: 'Every bot’s screen is a full desktop',
-        description: 'On AppuBot Cloud, each bot’s own screen now shows the same desktop as your cloud computer, with the wallpaper and the dock at the bottom, instead of a black screen.',
+        description: 'On Zuby Agent Cloud, each bot’s own screen now shows the same desktop as your cloud computer, with the wallpaper and the dock at the bottom, instead of a black screen.',
       },
       {
         id: 'simpler-screen-view',
@@ -1095,7 +1095,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'new-look-1127',
         title: 'A fresh new look',
-        description: 'AppuBot has a cleaner, roomier look: pinned bots are tiles in the sidebar, chats are wider and a bot’s messages group together, the message box is slimmer, and search, menus and dialogs open the moment you ask for them.',
+        description: 'Zuby Agent has a cleaner, roomier look: pinned bots are tiles in the sidebar, chats are wider and a bot’s messages group together, the message box is slimmer, and search, menus and dialogs open the moment you ask for them.',
       },
       {
         id: 'avatars-3d',
@@ -1115,12 +1115,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'bot-screens',
         title: 'A screen for each bot',
-        description: 'On AppuBot Cloud every bot gets a screen of its own, so several bots can use the cloud computer at once. A bot’s Computer tab shows its screen live, with Take control and Full size.',
+        description: 'On Zuby Agent Cloud every bot gets a screen of its own, so several bots can use the cloud computer at once. A bot’s Computer tab shows its screen live, with Take control and Full size.',
       },
       {
         id: 'media-in-chat',
         title: 'Audio, video and pictures in chat',
-        description: 'Songs, recordings and clips play right in the chat in AppuBot’s own player, with their real length, a scrubber and Open or Download. Pictures show as themselves in a rounded box, and the ones you send sit right over your message.',
+        description: 'Songs, recordings and clips play right in the chat in Zuby Agent’s own player, with their real length, a scrubber and Open or Download. Pictures show as themselves in a rounded box, and the ones you send sit right over your message.',
       },
       {
         id: 'what-its-doing',
@@ -1184,7 +1184,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       },
       {
         id: 'opencode-tools',
-        title: 'OpenCode bots get AppuBot’s tools',
+        title: 'OpenCode bots get Zuby Agent’s tools',
         description: 'Bots on OpenCode 2.2 or later can now use the computer, send files and pages to the chat, ask you questions, and reach your connected apps, the vault, memory and goals. OpenCode 2 had hidden these from the bot.',
       },
       {
@@ -1200,12 +1200,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'steadier-connect',
         title: 'Quicker to notice a lost connection',
-        description: 'After your computer wakes or changes network, AppuBot Connect notices a dead connection within seconds instead of sometimes taking most of a minute. When bots hand a task back and forth quickly, their messages stay in the order they were written.',
+        description: 'After your computer wakes or changes network, Zuby Agent Connect notices a dead connection within seconds instead of sometimes taking most of a minute. When bots hand a task back and forth quickly, their messages stay in the order they were written.',
       },
       {
         id: 'cloud-payment-day',
         title: 'A payment that didn’t go through',
-        description: 'When a payment for AppuBot Cloud doesn’t go through, the app now says your bots and files are kept for one day and then deleted, with the date.',
+        description: 'When a payment for Zuby Agent Cloud doesn’t go through, the app now says your bots and files are kept for one day and then deleted, with the date.',
       },
       {
         id: 'clearer-words',
@@ -1215,7 +1215,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'apache-licence',
         title: 'Open source under Apache 2.0',
-        description: 'AppuBot’s code, every version from the first release on, is now available under the Apache License 2.0.',
+        description: 'Zuby Agent’s code, every version from the first release on, is now available under the Apache License 2.0.',
       },
     ],
   },
@@ -1275,12 +1275,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'apps-at-once',
         title: 'Apps open at once',
-        description: 'The Apps page shows your connected apps and the catalog straight away, then checks for changes behind them. The Connect apps button’s logos come with AppuBot, so they show without waiting.',
+        description: 'The Apps page shows your connected apps and the catalog straight away, then checks for changes behind them. The Connect apps button’s logos come with Zuby Agent, so they show without waiting.',
       },
       {
         id: 'connect-after-wake',
         title: 'Back in touch after a wake',
-        description: 'After your computer wakes or changes network, AppuBot reconnects to AppuBot Connect right away when the link went quiet, so your phone reaches it sooner.',
+        description: 'After your computer wakes or changes network, Zuby Agent reconnects to Zuby Agent Connect right away when the link went quiet, so your phone reaches it sooner.',
       },
     ],
   },
@@ -1295,12 +1295,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'device-room',
         title: 'Make room for a new device',
-        description: 'When your AppuBot computer has no free place for another device, you can remove one right there instead of getting stuck.',
+        description: 'When your Zuby Agent computer has no free place for another device, you can remove one right there instead of getting stuck.',
       },
       {
         id: 'calm-launch',
         title: 'A calmer start',
-        description: 'AppuBot no longer flashes the wrong computer for a moment when it opens.',
+        description: 'Zuby Agent no longer flashes the wrong computer for a moment when it opens.',
       },
     ],
   },
@@ -1324,7 +1324,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       },
       {
         id: 'files-inside',
-        title: 'Files open inside AppuBot',
+        title: 'Files open inside Zuby Agent',
         description: 'Pictures, clips, sounds, documents, tables and your bots’ pages open in the app, the Files tab sorts them by kind, and files you attach show what they are before you send.',
       },
       {
@@ -1340,7 +1340,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'update-card',
         title: 'Updates show in the sidebar',
-        description: 'When a new version of AppuBot is downloading or ready, a small card above Settings says so, with Restart right there.',
+        description: 'When a new version of Zuby Agent is downloading or ready, a small card above Settings says so, with Restart right there.',
       },
     ],
   },
@@ -1350,12 +1350,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'app-own-on-cloud',
         title: 'Updates and notifications work on a cloud computer too',
-        description: 'With your cloud computer on screen, Settings › About now shows AppuBot’s own update and lets you check for one, and Settings › General has this Mac’s desktop notifications and Open at login again. Your colour scheme no longer changes when you switch computers.',
+        description: 'With your cloud computer on screen, Settings › About now shows Zuby Agent’s own update and lets you check for one, and Settings › General has this Mac’s desktop notifications and Open at login again. Your colour scheme no longer changes when you switch computers.',
       },
       {
         id: 'update-waits',
         title: 'An update waits while you use a cloud computer',
-        description: 'A downloaded update used to restart AppuBot moments after you looked away, even if you had just written to a bot on your cloud computer. It now waits until you have left the app alone for a couple of minutes.',
+        description: 'A downloaded update used to restart Zuby Agent moments after you looked away, even if you had just written to a bot on your cloud computer. It now waits until you have left the app alone for a couple of minutes.',
       },
     ],
   },
@@ -1364,13 +1364,13 @@ export const RELEASES: readonly ReleaseNotes[] = [
     features: [
       {
         id: 'faster',
-        title: 'A faster, lighter AppuBot',
-        description: 'AppuBot opens sooner, chats open and switch faster, and a reply that is streaming in takes about half the work to draw. Scrolling up through a long chat now loads older messages as you go, without stopping at the top or jumping.',
+        title: 'A faster, lighter Zuby Agent',
+        description: 'Zuby Agent opens sooner, chats open and switch faster, and a reply that is streaming in takes about half the work to draw. Scrolling up through a long chat now loads older messages as you go, without stopping at the top or jumping.',
       },
       {
         id: 'cloud-card-art',
         title: 'A painting on the cloud card',
-        description: 'The AppuBot Cloud card in the sidebar now carries a small twilight painting of a river under a cloud with AppuBot’s face.',
+        description: 'The Zuby Agent Cloud card in the sidebar now carries a small twilight painting of a river under a cloud with Zuby Agent’s face.',
       },
     ],
   },
@@ -1380,7 +1380,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cloud-only',
         title: 'Let your bots work only in the cloud',
-        description: 'If you have a cloud computer, Settings › Account › Where your bots work lets you choose “Only in the cloud”. This Mac then stops running routines and Telegram for its bots, and AppuBot opens on your cloud computer. Nothing is deleted, and you can switch back any time.',
+        description: 'If you have a cloud computer, Settings › Account › Where your bots work lets you choose “Only in the cloud”. This Mac then stops running routines and Telegram for its bots, and Zuby Agent opens on your cloud computer. Nothing is deleted, and you can switch back any time.',
       },
       {
         id: 'transfer-more',
@@ -1450,7 +1450,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'import-bots',
         title: 'Bring your bots from another assistant',
-        description: 'Settings › Import brings over the bots you keep in Grok Bot, dots, Muse, OpenBot, MausBot, OpenClaw, Hermes Agent or Manus. Pick where they are now, send that assistant the message AppuBot gives you, and choose the file it answers with. Each bot arrives with its instructions, what it remembers and its skills, and its routines come along switched off so you can turn on the ones you want.',
+        description: 'Settings › Import brings over the bots you keep in Grok Bot, dots, Muse, OpenBot, MausBot, OpenClaw, Hermes Agent or Manus. Pick where they are now, send that assistant the message Zuby Agent gives you, and choose the file it answers with. Each bot arrives with its instructions, what it remembers and its skills, and its routines come along switched off so you can turn on the ones you want.',
       },
       {
         id: 'fresh-look',
@@ -1465,7 +1465,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cloud-first-visit',
         title: 'Move your bots to your cloud computer',
-        description: 'The first time you open your cloud computer, AppuBot asks whether your bots should work only there or on both, and moves or copies them over with their memory, skills, files, chats and routines. Nothing is deleted from your Mac.',
+        description: 'The first time you open your cloud computer, Zuby Agent asks whether your bots should work only there or on both, and moves or copies them over with their memory, skills, files, chats and routines. Nothing is deleted from your Mac.',
       },
       {
         id: 'cloud-carry',
@@ -1485,7 +1485,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'quit-normally',
         title: 'Quit like any other app',
-        description: 'Cmd+Q now quits AppuBot straight away. It only asks first while a bot is still working.',
+        description: 'Cmd+Q now quits Zuby Agent straight away. It only asks first while a bot is still working.',
       },
     ],
   },
@@ -1510,7 +1510,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cloud-computer-tidier',
         title: 'A tidier cloud computer',
-        description: 'Groups from this computer no longer show up on your cloud computer, and the yellow dot on Settings no longer appears every time you open AppuBot there. It now shows only when the connection has really been down for a while.',
+        description: 'Groups from this computer no longer show up on your cloud computer, and the yellow dot on Settings no longer appears every time you open Zuby Agent there. It now shows only when the connection has really been down for a while.',
       },
       {
         id: 'cloud-name-fits',
@@ -1520,7 +1520,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'control-says-you',
         title: 'Giving control back reads right',
-        description: 'After you give the cloud computer\'s screen back to your bots, AppuBot no longer says for a moment that your email address has control. Other people watching see your name, not your email.',
+        description: 'After you give the cloud computer\'s screen back to your bots, Zuby Agent no longer says for a moment that your email address has control. Other people watching see your name, not your email.',
       },
     ],
   },
@@ -1530,7 +1530,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'free-models',
         title: 'Bots that work with no account',
-        description: 'AppuBot now sets up OpenCode by itself, an agent with free models that needs no account and no key. A new AppuBot starts on it, so your first bot answers straight away. If your own agent is not installed or signed in, your bots move to it. Signed in to Claude Code or Codex? Nothing changes for you, and OpenCode is there to pick.',
+        description: 'Zuby Agent now sets up OpenCode by itself, an agent with free models that needs no account and no key. A new Zuby Agent starts on it, so your first bot answers straight away. If your own agent is not installed or signed in, your bots move to it. Signed in to Claude Code or Codex? Nothing changes for you, and OpenCode is there to pick.',
       },
       {
         id: 'free-models-labelled',
@@ -1555,7 +1555,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'voice-on-cloud',
         title: 'Talk to the bots on your cloud computer',
-        description: 'Voice mode and dictation now work while your AppuBot cloud computer is on screen. Your Mac or PC hears you, and the bot answers out loud. Settings, under Voice, shows the voice your cloud computer reads with.',
+        description: 'Voice mode and dictation now work while your Zuby Agent cloud computer is on screen. Your Mac or PC hears you, and the bot answers out loud. Settings, under Voice, shows the voice your cloud computer reads with.',
       },
       {
         id: 'phone-voice',
@@ -1570,7 +1570,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'agent-timeout-reason',
         title: 'Clearer errors when an agent does not answer',
-        description: 'When an agent takes too long to start, AppuBot now shows what the agent itself said, so it is easier to see what went wrong.',
+        description: 'When an agent takes too long to start, Zuby Agent now shows what the agent itself said, so it is easier to see what went wrong.',
       },
       {
         id: 'app-store-codes',
@@ -1584,8 +1584,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
     features: [
       {
         id: 'free-trial',
-        title: 'Try AppuBot Cloud free for 3 days',
-        description: 'Every AppuBot Cloud plan now starts with a 3-day free trial. Pick any plan and your bots get a cloud computer of their own that keeps working around the clock. Nothing is charged until the trial ends, and cancelling before then costs nothing.',
+        title: 'Try Zuby Agent Cloud free for 3 days',
+        description: 'Every Zuby Agent Cloud plan now starts with a 3-day free trial. Pick any plan and your bots get a cloud computer of their own that keeps working around the clock. Nothing is charged until the trial ends, and cancelling before then costs nothing.',
       },
       {
         id: 'trial-in-billing',
@@ -1600,7 +1600,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cleaner-look',
         title: 'A cleaner, calmer look',
-        description: 'AppuBot has a fresh look: a darker sidebar, flat bots without the shine, and your bots and groups in one tidy list. Pinned bots are bigger, and the one + at the top makes a new bot or a new group.',
+        description: 'Zuby Agent has a fresh look: a darker sidebar, flat bots without the shine, and your bots and groups in one tidy list. Pinned bots are bigger, and the one + at the top makes a new bot or a new group.',
       },
       {
         id: 'search-button',
@@ -1615,7 +1615,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cloud-card-close',
         title: 'Close the cloud card',
-        description: 'The AppuBot Cloud card in the sidebar now has a close button.',
+        description: 'The Zuby Agent Cloud card in the sidebar now has a close button.',
       },
     ],
   },
@@ -1625,7 +1625,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'launch-gift',
         title: 'A launch gift: unlimited Claude, free for 24 hours',
-        description: 'AppuBot is live on Product Hunt, and to celebrate everyone gets unlimited Claude in AppuBot, free for 24 hours. Open the gift when AppuBot offers it, sign in, and choose which bots use it: nothing to pay and no key to enter. When the gift ends, your bots go back to what they used before.',
+        description: 'Zuby Agent is live on Product Hunt, and to celebrate everyone gets unlimited Claude in Zuby Agent, free for 24 hours. Open the gift when Zuby Agent offers it, sign in, and choose which bots use it: nothing to pay and no key to enter. When the gift ends, your bots go back to what they used before.',
       },
     ],
   },
@@ -1655,7 +1655,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cloud-time-zone',
         title: 'Your cloud computer, on your time',
-        description: 'Your AppuBot computer now runs on your own time zone, so a routine set for 9:00 runs at your 9:00.',
+        description: 'Your Zuby Agent computer now runs on your own time zone, so a routine set for 9:00 runs at your 9:00.',
       },
     ],
   },
@@ -1674,7 +1674,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       },
       {
         id: 'interface-language',
-        title: 'AppuBot in your language',
+        title: 'Zuby Agent in your language',
         description: 'Settings › General › Language offers 19 languages: Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Russian, Arabic, Hindi, Bengali, Indonesian, Vietnamese, Thai, Japanese, Chinese and Korean, or it follows your computer’s language by itself. Settings, the sidebar and the message box come first; the rest follows. The phone app has the same setting.',
       },
       {
@@ -1689,13 +1689,13 @@ export const RELEASES: readonly ReleaseNotes[] = [
       },
       {
         id: 'cloud-chats-open',
-        title: 'Chats on your AppuBot computer open at once',
+        title: 'Chats on your Zuby Agent computer open at once',
         description: 'A long computer-use chat no longer keeps the other chats from being kept on this Mac, so every bot opens to its conversation instead of a spinner.',
       },
       {
         id: 'telegram-cloud',
-        title: 'Telegram bots connect again on your AppuBot computer',
-        description: 'Telegram bots on your AppuBot computer connect again, and a Telegram bot that couldn’t start now says why and tries again by itself.',
+        title: 'Telegram bots connect again on your Zuby Agent computer',
+        description: 'Telegram bots on your Zuby Agent computer connect again, and a Telegram bot that couldn’t start now says why and tries again by itself.',
       },
     ],
   },
@@ -1705,12 +1705,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'no-blank-chats',
         title: 'No more blank chats',
-        description: 'A chat on your AppuBot computer that AppuBot has nothing saved for yet shows that it’s loading from the moment it opens, instead of a blank page while the computer wakes. What you last saw is also kept right up to the moment AppuBot quits.',
+        description: 'A chat on your Zuby Agent computer that Zuby Agent has nothing saved for yet shows that it’s loading from the moment it opens, instead of a blank page while the computer wakes. What you last saw is also kept right up to the moment Zuby Agent quits.',
       },
       {
         id: 'cloud-welcome',
-        title: 'What your AppuBot computer is',
-        description: 'The first time your AppuBot computer comes on screen, AppuBot says what it is: a second, fresh computer in the cloud, with your Mac’s bots untouched and the computer menu to switch between them, and how to copy bots over from Settings › Transfer.',
+        title: 'What your Zuby Agent computer is',
+        description: 'The first time your Zuby Agent computer comes on screen, Zuby Agent says what it is: a second, fresh computer in the cloud, with your Mac’s bots untouched and the computer menu to switch between them, and how to copy bots over from Settings › Transfer.',
       },
       {
         id: 'phone-app-codes',
@@ -1725,7 +1725,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'chats-open-at-once',
         title: 'Chats open at once',
-        description: 'Each bot’s latest chat is read ahead as soon as AppuBot connects, so opening it shows the conversation right away instead of a spinner. What was already there stays on screen while the newest messages come in.',
+        description: 'Each bot’s latest chat is read ahead as soon as Zuby Agent connects, so opening it shows the conversation right away instead of a spinner. What was already there stays on screen while the newest messages come in.',
       },
       {
         id: 'more-chats-kept',
@@ -1739,8 +1739,8 @@ export const RELEASES: readonly ReleaseNotes[] = [
     features: [
       {
         id: 'sign-in-from-here',
-        title: 'Sign your AppuBot computer’s agents in from here',
-        description: 'Claude Code, Google’s agents and most others now sign in on your AppuBot computer through your own browser on this Mac, where you’re already signed in. No more doing it on its screen; Codex still takes a one-time code.',
+        title: 'Sign your Zuby Agent computer’s agents in from here',
+        description: 'Claude Code, Google’s agents and most others now sign in on your Zuby Agent computer through your own browser on this Mac, where you’re already signed in. No more doing it on its screen; Codex still takes a one-time code.',
       },
       {
         id: 'steady-pickers',
@@ -1765,7 +1765,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'quiet-connecting',
         title: 'Your chats open at once',
-        description: 'Opening AppuBot, or switching to your AppuBot computer, shows your chats straight away and brings them up to date behind. No more “Waking up” or “Connecting”: AppuBot only says something if it can’t reach the computer for 30 seconds.',
+        description: 'Opening Zuby Agent, or switching to your Zuby Agent computer, shows your chats straight away and brings them up to date behind. No more “Waking up” or “Connecting”: Zuby Agent only says something if it can’t reach the computer for 30 seconds.',
       },
       {
         id: 'form-cards',
@@ -1780,11 +1780,11 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'agent-update-notice',
         title: 'Know when your agents can update',
-        description: 'When a newer Claude Code, Codex or other agent your bots use is out, AppuBot tells you once and updates it with one click.',
+        description: 'When a newer Claude Code, Codex or other agent your bots use is out, Zuby Agent tells you once and updates it with one click.',
       },
       {
         id: 'cloud-clipboard',
-        title: 'Copy and paste with your AppuBot computer',
+        title: 'Copy and paste with your Zuby Agent computer',
         description: 'While you’re in control of its screen, what you copy there lands on this Mac and what you copy here pastes there, and ⌘C, ⌘V and the other shortcuts work as you’d expect.',
       },
       {
@@ -1800,17 +1800,17 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'plans-signed-out',
         title: 'See the plans before you sign in',
-        description: 'Settings › Billing now shows every AppuBot computer plan right away. Pick one and AppuBot signs you in, then opens its checkout.',
+        description: 'Settings › Billing now shows every Zuby Agent computer plan right away. Pick one and Zuby Agent signs you in, then opens its checkout.',
       },
       {
         id: 'telegram-group',
-        title: 'Join the AppuBot Users group',
+        title: 'Join the Zuby Agent Users group',
         description: 'Settings › About now links our Telegram group, where you can ask questions, share what your bots do and hear first what’s new. Both X accounts sit in one row.',
       },
       {
         id: 'live-view-phones',
         title: 'Live view works from every phone again',
-        description: 'If the AppuBot app on your phone hasn’t updated yet, you can click and type on this computer from its live view again.',
+        description: 'If the Zuby Agent app on your phone hasn’t updated yet, you can click and type on this computer from its live view again.',
       },
     ],
   },
@@ -1820,12 +1820,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'cloud-computer',
         title: 'Your own computer in the cloud',
-        description: 'Get an AppuBot computer that keeps your bots working all day, even with your Mac closed. Pick a plan in Settings › Billing, bring your bots over with Settings › Transfer, and watch or take over its screen from the Computer tab. Paid plans come with a Claude launch bonus.',
+        description: 'Get an Zuby Agent computer that keeps your bots working all day, even with your Mac closed. Pick a plan in Settings › Billing, bring your bots over with Settings › Transfer, and watch or take over its screen from the Computer tab. Paid plans come with a Claude launch bonus.',
       },
       {
         id: 'work-plans',
         title: 'Work plans for teams',
-        description: 'Share one AppuBot computer with your team. Invite several people at once, make admins, and choose whether everyone signs in to their own AI accounts or uses the team’s.',
+        description: 'Share one Zuby Agent computer with your team. Invite several people at once, make admins, and choose whether everyone signs in to their own AI accounts or uses the team’s.',
       },
       {
         id: 'instant',
@@ -1840,12 +1840,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'pair-sign-in',
         title: 'Sign in to pair a phone',
-        description: 'Pairing a new phone now asks you to sign in to AppuBot first. Phones you’ve already paired keep working as before.',
+        description: 'Pairing a new phone now asks you to sign in to Zuby Agent first. Phones you’ve already paired keep working as before.',
       },
       {
         id: 'lighter',
         title: 'Faster and lighter',
-        description: 'AppuBot opens faster, uses less power while it sits open, and reopens chats at once. Empty chats get a subtle animated background, which you can turn off in Settings › Appearance.',
+        description: 'Zuby Agent opens faster, uses less power while it sits open, and reopens chats at once. Empty chats get a subtle animated background, which you can turn off in Settings › Appearance.',
       },
     ],
   },
@@ -1920,7 +1920,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'new-setup',
         title: 'A friendlier start',
-        description: 'Setting up AppuBot now walks you through each step and shows exactly which switch to turn on for each permission.',
+        description: 'Setting up Zuby Agent now walks you through each step and shows exactly which switch to turn on for each permission.',
       },
       {
         id: 'fixes-2026-11-01',
@@ -1940,7 +1940,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'menu-bar-call',
         title: 'Talk from the menu bar',
-        description: 'Choose a bot under Talk to in the AppuBot menu bar icon for a voice call in a small bar over your work, without opening the app.',
+        description: 'Choose a bot under Talk to in the Zuby Agent menu bar icon for a voice call in a small bar over your work, without opening the app.',
       },
       {
         id: 'dictation',
@@ -2040,7 +2040,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'storage',
         title: 'Free up space',
-        description: 'Settings › Storage shows what AppuBot keeps and can clean up old chat files by itself.',
+        description: 'Settings › Storage shows what Zuby Agent keeps and can clean up old chat files by itself.',
       },
       {
         id: 'notifications',
@@ -2050,12 +2050,12 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'menu-bar',
         title: 'A tidier menu bar menu',
-        description: 'The AppuBot menu bar icon now groups Talk to, Quick Settings, Settings, About and Feedback & Support.',
+        description: 'The Zuby Agent menu bar icon now groups Talk to, Quick Settings, Settings, About and Feedback & Support.',
       },
       {
         id: 'auto-restart',
         title: 'Updates restart by themselves',
-        description: 'When an update has downloaded, AppuBot restarts by itself once your bots are idle, and anything they were doing carries on where it left off.',
+        description: 'When an update has downloaded, Zuby Agent restarts by itself once your bots are idle, and anything they were doing carries on where it left off.',
       },
       {
         id: 'whats-new',
@@ -2075,7 +2075,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'support',
         title: 'Chat with Sarthak',
-        description: 'The chat button next to Connect apps reaches me, the maker of AppuBot, directly.',
+        description: 'The chat button next to Connect apps reaches me, the maker of Zuby Agent, directly.',
       },
       {
         id: 'private',
@@ -2095,7 +2095,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'more-agents',
         title: 'More AI agents',
-        description: 'Add Google Antigravity and many others from Settings › Providers › More agents, and AppuBot installs them for you.',
+        description: 'Add Google Antigravity and many others from Settings › Providers › More agents, and Zuby Agent installs them for you.',
       },
       {
         id: 'agent-sign-in',
@@ -2115,7 +2115,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'support-chat',
         title: 'Chat with Sarthak',
-        description: 'Ask me, the maker of AppuBot, anything from inside the app, with the chat button next to Connect apps.',
+        description: 'Ask me, the maker of Zuby Agent, anything from inside the app, with the chat button next to Connect apps.',
       },
       {
         id: 'pinned-bots',
@@ -2125,7 +2125,7 @@ export const RELEASES: readonly ReleaseNotes[] = [
       {
         id: 'smaller',
         title: 'A smaller download',
-        description: 'AppuBot now uses the Claude Code and Codex already on your computer, and shows how to install them if you don’t have them.',
+        description: 'Zuby Agent now uses the Claude Code and Codex already on your computer, and shows how to install them if you don’t have them.',
       },
     ],
   },

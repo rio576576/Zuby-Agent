@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /*
- * The speech models AppuBot offers (Settings › Voice): which ones hear you (speech-to-text) and which ones read replies
+ * The speech models Zuby Agent offers (Settings › Voice): which ones hear you (speech-to-text) and which ones read replies
  * aloud (text-to-speech), in the order the lists show them. The first of each kind is the default for a new install.
  * They run on the computer with sherpa-onnx (CPU only), Caramel-2 on an Apple-silicon Mac's GPU (MLX), downloaded once
  * on first use into `<dataDir>/voice-models`; the files of each are the desktop's `VOICE_MODEL_SPECS` (`voiceModels.ts`).
@@ -173,7 +173,7 @@ export function sttLanguageFor(model: VoiceModelId | string, language: string | 
 }
 
 /**
- * Settings saved by an older AppuBot, or by one that knew models this one doesn't: a speech model it doesn't know is
+ * Settings saved by an older Zuby Agent, or by one that knew models this one doesn't: a speech model it doesn't know is
  * the default one, a voice model it doesn't know the default voice model, a voice that model hasn't got its first.
  * Old `language` values stay as they were (they only apply to models that take a language).
  */

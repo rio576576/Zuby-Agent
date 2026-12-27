@@ -4,7 +4,7 @@
  *
  * - `ask`: words sent to the bot as a message ("Check in with me every morning"), so the bot does it itself (it can
  *   make routines, bots and groups, and reads the apps it has).
- * - `setup`: something set up in AppuBot (connect apps, pair a phone, Telegram, voice, a team...), opened by the app.
+ * - `setup`: something set up in Zuby Agent (connect apps, pair a phone, Telegram, voice, a team...), opened by the app.
  *
  * Only what still makes sense is offered (no "Connect your phone" once one is paired), then a random few, the same
  * for one reply (`seed`: the reply's id) and others under the next one. Pure: the apps say what each one does.

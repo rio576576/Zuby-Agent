@@ -20,7 +20,7 @@ let mountCount = 0;
 let cancelTimer: ReturnType<typeof setTimeout> | null = null;
 
 /**
- * Start a pairing. `sign_in`: this computer isn't signed in to AppuBot, which pairing needs (the core refuses with
+ * Start a pairing. `sign_in`: this computer isn't signed in to Zuby Agent, which pairing needs (the core refuses with
  * `sign_in_required`): the views show Sign in instead of a code and start again once signed in.
  */
 function startPairing(): Promise<PairingInfo | 'sign_in' | undefined> {
@@ -132,7 +132,7 @@ export function usePairingSession(onConnected?: (device: Device) => void) {
   const remaining = pairing ? pairing.expiresAt - now : 0;
   return {
     pairing, qr, loading, regenerate, remaining,
-    /** this computer must sign in to AppuBot before it can pair a phone */
+    /** this computer must sign in to Zuby Agent before it can pair a phone */
     needsSignIn,
     expired: !!pairing && remaining <= 0,
     /** the phone that paired while this was open (as it is now in the list) */

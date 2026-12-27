@@ -7,7 +7,7 @@
  *   (`elevated`) and every send is refused, so nothing runs that Esc couldn't stop.
  * - Frames: the display (or Private mode's app) captured a few times a second, password fields blacked out before
  *   encoding (`secure.ts`; on Windows from the UI Automation reader, `uia.ts`), held when that can't be done, then
- *   the change gate and pace (`screen.ts`). AppuBot's own windows stay out through their content protection.
+ *   the change gate and pace (`screen.ts`). Zuby Agent's own windows stay out through their content protection.
  * - Element tables: Cua's walk of the window that gets the input (`table.ts`), read with a picture at full size so a
  *   point on the screen is a pixel of that window's picture.
  * - Sends: Cua's tools, in the background (Background) or for real (Drive). An element line acts on the row walked
@@ -37,7 +37,7 @@ export interface DesktopHelperOptions {
   /** Windows: the UI Automation reader */
   uia?: UiaLike;
   clock?: Clock;
-  /** AppuBot's own processes: never a target, never the front app a scan covers */
+  /** Zuby Agent's own processes: never a target, never the front app a scan covers */
   ownPids?: number[];
   /** how often the stream looks (ms; the pace decides what goes out) */
   tickMs?: number;
@@ -122,7 +122,7 @@ export class DesktopHeyAppuHelper implements HeyAppuHelper, RunningApps {
   private tableSeq = 0;
   /** the newest password bounds (points) per process, for the tables */
   private readonly secureOf = new Map<number, ScreenRect[]>();
-  /** the window that gets the input: the newest one in front that isn't AppuBot's */
+  /** the window that gets the input: the newest one in front that isn't Zuby Agent's */
   private front?: { pid: number; hwnd?: number; elevated: boolean };
 
   constructor(private readonly opts: DesktopHelperOptions) {
@@ -196,7 +196,7 @@ export class DesktopHeyAppuHelper implements HeyAppuHelper, RunningApps {
   }
 
   /**
-   * The window in front that isn't AppuBot's. Windows: from the reader, and an administrator's window there blinds
+   * The window in front that isn't Zuby Agent's. Windows: from the reader, and an administrator's window there blinds
    * the tap until it's gone. Linux: the top of Cua's window list.
    */
   private async readFront(): Promise<void> {

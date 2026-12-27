@@ -43,7 +43,7 @@ function fold(line: string): string {
 /** a vCard 3.0, as Contacts on iPhone and Mac reads it */
 export function vcard(c: ContactCard): string {
   const name = esc(c.name);
-  const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:;${name};;;`, `FN:${name}`, 'ORG:AppuBot'];
+  const lines = ['BEGIN:VCARD', 'VERSION:3.0', `N:;${name};;;`, `FN:${name}`, 'ORG:Zuby Agent'];
   if (c.tel) lines.push(`TEL;TYPE=CELL:${c.tel}`);
   if (c.email) lines.push(`EMAIL;TYPE=INTERNET:${c.email}`);
   if (c.photo?.byteLength) lines.push(`PHOTO;ENCODING=b;TYPE=JPEG:${Buffer.from(c.photo).toString('base64')}`);
@@ -53,8 +53,8 @@ export function vcard(c: ContactCard): string {
 
 /** the card's file name: the bot's name, as a file can be called */
 export function cardFileName(name: string): string {
-  const base = safeName(name.replace(/[/\\]/g, '_').trim() || 'AppuBot').slice(0, 120);
-  return `${base === 'file' ? 'AppuBot' : base}.vcf`;
+  const base = safeName(name.replace(/[/\\]/g, '_').trim() || 'Zuby Agent').slice(0, 120);
+  return `${base === 'file' ? 'Zuby Agent' : base}.vcf`;
 }
 
 /** where the bot is reached: a number (+ and digits) or an Apple ID email */

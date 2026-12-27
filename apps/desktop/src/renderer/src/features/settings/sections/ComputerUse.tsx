@@ -40,7 +40,7 @@ export function ComputerUseSection() {
         <SettingRow title={t('prefs.computer.liveView')} description={t('prefs.computer.liveView.desc')}>
           <Switch label={t('prefs.computer.liveView')} checked={c.liveView} disabled={!c.enabled} onChange={(liveView) => updateComputer(c, { liveView })} />
         </SettingRow>
-        {/* your AppuBot computer: the bots always work on its real screen (it is theirs); people step in with live view's Take control */}
+        {/* your Zuby Agent computer: the bots always work on its real screen (it is theirs); people step in with live view's Take control */}
         {lacks.background ? null : (
           <SettingRow title={WORK_IN_BACKGROUND_TITLE} description={t('prefs.computer.background.desc', machineParams())}>
             <Switch label={WORK_IN_BACKGROUND_TITLE} checked={c.background} disabled={!c.enabled} onChange={(background) => updateComputer(c, { background })} />

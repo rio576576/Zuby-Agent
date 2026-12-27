@@ -12,7 +12,7 @@ export interface WorkflowAccess {
 }
 
 /**
- * Why the workflow can't be changed here: it has steps from a later version of AppuBot (`newer`: saving it would lose
+ * Why the workflow can't be changed here: it has steps from a later version of Zuby Agent (`newer`: saving it would lose
  * them), or this device may only look at the computer (`viewOnly`). Undefined when it can be changed.
  */
 export function lockOf(o: { newer: boolean; role: 'owner' | 'full' | 'limited' | null }): WorkflowLock | undefined {

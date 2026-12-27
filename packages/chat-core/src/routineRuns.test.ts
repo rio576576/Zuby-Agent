@@ -109,7 +109,7 @@ describe('foldRoutineRuns', () => {
     const other = (min: number) => [prompt(min, { routine: { id: 'r2', name: 'Inbox' } }), reply(min, '✓')];
     expect(kinds(foldRoutineRuns([...run(0, '✓'), mine(5), ...run(10, '✓')]))).toBe('fold1 u fold1');
     expect(kinds(foldRoutineRuns([...run(0, '✓'), ...other(5), ...run(10, '✓')]))).toBe('fold1 fold1 fold1');
-    // a turn of AppuBot's own after a run (a goal, a reaction's answer) is a second reply: that run shows as it is
+    // a turn of Zuby Agent's own after a run (a goal, a reaction's answer) is a second reply: that run shows as it is
     expect(kinds(foldRoutineRuns([...run(0, '✓'), reply(1, 'Thanks for the 👍'), ...run(10, '✓')]))).toBe('p a a fold1');
   });
 

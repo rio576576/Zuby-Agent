@@ -1,7 +1,7 @@
 /**
  * Dangerous shell text, refused wherever it is typed: a recursive forced delete, privilege escalation, formatting or
  * erasing a disk, a fork bomb, switching off system protection, and a script from the network (or a decoded blob) run
- * by a shell or an interpreter, however it is wrapped or spelled. AppuBot's own floor (`neverAllowed`: wiping the
+ * by a shell or an interpreter, however it is wrapped or spelled. Zuby Agent's own floor (`neverAllowed`: wiping the
  * disk, a home or system folders) applies too.
  *
  * The text is read the way a shell would read it first: quotes inside words, backslashes before letters, `$IFS`,

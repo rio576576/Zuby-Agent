@@ -4,7 +4,7 @@
  * interval with no model asked, but only while the person's Allow for that exact URL or command stands: the Allow is
  * kept apart from the card (`allowed`: card id → the source's key), only `dashboard.allow` writes it (the computer's
  * own window, handlers.ts), and a source a bot changes no longer matches it, so it pauses until allowed again. A
- * command gets a bare environment (the login PATH and the few variables a shell needs), never AppuBot's own. Refreshes
+ * command gets a bare environment (the login PATH and the few variables a shell needs), never Zuby Agent's own. Refreshes
  * are at least DASHBOARD_REFRESH_MIN_S apart, and one that fails waits twice as long each time, up to
  * DASHBOARD_BACKOFF_MAX_S. A card's origins on the internet (an interactive card's, a linked picture's or video's) wait for
  * the same kind of Allow (`allowedNetwork`: card id → the origins' key, `dashboard.allowNetwork`); until then the card's
@@ -81,7 +81,7 @@ export function refreshDelayMs(everyS: number, failures: number): number {
   return Math.min(everyS * 2 ** Math.max(0, failures), Math.max(everyS, DASHBOARD_BACKOFF_MAX_S)) * 1000;
 }
 
-/** A command's environment: the login PATH and the variables a shell needs (HOME, USER, SHELL…), nothing of AppuBot's. */
+/** A command's environment: the login PATH and the variables a shell needs (HOME, USER, SHELL…), nothing of Zuby Agent's. */
 export async function commandEnv(): Promise<Record<string, string>> {
   return { ...getDefaultEnvironment(), PATH: await getPathString().catch(() => getDefaultEnvironment().PATH ?? '') };
 }
@@ -661,7 +661,7 @@ export class DashboardService {
     return r.data as Record<string, unknown>;
   }
 
-  /** an image card's picture: a file on this computer (`data.path`), kept by AppuBot; without one the card's own stays */
+  /** an image card's picture: a file on this computer (`data.path`), kept by Zuby Agent; without one the card's own stays */
   private imageData(data: Record<string, unknown>, old: StoredCard | undefined): Record<string, unknown> {
     const alt = typeof data.alt === 'string' ? data.alt.slice(0, 200) : undefined;
     const fit = data.fit === 'cover' || data.fit === 'contain' ? data.fit : undefined;
@@ -701,7 +701,7 @@ export class DashboardService {
     return u;
   }
 
-  /** a media card's video or sound: a file on this computer (`data.path`), kept by AppuBot; without one the card's own stays */
+  /** a media card's video or sound: a file on this computer (`data.path`), kept by Zuby Agent; without one the card's own stays */
   private mediaData(data: Record<string, unknown>, old: StoredCard | undefined): Record<string, unknown> {
     const name = typeof data.name === 'string' && data.name.trim() ? data.name.trim().slice(0, 120) : undefined;
     const path = typeof data.path === 'string' ? data.path.trim() : '';

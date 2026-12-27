@@ -105,7 +105,7 @@ describe('the tiers', () => {
     };
     expect(await via(0.3)).toBe('grounder');
     expect(await via(0.9)).toBe('chooser');
-    /* AppuBot AI and a Claude key pick without a probability: "none of these" guards those */
+    /* Zuby Agent AI and a Claude key pick without a probability: "none of these" guards those */
     expect(await via(undefined)).toBe('chooser');
   });
   it('keeps a pick at 0.4 or more', async () => {

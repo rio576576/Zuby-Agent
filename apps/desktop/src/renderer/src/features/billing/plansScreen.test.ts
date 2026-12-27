@@ -124,25 +124,20 @@ describe('the Plans screen', () => {
     act(() => { r.unmount(); useCloudLink.setState({ computer: 'local' }); });
   });
 
-  it("Billing's Change plan opens it over Billing, and closing goes back to Billing", async () => {
+  it('a plan change opens over the current settings page and closes back to it', async () => {
     cloudState.view = { ...mockCloudView('running'), teams: [] };
-    act(() => ui.openBilling());
-    await vi.waitFor(() => expect(billing()).not.toBeNull());
-    expect(screen()).toBeNull();
-    click(button(/^Change plan$/, billing()!));
+    act(() => { ui.openSettings('voice'); ui.openPlans({ kind: 'own' }); });
     await shown();
     expect(screen()!.querySelector('#plans-title')?.textContent).toBe('Change your plan');
     expect(screen()!.textContent).toContain('Current plan');
-    // Billing beneath stands down: Esc is the screen's
     press('Escape');
     await gone();
-    expect([getState().plans, getState().settingsSection]).toEqual([null, 'billing']);
-    expect(billing()).not.toBeNull();
-    click(button(/^Change plan$/, billing()!));
+    expect([getState().plans, getState().settingsSection]).toEqual([null, 'voice']);
+    act(() => ui.openPlans({ kind: 'own' }));
     await shown();
     click(button(/^Close$/, screen()!));
     await gone();
-    expect(billing()).not.toBeNull();
+    expect(getState().settingsSection).toBe('voice');
   });
 
   it("a change's confirm dialog over it takes Esc first; confirming makes the change and closes the screen", async () => {
@@ -165,27 +160,25 @@ describe('the Plans screen', () => {
     expect(getState().plans).toBeNull();
   });
 
-  it('asked for while a payment needs fixing, Billing opens at the fix instead, and closing it clears the ask', async () => {
+  it('a payment that needs fixing closes the plans screen', async () => {
     cloudState.view = { ...mockCloudView('past-due'), teams: [] };
     act(() => ui.openPlans());
-    await vi.waitFor(() => expect(billing()).not.toBeNull());
-    expect(screen()).toBeNull();
-    // Settings opens with its search field focused
-    press('Escape', document.activeElement!);
-    await vi.waitFor(() => expect(billing()).toBeNull());
-    expect([getState().plans, getState().settingsSection]).toEqual([null, null]);
+    await gone();
+    await vi.waitFor(() => expect(getState().plans).toBeNull());
+    await vi.waitFor(() => expect(getState().settingsSection).toBe('general'));
+    expect(billing()).toBeNull();
   });
 
-  it('Billing asked for without a plan: once one is bought on the Plans screen, Billing shows it', async () => {
+  it('a purchase returns to settings when Billing is unavailable', async () => {
     cloudState.view = { ...mockCloudView('no-plan'), teams: [] };
     act(() => ui.openBilling());
     await shown();
     cloudState.view = { ...mockCloudView('running'), teams: [] };
-    // the mocked account doesn't tell its readers: anything the host reads draws it again
+    // The mocked account doesn't notify readers, so opening settings redraws the host.
     act(() => { ui.openSettings('voice'); ui.openPlans({ kind: 'auto', billing: true }); });
     await gone();
-    await vi.waitFor(() => expect(billing()).not.toBeNull());
-    expect([getState().plans, getState().settingsSection]).toEqual([null, 'billing']);
-    expect(billing()!.textContent).toContain('$49 / month');
+    await vi.waitFor(() => expect(getState().plans).toBeNull());
+    await vi.waitFor(() => expect(getState().settingsSection).toBe('general'));
+    expect(billing()).toBeNull();
   });
 });

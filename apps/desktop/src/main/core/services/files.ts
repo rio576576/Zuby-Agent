@@ -57,7 +57,7 @@ export class FilesService {
   record(id: string): FileRecord | undefined { return this.getRecord(id); }
 
   /**
-   * Open one of AppuBot's own files in its default Mac app (Preview, QuickTime…). Only files it stored itself, by id:
+   * Open one of Zuby Agent's own files in its default Mac app (Preview, QuickTime…). Only files it stored itself, by id:
    * a path from the caller is never opened (`system.openPath` only shows a file in Finder).
    */
   async open(id: string): Promise<{ ok: true }> {
@@ -152,7 +152,7 @@ export class FilesService {
 
   /**
    * Agent → user: copy the file into the files store, attach it to the chat, notify devices. `preview`: a page of the
-   * file as it looks (a document AppuBot made), which the chat shows with it.
+   * file as it looks (a document Zuby Agent made), which the chat shows with it.
    */
   sendToDevices(path: string, caption: string | undefined, threadId: string | undefined, o: { preview?: string } = {}): FileAttachment {
     const rp = this.checkDeliverablePath(path);
@@ -232,14 +232,14 @@ export class FilesService {
     }
   }
 
-  /** The gateway path a page loads from (`files.pageView`): only HTML pages AppuBot stored. */
+  /** The gateway path a page loads from (`files.pageView`): only HTML pages Zuby Agent stored. */
   pageView(id: string): { path: string } {
     const rec = this.getRecord(id);
     if (!rec || rec.mimeType !== 'text/html' || !existsSync(rec.storedPath)) throw new RpcError('not_found', t('main.files.pageNotFound'));
     return { path: `/pages/${id}?v=${this.pageViewKey(id)}` };
   }
 
-  /** Upload into AppuBot (the window's attachments). With a thread, the file also lands in the bot's inbox. */
+  /** Upload into Zuby Agent (the window's attachments). With a thread, the file also lands in the bot's inbox. */
   upload(data: Uint8Array, name: string, mimeType: string | undefined, threadId?: string, person?: string): FileAttachment {
     const id = newId('file');
     const clean = safeName(name);

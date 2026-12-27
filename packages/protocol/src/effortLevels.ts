@@ -6,7 +6,7 @@
  * a model picked while the agent isn't running) the levels below stand in for the agents whose levels are known, so the
  * slider is right before the agent starts. A model with no levels gets none (the picker says "No effort levels").
  *
- * Claude Code and OpenCode also offer a `default` level: no level of AppuBot's, the agent's own per-model setting (Claude
+ * Claude Code and OpenCode also offer a `default` level: no level of Zuby Agent's, the agent's own per-model setting (Claude
  * Code runs it at Medium unless its own settings say otherwise). Where the model's default is known it isn't a stop of
  * its own (its default level stands for it, and the reset goes back to `default`); where it isn't, it stays as the first
  * stop, "Default".

@@ -229,7 +229,7 @@ describe('follow-ups are kept', () => {
     expect(text(again)).toBe('Saved.');
   });
 
-  it('and nothing of a block that was still arriving when AppuBot stopped', async () => {
+  it('and nothing of a block that was still arriving when Zuby Agent stopped', async () => {
     const before = runtime.prompts.length;
     const { agentMessageId } = core.services.chat.send({ threadId: thread.id, text: 'do something slow', attachments: [], images: [] });
     await vi.waitFor(() => expect(runtime.prompts.length).toBe(before + 1));

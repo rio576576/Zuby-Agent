@@ -26,7 +26,7 @@ const until = async (test: () => boolean, ms = 15_000) => {
 const messages = (): Message[] => core.services.threads.messages(threadId);
 const lastReply = (): Message => [...messages()].reverse().find((m) => m.role === 'agent')!;
 const lastMine = (): Message => [...messages()].reverse().find((m) => m.role === 'user')!;
-/** the hidden turn, without the few seconds AppuBot waits for a change of mind */
+/** the hidden turn, without the few seconds Zuby Agent waits for a change of mind */
 const answer = () => (core.services.chat as unknown as { answerReaction(id: string): Promise<void> }).answerReaction(threadId);
 /** a message of the user's, answered */
 async function say(text: string, reply: string): Promise<void> {
@@ -98,7 +98,7 @@ describe('a reaction is always answered', () => {
   it('starts an agent that isn’t up, and waits for one that is working', async () => {
     await say('One more thing', 'Done.');
     const reply = lastReply();
-    // its agent was closed (to save memory, or AppuBot restarted)
+    // its agent was closed (to save memory, or Zuby Agent restarted)
     for (const s of runtime.listSessions()) await runtime.closeSession(s.id);
     runtime.reply = () => 'Anytime.';
     core.services.chat.react(threadId, reply.id, 'user', '👍');

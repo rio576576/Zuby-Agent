@@ -1,5 +1,5 @@
 /**
- * The person's own servers on the Mac's AppuBot Cloud account, against stand-ins for both ends: a backend that lists
+ * The person's own servers on the Mac's Zuby Agent Cloud account, against stand-ins for both ends: a backend that lists
  * a server (or none, as it does while servers are switched off), answers the claim routes and signs pairing grants
  * with a test key, and a server: a core of its own holding its room on an in-process relay, whose `/api/pair` checks
  * a grant with `verifyPairGrant` against that key and then issues a device token as any pairing does. Pinned: with

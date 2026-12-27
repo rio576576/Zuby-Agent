@@ -165,7 +165,7 @@ async function codexRateLimitsNow(o: ProbeOptions): Promise<unknown> {
     });
     void (async () => {
       try {
-        await request('initialize', { clientInfo: { name: 'appubot', title: 'AppuBot', version: '0.0.0' }, capabilities: { experimentalApi: true } });
+        await request('initialize', { clientInfo: { name: 'appubot', title: 'Zuby Agent', version: '0.0.0' }, capabilities: { experimentalApi: true } });
         child.stdin?.write(`${JSON.stringify({ method: 'initialized' })}\n`);
         const result = await request('account/rateLimits/read', {});
         finish(() => resolve(result));

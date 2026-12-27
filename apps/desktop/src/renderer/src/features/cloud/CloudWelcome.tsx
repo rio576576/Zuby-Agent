@@ -1,5 +1,5 @@
 /**
- * The first time an AppuBot computer comes on screen on this Mac: a full-window welcome in the manner of setup's
+ * The first time an Zuby Agent computer comes on screen on this Mac: a full-window welcome in the manner of setup's
  * (2026-11-14, the owner's calls; before, a small dialog said it and the empty roster behind it read as the app having
  * reset itself). Few words, three screens:
  *

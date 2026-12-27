@@ -1,5 +1,5 @@
 /**
- * Pages a bot showed on an AppuBot computer (`show_page`), kept on this Mac so its chat shows them at once, the
+ * Pages a bot showed on an Zuby Agent computer (`show_page`), kept on this Mac so its chat shows them at once, the
  * computer asleep or not (`cloudAccount.pageGet` / `pageSet`). The window brings a page's HTML through the computer's
  * channel once (features/cloud/remotePages.ts) and checks it again now and then while connected; this keeps it and
  * this Mac's gateway frames it (`/cloud-pages/<computer>/<id>?v=…`) like a page of its own (core/pageDocument.ts:

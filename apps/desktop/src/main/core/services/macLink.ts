@@ -1,7 +1,7 @@
 /**
  * This computer's folders, lent to the bots on another of the person's computers (protocol `carry.ts`; the reading
  * end is `macFiles.ts`). The person picks the folders (`setFolders`) and links a computer (`create`: a token for it,
- * and where this computer is on AppuBot Connect). That computer then asks through the same end-to-end channel a
+ * and where this computer is on Zuby Agent Connect). That computer then asks through the same end-to-end channel a
  * phone uses, with its token as the credential, on five paths of the gateway (`/api/link/…`): the lent folders, a
  * folder's listing, a search by name, one file, and saving one file (`put`).
  *
@@ -14,12 +14,12 @@
  *  - only inside a lent folder, by real path (a link pointing out of one leads nowhere; a file is saved only where
  *    its folder's real path is in a folder switched on);
  *  - never what holds credentials (`NEVER_LENT`: `~/.ssh`, the Keychains, cloud and package-manager sign-ins,
- *    AppuBot's own data), whatever was lent; and nothing under `~/Library` or a dot-folder of the home folder unless
+ *    Zuby Agent's own data), whatever was lent; and nothing under `~/Library` or a dot-folder of the home folder unless
  *    the lent folder itself is in there (lending `~` gives Documents and Desktop, not the browser's profile);
  *  - a file up to `MAC_FILE_MAX_BYTES`.
  *
  * The token is kept as its hash (`<dataDir>/mac-link.json`, 0600); a link is taken back with `revoke`. A linked
- * computer keeps AppuBot Connect up for this one (`ConnectService.wanted`).
+ * computer keeps Zuby Agent Connect up for this one (`ConnectService.wanted`).
  */
 import { randomBytes } from 'node:crypto';
 import { realpathSync, statSync } from 'node:fs';
@@ -47,7 +47,7 @@ const FIND_BUDGET_MS = 8000;
 const FIND_VISIT_MAX = 60_000;
 /** folders a search never goes into (dependencies, version control: never what a person means) */
 const FIND_SKIP = new Set(['node_modules', '.git', '.hg', '.svn', '__pycache__', '.venv', 'venv', '.Trash']);
-/** replaced files kept in AppuBot's own folder where the Trash can't take them (the newest) */
+/** replaced files kept in Zuby Agent's own folder where the Trash can't take them (the newest) */
 const REPLACED_KEEP = 30;
 export const REPLACED_DIR = 'mac-link-replaced';
 
@@ -67,7 +67,7 @@ export interface LendRules {
   home: string;
   /** real paths lent */
   folders: string[];
-  /** more real paths never lent (AppuBot's own data) */
+  /** more real paths never lent (Zuby Agent's own data) */
   never: string[];
 }
 
@@ -333,7 +333,7 @@ export class MacLinkService {
   /**
    * Saves one file a bot sent (`body`, at most `MAC_FILE_MAX_BYTES`) at `path`, inside a lent folder switched to take
    * changes: created (with any missing folders inside the lent one) or replacing a file, whose old version goes to the
-   * Trash (else AppuBot's own folder) first. Throws `forbidden` / `not_found` / `too_large` / `invalid_params` with
+   * Trash (else Zuby Agent's own folder) first. Throws `forbidden` / `not_found` / `too_large` / `invalid_params` with
    * words for the bot.
    */
   async put(path: string, body: AsyncIterable<Uint8Array> | null, linkId: string, declared?: number): Promise<LinkPut> {
@@ -398,10 +398,10 @@ export class MacLinkService {
       let oldVersion: LinkPut['oldVersion'];
       if (old) oldVersion = await this.putAside(target);
       await rename(temp, target).catch((e: unknown) => {
-        throw new RpcError('unavailable', `Couldn’t save ${name}: ${errMsg(e)}${oldVersion ? ` (its old version is ${oldVersion === 'trash' ? 'in the Trash' : 'kept by AppuBot'})` : ''}`);
+        throw new RpcError('unavailable', `Couldn’t save ${name}: ${errMsg(e)}${oldVersion ? ` (its old version is ${oldVersion === 'trash' ? 'in the Trash' : 'kept by Zuby Agent'})` : ''}`);
       });
       this.saved(linkId, name);
-      this.ctx.log.info(`mac link: a bot saved ${name} (${bytes(size)})${old ? `, the old one ${oldVersion === 'trash' ? 'in the Trash' : 'kept by AppuBot'}` : ''}`);
+      this.ctx.log.info(`mac link: a bot saved ${name} (${bytes(size)})${old ? `, the old one ${oldVersion === 'trash' ? 'in the Trash' : 'kept by Zuby Agent'}` : ''}`);
       return { path: target, bytes: size, replaced: !!old, ...(oldVersion ? { oldVersion } : {}) };
     } catch (e) {
       await unlink(temp).catch(() => undefined);
@@ -415,13 +415,13 @@ export class MacLinkService {
     const why = refusal(real, rules);
     if (why) throw new RpcError('forbidden', why);
     const root = rules.folders.find((f) => inside(real, f))!;
-    if (!this.writable().includes(root)) throw new RpcError('forbidden', `${basename(root) || root} is read-only: the user hasn’t let bots save changes there. They can switch it on in AppuBot → Settings › Transfer › Files on that computer.`);
+    if (!this.writable().includes(root)) throw new RpcError('forbidden', `${basename(root) || root} is read-only: the user hasn’t let bots save changes there. They can switch it on in Zuby Agent → Settings › Transfer › Files on that computer.`);
     if (real === root) throw new RpcError('invalid_params', 'Give the path of a file inside the folder.');
     // hidden files and folders (.git, .env, .vscode…): config that tools run by themselves, never a bot's to change
     if (relative(root, real).split(sep).some((p) => p.startsWith('.'))) throw new RpcError('forbidden', 'Hidden files and folders (like .git or .env) can’t be changed from another computer.');
   }
 
-  /** The file about to be replaced: to the Trash, else a copy in AppuBot's own folder. */
+  /** The file about to be replaced: to the Trash, else a copy in Zuby Agent's own folder. */
   private async putAside(target: string): Promise<'trash' | 'kept'> {
     const trash = this.ctx.deps.trashItem;
     if (trash) {

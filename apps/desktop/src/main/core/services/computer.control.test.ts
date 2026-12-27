@@ -1,6 +1,6 @@
 /**
  * Live view's Take control, from the bots' side (ComputerService.gate): a bot's computer step waits while a person
- * has control (the status says so: `waits`), a batch stops when control is taken mid-way, and on your AppuBot
+ * has control (the status says so: `waits`), a batch stops when control is taken mid-way, and on your Zuby Agent
  * computer (`deps.cloud`) bots take turns on the one real screen (`screenThreadId`), always on screen and with real
  * input (no background mode there). A Mac keeps its own delivery (background mode, no turns).
  */
@@ -38,7 +38,7 @@ function makeCore(root: string, b: ComputerBackend, cloud: boolean, oneBot = fal
     paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: cloud ? 'AppuBot Cloud' : 'test-mac', log: silentLogger, validate: true, port: 0, host: '127.0.0.1', quiet: true,
+    version: '0.0.0-test', hostName: cloud ? 'Zuby Agent Cloud' : 'test-mac', log: silentLogger, validate: true, port: 0, host: '127.0.0.1', quiet: true,
     computerBackends: () => [b], helperTransport: () => null,
     ...(oneBot ? { oneBot } : {}),
     ...(cloud ? { cloud: { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 1 } } : {}),
@@ -153,7 +153,7 @@ describe('Take control on a Mac', () => {
   });
 });
 
-describe('the bots’ own screen (your AppuBot computer)', () => {
+describe('the bots’ own screen (your Zuby Agent computer)', () => {
   let core: Core;
   let root: string;
   const log: { a: ComputerAction; o?: ActOptions }[] = [];

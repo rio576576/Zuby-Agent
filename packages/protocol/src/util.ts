@@ -220,7 +220,7 @@ export const CHATWOOT = {
 
 /** Who is writing, when the app knows: filled in on Chatwoot's side, so they aren't asked again. */
 export interface SupportUser {
-  /** the AppuBot account's id, when signed in: Chatwoot's identifier for the person */
+  /** the Zuby Agent account's id, when signed in: Chatwoot's identifier for the person */
   id?: string;
   /** the backend's signature of `id` (`GET /v1/support/identity`): Chatwoot marks the contact verified */
   identifierHash?: string;
@@ -235,7 +235,7 @@ export type SupportAttributes = Record<string, string | number | boolean>;
 export const CHATWOOT_PREFIX = 'chatwoot-widget:';
 
 /**
- * Chatwoot's chat page for AppuBot (its widget on a page of its own). `conversation` is the token the page gave on an
+ * Chatwoot's chat page for Zuby Agent (its widget on a page of its own). `conversation` is the token the page gave on an
  * earlier visit (its `loaded` and `setAuthCookie` messages, `chatwootToken`), so the same conversation comes back.
  */
 export function chatwootChatUrl(opts: { conversation?: string } = {}): string {
@@ -251,7 +251,7 @@ export function chatwootChatUrl(opts: { conversation?: string } = {}): string {
  * empty 204, which leaves the view blank.
  */
 export function chatwootUserAgent(ua: string): string {
-  return ua.replace(/\s*\bAppuBot(?:\/\S*)?(?=\s|$)/gi, '').trim();
+  return ua.replace(/\s*\b(?:AppuBot|Zuby Agent)(?:\/\S*)?(?=\s|$)/gi, '').trim();
 }
 
 /** Pages the support chat may show in its own view: Chatwoot's chat page and the rest of app.chatwoot.com. */
@@ -335,15 +335,15 @@ export function isChatwootReply(m: Record<string, unknown> | null): boolean {
 
 /**
  * Agents whose session modes are permission levels (Claude Code: Auto / Bypass permissions; Codex: read-only / auto /
- * full access): AppuBot offers their own Auto and Bypass. Other agents' modes are ways of working (Cursor's Agent /
- * Plan / Ask) or their own levels (Gemini's yolo): they get AppuBot's two choices instead, which AppuBot applies itself
+ * full access): Zuby Agent offers their own Auto and Bypass. Other agents' modes are ways of working (Cursor's Agent /
+ * Plan / Ask) or their own levels (Gemini's yolo): they get Zuby Agent's two choices instead, which Zuby Agent applies itself
  * (agent-runtime `APPROVAL_MODES`). Every agent has a "Permissions" picker either way.
  */
 export const PERMISSION_MODE_AGENTS: ReadonlySet<string> = new Set(['claude-code', 'codex']);
 export const hasPermissionModes = (providerId: string): boolean => PERMISSION_MODE_AGENTS.has(providerBase(providerId));
 
 /**
- * The computer AppuBot runs on, as people call it (`platform` is Node's `process.platform`): "Mac", "PC" on Windows,
+ * The computer Zuby Agent runs on, as people call it (`platform` is Node's `process.platform`): "Mac", "PC" on Windows,
  * else "computer". Words shown to the user and to the bots ("this Mac") go through it.
  */
 export function machineName(platform: string): string {

@@ -145,7 +145,7 @@ export default {
   'telegram.routines.none': '{name} chưa có quy trình nào. Hãy nhờ nó tạo một cái, như “mỗi ngày làm việc lúc 9 giờ, gửi tôi tin tức”.',
   'telegram.routines.pause': 'Tạm dừng',
   'telegram.routines.resume': 'Tiếp tục',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent sẽ thử lại.',
   'telegram.error.tokenElsewhere': 'Bot Telegram này đã kết nối với một máy tính Zuby Agent khác. Hãy ngắt kết nối ở đó trước rồi kết nối ở đây.',
   'telegram.error.noPublicUrl': 'Đang chờ địa chỉ Zuby Agent Cloud của máy tính này.',
@@ -612,7 +612,7 @@ export default {
   'main.github.noKeygen': 'Máy tính này chưa cài ssh-keygen, nên không tạo được khóa SSH.',
   'main.github.sshDir': 'Không tạo được ~/.ssh: {error}',
   'main.github.keyFailed': 'Không tạo được khóa SSH: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect hiện đang đầy. Nó sẽ tiếp tục thử.',
   'main.connect.relayBusy': 'Zuby Agent Connect hiện đang bận. Nó sẽ tiếp tục thử.',
   'main.connect.rateLimited': 'Zuby Agent Connect yêu cầu máy tính này chậm lại. Sẽ thử lại ngay sau đây.',
@@ -658,7 +658,7 @@ export default {
   'main.deviceLogin.noToken': '{name} không in ra token nào. Hãy bắt đầu đăng nhập lại.',
   'main.deviceLogin.tokenRefused': '{name} không chấp nhận token.',
   'main.deviceLogin.keepFailed': 'Không lưu được token: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'Hãy đăng nhập Zuby Agent trước.',
   'main.cloudAccount.manageElsewhere': 'Hãy quản lý tài khoản Zuby Agent từ Zuby Agent trên điện thoại hoặc máy tính của bạn.',
   'main.cloudAccount.signInFailed': 'Đăng nhập Zuby Agent chưa hoàn tất: {error}',
@@ -678,7 +678,7 @@ export default {
   'main.authReturn.notThisSignIn': 'Địa chỉ đó không thuộc lần đăng nhập này. Hãy bắt đầu lại và dán địa chỉ của trang cuối cùng.',
   'main.authReturn.refused': 'Tác tử không chấp nhận lần đăng nhập này ({status}). Hãy bắt đầu lại.',
   'main.authReturn.ended': 'Lần đăng nhập này đã kết thúc ở đây. Hãy bắt đầu lại.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Máy tính Zuby Agent không cho mượn tệp theo cách này.',
   'main.macLink.loopback': 'Máy tính này được đặt chỉ trả lời chính nó (Cài đặt › Thiết bị), nên không gì khác truy cập được tệp của nó.',
   'main.macLink.connectOff': 'Zuby Agent Connect đang tắt trên máy tính này (Cài đặt › Thiết bị). Hãy bật lên để máy tính Zuby Agent của bạn truy cập được các tệp này.',

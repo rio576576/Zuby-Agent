@@ -229,7 +229,7 @@ export class AgentSession {
   /** modes came from `modes` (session/set_mode) rather than config options */
   private nativeModes = false;
   /**
-   * The agent's own modes aren't permission levels (all but Claude Code and Codex): `info.modes` are AppuBot's
+   * The agent's own modes aren't permission levels (all but Claude Code and Codex): `info.modes` are Zuby Agent's
    * `APPROVAL_MODES` and `info.currentModeId` the user's choice, which `applyApproval` turns into one of the agent's own
    * modes, kept here.
    */
@@ -362,7 +362,7 @@ export class AgentSession {
           // forms the agent asks the user to fill in (OpenCode's own `question` tool dismisses itself without this)
           ...(this.hooks.requestInput ? { elicitation: { form: {} } } : {}),
         },
-        clientInfo: { name: 'appubot', title: 'AppuBot', version: CLIENT_VERSION },
+        clientInfo: { name: 'appubot', title: 'Zuby Agent', version: CLIENT_VERSION },
       }),
       INIT_TIMEOUT_MS,
       'initialize',
@@ -505,7 +505,7 @@ export class AgentSession {
       if (this.approvals) {
         await this.applyApproval().catch((e) => this.hooks.log('warn', `[${this.spec.id}] switching its own mode for ${this.info.currentModeId} failed: ${errorMessage(e)}`));
       } else if (this.opts.modeId && this.opts.modeId !== this.info.currentModeId && (!this.info.modes.length || this.info.modes.some((m) => m.id === this.opts.modeId))) {
-        // a mode AppuBot no longer offers (e.g. an older bot's "plan") is left to the agent's default
+        // a mode Zuby Agent no longer offers (e.g. an older bot's "plan") is left to the agent's default
         await this.setMode(this.opts.modeId).catch((e) => this.hooks.log('warn', `[${this.spec.id}] setMode(${this.opts.modeId}) failed: ${errorMessage(e)}`));
       }
       if (this.flavor.kiro) {
@@ -574,7 +574,7 @@ export class AgentSession {
    */
   private refreshOptions(): boolean {
     const live = normalizeAcpRegistryLiveConfiguration(this.categorisedOptions(), this.cfg.modeState, this.cfg.modelState);
-    // AppuBot AI has no fast mode: its descriptors say what `fastAvailable` says
+    // Zuby Agent AI has no fast mode: its descriptors say what `fastAvailable` says
     const hidden = this.creditOnly ? extractConfig([...this.cfg.configOptions]).fastConfigId : undefined;
     const optionDescriptors = live.configOptions.filter((d) => d.id !== hidden);
     const modelOptionIds = (live.modelOptionIds ?? []).filter((id) => id !== hidden);
@@ -600,7 +600,7 @@ export class AgentSession {
   }
 
   /**
-   * The session's options, each under the ACP category AppuBot reads it by (`extractConfig`): an agent that leaves its
+   * The session's options, each under the ACP category Zuby Agent reads it by (`extractConfig`): an agent that leaves its
    * model, mode or reasoning effort option unmarked has it read by its id, and what the session says of its options
    * (`optionDescriptors`, `modelOptionIds`, `modelCapabilities`) says the same as `models` and `efforts` do.
    */
@@ -647,7 +647,7 @@ export class AgentSession {
     this.info.currentModeId = modes.currentModeId;
   }
 
-  /** The agent's own modes, for an agent on AppuBot's approvals (its `info.modes` stay `APPROVAL_MODES`). */
+  /** The agent's own modes, for an agent on Zuby Agent's approvals (its `info.modes` stay `APPROVAL_MODES`). */
   private setAgentModes(modes: SessionMode[] | undefined, currentId: string | undefined): void {
     if (modes) this.agentModes = modes;
     if (currentId) {
@@ -734,7 +734,7 @@ export class AgentSession {
     this.info.fastEnabled = !!cfg.fastEnabled;
   }
 
-  /** AppuBot AI (the launch bonus): it pays for Sonnet and Haiku at the standard speed only, so nothing else is offered or set */
+  /** Zuby Agent AI (the launch bonus): it pays for Sonnet and Haiku at the standard speed only, so nothing else is offered or set */
   private get creditOnly(): boolean { return this.spec.id === APPUBOT_AI_PROVIDER_ID; }
   private offeredModels(models: SessionModel[]): SessionModel[] {
     // one model under a name of the agent's own (`ProviderSpec.oneModel`): the only row, and the current one
@@ -781,7 +781,7 @@ export class AgentSession {
     }
     let stateChanged = false;
     for (const raw of ops) {
-      // on AppuBot's approvals the agent's own modes are its business: the chat keeps showing the user's choice
+      // on Zuby Agent's approvals the agent's own modes are its business: the chat keeps showing the user's choice
       if (this.approvals && raw.op === 'modes') {
         this.setAgentModes(!this.nativeModes || this.agentModes.length === 0 ? raw.modes : undefined, raw.currentModeId);
         continue;
@@ -1095,7 +1095,7 @@ export class AgentSession {
     this.tellConfigWaiters();
   }
 
-  /** The agent's own mode for the user's level (`agentModeFor`): always one that asks, so AppuBot sees every action. */
+  /** The agent's own mode for the user's level (`agentModeFor`): always one that asks, so Zuby Agent sees every action. */
   private async applyApproval(): Promise<void> {
     const target = agentModeFor(this.agentModes, this.agentModeId, this.agentStartModeId);
     if (!target || target === this.agentModeId) return;
@@ -1112,7 +1112,7 @@ export class AgentSession {
       this.info.currentModelId = modelId;
       return this.snapshot();
     }
-    if (this.creditOnly && !creditModelAllowed(modelId)) throw new Error(`AppuBot AI runs ${CREDIT_MODELS_TEXT} only`);
+    if (this.creditOnly && !creditModelAllowed(modelId)) throw new Error(`Zuby Agent AI runs ${CREDIT_MODELS_TEXT} only`);
     if (this.flavor.kiro) return this.setKiroModel(modelId);
     if (!this.modelConfigId && !this.modelsListed) throw new Error(`${this.spec.name} does not expose model selection`);
     if (modelId === this.info.currentModelId && !resend) return this.snapshot();
@@ -1198,7 +1198,7 @@ export class AgentSession {
 
   async setFast(enabled: boolean): Promise<SessionInfo> {
     this.ensureUsable();
-    if (this.creditOnly && enabled) throw new Error('AppuBot AI has no fast mode');
+    if (this.creditOnly && enabled) throw new Error('Zuby Agent AI has no fast mode');
     if (!this.fastConfigId) throw new Error(`${this.spec.name} offers no fast mode for this model`);
     await this.writeConfigOption(this.fastConfigId, this.fastKind === 'boolean' ? enabled : enabled ? 'on' : 'off', { resendCurrentValue: true });
     if (this.info.fastAvailable) this.info.fastEnabled = enabled;
@@ -1210,11 +1210,11 @@ export class AgentSession {
   /** See `AgentRuntime.setOption`. */
   async setOption(optionId: string, value: string | boolean): Promise<SessionInfo> {
     this.ensureUsable();
-    // the options with setters of their own go through them, so their rules hold (AppuBot AI's models and fast mode)
+    // the options with setters of their own go through them, so their rules hold (Zuby Agent AI's models and fast mode)
     const known = extractConfig([...this.cfg.configOptions]);
     if (typeof value === 'string' && (optionId === this.modelConfigId || optionId === findModelConfigOption(this.cfg.configOptions)?.id)) return this.setModel(value);
     if (this.creditOnly && optionId === known.fastConfigId) {
-      if (value === true || value === 'on') throw new Error('AppuBot AI has no fast mode');
+      if (value === true || value === 'on') throw new Error('Zuby Agent AI has no fast mode');
       return this.snapshot();
     }
     const write = optionSelectionWrite(this.cfg, { id: optionId, value });
@@ -1252,7 +1252,7 @@ export class AgentSession {
   async discoverModelOptions(discovery: AcpRegistryModelDiscovery): Promise<void> {
     this.ensureUsable();
     if (this.info.state === 'prompting') throw new AgentBusyError(this.info.id);
-    // one model, or only the ones AppuBot AI pays for: there is nothing to open, or nothing else may be opened
+    // one model, or only the ones Zuby Agent AI pays for: there is nothing to open, or nothing else may be opened
     if (this.spec.oneModel) return;
     const live = normalizeAcpRegistryLiveConfiguration(this.categorisedOptions(), this.cfg.modeState, this.cfg.modelState);
     const result = {

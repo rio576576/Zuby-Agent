@@ -1,11 +1,11 @@
 /**
  * Groups: a few bots that talk with each other in a room of their own to get work done together. The room keeps its
- * own messages (`GroupMessage`: the user's, each bot's, AppuBot's notes), not a thread. Who answers a message:
+ * own messages (`GroupMessage`: the user's, each bot's, Zuby Agent's notes), not a thread. Who answers a message:
  * the bots it names with @Name; a message with no names from the user goes to the group's lead (a chief bot; every
  * member when there is none), one from the lead to every other member, and one from a member back to the lead. A
  * bot's reply to a group message is posted to the room as its message (it answers in its own group thread,
  * `Thread.source: 'group'`), and bots may talk among themselves for `GROUP_HOPS_MAX` messages after the user's last
- * before AppuBot pauses them.
+ * before Zuby Agent pauses them.
  */
 import { z } from 'zod';
 import { FOLDER_NAME_MAX, GoalSchema, Id, Timestamp } from './entities';
@@ -65,7 +65,7 @@ export const GroupSchema = z.object({
 });
 export type Group = z.infer<typeof GroupSchema>;
 
-/** Who posted a room message: the user (from an app), a member bot, or AppuBot itself (a note: paused, stopped). */
+/** Who posted a room message: the user (from an app), a member bot, or Zuby Agent itself (a note: paused, stopped). */
 export const GroupAuthorSchema = z.object({
   kind: z.enum(['user', 'bot', 'system']),
   botId: Id.optional(),
@@ -112,7 +112,7 @@ export const GROUP_RESTORE_CHARS_MAX = 8_000_000;
 export const GROUP_GOAL_MESSAGES_DEFAULT = 40;
 /** how many members of a group take a turn at the same time (the rest wait their turn, like people in a chat: one agent process at a time per room) */
 export const GROUP_TURNS_AT_ONCE = 1;
-/** how many messages bots may send each other in a group after the user's last one before AppuBot pauses the room */
+/** how many messages bots may send each other in a group after the user's last one before Zuby Agent pauses the room */
 export const GROUP_HOPS_MAX = 12;
 /** how many room messages a group keeps */
 export const GROUP_MESSAGES_MAX = 2000;
@@ -122,7 +122,7 @@ export const BOT_MESSAGE_WAIT_MS = 15 * 60_000;
 export const BOT_MESSAGE_HOPS_MAX = 6;
 /**
  * how many messages bots may hand each other in a bot's chat after the user's last (`@Name` in a reply: chat-core
- * `handoffNext`) before AppuBot stops passing them on
+ * `handoffNext`) before Zuby Agent stops passing them on
  */
 export const HANDOFF_HOPS_MAX = 6;
 

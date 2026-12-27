@@ -1,7 +1,7 @@
 /**
  * The computer this app is on, lent to the person's bots in the cloud as one of their devices: any of them may run
  * commands there, use its screen and apps, and read the folders picked here. The link is the one Transfer gives an
- * AppuBot computer (`macLink.*` here, `macFiles.link` there), with one level for every bot (`LAPTOP_BOTS`), which
+ * Zuby Agent computer (`macLink.*` here, `macFiles.link` there), with one level for every bot (`LAPTOP_BOTS`), which
  * starts on asking. The web app has no computer of its own: `status` stays null.
  */
 import { useEffect, useState } from 'react';

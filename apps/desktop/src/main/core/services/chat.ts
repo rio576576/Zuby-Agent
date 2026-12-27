@@ -45,7 +45,7 @@ type ToolCallPart = Extract<Part, { type: 'tool_call' }>;
 type TriedModel = Pick<BackupModel, 'providerId' | 'modelId'> & { reason: BackupReason };
 /** the messages that wait for the person at a usage limit: a person's own, here, on a phone or in a channel */
 const HOLD_VIA: ReadonlySet<Via> = new Set<Via>(['desktop', 'mobile', 'channel']);
-/** how soon a message held when AppuBot last quit is checked again, once the limits have been read */
+/** how soon a message held when Zuby Agent last quit is checked again, once the limits have been read */
 const HOLD_RESTORE_MS = 60_000;
 /** the i18n key part of each reason */
 const REASON_KEY = { limit: 'limit', 'sign-in': 'signIn', down: 'down' } as const;
@@ -56,7 +56,7 @@ interface Job {
    * with `MID_JOB_HINT` before it; on an agent that can't take it, it waits for the turn to end (`steer`)
    */
   fresh?: boolean;
-  /** none for a turn of AppuBot's own (a new bot's greeting): its prompt is never stored */
+  /** none for a turn of Zuby Agent's own (a new bot's greeting): its prompt is never stored */
   userMsg?: Message;
   agentMessageId: string;
   text: string;
@@ -67,7 +67,7 @@ interface Job {
   quiet?: boolean;
   /** said aloud in a live conversation (voice mode): the prompt says so (`VOICE_TURN_HINT`) */
   spoken?: boolean;
-  /** its reply goes after this moment (a turn of AppuBot's own that follows a notice it just posted) */
+  /** its reply goes after this moment (a turn of Zuby Agent's own that follows a notice it just posted) */
   after?: number;
   /** the bot's opening line in a new thread (`openThread`): it never notifies, not even when it fails */
   opener?: boolean;
@@ -81,7 +81,7 @@ interface Job {
 
 /**
  * What a turn said aloud in voice mode tells the agent with its words (never stored on the message): answer to be
- * heard, and soon, since its first sentence is read out while it writes the rest. Worded as AppuBot's own note that
+ * heard, and soon, since its first sentence is read out while it writes the rest. Worded as Zuby Agent's own note that
  * isn't to be talked about: as a bare "(Said by voice…)" the smaller models (OpenCode's free ones, the cloud
  * computer's default) answered the note itself ("your voice message came through, I'm answering in plain spoken
  * sentences without formatting").
@@ -91,15 +91,15 @@ interface Job {
  * an agent that takes it into the running turn: answer it, then carry on, so a question never costs the job. The answer
  * goes out with `send_message`, the one thing the chat shows before the turn's reply.
  */
-export const MID_JOB_HINT = '[AppuBot: the user sent the message below while you were working. Answer it now with your send_message tool, in a line or two, then carry on with what you were doing; stop or change course only if the message asks you to. This note is from AppuBot, not the user: do not mention it.]';
-export const VOICE_TURN_HINT = '[AppuBot: the user said the message below aloud and will hear your answer read out. Answer as you would speak: plain sentences, a short first one, no Markdown, lists or emoji, brief unless asked for detail. This note is from AppuBot, not the user: do not mention it, and say nothing about voice, transcription or how the message reached you unless the user asks.]';
+export const MID_JOB_HINT = '[AppuBot: the user sent the message below while you were working. Answer it now with your send_message tool, in a line or two, then carry on with what you were doing; stop or change course only if the message asks you to. This note is from Zuby Agent, not the user: do not mention it.]';
+export const VOICE_TURN_HINT = '[AppuBot: the user said the message below aloud and will hear your answer read out. Answer as you would speak: plain sentences, a short first one, no Markdown, lists or emoji, brief unless asked for detail. This note is from Zuby Agent, not the user: do not mention it, and say nothing about voice, transcription or how the message reached you unless the user asks.]';
 
 /**
  * What a backup model taking over partway through a turn is told with the message (never stored): the model before it
  * stopped, what it had done, and to finish the job from there.
  */
 export function backupCarryNote(from: string, done: string): string {
-  return `[AppuBot: ${from} stopped partway through answering the message below and you are taking over. What it did so far:\n${done}\nCarry on from there and finish the job; don't redo what is already done. This note is from AppuBot, not the user: do not mention it.]`;
+  return `[AppuBot: ${from} stopped partway through answering the message below and you are taking over. What it did so far:\n${done}\nCarry on from there and finish the job; don't redo what is already done. This note is from Zuby Agent, not the user: do not mention it.]`;
 }
 
 interface ThreadRun {
@@ -123,7 +123,7 @@ interface ThreadRun {
    * instructions yet: the next prompt opens with them (`renderInstructionsPreface`); `changed` after it had others
    */
   needsInstructions?: { changed: boolean };
-  /** a hidden turn is running (AppuBot asking what to remember): its reply collects here and nothing reaches the chat */
+  /** a hidden turn is running (Zuby Agent asking what to remember): its reply collects here and nothing reaches the chat */
   hidden?: { text: string; part: number; /** the bot reacted back during it (the `react` tool) */ reacted?: boolean };
   /** turns with a user message answered since the session started or last said what to remember */
   userTurns: number;
@@ -167,7 +167,7 @@ interface ThreadRun {
 interface PendingPermission {
   req: PermissionRequest;
   resolve: (optionId: string | null) => void;
-  /** the AppuBot bridge tool it is for, if any (`PermissionAsk.bridgeTool`): a level's answer depends on it */
+  /** the Zuby Agent bridge tool it is for, if any (`PermissionAsk.bridgeTool`): a level's answer depends on it */
   bridgeTool?: string;
 }
 
@@ -191,14 +191,14 @@ const REACTION_AFTER_TURN_MS = 800;
 const CLIENT_SEND_TTL_MS = 24 * 60 * 60_000;
 /** how many are remembered at most */
 const CLIENT_SEND_MAX = 500;
-/** What Approve for me lets an agent on AppuBot's approvals do without asking: looking, never changing. */
+/** What Approve for me lets an agent on Zuby Agent's approvals do without asking: looking, never changing. */
 const APPROVED_KINDS: ReadonlySet<string> = new Set(['read', 'search', 'think']);
-/** File changes: Edits lets them through, and Auto on an agent on AppuBot's own approvals */
+/** File changes: Edits lets them through, and Auto on an agent on Zuby Agent's own approvals */
 const EDIT_KINDS: ReadonlySet<string> = new Set(['edit', 'move']);
 
 /**
- * Whether `level` answers yes to an action without asking. On an agent on AppuBot's own approvals (`generic`) every
- * action reaches AppuBot: Ask lets reads, searches and thinking through; Edits file edits too; Auto AppuBot's own
+ * Whether `level` answers yes to an action without asking. On an agent on Zuby Agent's own approvals (`generic`) every
+ * action reaches AppuBot: Ask lets reads, searches and thinking through; Edits file edits too; Auto Zuby Agent's own
  * tools too, but not running app tools (`actsInAccounts`), and deleting files; Full access everything. Claude Code
  * and Codex ask only what their own mode asks: there a level answers only once the person moves it mid-turn (a file
  * edit at Edits or above, anything at Full access).
@@ -273,7 +273,7 @@ export class ChatService {
   private closing = false;
   private sessionToThread = new Map<string, string>();
   private earlyOps = new Map<string, TurnOp[]>();
-  /** sessions AppuBot runs for itself (drawing a character): their ops go to the listener, never to a chat */
+  /** sessions Zuby Agent runs for itself (drawing a character): their ops go to the listener, never to a chat */
   private sideSessions = new Map<string, (op: TurnOp) => void>();
   private pending = new Map<string, PendingPermission>();
   private completedListeners = new Set<(e: TurnCompleted) => void>();
@@ -358,7 +358,7 @@ export class ChatService {
   }
 
   /**
-   * A session of AppuBot's own, not a chat's (characters.ts): what it says goes to `fn` alone. Its permission requests
+   * A session of Zuby Agent's own, not a chat's (characters.ts): what it says goes to `fn` alone. Its permission requests
    * are refused like any session's that isn't a chat's (`onPermission`). Returns the unsubscribe.
    */
   listenSession(sessionId: string, fn: (op: TurnOp) => void): () => void {
@@ -386,7 +386,7 @@ export class ChatService {
     const job = this.runs.get(threadId)?.job;
     return job ? { via: job.via, from: job.userMsg?.from, hop: job.hop } : undefined;
   }
-  /** The thread's agent is in a hidden turn (AppuBot asking what to remember): nothing of it may reach the chat. */
+  /** The thread's agent is in a hidden turn (Zuby Agent asking what to remember): nothing of it may reach the chat. */
   isHiddenTurn(threadId: string): boolean { return !!this.runs.get(threadId)?.hidden; }
   currentAgentMessage(threadId: string): Message | undefined { return this.runs.get(threadId)?.agentMsg; }
 
@@ -412,7 +412,7 @@ export class ChatService {
     // a stopped version (the version policy) takes no turns, from the app, Telegram or a routine
     this.ctx.s.appUpdate?.assertWorking();
     // sent again by a device whose connection dropped before the answer (or whose app was closed meanwhile, or after
-    // AppuBot restarted): the message it already sent, not a second one
+    // Zuby Agent restarted): the message it already sent, not a second one
     const sentKey = p.clientId ? SentIds.key(opts.device ?? 'local', p.clientId) : undefined;
     const again = sentKey ? this.sentIds.get(sentKey) : undefined;
     if (again?.userMessageId && again.threadId && again.agentMessageId) {
@@ -453,7 +453,7 @@ export class ChatService {
     // a bot's main thread keeps its name (the bot's)
     if (isDefaultTitle(thread.title) && text.trim() && !this.ctx.s.threads.isMain(thread.id)) this.ctx.s.threads.rename(thread.id, autoTitle(text));
 
-    // an AppuBot Cloud computer the backend paused (payment on hold, plan ended): the message is kept, and answered
+    // an Zuby Agent Cloud computer the backend paused (payment on hold, plan ended): the message is kept, and answered
     // with the reason instead of a turn (the agent never starts)
     if (!this.ctx.s.system.cloudWorking()) {
       const reply = this.cloudPausedReply(thread, userMsg, via);
@@ -462,7 +462,7 @@ export class ChatService {
     }
 
     // "@Ledger check this" in a bot's chat: the other bots it names take it (`HandoffService`), each answer posted here
-    // as that bot's message; the chat's own bot answers only when it is named too. Not a message AppuBot passes on with
+    // as that bot's message; the chat's own bot answers only when it is named too. Not a message Zuby Agent passes on with
     // words of its own (a hand-off itself, a group's): that one is for the bot it is sent to
     if ((via === 'desktop' || via === 'mobile') && !opts.preface) {
       const handed = this.ctx.s.handoffs?.fromUser(thread, userMsg, { images, attachments });
@@ -485,7 +485,7 @@ export class ChatService {
   }
 
   /**
-   * The reply a paused cloud computer gives in place of a turn: a complete agent message of AppuBot's own (`via:
+   * The reply a paused cloud computer gives in place of a turn: a complete agent message of Zuby Agent's own (`via:
    * 'system'`) saying why, under the user's message (a person's own server says its own line: nothing on it is deleted). The turn listeners hear it like a finished turn, so a message
    * from Telegram gets the same line back there.
    */
@@ -620,10 +620,10 @@ export class ChatService {
 
   /**
    * The bot says the first thing in a thread nobody has written in (the owner's call, 2026-11-17: "a thread shouldn't
-   * be new any time, the agent should send a message to initiate"): a quiet turn of AppuBot's own, its prompt never
+   * be new any time, the agent should send a message to initiate"): a quiet turn of Zuby Agent's own, its prompt never
    * stored (`renderThreadOpenPrompt`: a short line, no tools). A bot nobody has talked to at all sets itself up
    * instead (`greet`). Nothing where no turn can run: an agent not installed or signed out, a stopped version, a
-   * paused AppuBot computer; a message the user sends meanwhile takes the turn over like any other.
+   * paused Zuby Agent computer; a message the user sends meanwhile takes the turn over like any other.
    */
   private openThread(thread: Thread, bot: Bot, recheck = true, afterSetup = false): void {
     if (!this.ctx.deps.threadOpeners || thread.source === 'channel' || thread.source === 'group') return;
@@ -732,7 +732,7 @@ export class ChatService {
   /**
    * At most once a week (`BotsService.cleanupDue`), after a quiet thread's capture: saved facts that look alike (memory
    * search's groups, pinned facts never among them; no model needed to find them) go to the thread's idle agent, which
-   * says which still hold, and AppuBot makes its merges and drops quietly (`BotsService.applyCleanup`).
+   * says which still hold, and Zuby Agent makes its merges and drops quietly (`BotsService.applyCleanup`).
    */
   private async tidyMemoryFrom(run: ThreadRun): Promise<void> {
     const thread = this.ctx.s.threads.get(run.threadId);
@@ -808,7 +808,7 @@ export class ChatService {
   }
 
   /**
-   * A new bot speaks first: it says hello and asks what the user wants, in a turn with no user message (AppuBot's
+   * A new bot speaks first: it says hello and asks what the user wants, in a turn with no user message (Zuby Agent's
    * prompt, never stored). Only while its conversation is empty and its agent is known to be signed in: a computer's
    * first minutes wait for Claude Code's set-up and for the free agent to take the bot over, each wait on its own, so
    * one never skips the other (2026-11-18: a new cloud computer greeted on Claude Code, just installed and not signed
@@ -821,7 +821,7 @@ export class ChatService {
     const provider = bot && this.ctx.s.providers.list().find((p) => p.id === bot.providerId);
     if (!bot || !provider) return;
     const login = providerLogin(provider).kind;
-    // an AppuBot Cloud computer still setting Claude Code up (agentSetup.ts): it greets once that's done
+    // an Zuby Agent Cloud computer still setting Claude Code up (agentSetup.ts): it greets once that's done
     if (login === 'not_installed' && !waited.setup && this.ctx.s.agentSetup?.pending(provider.id)) {
       void this.ctx.s.agentSetup.ready(provider.id).then((ok) => { if (ok) this.greet(botId, true, { ...waited, setup: true }); }, () => undefined);
       return;
@@ -934,7 +934,7 @@ export class ChatService {
     if (run.needsPreface) {
       run.needsPreface = false;
       // a fresh session: the thread's recent turns when it had some (its own session was lost; a new thread has
-      // none, and a turn of AppuBot's own has no message to put them before), and the bot's memory first of all
+      // none, and a turn of Zuby Agent's own has no message to put them before), and the bot's memory first of all
       convo = job.userMsg && conversationPreface(threads.conversationBefore(thread, job.userMsg), { botName: bot.name, fileIds: !!this.ctx.deps.cloud });
       if (convo) blocks.unshift({ type: 'text', text: convo });
       // a long memory is cut to what this first message needs (what it says, before anything is put in front of it)
@@ -1049,7 +1049,7 @@ export class ChatService {
     }
     this.ctx.log.info(`thread ${thread.id}: ${this.backups.label(scope, failed)} couldn't answer (${reason}); ${this.backups.label(scope, next)} takes over`);
     await this.moveModel(run, next, sameModel(next, own) ? undefined : thread.fallback ?? this.fallbackOf(thread, reason));
-    // what was done before it stopped (the reply so far, without AppuBot's own lines), for the one taking over
+    // what was done before it stopped (the reply so far, without Zuby Agent's own lines), for the one taking over
     const msg = run.agentMsg;
     const done = msg ? transcriptText({ ...msg, parts: msg.parts.filter((p) => p.type !== 'system') }) : '';
     run.carry = done ? backupCarryNote(this.backups.label(scope, failed), done) : undefined;
@@ -1061,7 +1061,7 @@ export class ChatService {
   /**
    * The usage limit a person's message would wait on (`Thread.held`): its bot asks first (`asksFirst`) and the model
    * the chat is on is at its limit, with no other account of its agent able to answer (`Backups.pool`). A bot's groups
-   * and AppuBot's own turns never wait.
+   * and Zuby Agent's own turns never wait.
    */
   private heldBy(job: Job, thread: Thread): Blocked | undefined {
     if (!job.userMsg || job.stay || !HOLD_VIA.has(job.via) || thread.source === 'group') return undefined;
@@ -1185,7 +1185,7 @@ export class ChatService {
     return { ok: true };
   }
 
-  /** At launch: messages held when AppuBot quit wait on, checked again once the limits have been read. */
+  /** At launch: messages held when Zuby Agent quit wait on, checked again once the limits have been read. */
   restoreHolds(): void {
     const threads = this.ctx.s.threads;
     const now = Date.now();
@@ -1324,7 +1324,7 @@ export class ChatService {
     if (text && job.spoken) text = `${VOICE_TURN_HINT}\n${text}`;
     if (text && job.preface) text = `${job.preface}\n${text}`;
     if (text) blocks.push({ type: 'text', text });
-    // the user's reactions to earlier replies ride along with their next message (not with AppuBot's own turns)
+    // the user's reactions to earlier replies ride along with their next message (not with Zuby Agent's own turns)
     const note = job.userMsg ? this.takeReactionNote(job.userMsg.threadId) : undefined;
     if (note) blocks.unshift({ type: 'text', text: note });
     for (const img of job.images) blocks.push({ type: 'image', mimeType: img.mimeType, data: img.data });
@@ -1496,7 +1496,7 @@ export class ChatService {
 
   private async openSession(run: ThreadRun, thread: Thread, bot: Bot): Promise<string> {
     const rt = this.ctx.runtime;
-    // an AppuBot Cloud computer setting Claude Code up (its first start, `agentSetup.ts`): a session of Claude (AppuBot
+    // an Zuby Agent Cloud computer setting Claude Code up (its first start, `agentSetup.ts`): a session of Claude (Zuby Agent
     // AI included) waits for it rather than failing with "claude was not found"; OpenCode still being installed in the
     // background (`freeAgent.ts`): its chat waits for it too. The chat may move to another agent while it waits (the free
     // agent taking a new computer's bots over), so it is read again after: a session is never opened on the agent it
@@ -1536,8 +1536,8 @@ export class ChatService {
       const sid = run.sessionId;
       const info = rt.getSession(sid);
       const alive = !!info && info.state !== 'closed' && info.state !== 'error';
-      // its AppuBot tools bridge was connected and went away while the agent kept running: the agent would go on
-      // without AppuBot's tools (apps included), so it starts again, resuming the conversation, with a new bridge
+      // its Zuby Agent tools bridge was connected and went away while the agent kept running: the agent would go on
+      // without Zuby Agent's tools (apps included), so it starts again, resuming the conversation, with a new bridge
       const bridgeGone = alive && !!run.agentToken && this.ctx.auth.bridgeGone(run.agentToken);
       if (bridgeGone) this.ctx.log.warn(`thread ${thread.id}: ${bot.name}'s tools bridge is gone; restarting its agent`);
       if (alive && !full && !run.restart && !bridgeGone && run.appsKey === appsKey && run.profileKey === profileKey && run.startKey === startKey && info.providerId === thread.providerId) return sid;
@@ -1548,7 +1548,7 @@ export class ChatService {
       // it, resuming the conversation, so its tools and CLAUDE.md match. Another provider starts over (primed below).
       if (alive) await rt.closeSession(sid).catch((e) => this.ctx.log.warn(`closing session ${sid} failed`, errMsg(e)));
     }
-    // an AppuBot Cloud computer keeps at most `maxLiveSessions` agents up across every bot (its memory): the idle ones
+    // an Zuby Agent Cloud computer keeps at most `maxLiveSessions` agents up across every bot (its memory): the idle ones
     // least recently used make room; when every one is busy the turn is refused rather than the computer overcommitted
     await this.makeRoomForSession(run);
     const token = this.ctx.auth.issueAgentToken({ threadId: thread.id, botId: bot.id });
@@ -1571,7 +1571,7 @@ export class ChatService {
       providerId: thread.providerId,
       cwd: thread.cwd || bot.workspace,
       mcpServers: [mcp],
-      // AppuBot's floor before each of Claude Code's shell commands, at every mode (`floorHook.ts` in the bridge)
+      // Zuby Agent's floor before each of Claude Code's shell commands, at every mode (`floorHook.ts` in the bridge)
       floorHook: floorHookCommand(this.ctx.deps.bridgeLauncher ?? defaultBridgeLauncher(), this.ctx.paths.bridgePath),
       // without computer use, the agent and its commands don't share the app's screen and input permissions (macOS)
       ...(computerUse ? {} : { apart: true }),
@@ -1879,7 +1879,7 @@ export class ChatService {
     const threads = this.ctx.s.threads;
     const thread = threads.get(threadId);
     if (!thread) return;
-    // a hidden turn's reply is AppuBot's to read (and its title, tools and settings nobody's)
+    // a hidden turn's reply is Zuby Agent's to read (and its title, tools and settings nobody's)
     const hidden = this.runs.get(threadId)?.hidden;
     if (hidden) {
       if (op.op === 'delta' && op.partType === 'text') {
@@ -2104,7 +2104,7 @@ export class ChatService {
     run.termThrottle.clear();
   }
 
-  /* ------------------------------------------------- parts added by AppuBot */
+  /* ------------------------------------------------- parts added by Zuby Agent */
 
   /** Append a part to the thread's streaming agent message, or to a new 'system' agent message. */
   appendPart(threadId: string, part: Part): { messageId: string; partIndex: number } {
@@ -2188,7 +2188,7 @@ export class ChatService {
    * reaction; and one that came back with nothing puts the bot's reaction on the user's last message (`reactionBack`).
    * It is never asked for NO_REPLY any more, and that word never reaches the chat (`withoutNoReply`): a model asked
    * for it once kept saying it, once in a way the old check let through. An agent that isn't up (closed to save
-   * memory, AppuBot restarted) is started for it as a message would; a busy one answers when its turn ends (the
+   * memory, Zuby Agent restarted) is started for it as a message would; a busy one answers when its turn ends (the
    * constructor's turn listener). A message from the user meanwhile cancels it and takes the reaction along instead
    * (`takeReactionNote`).
    */
@@ -2264,7 +2264,7 @@ export class ChatService {
 
   /* ------------------------------------------- restarting for an update */
 
-  /** Whether a thread has a turn running (AppuBot's own hidden ones aside) or messages waiting. */
+  /** Whether a thread has a turn running (Zuby Agent's own hidden ones aside) or messages waiting. */
   hasWork(threadId: string): boolean {
     const run = this.runs.get(threadId);
     return !!run && ((run.inflight && !run.hidden) || run.queue.length > 0);
@@ -2274,11 +2274,11 @@ export class ChatService {
   hasQueued(threadId: string): boolean { return (this.runs.get(threadId)?.queue.length ?? 0) > 0; }
 
   /**
-   * A turn of AppuBot's own on a thread (a goal's next step): `text` is its prompt, never stored or shown; the bot's
+   * A turn of Zuby Agent's own on a thread (a goal's next step): `text` is its prompt, never stored or shown; the bot's
    * reply shows as its message. No "done" notification.
    */
   ownTurn(threadId: string, text: string): string {
-    // a stopped version, or an AppuBot computer the backend paused, runs nothing of its own
+    // a stopped version, or an Zuby Agent computer the backend paused, runs nothing of its own
     if (this.ctx.s.appUpdate?.stopped) throw new RpcError('update_required', this.ctx.s.appUpdate.stopped.message);
     if (!this.ctx.s.system.cloudWorking()) throw new RpcError('unavailable', t('main.chat.computerPaused'));
     const agentMessageId = newId('msg');
@@ -2289,14 +2289,14 @@ export class ChatService {
     return agentMessageId;
   }
 
-  /** Threads with a turn running or waiting (AppuBot's own hidden turns aside: they give way to anything). */
+  /** Threads with a turn running or waiting (Zuby Agent's own hidden turns aside: they give way to anything). */
   busyThreads(): number {
     let n = 0;
     for (const run of this.runs.values()) if ((run.inflight && !run.hidden) || run.queue.length) n++;
     return n;
   }
 
-  /** Threads with work a restart would stop: the turn running now (not AppuBot's own hidden or greeting turns) and queued messages. */
+  /** Threads with work a restart would stop: the turn running now (not Zuby Agent's own hidden or greeting turns) and queued messages. */
   workToResume(): ResumeThread[] {
     const out: ResumeThread[] = [];
     for (const run of this.runs.values()) {
@@ -2343,7 +2343,7 @@ export class ChatService {
     }
   }
 
-  /** A turn again for a user message already in the thread (one queued when AppuBot restarted). */
+  /** A turn again for a user message already in the thread (one queued when Zuby Agent restarted). */
   private jobFor(msg: Message, botId: string): Job {
     const text = msg.parts.flatMap((p) => (p.type === 'text' ? [p.text] : [])).join('\n');
     const images = msg.parts.flatMap((p) => (p.type === 'image' && p.data ? [{ mimeType: p.mimeType, data: p.data }] : []));
@@ -2358,7 +2358,7 @@ export class ChatService {
 
   /* ------------------------------------------------------- cancel / close */
 
-  /** Every thread's running and queued turns (this version was stopped: AppuBot only updates now). */
+  /** Every thread's running and queued turns (this version was stopped: Zuby Agent only updates now). */
   async cancelAll(): Promise<void> {
     const busy = [...this.runs.values()].filter((r) => r.inflight || r.queue.length).map((r) => r.threadId);
     await Promise.all(busy.map((id) => this.cancel(id).catch((e) => this.ctx.log.warn(`cancelling ${id} failed`, errMsg(e)))));
@@ -2641,7 +2641,7 @@ export class ChatService {
 
   /**
    * A form the agent itself asks the user to fill in (OpenCode's own `question` tool, which a bot may reach for
-   * instead of `ask_user`): it goes to the chat as a question or a form card like AppuBot's own (`agentInput.ts`), and
+   * instead of `ask_user`): it goes to the chat as a question or a form card like Zuby Agent's own (`agentInput.ts`), and
    * the answer goes back under the agent's field ids. Nobody to ask (not a chat's session, a hidden turn), no answer
    * within the hour or the turn ending: `cancel`.
    */
@@ -2670,7 +2670,7 @@ export class ChatService {
     if (this.runs.get(thread.id)?.hidden) return Promise.resolve(pickReject(ask.options) ?? null);
     // a question in a permission request (Antigravity's): asked as one, never answered for the user
     if (ask.question) return this.askAsQuestion(thread, ask);
-    // AppuBot's own tools (asking, reacting, memory, bots) need no approval, nor a new bot's setup (policy.ts)
+    // Zuby Agent's own tools (asking, reacting, memory, bots) need no approval, nor a new bot's setup (policy.ts)
     const job = this.runs.get(thread.id)?.job;
     const tool = ask.bridgeTool ?? ask.title;
     if (isOwnTool(tool) || (job?.quiet && job.via === 'system' && isSetupTool(tool))) {
@@ -2683,7 +2683,7 @@ export class ChatService {
       this.refuseFloor(thread, bot.name, floor, ask.toolCallId);
       return Promise.resolve(pickReject(ask.options) ?? null);
     }
-    // An agent with no permission levels of its own (Cursor, the ACP registry's) is on AppuBot's approvals: its level
+    // An agent with no permission levels of its own (Cursor, the ACP registry's) is on Zuby Agent's approvals: its level
     // answers (`levelAllows`), and what it doesn't let through waits for you
     if (!hasPermissionModes(thread.providerId) && levelAllows(approvalLevel(thread.modeId) ?? 'full', ask.kind, ask.bridgeTool, true)) {
       const allow = pickAllowOnce(ask.options);
@@ -2807,7 +2807,7 @@ export class ChatService {
   }
 
   async shutdown(): Promise<void> {
-    // AppuBot is quitting: nothing queued starts now (an update restart picks it up afterwards)
+    // Zuby Agent is quitting: nothing queued starts now (an update restart picks it up afterwards)
     this.closing = true;
     for (const id of [...this.pending.keys()]) this.resolvePermission(id, null, 'shutdown');
     for (const r of this.runs.values()) this.dropSession(r);

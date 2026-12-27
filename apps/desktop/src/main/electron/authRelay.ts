@@ -1,5 +1,5 @@
 /**
- * Signing an agent in on another computer (your AppuBot computer) from this one, by catching the browser's return
+ * Signing an agent in on another computer (your Zuby Agent computer) from this one, by catching the browser's return
  * here and handing it over. The agent's sign-in, run there, sends the browser back to
  * `http://localhost:<port>/callback` on that computer, where the agent listens. This listens on the same port here,
  * opens the link in this computer's browser (where the person is already signed in to Google, Claude…), takes the one

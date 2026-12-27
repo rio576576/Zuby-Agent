@@ -30,7 +30,7 @@ export interface UsageRecord {
   costUsd?: number;
   /** model calls it stands for (Grok logs a whole turn at once); 1 when absent */
   requests?: number;
-  /** the agent's session it ran in (Claude Code's `sessionId`, a Codex rollout's id): a chat's, when AppuBot started it */
+  /** the agent's session it ran in (Claude Code's `sessionId`, a Codex rollout's id): a chat's, when Zuby Agent started it */
   session?: string;
 }
 

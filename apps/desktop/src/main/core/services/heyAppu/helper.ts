@@ -48,7 +48,7 @@ const appParam = (app: HeyAppuAppRef): Reply => (app.startedAt === undefined ? {
 export interface MacHelperOptions {
   /** the session's clock (default: ms since 1970, the helper's own) */
   clock?: Clock;
-  /** AppuBot's own processes, left out of frames unless the person lets the model see Appu */
+  /** Zuby Agent's own processes, left out of frames unless the person lets the model see Appu */
   ownPids?: number[];
   /**
    * added to the session's stop generations on the way to the helper. The helper keeps the highest stop it was told

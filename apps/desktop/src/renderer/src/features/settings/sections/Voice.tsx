@@ -483,7 +483,7 @@ export function VoiceSection() {
   useEffect(() => { void call('voice.status').then((st) => { if (st) setState({ voice: st }); }); }, []);
 
   if (!settings) return <SectionLoading />;
-  // a computer that reads aloud but hears nothing (your AppuBot computer): its voice alone is here
+  // a computer that reads aloud but hears nothing (your Zuby Agent computer): its voice alone is here
   const speaksOnly = !!status && !status.supported && !!status.speaks;
   if (!status || (!status.supported && !speaksOnly)) {
     return (

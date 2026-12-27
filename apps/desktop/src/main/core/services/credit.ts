@@ -1,14 +1,14 @@
 /**
- * The included Claude credit on an AppuBot Cloud computer, a limited-time launch bonus that
+ * The included Claude credit on an Zuby Agent Cloud computer, a limited-time launch bonus that
  * the backend can end for everyone (`ended`: refused like a used-up month): the backend tells this computer
  * its credit (bootstrap, `/control/state`, every heartbeat answer: `CloudCreditSettings`) and, when it is new, the
  * credit token. This service keeps them (`<dataDir>/cloud-credit.json`, 0600; the token stays in the core and never
- * goes on the wire: `SystemInfo.cloud.credit` carries the amounts alone), offers the agent "AppuBot AI"
+ * goes on the wire: `SystemInfo.cloud.credit` carries the amounts alone), offers the agent "Zuby Agent AI"
  * (`APPUBOT_AI_PROVIDER_ID`: a Claude Code profile with a config folder of its own, so no login of the user's is
  * mixed in) while the credit is on, gives its sessions the environment Claude Code reads a gateway from
  * (`ANTHROPIC_BASE_URL` = the backend's pass-through, `ANTHROPIC_AUTH_TOKEN` = the token, sent as `Authorization:
  * Bearer`; Claude Code's docs: a token in that variable takes precedence over any saved login at once), and, the first
- * time the credit comes, makes AppuBot AI the default agent and moves the bots on plain Claude Code (a fresh
+ * time the credit comes, makes Zuby Agent AI the default agent and moves the bots on plain Claude Code (a fresh
  * computer's default bot, signed in to nothing) onto it, so a new subscriber's bots work with no sign-in at all. The
  * user can switch any bot to their own logins any time. While the plan has no credit (payment on hold, the plan
  * ended: `enabled: false`) the agent stays listed, shown as paused and signed out, and its turns get the backend's
@@ -16,7 +16,7 @@
  *
  * A person's own computer (`deps.cloud` absent) has no plan's credit. It holds credit only during a free Claude day
  * (`promo.ts`: `CloudCreditSettings.promo` set, from `POST /v1/promo/start`): the same agent id, token and
- * environment, but shown as "Claude" under the profile "AppuBot Launch Gift" with one model row, "Claude" (the gift's
+ * environment, but shown as "Claude" under the profile "Zuby Agent Launch Gift" with one model row, "Claude" (the gift's
  * model is never named: `ProviderSpec.oneModel`, every alias of Claude Code's pointed at it), no amounts shown anywhere (`status()` answers none) and no defaults applied here (`PromoService`
  * moves the bots and puts them back); `clear()` takes it all away when the day is over.
  */
@@ -46,7 +46,7 @@ interface StoredCredit {
 export const isAppubotAi = (providerId: string): boolean => providerId === APPUBOT_AI_PROVIDER_ID;
 
 /**
- * AppuBot AI (the launch bonus) runs Sonnet and Haiku at the standard speed only (the backend refuses the rest): a
+ * Zuby Agent AI (the launch bonus) runs Sonnet and Haiku at the standard speed only (the backend refuses the rest): a
  * pick of another model or of fast mode for it is refused here with words for the user, wherever it comes from (the
  * pickers, the bot editor, `update_bot`, Telegram's /model and /fast).
  */
@@ -84,11 +84,11 @@ export class CreditService {
     } catch (e) { this.ctx.log.warn('saving the cloud credit failed', errMsg(e)); }
   }
 
-  /** the AppuBot AI agent is offered: this computer holds a credit token (the plan may be paused meanwhile: `active`) */
+  /** the Zuby Agent AI agent is offered: this computer holds a credit token (the plan may be paused meanwhile: `active`) */
   offered(): boolean { return (!!this.ctx.deps.cloud || !!this.stored?.promo) && !!this.stored?.token && !!this.stored.baseUrl; }
   /** this credit is a free Claude day's (its id), not a plan's */
   promo(): string | undefined { return this.offered() ? this.stored?.promo : undefined; }
-  /** the credit is on and the token is here: the AppuBot AI agent can work */
+  /** the credit is on and the token is here: the Zuby Agent AI agent can work */
   active(): boolean { return this.offered() && !!this.stored?.enabled; }
 
   /** `SystemInfo.cloud.credit`: the amounts, while the plan has credit (never the token) */
@@ -100,20 +100,20 @@ export class CreditService {
   /** the token's fingerprint, for the heartbeat ('' when none: the backend sends the token again) */
   key(): string { return this.stored?.token && this.stored.key ? this.stored.key : ''; }
 
-  /** the config folder the AppuBot AI profile runs with (`CLAUDE_CONFIG_DIR`): made 0700 */
+  /** the config folder the Zuby Agent AI profile runs with (`CLAUDE_CONFIG_DIR`): made 0700 */
   home(): string {
     const dir = join(this.ctx.paths.dataDir, 'profiles', 'claude-code', 'appubot-ai');
     try { mkdirSync(dir, { recursive: true, mode: 0o700 }); } catch { /* exists */ }
     return dir;
   }
 
-  /** the AppuBot AI agent as a provider spec (a profile of Claude Code), or null while this computer never had credit */
+  /** the Zuby Agent AI agent as a provider spec (a profile of Claude Code), or null while this computer never had credit */
   spec(): ProviderSpec | null {
     if (!this.offered()) return null;
     let claude: ProviderSpec | undefined;
     try { claude = this.ctx.runtime.getProviders().find((p) => p.id === 'claude-code' && !p.profile); } catch { claude = undefined; }
     if (!claude) return null;
-    // the launch gift: "Claude" under the profile "AppuBot Launch Gift", one model row named "Claude"
+    // the launch gift: "Claude" under the profile "Zuby Agent Launch Gift", one model row named "Claude"
     if (this.stored?.promo) {
       return {
         id: APPUBOT_AI_PROVIDER_ID, name: PROMO_AGENT_NAME, description: t('main.credit.giftDescription'),
@@ -130,7 +130,7 @@ export class CreditService {
   }
 
   /**
-   * What AppuBot AI's sessions get in their environment (the runtime's `secretEnv`); nothing for any other agent. The
+   * What Zuby Agent AI's sessions get in their environment (the runtime's `secretEnv`); nothing for any other agent. The
    * launch bonus pays for Sonnet and Haiku at the standard speed only (the backend refuses the rest), so Claude Code
    * is kept to them: fast mode off, Haiku when nothing else is picked, and its `opus`/`fable` aliases (a subagent's or
    * a plan mode's pick) run Sonnet instead of failing.
@@ -185,7 +185,7 @@ export class CreditService {
       this.ctx.bus.emit('providers.updated', this.ctx.s.providers.list());
     } else if (nowActive && c.token && c.token !== prev?.token) {
       // a rotated token: the running sessions carry the old one in their environment
-      this.ctx.log.info('cloud credit: a new token; AppuBot AI chats restart with it');
+      this.ctx.log.info('cloud credit: a new token; Zuby Agent AI chats restart with it');
       this.ctx.s.chat.restartAgents((id) => isAppubotAi(id));
     }
     this.ctx.s.system.cloudChanged();
@@ -200,7 +200,7 @@ export class CreditService {
     const wasOffered = this.offered();
     this.save(null);
     if (!wasOffered) return;
-    this.ctx.log.info('credit: the free Claude day’s credit is gone; AppuBot AI is taken away');
+    this.ctx.log.info('credit: the free Claude day’s credit is gone; Zuby Agent AI is taken away');
     this.ctx.s.providers.applyCustom();
     this.ctx.bus.emit('providers.updated', this.ctx.s.providers.list());
   }
@@ -208,17 +208,17 @@ export class CreditService {
   /** the free day's fair-use limit is reached for this account (the backend's word) */
   usedUp(): boolean { return !!this.stored?.promo && !!this.stored.status?.exhausted; }
 
-  /** the launch bonus has ended for everyone (the backend's `ended`): AppuBot AI's turns are refused like a used-up month */
+  /** the launch bonus has ended for everyone (the backend's `ended`): Zuby Agent AI's turns are refused like a used-up month */
   ended(): boolean { return !!this.stored?.enabled && !!this.stored.status?.ended; }
 
   /**
-   * The first time the credit arrives: AppuBot AI becomes the default agent, and the bots on plain Claude Code move
+   * The first time the credit arrives: Zuby Agent AI becomes the default agent, and the bots on plain Claude Code move
    * onto it. Not once the launch bonus has ended (nothing would work on it), and then never later either: a bonus
    * that comes back doesn't move bots the user may have signed in meanwhile.
    */
   private applyDefaultsOnce(): void {
     if (this.stored?.defaultsAppliedAt) return;
-    // OpenCode's free models are the default here (`freeAgent.ts`, the owner's call 2026-11-14): AppuBot AI is a pick away
+    // OpenCode's free models are the default here (`freeAgent.ts`, the owner's call 2026-11-14): Zuby Agent AI is a pick away
     if (this.ctx.s.freeAgent?.adopted()) { this.save({ ...this.stored!, defaultsAppliedAt: Date.now() }); this.ctx.log.info('cloud credit: OpenCode is the default agent here; the defaults are left as they are'); return; }
     if (this.ended()) { this.save({ ...this.stored!, defaultsAppliedAt: Date.now() }); this.ctx.log.info('cloud credit: the launch bonus has ended; the defaults are left as they are'); return; }
     const s = this.ctx.s;
@@ -226,9 +226,9 @@ export class CreditService {
     s.settings.update({ defaultProviderId: APPUBOT_AI_PROVIDER_ID, defaultModelId: model });
     for (const bot of s.bots.list()) {
       if (bot.providerId !== 'claude-code') continue;
-      try { s.bots.update(bot.id, { providerId: APPUBOT_AI_PROVIDER_ID, modelId: model }); } catch (e) { this.ctx.log.warn(`cloud credit: moving ${bot.name} to AppuBot AI failed`, errMsg(e)); }
+      try { s.bots.update(bot.id, { providerId: APPUBOT_AI_PROVIDER_ID, modelId: model }); } catch (e) { this.ctx.log.warn(`cloud credit: moving ${bot.name} to Zuby Agent AI failed`, errMsg(e)); }
     }
     this.save({ ...this.stored!, defaultsAppliedAt: Date.now() });
-    this.ctx.log.info(`cloud credit: AppuBot AI (${model}) is the default agent now`);
+    this.ctx.log.info(`cloud credit: Zuby Agent AI (${model}) is the default agent now`);
   }
 }

@@ -15,7 +15,7 @@ const catalog: CloudCatalog = {
   asOf: now,
 };
 const PLAN = { id: 'pro' as const, name: 'Pro', interval: 'monthly' as const, region: 'us' as const, shape: { cpu: 4, memory: 8, disk: 20 }, price: price(4900, 'month') };
-const machine = { id: 'c', region: 'us' as const, publicUrl: 'https://abc.agent37.app', hostName: 'AppuBot Cloud', recentWakes: [], shape: { cpu: 4, memory: 8, disk: 20 } };
+const machine = { id: 'c', region: 'us' as const, publicUrl: 'https://abc.agent37.app', hostName: 'Zuby Agent Cloud', recentWakes: [], shape: { cpu: 4, memory: 8, disk: 20 } };
 
 function view(over: { state?: string; sub?: Record<string, unknown> | null; account?: Record<string, unknown>; computer?: Record<string, unknown>; machine?: Record<string, unknown> } = {}): CloudAccountView {
   const sub = over.sub === null ? undefined : { status: 'active', plan: 'pro', interval: 'monthly', periodStart: now - 20 * DAY, periodEnd: now + 10 * DAY, cancelAtPeriodEnd: false, ...over.sub };
@@ -70,7 +70,7 @@ describe('words', async () => {
   it('never calls the computer "Cloud" in a phase', () => {
     for (const p of ['signed-out', 'no-plan', 'sold-out', 'provisioning', 'running', 'asleep', 'stopped', 'past-due', 'on-hold', 'ending', 'export-only', 'suspended', 'failed', 'deleted'] as const) {
       const w = phaseWords(p, view(), now);
-      expect(`${w.label} ${w.line}`, p).not.toMatch(/AppuBot Cloud|cloud computer|Settings › Cloud/);
+      expect(`${w.label} ${w.line}`, p).not.toMatch(/Zuby Agent Cloud|cloud computer|Settings › Cloud/);
     }
   });
   it('the plan card: title, shape, price, billing, a scheduled change, the kept disk', () => {

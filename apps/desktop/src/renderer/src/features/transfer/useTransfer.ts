@@ -1,5 +1,5 @@
 /**
- * A transfer from this Mac to the AppuBot computer on screen, as a page holds it: what the Mac could send
+ * A transfer from this Mac to the Zuby Agent computer on screen, as a page holds it: what the Mac could send
  * (`bots.exportable`), the picks, the plan and its run. Settings › Transfer and the cloud computer's first-visit
  * screen (`features/cloud/CloudWelcome.tsx`) both stand on it; the rules are `transferPlan.ts`.
  *
@@ -38,7 +38,7 @@ export interface Transfer {
   allSelected: boolean;
   shared: SharedPick;
   setShared: (next: (s: SharedPick) => SharedPick) => void;
-  /** this Mac's groups (none where the cloud computer has no groups, or this Mac's AppuBot predates them) */
+  /** this Mac's groups (none where the cloud computer has no groups, or this Mac's Zuby Agent predates them) */
   groups: Group[];
   /** the groups on the cloud computer now */
   groupRefs: CloudBotRef[];
@@ -93,7 +93,7 @@ export function useTransfer(o: { only?: (item: ExportableBot) => boolean } = {})
       const msg = errorMessage(e);
       setLoadError(/unknown_method|Unknown method/i.test(msg) ? t('transfer.needsRestartBots') : t('transfer.readBotsFailed', { error: msg }));
     });
-    // this Mac's groups (an AppuBot here from before groups has none to bring)
+    // this Mac's groups (an Zuby Agent here from before groups has none to bring)
     localGateway().call('groups.list', {}).then(setMacGroups, () => setMacGroups([]));
   }, []);
   useEffect(() => { reload(); }, [reload]);

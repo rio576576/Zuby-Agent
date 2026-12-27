@@ -41,7 +41,7 @@ export function useCatalog(providerId: string): AgentCatalog | undefined {
   return c;
 }
 
-/** The models to offer for an agent: its catalog's (AppuBot AI's narrowed to what its credit pays for). */
+/** The models to offer for an agent: its catalog's (Zuby Agent AI's narrowed to what its credit pays for). */
 export function catalogModels(providerId: string, c: AgentCatalog | undefined): SessionModel[] {
   return offeredModels(providerId, c?.models ?? []);
 }

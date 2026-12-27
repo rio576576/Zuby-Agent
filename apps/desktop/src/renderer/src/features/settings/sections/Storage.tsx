@@ -1,4 +1,4 @@
-// Settings › Storage: how much room AppuBot takes on this computer (one figure, a bar split into its
+// Settings › Storage: how much room Zuby Agent takes on this computer (one figure, a bar split into its
 // parts and a row a part: `SpaceHead`, `PartRow`), and how long it keeps chat
 // files and its own logs (`settings.storage`; core `StorageService` deletes what's older, `storage.clean` at once).
 // A row opens what its part holds in place (`StorageList`), to pick and delete there.
@@ -20,7 +20,7 @@ import { useSettingsShown } from '../shown';
 import { SETTINGS_ROW, SETTINGS_ROW_DESCRIPTION, SETTINGS_ROW_TITLE, SectionLoading, SettingRow, SettingsError, SettingsGroup, showInFolderLabel, updateSettings } from './shared';
 import { StorageList } from './StorageList';
 
-/** a part of what AppuBot keeps: the computer's own items, and what this Mac keeps of AppuBot computers */
+/** a part of what Zuby Agent keeps: the computer's own items, and what this Mac keeps of Zuby Agent computers */
 type PartId = StorageItem['id'] | 'cloud';
 interface Part { id: PartId; bytes: number; count?: number; path?: string }
 
@@ -39,7 +39,7 @@ const PARTS: Record<PartId, { title: string; icon: IconComponent; fill: string }
 };
 
 const FILE_DAYS = [0, 30, 90, 180, 365];
-/** how much of each AppuBot computer's pages and files this Mac keeps to show them at once (`cloudCopyMb`) */
+/** how much of each Zuby Agent computer's pages and files this Mac keeps to show them at once (`cloudCopyMb`) */
 const CLOUD_COPY_MB = [250, 500, 1000, 2000, 5000];
 const mbLabel = (mb: number): string => (mb >= 1000 ? t('prefs.storage.gb', { n: mb / 1000 }) : t('prefs.storage.mb', { n: mb }));
 const LOG_DAYS = [7, 14, 30, 90];
@@ -62,7 +62,7 @@ function shareText(bytesOf: number, total: number): string {
 }
 
 /**
- * How much AppuBot keeps, as one figure and one bar split into its parts, the biggest first. The bar is the whole
+ * How much Zuby Agent keeps, as one figure and one bar split into its parts, the biggest first. The bar is the whole
  * (8px, round ends, a 2px gap of the card between parts, a sliver still wide enough to see); it grows in once.
  * Pointing at a part, in the bar or in its row, dims the others.
  */
@@ -108,7 +108,7 @@ function SpaceHead({ parts, total, where, cleanedAt, freedBytes, hot, onHot }: {
 
 /**
  * One part: its colour and icon, what it is, how much, its share, and where it is on this computer. A part with things
- * to pick (all but the AppuBot computers' copies) opens them under it.
+ * to pick (all but the Zuby Agent computers' copies) opens them under it.
  */
 function PartRow({ part, total, hot, onHot, open, listId, onToggle }: {
   part: Part; total: number; hot: PartId | null; onHot: (id: PartId | null) => void; open: boolean; listId: string; onToggle?: () => void;
@@ -229,7 +229,7 @@ export function StorageSection() {
             {LOG_DAYS.map((d) => <option key={d} value={d}>{daysLabel(d)}</option>)}
           </Select>
         </SettingRow>
-        {/* what this Mac keeps of AppuBot computers: only this Mac has such copies (a core from before has no setting) */}
+        {/* what this Mac keeps of Zuby Agent computers: only this Mac has such copies (a core from before has no setting) */}
         {!computer.remote && storage.cloudCopyMb !== undefined ? (
           <SettingRow
             title={t('prefs.storage.keepCloud')}

@@ -1,4 +1,4 @@
-/** Where AppuBot lives outside the app: shared by Settings › About's links and onboarding. */
+/** Where Zuby Agent lives outside the app: shared by Settings › About's links and onboarding. */
 import { siteUrl } from '@appubot/protocol';
 
 /** the site's terms and privacy policy (setup's welcome links them) */
@@ -11,6 +11,6 @@ export const ANDROID_APP_URL = 'https://play.google.com/store/apps/details?id=co
 /** the site's phone downloads: opened on a phone, it offers that phone's store (the account menu's code) */
 export const PHONE_DOWNLOAD_URL = siteUrl('/download#phone');
 
-/** AppuBot's Telegram group for people using it ('' hides its row in Settings › About) */
+/** Zuby Agent's Telegram group for people using it ('' hides its row in Settings › About) */
 export const TELEGRAM_GROUP_URL = 'https://t.me/appubotcom';
 export const TELEGRAM_GROUP_HANDLE = '@appubotcom';

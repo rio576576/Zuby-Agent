@@ -1,7 +1,7 @@
 /**
  * The free agent on every computer (2026-11-14, the owner's call: "preinstall opencode for every be it local and
  * cloud … and set as default"). OpenCode runs a set of models with no account (protocol `freeModels.ts`), so a person
- * with nothing signed in still has a bot that answers. This service, on a person's own computer and on an AppuBot
+ * with nothing signed in still has a bot that answers. This service, on a person's own computer and on an Zuby Agent
  * Cloud one alike:
  *
  *  1. installs OpenCode in the background where none is found (`freeAgentInstall.ts`: no npm, no terminal), at every
@@ -11,8 +11,8 @@
  *  2. switches it on once for people who have it switched off (it used to be off until asked for); a switch turned
  *     off after that stays off;
  *  3. makes it the default once (`adopt`), as the owner chose:
- *     - an AppuBot Cloud computer: the agent for new bots, and every bot that has never been talked to moves onto it
- *       (a new computer's first bot starts there; the included Claude, AppuBot AI, is a pick away; bots already in
+ *     - an Zuby Agent Cloud computer: the agent for new bots, and every bot that has never been talked to moves onto it
+ *       (a new computer's first bot starts there; the included Claude, Zuby Agent AI, is a pick away; bots already in
  *       use stay where they are);
  *     - a person's own computer that isn't set up yet: the same, so setup starts on it;
  *     - a person's own computer already in use: only where it helps. When the agent for new bots can't run (not

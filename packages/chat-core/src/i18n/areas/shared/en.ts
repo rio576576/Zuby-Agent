@@ -161,7 +161,7 @@ export const en = {
   'shared.trail.usedTools_other': 'Used {count} tools',
   'shared.trail.usedToolsLive_one': 'Using a tool',
   'shared.trail.usedToolsLive_other': 'Using {count} tools',
-  // a row of the trail for AppuBot's own tools
+  // a row of the trail for Zuby Agent's own tools
   'shared.trail.lookedForAppTool': 'Looked for the right app tool',
   'shared.trail.lookedForAppToolLive': 'Looking for the right app tool',
   'shared.trail.readAppTool': 'Read how an app tool works',
@@ -259,7 +259,7 @@ export const en = {
   'shared.trail.proposedGoalLive': 'Proposing a goal',
   'shared.trail.finishedGoal': 'Finished its goal',
   'shared.trail.finishedGoalLive': 'Finishing its goal',
-  // a tool of AppuBot's with no words of its own; {tool} is its raw name, like "list skills"
+  // a tool of Zuby Agent's with no words of its own; {tool} is its raw name, like "list skills"
   'shared.trail.usedTool': 'Used {tool}',
   'shared.trail.usedToolLive': 'Using {tool}',
 
@@ -1038,7 +1038,7 @@ export const en = {
   'shared.credit.models.line': 'Downloaded to your computer when you first use voice.',
   'shared.credit.stt': 'Hears what you say.',
   'shared.credit.tts': 'Reads replies aloud.',
-  // what AppuBot uses of each project (names, paths, file names and licence names stay as they are)
+  // what Zuby Agent uses of each project (names, paths, file names and licence names stay as they are)
   'shared.credit.used.synara': 'The chat transcript (turn layout, tool rows, streaming text, durations, table repair), sign-in checks, the Claude model catalog, settings layout and styles, the empty chat\'s animated ASCII background.',
   'shared.credit.used.t3Code': 'Through Synara and Akeru Bot, both built on it; directly: how the Usage page reads Claude Code, Codex, Grok, OpenCode and Pi history and prices it, and how the ⌘K palette matches and ranks what you type. Also how the model picker reads an agent\'s models and effort levels.',
   'shared.credit.used.akeruBot': 'Conversation history and priming, the bot roster, question cards.',
@@ -1060,7 +1060,7 @@ export const en = {
   'shared.credit.used.novnc': 'Showing your Zuby Agent computer\'s screen in the app.',
   'shared.credit.used.electronAndExpo': 'What the desktop app and the phone app are built with.',
 
-  // The launch gift card (launchGift.ts). “AppuBot Launch Gift” is the name a bot's model picker shows: keep it as it is.
+  // The launch gift card (launchGift.ts). “Zuby Agent Launch Gift” is the name a bot's model picker shows: keep it as it is.
   'shared.gift.eyebrow': 'Zuby Agent Launch Gift',
   'shared.gift.steps.launch': 'Support the launch',
   'shared.gift.steps.post': 'Share it',
@@ -1164,7 +1164,7 @@ export const en = {
   'shared.app.noBots': 'No bots',
   'shared.app.someBots': '{count} of {total} bots',
 
-  // AppuBot Cloud (cloud.ts): the cloud computer's plans, team, state and the included Claude credit. "AppuBot", "Claude",
+  // Zuby Agent Cloud (cloud.ts): the cloud computer's plans, team, state and the included Claude credit. "Zuby Agent", "Claude",
   // "ChatGPT", "Claude Code", "Codex", "Vault", "Sonnet", "Haiku" are names: keep them. {price} and {budget} are amounts
   // with their currency ("$49"); {date} is a short date ("3 Dec"); {plan} is a plan's name and interval ("Pro · Monthly").
   'shared.cloud.shape': '{memory} GB RAM · {cpu} vCPU · {disk} GB disk',
@@ -1352,8 +1352,8 @@ export const en = {
   'shared.agentUpdate.failed': 'Couldn\'t update {agent}',
   'shared.agentUpdate.failedBody': 'Try again, or update it the way you installed it.',
 
-  // Importing saved passwords from a CSV file into the Vault (passwordCsv.ts). "Vault" is AppuBot's password store and
-  // "AppuBot" a name: keep both. {count} is already formatted ("1,214").
+  // Importing saved passwords from a CSV file into the Vault (passwordCsv.ts). "Vault" is Zuby Agent's password store and
+  // "Zuby Agent" a name: keep both. {count} is already formatted ("1,214").
   'shared.passwords.notPasswords': 'This doesn’t look like a passwords file. Export your passwords as a CSV file from your browser or password manager, then choose that file.',
   'shared.passwords.tooMany': 'This file has {rows} rows, more than Zuby Agent brings in at once ({max}).',
   'shared.passwords.logins_one': '{count} login',
@@ -1374,7 +1374,7 @@ export const en = {
   'shared.passwords.export.others.app': '1Password, Bitwarden, others',
   'shared.passwords.export.others.steps': 'Export › CSV',
 
-  // Fix your computer (cloudRepair.ts): Update, Recover and Reset for the AppuBot cloud computer. A "copy" is a saved
+  // Fix your computer (cloudRepair.ts): Update, Recover and Reset for the Zuby Agent cloud computer. A "copy" is a saved
   // backup of the computer. {time} is a clock time ("02:10"), {date} a short date ("4 Nov").
   'shared.repair.computerName': 'your Zuby Agent computer',
   'shared.repair.title': 'Fix your computer',
@@ -1460,7 +1460,7 @@ export const en = {
   // for screen readers: {label} is the line above, {reply} the last reply ("✓")
   'shared.routine.nothingNew': '{label}, nothing new',
   'shared.routine.nothingNewReply': '{label}, nothing new ({reply})',
-  // AppuBot's names for an agent's permission modes (the pickers' rows), and the line under each
+  // Zuby Agent's names for an agent's permission modes (the pickers' rows), and the line under each
   'shared.mode.ask': 'Ask',
   'shared.mode.edits': 'Edits',
   'shared.mode.auto': 'Auto',
@@ -1544,7 +1544,7 @@ export const en = {
   'shared.bots.visibility': 'Visibility',
   'shared.bots.visibility.personal': 'Personal',
   'shared.bots.visibility.shared': 'Shared',
-  // first-run setup: where the person heard of AppuBot (X, YouTube and GitHub are shown as their names)
+  // first-run setup: where the person heard of Zuby Agent (X, YouTube and GitHub are shown as their names)
   "onboarding.heard.title": "Where did you hear about Zuby Agent?",
   "onboarding.heard.friend": "A friend",
   "onboarding.heard.search": "Search",

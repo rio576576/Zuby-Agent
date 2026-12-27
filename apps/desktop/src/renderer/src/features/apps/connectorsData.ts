@@ -8,7 +8,7 @@ import { GatewayError, activeComputer, gateway, onActiveComputer, rpc, type Comp
 /*
  * Custom connectors (Settings › Apps): read when the page first shows them, kept current by `connectors.updated` while
  * it is open, and changed through `connectors.*`, which the computer's own window alone may call. They are the
- * on-screen computer's: its bots use them and its file keeps them. A computer whose AppuBot predates them, or that
+ * on-screen computer's: its bots use them and its file keeps them. A computer whose Zuby Agent predates them, or that
  * keeps them from this window (a team member's), says so in place of the list.
  */
 

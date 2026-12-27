@@ -1,7 +1,7 @@
 /**
  * Goals (protocol `GoalSchema`, chat-core `goals.ts`): a bot works toward one on its own in a thread. It proposes the
  * goal itself (`start_goal`, an Allow card: `AgentBridgeService.startGoal`); once allowed, every turn of that thread
- * that ends with the goal still on is followed, `GOAL_GAP_MS` later, by a turn of AppuBot's own whose prompt
+ * that ends with the goal still on is followed, `GOAL_GAP_MS` later, by a turn of Zuby Agent's own whose prompt
  * (`goalPrompt`, never stored) sends the bot on to the next step, until it calls `finish_goal` (done or blocked), or
  * its turns (`maxTurns`) or time (`until`) run out, when it is paused. The user pauses, resumes and stops it from the
  * bar above the composer (`threads.goal`); Stop on the chat pauses it too. A message from the user meanwhile runs as
@@ -28,7 +28,7 @@ export class GoalsService {
 
   constructor(private ctx: CoreCtx) {
     this.off.push(ctx.s.chat.onTurnCompleted((e) => { try { this.turnEnded(e); } catch (err) { ctx.log.warn('goal step failed', errMsg(err)); } }));
-    // goals still on when AppuBot stopped carry on once it's up
+    // goals still on when Zuby Agent stopped carry on once it's up
     this.boot = setTimeout(() => {
       for (const t of this.ctx.s.threads.list({ limit: 100_000 })) if (t.goal?.status === 'active') this.schedule(t.id, 0);
     }, GOAL_RESUME_MS);
@@ -151,7 +151,7 @@ export class GoalsService {
       const g = this.ctx.s.threads.get(threadId)?.goal;
       if (!g || g.status !== 'active' || this.ctx.s.chat.hasWork(threadId)) return;
       try { this.ctx.s.chat.ownTurn(threadId, goalPrompt(g)); } catch (e) {
-        // AppuBot can't run turns now (a stopped version, a paused computer): the goal waits, paused, for the user
+        // Zuby Agent can't run turns now (a stopped version, a paused computer): the goal waits, paused, for the user
         this.ctx.log.warn(`goal turn for ${threadId} failed to start`, errMsg(e));
         this.save(threadId, { ...g, status: 'paused', note: t('main.goals.couldntCarryOn'), updatedAt: Date.now() });
       }

@@ -11,7 +11,7 @@ import HeyAppuCore
 /// mode, of one app. Each frame is checked by the change gate (a whole grid of luma points), so an unchanged screen
 /// sends only a heartbeat a second; a changed one goes out at most four times a second with the rectangle that
 /// changed. Password fields are blacked out before a frame is encoded, and a frame that can't be made safe is held,
-/// never sent (SecureFields). Every frame says when its pixels were on screen. AppuBot's own windows are left out
+/// never sent (SecureFields). Every frame says when its pixels were on screen. Zuby Agent's own windows are left out
 /// unless the person lets the model see them.
 final class SessionStream: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Sendable {
     static let lock = NSLock()
@@ -275,7 +275,7 @@ func screenWindows() -> [ScreenWindow] {
 /// session's frames, as `frame` events ({meta, jpeg}); `held` and `released` say when frames stop and start again
 /// because a password field couldn't be hidden. Without `display_id`, the display under the pointer. With `private`,
 /// only that app, bound to its process instance: cropped to its windows (8 points around), black outside them, and no
-/// frame at all while it shows no window. `exclude_pids`: AppuBot's own processes, left out unless `see_appu`. A start
+/// frame at all while it shows no window. `exclude_pids`: Zuby Agent's own processes, left out unless `see_appu`. A start
 /// with the same parameters while the stream runs leaves it running (`already`).
 func cmdHeyAppuStreamStart(_ p: Params) throws -> Any {
     guard #available(macOS 13.0, *) else { throw HelperError("unsupported", "Hey Appu's frames need macOS 13") }

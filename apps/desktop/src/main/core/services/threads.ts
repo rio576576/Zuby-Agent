@@ -250,7 +250,7 @@ export class ThreadsService {
 
   /** One thread's messages, a page from the newest backwards (`threads.messages`, for phones on older builds). */
   /**
-   * Once per computer: titles the agent made from AppuBot's own memory turns before they stopped renaming threads
+   * Once per computer: titles the agent made from Zuby Agent's own memory turns before they stopped renaming threads
    * (`Thread.memoryTurns`), like "Appu Memory Summary". A title about memory that nothing the user wrote in the thread
    * mentions goes back to "New thread", and the thread stops taking the agent's titles, which would bring it back
    * when the chat resumes. No thread is hidden or removed.

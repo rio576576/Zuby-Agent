@@ -10,14 +10,14 @@ const at = (iso: string) => Date.parse(iso);
 const r = (o: Partial<CloudRepair>): CloudRepair => ({ id: 'rep', kind: 'update', state: 'queued', startedAt: NOW, updatedAt: NOW, notes: [], ...o });
 
 describe('Fix your computer words', () => {
-  it('each action says what it keeps and one note, calls the computer "your AppuBot computer", never "Cloud"', () => {
+  it('each action says what it keeps and one note, calls the computer "your Zuby Agent computer", never "Cloud"', () => {
     for (const k of REPAIR_KINDS) {
       const o = REPAIR_OPTIONS[k];
       expect(o.keeps.length).toBeGreaterThan(0);
       expect(o.note).toMatch(/^Running work /);
       expect(JSON.stringify(o)).not.toMatch(/\bCloud\b|system itself/);
     }
-    expect(FIX_DESCRIPTION).toMatch(/your AppuBot computer/);
+    expect(FIX_DESCRIPTION).toMatch(/your Zuby Agent computer/);
     expect(REPAIR_OPTIONS.reset.danger).toBe(true);
     // the home folder is the instance's own disk: Update and Recover keep what was installed in it
     for (const k of ['update', 'recover'] as const) expect(REPAIR_OPTIONS[k].keeps).toContain('Apps and tools you installed in your home folder');
@@ -35,7 +35,7 @@ describe('Fix your computer words', () => {
     expect(repairFraction(r({ state: 'done' }))).toBe(1);
     expect(repairFraction(r({ state: 'queued' }))).toBeGreaterThan(0);
     expect(repairStateText('backing-up')).toBe('Pausing your bots and saving a copy');
-    expect(repairHeadline(r({ kind: 'recover', state: 'rebuilding' }))).toBe('Recovering your AppuBot computer');
+    expect(repairHeadline(r({ kind: 'recover', state: 'rebuilding' }))).toBe('Recovering your Zuby Agent computer');
     expect(repairHeadline(r({ kind: 'reset', state: 'failed' }))).toBe('Reset didn’t finish');
     expect(repairActive(r({ state: 'starting' }))).toBe(true);
     expect(repairActive(r({ state: 'done' }))).toBe(false);

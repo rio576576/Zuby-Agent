@@ -81,12 +81,12 @@ describe('runtime against fake ACP agent', () => {
     expect(fake?.auth).toBeUndefined();
   }, 30000);
 
-  it('keeps AppuBot AI (the launch bonus) to Sonnet and Haiku, with no fast mode; the same agent elsewhere lists everything', async () => {
+  it('keeps Zuby Agent AI (the launch bonus) to Sonnet and Haiku, with no fast mode; the same agent elsewhere lists everything', async () => {
     runtime = makeRuntime();
     runtime.setProviders([
       { id: 'fake', name: 'Fake', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1' } },
       // the user's own claude CLI the adapter drives, so the test needs no Claude Code installed
-      { id: APPUBOT_AI_PROVIDER_ID, name: 'AppuBot AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
+      { id: APPUBOT_AI_PROVIDER_ID, name: 'Zuby Agent AI', command: '$node', args: [FAKE], env: { FAKE_CLAUDE: '1', CLAUDE_CODE_EXECUTABLE: process.execPath } },
     ]);
     const plain = await runtime.createSession({ providerId: 'fake', cwd: dir });
     expect(plain.models.map((m) => m.id).sort()).toEqual(['claude-fable-5-1', 'claude-sonnet-4-6', 'default', 'haiku', 'opus', 'sonnet']);
@@ -134,7 +134,7 @@ describe('runtime against fake ACP agent', () => {
     const info = await runtime.createSession({ providerId: 'fake', cwd: dir });
     expect(info.id).toMatch(/^fake-/);
     expect(info.state).toBe('ready');
-    // an agent without permission levels of its own is on AppuBot's four levels: none saved is Full access
+    // an agent without permission levels of its own is on Zuby Agent's four levels: none saved is Full access
     expect(info.modes.map((m) => m.id)).toEqual(['default', 'acceptEdits', 'auto', 'bypassPermissions']);
     expect(info.currentModeId).toBe('bypassPermissions');
     expect(info.models).toEqual([{ id: 'fast', name: 'Fast model' }, { id: 'smart', name: 'Smart model', description: 'slower' }]);
@@ -363,7 +363,7 @@ describe('runtime against fake ACP agent', () => {
     expect(m.currentEffortId).toBeUndefined();
   }, 30000);
 
-  it("keeps an agent on AppuBot's approvals on a mode that asks at every level, Full access too", async () => {
+  it("keeps an agent on Zuby Agent's approvals on a mode that asks at every level, Full access too", async () => {
     runtime = makeRuntime();
     const said = async (id: string) => {
       ops = [];

@@ -24,7 +24,7 @@ import { IS_MAC } from './platform';
  *    stylesheet over tokens.css and kept here so the next start's first frame has them
  *  - the shape of controls (index.css `.ab-pill`): `round`, pills and circles (the default), or `squircle`, the
  *    rounded squares from before → html[data-shape]
- *  - the theme (themes/messages.css): `messages`, a messaging app's look (the default), or `classic`, AppuBot's
+ *  - the theme (themes/messages.css): `messages`, a messaging app's look (the default), or `classic`, Zuby Agent's
  *    original → html[data-theme]; it works in light and dark, which stay the colour scheme's (settings.theme)
  * useThemeSync (lib/theme.ts) sets data-glass on boot from the platform; useAppearance runs after it and only
  * forces "off" when the user or the system asked for it, so the platform default still wins otherwise.
@@ -105,7 +105,7 @@ export interface Appearance {
   chatBackground: ChatBackground;
   /** how much the page's colour lies over it, DIM_MIN..DIM_MAX */
   chatBackgroundDim: number;
-  /** the person's own picture drawn as dots in AppuBot's inks; off unless turned on ('1' saved) */
+  /** the person's own picture drawn as dots in Zuby Agent's inks; off unless turned on ('1' saved) */
   chatBackgroundDither: boolean;
 }
 

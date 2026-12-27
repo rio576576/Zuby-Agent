@@ -1,6 +1,6 @@
 /**
- * This computer's install id for the AppuBot account: the machine's own id (macOS IOPlatformUUID, Windows MachineGuid,
- * Linux /etc/machine-id), hashed with an AppuBot prefix, so it stays the same across reinstalls and never reveals the
+ * This computer's install id for the Zuby Agent account: the machine's own id (macOS IOPlatformUUID, Windows MachineGuid,
+ * Linux /etc/machine-id), hashed with an Zuby Agent prefix, so it stays the same across reinstalls and never reveals the
  * machine id itself. It goes only with a sign-in (`POST /v1/auth/token`), where the backend hashes it again and counts
  * the free hour and the trial once per device; it is never shown. Where the machine id can't be read, a random id kept
  * in `<dataDir>/install-id.json` stands in.

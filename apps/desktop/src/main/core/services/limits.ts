@@ -8,7 +8,7 @@
  * OpenCode Console connection's key first, as OpenCode sends it), Grok's `_x.ai/billing` extension method (a
  * handshake-only process of Grok's: `runtime.extMethod`), Cursor's and Kimi's own usage requests with the token
  * their CLIs keep, Google Antigravity's answer to `/usage` (a session of its own, 1.4.1+: older ones would run a
- * model turn on it), the AppuBot AI credit (`CreditService`). Live, for free: Claude Code's `rate_limit_event`s ride
+ * model turn on it), the Zuby Agent AI credit (`CreditService`). Live, for free: Claude Code's `rate_limit_event`s ride
  * every session's usage updates (`ChatService` → `noteRateLimit`), and Codex writes the bucket a turn used into its
  * rollout (`noteTurnEnd` reads the newest line). API-key logins, Bedrock and Vertex have no plan limits:
  * `unavailable`, and the pickers show nothing for them.
@@ -299,7 +299,7 @@ export class LimitsService {
     this.ticker.unref?.();
   }
 
-  /** the agents whose limits are worth reading: installed and on, of a kind that has plan limits, or AppuBot AI */
+  /** the agents whose limits are worth reading: installed and on, of a kind that has plan limits, or Zuby Agent AI */
   private candidates(scope: LoginScope): Provider[] {
     let list: Provider[] = [];
     try { list = this.ctx.s.providers.list(scope); } catch (e) { this.ctx.log.warn('limits: providers', errMsg(e)); }

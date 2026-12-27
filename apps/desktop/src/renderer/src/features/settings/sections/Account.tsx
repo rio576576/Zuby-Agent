@@ -26,7 +26,7 @@ import { ACCOUNT_COMPUTERS_TITLE, ACCOUNT_YOU_TITLE, FIX_COMPUTER_TITLE, setting
 import { SectionLoading, SettingRow, SettingsEmptyState, SettingsGroup } from './shared';
 
 /*
- * Settings › Account (the redesign, PROPOSAL.md §3.2): who you are (the email, Sign out), your computers (the AppuBot
+ * Settings › Account (the redesign, PROPOSAL.md §3.2): who you are (the email, Sign out), your computers (the Zuby Agent
  * computer with Awake / Asleep, each team's, this Mac by its own name), each with a Manage that holds Fix your computer (Update /
  * Recover / Reset) and nothing else, then the ways to the plan (Billing) and to what was used (the Usage
  * page). No "Download my bots" (owner's call, 2026-11-07). Delete account sits under Sign out, asked first, only

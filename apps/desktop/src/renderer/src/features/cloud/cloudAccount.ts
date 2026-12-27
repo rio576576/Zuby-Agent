@@ -1,5 +1,5 @@
 /**
- * The window's side of AppuBot Cloud's account: the Mac's `cloudAccount.*` methods (protocol cloud.ts
+ * The window's side of Zuby Agent Cloud's account: the Mac's `cloudAccount.*` methods (protocol cloud.ts
  * `CloudGatewayMethods`, always on this Mac's own gateway, never the cloud's), the view they answer kept in a small
  * store, and the actions Settings › Cloud and the switcher take (sign in, buy, billing, start, desktop, export,
  * delete). The browser does the paying and signing in; the app only opens the links the Mac's core hands it.
@@ -31,7 +31,7 @@ export function cloudCall<K extends CloudMethod>(method: K, params: MethodParams
  * address, its pinned key, the device token the Mac's pairing got); null while this Mac isn't paired with it.
  */
 export function cloudConnection(team?: string): Promise<CloudConnection | CloudServerConnection | null> {
-  // one of the person's servers has no public address: its room on AppuBot Connect instead
+  // one of the person's servers has no public address: its room on Zuby Agent Connect instead
   const server = serverOfSlot(team);
   if (server) return cloudCall('cloudAccount.serverConnection', { computer: server });
   return cloudCall('cloudAccount.connection', target(team));
@@ -47,7 +47,7 @@ export const busyKey = (key: string, team?: string): string => (team ? `${key}:$
 
 export interface CloudStore {
   view: CloudAccountView | null;
-  /** false: this Mac's AppuBot has no cloud account (`unknown_method`): nothing about the cloud shows */
+  /** false: this Mac's Zuby Agent has no cloud account (`unknown_method`): nothing about the cloud shows */
   supported: boolean | null;
   loading: boolean;
   /** actions in flight, by name (their buttons spin) */

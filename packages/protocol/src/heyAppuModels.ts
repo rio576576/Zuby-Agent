@@ -65,7 +65,7 @@ const LOCAL_PROVIDERS = new Set(['ollama', 'lmstudio']);
 /**
  * The company a pick sends the screen to (consent is per company), as the desktop's planners and fast checks name it;
  * null when no screen leaves this computer (a local server, or a pick with no fast path). Automatic (no pick) is
- * AppuBot AI: Anthropic. A custom model server is its provider key unless the caller knows it runs on this computer.
+ * Zuby Agent AI: Anthropic. A custom model server is its provider key unless the caller knows it runs on this computer.
  */
 export function heyAppuCompany(providerId: string | undefined, modelId?: string, opts: { localServer?: boolean } = {}): string | null {
   if (!providerId || providerId === APPUBOT_AI_PROVIDER_ID) return 'Anthropic';

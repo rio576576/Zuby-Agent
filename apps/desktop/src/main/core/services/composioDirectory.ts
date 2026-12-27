@@ -23,7 +23,7 @@ export interface ListedDirectory {
 export const HIDDEN_TOOLKITS: ReadonlySet<string> = new Set(['test_app', 'composio']);
 
 /**
- * Why an app can't be connected through AppuBot ("Composio for You" only connects what Composio runs a sign-in for):
+ * Why an app can't be connected through Zuby Agent ("Composio for You" only connects what Composio runs a sign-in for):
  * `needs-setup` wants an auth config of the developer's own at Composio, `not-offered` isn't in Composio for You,
  * `retired` is gone. Read off Composio's answer to starting a connection (scripts/composio-unavailable.mts keeps the
  * list in composioUnavailable.json; the app reads the same answers when someone presses Add).

@@ -8,7 +8,7 @@
  * `.zen-fold-rail`, `.zen-fold-tail`, `.zen-fold-item` and its states, the `zen-fold-*`, `zen-step-*`, `zen-rail-grow`,
  * `zen-branch-draw` and `zen-thinking-pulse` keyframes, and their reduced-motion rules).
  *
- * Changed for AppuBot: the classes are `wt-*`; colours come from AppuBot's `--ab-fg` and `--ab-content` (MonoCode's
+ * Changed for AppuBot: the classes are `wt-*`; colours come from Zuby Agent's `--ab-fg` and `--ab-content` (MonoCode's
  * `--color-content` and `--color-background-base`) with MonoCode's own percentages; the fold's rail sits under the
  * bot's 16px avatar (7px in, where MonoCode's sits 23px in under a 14px icon inside 16px of padding); the tones of
  * the rows (MonoCode's `text-content/50` and friends) are classes here; a running row has no spinner.

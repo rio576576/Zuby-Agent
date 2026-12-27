@@ -223,7 +223,7 @@ describe('apps on their own servers', () => {
     expect(url.searchParams.get('scope')).toBe('things offline_access');
     expect(url.searchParams.get('redirect_uri')).toBe(`http://127.0.0.1:${core.gateway.port}/apps/signed-in`);
     expect(vendor.registered).toHaveLength(1);
-    expect(vendor.registered[0]).toMatchObject({ client_name: 'AppuBot', redirect_uris: [`http://127.0.0.1:${core.gateway.port}/apps/signed-in`] });
+    expect(vendor.registered[0]).toMatchObject({ client_name: 'Zuby Agent', redirect_uris: [`http://127.0.0.1:${core.gateway.port}/apps/signed-in`] });
     expect((await owner.call('apps.status')).pending).toEqual([PAYPAL]);
 
     // a return nobody started changes nothing

@@ -1,4 +1,4 @@
-/* The splash while AppuBot starts: the app icon itself comes alive (its eyes blink and look about, the tile breathes
+/* The splash while Zuby Agent starts: the app icon itself comes alive (its eyes blink and look about, the tile breathes
    and hops a little) instead of a spinner. Drawn from make-icon.mjs's geometry: the tile's three orange tones and the
    two tall white pill eyes. Reduced motion: it stays still. */
 .splash-appu {

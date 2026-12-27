@@ -75,8 +75,8 @@ export function builtinInstallHint(id: string, platform: NodeJS.Platform = proce
 }
 
 /**
- * The agents AppuBot knows: Claude Code and Codex through their bundled ACP adapters, which drive the user's own
- * `claude` / `codex` (`adapterCli`: AppuBot doesn't ship those, so they install like any agent's CLI), the others
+ * The agents Zuby Agent knows: Claude Code and Codex through their bundled ACP adapters, which drive the user's own
+ * `claude` / `codex` (`adapterCli`: Zuby Agent doesn't ship those, so they install like any agent's CLI), the others
  * through their own CLI's ACP mode (each CLI's own ACP command). Order is the order the app lists them in.
  */
 export const BUILTIN_PROVIDERS: ProviderSpec[] = [
@@ -105,7 +105,7 @@ export const BUILTIN_PROVIDERS: ProviderSpec[] = [
   { id: 'cursor', name: 'Cursor', description: "Cursor's agent CLI. Uses your Cursor account.", command: 'cursor-agent', args: ['acp'], env: {}, icon: 'mouse-pointer', builtin: true, enabled: false, installHint: builtinInstallHint('cursor') },
   { id: 'grok', name: 'Grok', description: "xAI's Grok Build agent. Uses your Grok account or XAI_API_KEY.", command: 'grok', args: ['--permission-mode', 'default', 'agent', '--no-leader', 'stdio'], env: {}, icon: 'zap', builtin: true, enabled: false, installHint: builtinInstallHint('grok') },
   { id: 'copilot', name: 'GitHub Copilot', description: "GitHub's Copilot CLI. Uses your GitHub account's Copilot plan.", command: 'copilot', args: ['--acp'], env: {}, icon: 'github', builtin: true, enabled: false, installHint: builtinInstallHint('copilot') },
-  // The free agent (protocol `freeModels.ts`): on by default, since its free models need no account. AppuBot installs
+  // The free agent (protocol `freeModels.ts`): on by default, since its free models need no account. Zuby Agent installs
   // it itself (the desktop's `freeAgentInstall.ts`).
   { id: 'opencode', name: 'OpenCode', description: FREE_AGENT_DESCRIPTION, command: 'opencode', args: ['acp'], env: {}, icon: 'terminal', builtin: true, enabled: true, installHint: builtinInstallHint('opencode') },
 ];
@@ -129,11 +129,11 @@ export function resendsModel(spec: Pick<ProviderSpec, 'id' | 'command'>): boolea
 }
 
 /**
- * The approval levels AppuBot offers per agent, in picker order (protocol `APPROVAL_LEVELS`), with its own wording:
+ * The approval levels Zuby Agent offers per agent, in picker order (protocol `APPROVAL_LEVELS`), with its own wording:
  * Ask, Edits, Auto and Full access. Claude Code's own modes are these levels (`default`, `acceptEdits`, `auto`,
  * `bypassPermissions`; its plan stays hidden), and so are Codex's (`read-only`, `workspace-write`, `agent`, its
- * "Auto review", and `agent-full-access`). Every other agent gets `APPROVAL_MODES`, which AppuBot applies itself
- * (`AgentSession`, ChatService's approvals). Whatever the level, AppuBot's floor (protocol `neverAllowed`) refuses the
+ * "Auto review", and `agent-full-access`). Every other agent gets `APPROVAL_MODES`, which Zuby Agent applies itself
+ * (`AgentSession`, ChatService's approvals). Whatever the level, Zuby Agent's floor (protocol `neverAllowed`) refuses the
  * few commands no level allows. Saved chats and bots on a hidden mode move to Auto (`toOfferedMode`).
  */
 const ASK = { id: 'default', name: 'Ask', description: 'Asks before it changes anything' };
@@ -142,8 +142,8 @@ const AUTO = { id: 'auto', name: 'Auto', description: 'Asks only when unsure' };
 const FULL = { id: 'bypassPermissions', name: 'Full access', description: 'Never asks' };
 /**
  * The levels of an agent whose own modes aren't permission levels (Cursor's Agent / Plan / Ask, Gemini's default /
- * yolo…). The agent stays on a mode that asks (`agentModeFor`), so every action reaches AppuBot, which answers by the
- * level: Ask lets reads, searches and its own conversational tools through; Edits file edits too; Auto AppuBot's
+ * yolo…). The agent stays on a mode that asks (`agentModeFor`), so every action reaches Zuby Agent, which answers by the
+ * level: Ask lets reads, searches and its own conversational tools through; Edits file edits too; Auto Zuby Agent's
  * other tools too (computer use, but not running app tools, which acts in the user's accounts), so it still asks
  * before commands; Full access everything. Stored as Claude Code's ids, like Settings' default.
  */
@@ -178,7 +178,7 @@ export function toOfferedMode(providerId: string, modeId: string | undefined): s
 }
 
 /**
- * `modeId` of `providerId` as AppuBot's own level, stored as Claude Code's id (`default`, `acceptEdits`, `auto`,
+ * `modeId` of `providerId` as Zuby Agent's own level, stored as Claude Code's id (`default`, `acceptEdits`, `auto`,
  * `bypassPermissions`): what a bot keeps when it moves to another agent (`toOfferedMode` then makes it that agent's own).
  */
 export function permissionChoice(providerId: string, modeId: string | undefined): string | undefined {
@@ -187,7 +187,7 @@ export function permissionChoice(providerId: string, modeId: string | undefined)
   return offered ? LEVEL_MODE_ID[level ?? 'auto'] : undefined;
 }
 
-/** The modes to show for `providerId`: its own levels (only those the agent reports), else AppuBot's `APPROVAL_MODES`. */
+/** The modes to show for `providerId`: its own levels (only those the agent reports), else Zuby Agent's `APPROVAL_MODES`. */
 export function providerModes(providerId: string, modes: SessionMode[]): SessionMode[] {
   const allowed = PROVIDER_MODES[providerBase(providerId)];
   if (!allowed) return APPROVAL_MODES.map((m) => ({ ...m }));
@@ -205,8 +205,8 @@ function isSideMode(m: SessionMode): boolean {
 }
 
 /**
- * The agent's own mode to put it on for AppuBot's level (`APPROVAL_MODES`), or undefined to leave it where it is.
- * Every level keeps it on a mode that asks, Full access too: whatever it does then reaches AppuBot, whose floor no
+ * The agent's own mode to put it on for Zuby Agent's level (`APPROVAL_MODES`), or undefined to leave it where it is.
+ * Every level keeps it on a mode that asks, Full access too: whatever it does then reaches Zuby Agent, whose floor no
  * level lifts, and Full access answers yes to the rest. Off a no-questions mode it goes back to the one it started
  * on (else its first plain one); any other mode stays.
  */
@@ -218,7 +218,7 @@ export function agentModeFor(modes: SessionMode[], currentId: string | undefined
 }
 
 /**
- * Built-ins AppuBot no longer ships (Gemini CLI, Qwen Code, Goose, Kimi). Their saved switches are dropped and bots on
+ * Built-ins Zuby Agent no longer ships (Gemini CLI, Qwen Code, Goose, Kimi). Their saved switches are dropped and bots on
  * them move to the default agent (the desktop's ProvidersService.migrateRetired).
  */
 export const RETIRED_PROVIDER_IDS: readonly string[] = ['gemini', 'qwen', 'goose', 'kimi'];
@@ -274,8 +274,8 @@ export const adapterCliEnv = (providerId: string): string | undefined => ADAPTER
 /**
  * The user's own CLI for an agent run through a bundled adapter: one set in its env (`CLAUDE_CODE_EXECUTABLE`,
  * `CODEX_PATH`), else the one on PATH (the Claude Agent SDK spawns it without a shell: on Windows an npm install's
- * `claude.cmd` becomes its cli.js, which the SDK runs with node). AppuBot doesn't ship them, so without one the agent
- * isn't installed: undefined. Null for an agent without an adapter of AppuBot's.
+ * `claude.cmd` becomes its cli.js, which the SDK runs with node). Zuby Agent doesn't ship them, so without one the agent
+ * isn't installed: undefined. Null for an agent without an adapter of Zuby Agent's.
  */
 export async function adapterCli(spec: ProviderSpec, baseEnv: NodeJS.ProcessEnv = process.env): Promise<string | undefined | null> {
   const cli = ADAPTER_CLI[providerBase(spec.id)];
@@ -285,14 +285,14 @@ export async function adapterCli(spec: ProviderSpec, baseEnv: NodeJS.ProcessEnv 
   const found = await resolveExecutable(cli.name);
   if (!found) return undefined;
   if (cli.name === 'claude') return directExecutable(found) || found;
-  // a shim that runs an `.exe` (the one AppuBot writes for a Codex it installed): the program itself
+  // a shim that runs an `.exe` (the one Zuby Agent writes for a Codex it installed): the program itself
   const shim = /\.(cmd|bat)$/i.test(found) ? cmdShimTarget(found) : undefined;
   return shim && 'exe' in shim ? shim.exe : found;
 }
 
 /**
  * Claude Code connects to MCP servers in the background and builds the first turn's prompt without the ones still
- * starting, so a bot's first turn could go without AppuBot's tools. Off, it waits for them
+ * starting, so a bot's first turn could go without Zuby Agent's tools. Off, it waits for them
  * (up to its connect timeout) before the first turn.
  */
 export const CLAUDE_MCP_BLOCKING = { MCP_CONNECTION_NONBLOCKING: 'false' } as const;
@@ -315,17 +315,17 @@ export async function providerRuntimeEnv(spec: ProviderSpec, baseEnv: NodeJS.Pro
 /**
  * What a session of this agent starts with beyond plain ACP (`_meta` on session/new, load and resume): Claude Code
  * gets the built-in model catalog as extra picker rows (protocol `claudeSessionSettings`), so it lists the older versions
- * too, not only each family's newest (AppuBot AI: only the Sonnet and Haiku ones). `sessionSettings` are switches of
- * Claude Code's own settings the caller starts the session with (`CreateSessionOptions.sessionSettings`); what AppuBot
- * sets itself wins over them. `floorHook`: the command line of AppuBot's floor hook (the bridge's `--floor-hook`).
+ * too, not only each family's newest (Zuby Agent AI: only the Sonnet and Haiku ones). `sessionSettings` are switches of
+ * Claude Code's own settings the caller starts the session with (`CreateSessionOptions.sessionSettings`); what Zuby Agent
+ * sets itself wins over them. `floorHook`: the command line of Zuby Agent's floor hook (the bridge's `--floor-hook`).
  * `options`: more of Claude Code's session options (`Hands.start`).
  */
 export function providerSessionMeta(spec: ProviderSpec, sessionSettings?: Record<string, boolean>, floorHook?: string, options?: Record<string, unknown>): Record<string, unknown> | undefined {
   if (providerBase(spec.id) !== 'claude-code') return undefined;
-  // AppuBot AI (the launch bonus) pays for Sonnet and Haiku only, each at its own context window: the older Fable and
+  // Zuby Agent AI (the launch bonus) pays for Sonnet and Haiku only, each at its own context window: the older Fable and
   // Opus rows aren't added, nor a model's row for a wider window
   const settings = spec.id === APPUBOT_AI_PROVIDER_ID ? claudeSessionSettings((model) => creditModelAllowed(model) && !model.endsWith(']')) : claudeSessionSettings();
-  // AppuBot's floor as a pre-tool hook: Claude Code runs it before every shell command, in Auto and Bypass too
+  // Zuby Agent's floor as a pre-tool hook: Claude Code runs it before every shell command, in Auto and Bypass too
   const hooks = floorHook ? { hooks: { PreToolUse: [{ matcher: 'Bash|PowerShell', hooks: [{ type: 'command', command: floorHook, timeout: 10 }] }] } } : {};
   return { claudeCode: { options: { ...options, settings: { ...sessionSettings, ...settings, ...hooks } } } };
 }
@@ -348,7 +348,7 @@ export function nodeRunEnv(): Record<string, string> {
 }
 
 /**
- * How to run a provider's own CLI for login checks and logout: the user's `claude` / `codex` for an agent AppuBot runs
+ * How to run a provider's own CLI for login checks and logout: the user's `claude` / `codex` for an agent Zuby Agent runs
  * through its adapter (`adapterCli`), the agent's command for the rest. Undefined when there is none.
  */
 export async function providerCli(spec: ProviderSpec, _nodeExecutable: string): Promise<CliInvocation | undefined> {
@@ -378,8 +378,8 @@ export function withLogin(st: ProviderStatus, login: Login | undefined, canLogOu
 
 /**
  * Key logins a built-in agent takes beyond what its adapter advertises, so a device with no terminal (a phone on an
- * AppuBot Cloud computer) can still sign it in: Claude Code reads `CLAUDE_CODE_OAUTH_TOKEN` (the token
- * `claude setup-token` prints on any computer) and `ANTHROPIC_API_KEY` from its environment, which AppuBot gives it at
+ * Zuby Agent Cloud computer) can still sign it in: Claude Code reads `CLAUDE_CODE_OAUTH_TOKEN` (the token
+ * `claude setup-token` prints on any computer) and `ANTHROPIC_API_KEY` from its environment, which Zuby Agent gives it at
  * every start (`RuntimeHooks.secretEnv`). Codex signs in with its device code (`codex login --device-auth`) instead.
  */
 export function builtinKeyLogins(providerId: string): ProviderStatus['authMethods'] {
@@ -408,12 +408,12 @@ const ACCOUNT_LOGINS: Record<string, LoginMethod> = {
   opencode: { id: 'opencode-login', name: 'Model provider account', description: 'Sign in to a model provider of your own (OpenCode asks which).', kind: 'terminal' },
 };
 
-/** A built-in agent's account login (`ACCOUNT_LOGINS`), or undefined for one AppuBot doesn't build in. */
+/** A built-in agent's account login (`ACCOUNT_LOGINS`), or undefined for one Zuby Agent doesn't build in. */
 export function builtinAccountLogin(providerId: string): LoginMethod | undefined {
   return ACCOUNT_LOGINS[providerBase(providerId)];
 }
 
-/** Every login AppuBot gives a built-in agent by itself: its account first, then its key logins. */
+/** Every login Zuby Agent gives a built-in agent by itself: its account first, then its key logins. */
 export function builtinLogins(providerId: string): ProviderStatus['authMethods'] {
   const account = builtinAccountLogin(providerId);
   return [...(account ? [account] : []), ...builtinKeyLogins(providerId)];

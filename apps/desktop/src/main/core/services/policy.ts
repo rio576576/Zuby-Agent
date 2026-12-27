@@ -2,14 +2,14 @@
  * Picking an answer among a permission request's options. The bot's approval level decides what is asked (ChatService
  * `levelAllows`; the floor, protocol `neverAllowed`, refuses a few commands at every level), and every ask waits for the
  * user. The exceptions are
- * AppuBot's own tools for talking with the user and managing bots (`OWN_TOOLS`: an approval for "Ask you" or a 👍
+ * Zuby Agent's own tools for talking with the user and managing bots (`OWN_TOOLS`: an approval for "Ask you" or a 👍
  * would only get in the way; what gives a bot more power waits for the user's "Allow" inside update_bot/create_bot),
  * finding app tools and reading their inputs (`apps_search`, `apps_tool_schemas`: running them, `apps_execute`, asks
  * like any action), the Vault's tools (`vault_fill`/`vault_key` ask the user's "Allow" themselves, the first time an
  * item is used in a chat), the Dashboard's tools (a card's refresh, a URL or a command, runs only once the user allowed it on
  * the card itself, DashboardService), the tools that use the user's own computer from another (`desktop_*`: that computer's level
  * for the bot decides, and asks the user's "Allow" in the chat itself when it says so), the tools for the user's own devices
- * (`use_device`: AppuBot Cloud decides by the device's setting and the bot's level, and asks the same way), and, while a new bot sets itself up (its first, quiet turn), saving a skill too (`SETUP_TOOLS`).
+ * (`use_device`: Zuby Agent Cloud decides by the device's setting and the bot's level, and asks the same way), and, while a new bot sets itself up (its first, quiet turn), saving a skill too (`SETUP_TOOLS`).
  */
 import type { PermissionRequest } from '@appubot/protocol';
 
@@ -28,7 +28,7 @@ export const pickReject = (options: Option[]): string | undefined => pickOption(
 export const pickAllowOnce = (options: Option[]): string | undefined => pickOption(options, ['allow_once', 'allow_always']);
 
 /**
- * AppuBot's own tools a new bot uses to set itself up (ChatService.greet's turn): asking the user, its memory, its own
+ * Zuby Agent's own tools a new bot uses to set itself up (ChatService.greet's turn): asking the user, its memory, its own
  * settings and skills. Nothing that touches the Mac beyond the bot's own folder; another bot's settings still wait for
  * the user's "Allow" inside `update_bot` itself.
  */
@@ -42,7 +42,7 @@ export function bridgeTool(title: string): string | undefined {
 
 /** `tool`: the bridge tool's own name (`ask_user`, PermissionAsk.bridgeTool) or a raw tool title (`mcp__appubot__ask_user`). */
 export const isSetupTool = (tool: string): boolean => SETUP_TOOLS.has(bridgeTool(tool) ?? tool);
-/** AppuBot's own conversational and bot-managing tools, approved without asking (see above). */
+/** Zuby Agent's own conversational and bot-managing tools, approved without asking (see above). */
 export const isOwnTool = (tool: string): boolean => OWN_TOOLS.has(bridgeTool(tool) ?? tool);
 /** Bridge tools that act in the user's accounts (sending, posting, deleting through their apps): never approved for them on "Approve for me". */
 export const actsInAccounts = (tool: string): boolean => (bridgeTool(tool) ?? tool) === 'apps_execute';

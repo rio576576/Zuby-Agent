@@ -1,5 +1,5 @@
 /**
- * Phone notifications that arrive with the app closed: each notice a phone should hear about goes to the AppuBot
+ * Phone notifications that arrive with the app closed: each notice a phone should hear about goes to the Zuby Agent
  * Connect relay (`POST /push`), which sends it through Firebase Cloud Messaging. The relay only takes requests signed
  * with this computer's Connect identity (made on first use, Connect on or off: pushing needs no tunnel).
  *
@@ -283,7 +283,7 @@ export class PushService {
   }
 
   private async postTo(url: string, body: string): Promise<{ status: number; json: unknown; retryAfter?: number }> {
-    // the relay pass: the hosted relay sends pushes only for an AppuBot account's computers
+    // the relay pass: the hosted relay sends pushes only for an Zuby Agent account's computers
     const ticket = await this.ctx.s.connect.relayPass().catch(() => null);
     if (!this.nonce) {
       const n = await this.fetch(url, { method: 'GET' });

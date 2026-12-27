@@ -6,7 +6,7 @@ import { getState, setState, useStore } from './store';
 const overlayUp = (conn: string): boolean => conn === 'closed' || conn === 'unauthorized';
 
 /**
- * Main asks before AppuBot quits (the tray's Quit, Dock › Quit): QuitDialog in ModalHost shows it. Without an ack
+ * Main asks before Zuby Agent quits (the tray's Quit, Dock › Quit): QuitDialog in ModalHost shows it. Without an ack
  * (the splash or the connection overlay is up) main asks with a native dialog instead.
  */
 export function useQuitPrompt(): void {

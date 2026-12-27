@@ -1,5 +1,5 @@
 /**
- * The person's own devices (Settings › Devices) for an agent that runs on an AppuBot Cloud computer: which there are
+ * The person's own devices (Settings › Devices) for an agent that runs on an Zuby Agent Cloud computer: which there are
  * (`agent.devices.list`) and one thing done on one of them (`agent.devices.use`). Whose they are and whether the person
  * is asked first is decided there, as for a bot the cloud itself runs. Offered only where the gateway answers the list.
  */

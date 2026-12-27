@@ -18,7 +18,7 @@ describe('the deny corpus', () => {
     expect(refused).toEqual([]);
   });
 
-  it('applies AppuBot\'s own floor', () => {
+  it('applies Zuby Agent\'s own floor', () => {
     expect(denyText('rm -rf /')).toBeDefined();
     expect(denyText('rm -rf /Users/me', '/Users/me')).toBeDefined();
   });

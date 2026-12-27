@@ -214,7 +214,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
 export function scrubBotText(s: string, opts: BotFileScrubOptions = {}): string {
   let out = s;
   for (const p of [...(opts.paths ?? [])].filter((p) => p.trim().length > 1).sort((a, b) => b.length - a.length)) {
-    out = out.replace(new RegExp(escapeRe(p), 'g'), '~/AppuBot');
+    out = out.replace(new RegExp(escapeRe(p), 'g'), '~/Zuby Agent');
   }
   for (const re of SECRET_PATTERNS) {
     out = out.replace(re, (...m: unknown[]) => {

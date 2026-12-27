@@ -353,7 +353,7 @@ export function BotPanel() {
             )}
           </Row>
         ) : null}
-        {/* macOS hasn't let AppuBot see and control the screen yet: a row like the others, its value the way to allow it */}
+        {/* macOS hasn't let Zuby Agent see and control the screen yet: a row like the others, its value the way to allow it */}
         {COMPUTER_USE && computerAllowed && bot.computerUse && accessMissing ? (
           <Row label={t('bots.panel.macAccess')}>
             <button

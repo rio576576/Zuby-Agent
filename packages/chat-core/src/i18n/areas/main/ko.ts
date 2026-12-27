@@ -145,7 +145,7 @@ export default {
   'telegram.routines.none': '{name}에게는 아직 루틴이 없습니다. “평일 9시마다 뉴스를 보내 줘”처럼 부탁해 보세요.',
   'telegram.routines.pause': '일시 정지',
   'telegram.routines.resume': '재개',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent이 다시 시도합니다.',
   'telegram.error.tokenElsewhere': '이 Telegram 봇은 다른 Zuby Agent 컴퓨터에 연결되어 있습니다. 먼저 그곳에서 연결을 해제한 다음 여기서 연결하세요.',
   'telegram.error.noPublicUrl': '이 컴퓨터의 Zuby Agent Cloud 주소를 기다리는 중입니다.',
@@ -612,7 +612,7 @@ export default {
   'main.github.noKeygen': '이 컴퓨터에 ssh-keygen이 설치되어 있지 않아 SSH 키를 만들 수 없습니다.',
   'main.github.sshDir': '~/.ssh를 만들 수 없습니다: {error}',
   'main.github.keyFailed': 'SSH 키를 만들 수 없습니다: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': '지금은 Zuby Agent Connect가 가득 찼습니다. 계속 시도합니다.',
   'main.connect.relayBusy': '지금은 Zuby Agent Connect가 바쁩니다. 계속 시도합니다.',
   'main.connect.rateLimited': 'Zuby Agent Connect가 이 컴퓨터에 속도를 늦춰 달라고 요청했습니다. 곧 다시 시도합니다.',
@@ -658,7 +658,7 @@ export default {
   'main.deviceLogin.noToken': '{name}이(가) 토큰을 출력하지 않았습니다. 로그인을 다시 시작하세요.',
   'main.deviceLogin.tokenRefused': '{name}이(가) 토큰을 받지 않았습니다.',
   'main.deviceLogin.keepFailed': '토큰을 저장할 수 없습니다: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': '먼저 Zuby Agent에 로그인하세요.',
   'main.cloudAccount.manageElsewhere': 'Zuby Agent 계정은 휴대폰이나 컴퓨터의 Zuby Agent에서 관리하세요.',
   'main.cloudAccount.signInFailed': 'Zuby Agent 로그인이 끝나지 않았습니다: {error}',
@@ -678,7 +678,7 @@ export default {
   'main.authReturn.notThisSignIn': '그 주소는 이 로그인의 것이 아닙니다. 다시 시작하고 마지막 페이지의 주소를 붙여 넣으세요.',
   'main.authReturn.refused': '에이전트가 이 로그인을 받지 않았습니다({status}). 다시 시작하세요.',
   'main.authReturn.ended': '이 로그인은 이미 끝났습니다. 다시 시작하세요.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Zuby Agent 컴퓨터는 이 방식으로 파일을 빌려주지 않습니다.',
   'main.macLink.loopback': '이 컴퓨터는 자기 자신에게만 응답하도록 설정되어 있어(설정 › 기기) 다른 곳에서 파일에 접근할 수 없습니다.',
   'main.macLink.connectOff': '이 컴퓨터에서 Zuby Agent Connect가 꺼져 있습니다(설정 › 기기). Zuby Agent 컴퓨터가 이 파일에 접근할 수 있도록 켜세요.',

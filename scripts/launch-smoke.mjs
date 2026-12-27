@@ -3,7 +3,7 @@
  * Launch smoke for CI on macOS, Windows and Linux: starts the built desktop app (`npx electron .` in apps/desktop, an
  * isolated dev-harness instance), then through its gateway checks the platform it reports, makes a bot and its
  * workspace (CLAUDE.md, AGENTS.md, MEMORY.md, `.agents/skills` → `.claude/skills`), and runs a whole agent turn with
- * the fake ACP agent (packages/agent-runtime/test/fake-agent.mjs, started by AppuBot like any agent: `node` found on
+ * the fake ACP agent (packages/agent-runtime/test/fake-agent.mjs, started by Zuby Agent like any agent: `node` found on
  * PATH, a process tree to stop). Needs `pnpm -C packages/mcp-bridge build` and `pnpm -C apps/desktop build` first;
  * on Linux run it under `xvfb-run -a`.
  * Usage: npx tsx scripts/launch-smoke.mjs [--timeout 120]
@@ -85,7 +85,7 @@ try {
   if (readdirSync(skills).join() !== readdirSync(join(bot.workspace, '.claude', 'skills')).join()) fail('.agents/skills does not show .claude/skills');
   const claude = readFileSync(join(bot.workspace, 'CLAUDE.md'), 'utf8');
   const machine = process.platform === 'darwin' ? 'Mac' : process.platform === 'win32' ? 'PC' : 'computer';
-  if (!claude.includes(`the user's own ${machine} through AppuBot`)) fail(`CLAUDE.md doesn't name this ${machine}`);
+  if (!claude.includes(`the user's own ${machine} through Zuby Agent`)) fail(`CLAUDE.md doesn't name this ${machine}`);
 
   client.on('permission.requested', (req) => {
     const opt = req.options.find((o) => o.kind === 'allow_once') ?? req.options[0];

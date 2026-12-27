@@ -1,6 +1,6 @@
 /**
  * Setup's parts: the top row (a round Back on the left, the stage dots in the middle, Skip on the right), a display
- * headline and one plain line, the page's one clear action (a wide button in AppuBot's orange) with a quiet second one
+ * headline and one plain line, the page's one clear action (a wide button in Zuby Agent's orange) with a quiet second one
  * under it. Every step is drawn from these, so they all sit in the same places.
  */
 import { createContext, useContext, type ReactNode } from 'react';
@@ -76,7 +76,7 @@ export interface StepAction {
   autoFocus?: boolean;
 }
 
-/** The page's main action: a wide button in AppuBot's orange. */
+/** The page's main action: a wide button in Zuby Agent's orange. */
 export function Cta({ title, onClick, icon, mark, loading, disabled, variant = 'accent', autoFocus }: StepAction) {
   const off = disabled || loading;
   return (

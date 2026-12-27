@@ -5,7 +5,7 @@ import { PairingView } from './PairingView';
 import { machineParams, useT } from '../../lib/i18n';
 
 /**
- * Pairing a phone with this Mac: the QR and code (PairingView). A remote computer (your AppuBot computer, a team's)
+ * Pairing a phone with this Mac: the QR and code (PairingView). A remote computer (your Zuby Agent computer, a team's)
  * is paired from the phone itself, through the account it signs in to: a code from this window would carry that
  * computer's own addresses, which no phone can reach.
  */

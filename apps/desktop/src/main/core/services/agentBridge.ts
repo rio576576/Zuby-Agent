@@ -130,7 +130,7 @@ export class AgentBridgeService {
   open(a: AgentContext, q: { question: string; options: string[]; form?: QuestionForm }, timeoutSec: number, hooks?: PendingQuestion['onSubmit'] | OpenHooks): Promise<QuestionOutcome | null> {
     const bot = this.bot(a);
     const { onSubmit, onOpen } = typeof hooks === 'function' ? { onSubmit: hooks, onOpen: undefined } : hooks ?? {};
-    // a hidden turn (AppuBot asking what to remember) never shows in the chat: nobody is there to answer
+    // a hidden turn (Zuby Agent asking what to remember) never shows in the chat: nobody is there to answer
     if (this.ctx.s.chat.isHiddenTurn(a.threadId)) return Promise.resolve(null);
     const questionId = newId('q');
     const part: QuestionPart = { type: 'question', questionId, question: q.question, options: q.options, ...(q.form ? { form: q.form } : {}) };
@@ -277,12 +277,13 @@ export class AgentBridgeService {
   /** `src="/Users/…/chart.png"` (or file://, or a CSS url()) → a data: URL, for files under home or temp, images only. */
   private async embedLocalImages(html: string): Promise<string> {
     const found = new Map<string, string>();
-    const PATH = /(src\s*=\s*["']|url\(\s*["']?)((?:file:\/\/)?\/[^"')\s]+|[A-Za-z]:\\[^"')]+)/g;
+    const PATH = /(src\s*=\s*["']|url\(\s*["']?)((?:file:\/\/)?\/[^"')]+|[A-Za-z]:\\[^"')]+)/g;
     let total = 0;
     for (const m of html.matchAll(PATH)) {
       const raw = m[2]!;
       if (found.has(raw)) continue;
-      let p = raw.startsWith('file://') ? decodeURIComponent(raw.slice(7)) : raw;
+      const path = raw.trimEnd();
+      let p = path.startsWith('file://') ? decodeURIComponent(path.slice(7)) : path;
       try { p = this.ctx.s.files.checkDeliverablePath(p); } catch { continue; }
       const mime = mimeFromName(p);
       if (!mime.startsWith('image/')) continue;
@@ -547,7 +548,7 @@ export class AgentBridgeService {
 
   /**
    * The bot proposes a goal to work on by itself in this chat (\`start_goal\`): an Allow card with the objective and
-   * its turns, which the user may change before allowing it; once allowed AppuBot keeps the bot going after each turn
+   * its turns, which the user may change before allowing it; once allowed Zuby Agent keeps the bot going after each turn
    * (\`GoalsService\`). One goal at a time per chat; none in a group's thread.
    */
   async startGoal(a: AgentContext, p: MethodParams<'agent.goal.start'>): Promise<MethodResult<'agent.goal.start'>> {

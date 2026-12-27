@@ -13,7 +13,7 @@ import { brainComputerView, loadSandbox, sandboxGone, sandboxStopped } from '../
 import { cloudSays, type CloudWordsKey } from './cloudWords';
 
 /*
- * The screen of your AppuBot computer (or a team's), one connection for every view of it in this window: the side
+ * The screen of your Zuby Agent computer (or a team's), one connection for every view of it in this window: the side
  * panel's small preview (Computer tab) and the full-screen viewer (`DesktopView`). A view asks for it with
  * `wantScreen(key, {full, team, screen})` (`screen`: a bot's own screen on the computer, by the bot's id; one screen at a
  * time, the full viewer's choice first) and lets go with `releaseScreen(key)`; nobody wanting it for `RELEASE_GRACE_MS`

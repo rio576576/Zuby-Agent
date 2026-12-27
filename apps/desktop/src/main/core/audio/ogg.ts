@@ -147,7 +147,7 @@ export interface MuxOptions {
 const PACKETS_PER_PAGE = 50;
 
 /**
- * Opus packets as an Ogg file: the OpusHead page, the OpusTags page (vendor "AppuBot", no comments), then the audio
+ * Opus packets as an Ogg file: the OpusHead page, the OpusTags page (vendor "Zuby Agent", no comments), then the audio
  * on pages of up to 50 packets (or 255 segments), each granule the samples so far plus pre-skip, the last one EOS.
  */
 export function muxOggOpus(packets: Uint8Array[], o: MuxOptions): Uint8Array {

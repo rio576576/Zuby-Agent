@@ -186,7 +186,7 @@ function MoreButton({ rule, on }: { rule: RailRule; on: boolean }) {
 }
 
 /**
- * Who is using AppuBot, at the rail's foot: their picture (or initials) filling the button's circle, signed in; else a person. Its
+ * Who is using Zuby Agent, at the rail's foot: their picture (or initials) filling the button's circle, signed in; else a person. Its
  * name is in the tooltip; filled while its menu, Settings or Billing is open. A click or a right-click opens the account menu (accountMenu.ts `accountMenuItems`): Sign in
  * and Create account while signed out; signed in, the plan's Upgrade and Invite where they apply, the account and
  * Billing, and Log out last. A blue dot on it, and on the menu's Support, while a reply waits in the support chat. How

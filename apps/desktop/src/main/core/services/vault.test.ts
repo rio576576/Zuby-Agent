@@ -1,6 +1,6 @@
 /**
  * The Vault: items kept for this user only with their secrets sealed, never on the wire (but to the owner's Show),
- * and bots using them without seeing them: a secret typed by AppuBot as a masked step, an API key in a private file,
+ * and bots using them without seeing them: a secret typed by Zuby Agent as a masked step, an API key in a private file,
  * each item's first use in a chat after the user's "Allow".
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -199,7 +199,7 @@ describe('vault', () => {
   it('asks for a missing item on a card in the chat: its secrets go straight into the Vault, never to the bot', async () => {
     const v = core.services.vault;
     const bridge = core.services.agentBridge;
-    // a card's fields are AppuBot's own; a phone may pick or decline but not type a secret in
+    // a card's fields are Zuby Agent's own; a phone may pick or decline but not type a secret in
     let asked = nextQuestion();
     const req = v.request(ctx(), { kind: 'login', name: 'GST portal', site: 'gst.gov.in', reason: 'To file GSTR-3B.' });
     let q = await asked;

@@ -1,5 +1,5 @@
 /**
- * Transfer: copying bots, their memory and skills, and the Mac's own shared skills from this Mac to an AppuBot computer
+ * Transfer: copying bots, their memory and skills, and the Mac's own shared skills from this Mac to an Zuby Agent computer
  * (the person's own or a team's). One way only: the Mac packs (`bots.exportable` says what it has and how big,
  * `bots.export` with `include` packs only what was picked, `skills.getShared` reads a shared skill), the desktop app
  * carries each bundle over the cloud's end-to-end channel and the cloud unpacks it with the `bots.import` it has
@@ -74,7 +74,7 @@ export type SharedSkillText = z.infer<typeof SharedSkillTextSchema>;
 /** a bundle the desktop carries at once (the gateway's `/api/files` takes 512 MB) */
 export const TRANSFER_BUNDLE_MAX = 500 * 1024 * 1024;
 
-/** the biggest upload a computer takes at once: the gateway's `/api/files` and AppuBot Connect's channel alike */
+/** the biggest upload a computer takes at once: the gateway's `/api/files` and Zuby Agent Connect's channel alike */
 export const UPLOAD_MAX = 512 * 1024 * 1024;
 /**
  * what a computer from before `SystemInfo.transfer` takes: its channel refused a request body over 300 MB (every cloud

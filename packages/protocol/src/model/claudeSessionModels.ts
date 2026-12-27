@@ -1,12 +1,12 @@
 /**
  * Claude Code's models for the pickers, from the bundled catalog and the list a session of Claude Code reports.
  *
- * AppuBot drives Claude Code through its ACP adapter, which switches models by the ids its own session lists
+ * Zuby Agent drives Claude Code through its ACP adapter, which switches models by the ids its own session lists
  * (`opus`, `claude-fable-5-2[1m]`, `claude-opus-4-6` …). So every catalog model the session lists is routed to that id
  * (`routes`), a catalog model the session doesn't list is left out (this install or account can't run it), and a
  * model the session lists that the catalog doesn't know is added with the levels the session reported for it. Before
- * any session has listed anything the whole catalog stands in. A profile of Claude Code and AppuBot AI use the same
- * catalog (`keep` narrows AppuBot AI's to what its credit pays for).
+ * any session has listed anything the whole catalog stands in. A profile of Claude Code and Zuby Agent AI use the same
+ * catalog (`keep` narrows Zuby Agent AI's to what its credit pays for).
  */
 import { ProviderDriverKind, type ServerProviderModel } from './contracts';
 import {
@@ -96,7 +96,7 @@ function withoutAlias(catalog: ClaudeModelCatalog, alias: string): ClaudeModelCa
 export function claudeSessionModels(input: {
   /** the models a session listed (none: no session has been read yet) */
   readonly rows: ReadonlyArray<ClaudeSessionRow>;
-  /** which of them the agent may run (AppuBot AI: the ones its credit pays for) */
+  /** which of them the agent may run (Zuby Agent AI: the ones its credit pays for) */
   readonly keep?: ((model: string) => boolean) | undefined;
   readonly effortCapSources?: ReadonlyArray<ClaudeEffortCapSource> | undefined;
   readonly catalog?: ClaudeModelCatalog | undefined;

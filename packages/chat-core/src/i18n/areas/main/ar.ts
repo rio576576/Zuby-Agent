@@ -155,7 +155,7 @@ export default {
   'telegram.routines.none': 'ليس لدى {name} أي روتين بعد. اطلب منه واحدًا، مثل «كل يوم عمل في التاسعة أرسل لي الأخبار».',
   'telegram.routines.pause': 'إيقاف مؤقت',
   'telegram.routines.resume': 'استئناف',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} سيحاول Zuby Agent مجددًا.',
   'telegram.error.tokenElsewhere': 'روبوت Telegram هذا متصل بكمبيوتر Zuby Agent آخر. افصله هناك أولًا، ثم صِله هنا.',
   'telegram.error.noPublicUrl': 'بانتظار عنوان Zuby Agent Cloud لهذا الكمبيوتر.',
@@ -627,7 +627,7 @@ export default {
   'main.github.noKeygen': 'ssh-keygen غير مثبّت على هذا الكمبيوتر، لذا لا يمكنه إنشاء مفتاح SSH.',
   'main.github.sshDir': 'تعذّر إنشاء ~/.ssh: {error}',
   'main.github.keyFailed': 'تعذّر إنشاء مفتاح SSH: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect ممتلئ الآن. سيواصل المحاولة.',
   'main.connect.relayBusy': 'Zuby Agent Connect مشغول الآن. سيواصل المحاولة.',
   'main.connect.rateLimited': 'طلب Zuby Agent Connect من هذا الكمبيوتر التمهّل. سيحاول مجددًا بعد قليل.',
@@ -688,7 +688,7 @@ export default {
   'main.deviceLogin.noToken': 'لم يطبع {name} أي رمز. ابدأ تسجيل الدخول من جديد.',
   'main.deviceLogin.tokenRefused': 'لم يقبل {name} الرمز.',
   'main.deviceLogin.keepFailed': 'تعذّر الاحتفاظ بالرمز: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'سجّل الدخول إلى Zuby Agent أولًا.',
   'main.cloudAccount.manageElsewhere': 'أدر حسابك في Zuby Agent من تطبيق Zuby Agent على هاتفك أو كمبيوترك.',
   'main.cloudAccount.signInFailed': 'لم يكتمل تسجيل الدخول إلى Zuby Agent: {error}',
@@ -708,7 +708,7 @@ export default {
   'main.authReturn.notThisSignIn': 'هذا العنوان لا يخص تسجيل الدخول هذا. ابدأه من جديد والصق العنوان الذي انتهت إليه صفحته الأخيرة.',
   'main.authReturn.refused': 'لم يقبل الوكيل تسجيل الدخول هذا ({status}). ابدأه من جديد.',
   'main.authReturn.ended': 'انتهى تسجيل الدخول هنا بالفعل. ابدأه من جديد.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'لا يُعير كمبيوتر Zuby Agent ملفاته بهذه الطريقة.',
   'main.macLink.loopback': 'هذا الكمبيوتر مضبوط ليرد على نفسه فقط (الإعدادات › الأجهزة)، لذا لا يستطيع أي شيء آخر الوصول إلى ملفاته.',
   'main.macLink.connectOff': 'Zuby Agent Connect متوقف على هذا الكمبيوتر (الإعدادات › الأجهزة). فعّله ليتمكن كمبيوتر Zuby Agent الخاص بك من الوصول إلى هذه الملفات.',

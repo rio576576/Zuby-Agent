@@ -1,6 +1,6 @@
 /**
  * The pictures a bot gets, as JPEG, where Electron's nativeImage isn't there (this bench runs the core under Node, as an
- * AppuBot Cloud computer does): sharp on a worker thread, waited for in place, because the core's ImageCodec is
+ * Zuby Agent Cloud computer does): sharp on a worker thread, waited for in place, because the core's ImageCodec is
  * synchronous. sharp is loaded from SHARP_DIR (a node_modules folder with it) or by name; without it the codec answers
  * null and pictures go out as PNG, as they came.
  */

@@ -46,7 +46,7 @@ const LID_STATUS: Partial<Record<PowerStatus['lidClosed'], string>> = {
 /**
  * How lid mode works here: macOS switches system sleep off (pmset, after the Mac's password once); Windows sets the
  * power plan's lid action to "Do nothing" and its sleep timer to never, and puts both back afterwards; Linux holds a
- * systemd-logind lock while AppuBot runs.
+ * systemd-logind lock while Zuby Agent runs.
  */
 const OS_KEY = IS_MAC ? 'mac' : PLATFORM === 'win32' ? 'win' : 'linux';
 
@@ -113,7 +113,7 @@ export function GeneralSection() {
       {/* the page's first card, under its title: the app's language, then how it starts and stays up */}
       <SettingsGroup>
         <LanguageRow />
-        {/* opening at login is this app's own, also with an AppuBot computer on screen (it used to be hidden there,
+        {/* opening at login is this app's own, also with an Zuby Agent computer on screen (it used to be hidden there,
             so someone who works only in the cloud couldn't change it) */}
         {mac ? <StartupRow remote={computer.remote} /> : null}
         {/* the cloud computer never sleeps on its own terms: no power or lid settings there */}
@@ -126,7 +126,7 @@ export function GeneralSection() {
 }
 
 /**
- * What AppuBot puts on this computer's screen outside its window (main's electron/floatingViews.ts): push to talk and
+ * What Zuby Agent puts on this computer's screen outside its window (main's electron/floatingViews.ts): push to talk and
  * its shortcut, the bots at the top of the screen and on which screens, the dock and its edge. This Mac's own settings, whichever computer
  * is on screen. A shortcut another app holds says so, since a press of it would do nothing.
  */
@@ -186,7 +186,7 @@ function OnScreenGroup() {
 
 function StartupRow({ remote }: { remote: boolean }) {
   const t = useT();
-  // this Mac's own setting (lib/thisMac.ts); with an AppuBot computer on screen the routines run there, so the line
+  // this Mac's own setting (lib/thisMac.ts); with an Zuby Agent computer on screen the routines run there, so the line
   // says what opening at login is for here
   const on = useMacSetting((s) => s.launchAtLogin as boolean | undefined, undefined);
   if (on === undefined) return null;

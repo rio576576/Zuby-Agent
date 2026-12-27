@@ -1,10 +1,10 @@
 /**
  * Custom connectors (Settings › Apps › Custom connectors): MCP servers the person adds themselves. A remote one is
  * reached at its address over streamable HTTP or SSE, with the headers they gave and, when the server asks for one,
- * the standard MCP sign-in (`mcpRemote.ts`: the server names its authorization server, AppuBot registers itself,
- * PKCE, refresh tokens). A local one is a command AppuBot starts on this computer and talks to over stdio.
+ * the standard MCP sign-in (`mcpRemote.ts`: the server names its authorization server, Zuby Agent registers itself,
+ * PKCE, refresh tokens). A local one is a command Zuby Agent starts on this computer and talks to over stdio.
  *
- * AppuBot is the MCP client here, not the agents: the bridge every agent already loads offers each connector's tools
+ * Zuby Agent is the MCP client here, not the agents: the bridge every agent already loads offers each connector's tools
  * that are switched on, to the bots allowed to use it (`agent.connectors.tools`, named `<connector>__<tool>`), and runs
  * them through this service (`agent.connectors.call`). So every agent gets them the same way, a switched-off tool or a
  * bot that isn't allowed never sees it, and no header, variable or token reaches an agent, its config files or a log.
@@ -375,7 +375,7 @@ export class ConnectorsService {
   async signIn(id: string): Promise<{ redirectUrl: string }> {
     const c = this.stored(id);
     if (c.transport === 'stdio' || !c.url) throw new RpcError('invalid_params', t('main.connectors.localNoSignIn'));
-    // an AppuBot Cloud computer has no browser of the person's for the sign-in to come back to
+    // an Zuby Agent Cloud computer has no browser of the person's for the sign-in to come back to
     if (this.ctx.deps.cloud) throw new RpcError('unsupported', t('main.connectors.signInOnComputer'));
     let at: RemoteSignIn | null;
     try { at = await this.api.signIn(c.url); }
@@ -537,7 +537,7 @@ export class ConnectorsService {
     if (live.link) return live.link;
     const c = this.stored(id);
     const job = (async (): Promise<Link> => {
-      const client = new Client({ name: 'AppuBot', version: this.ctx.deps.version }, { capabilities: {} });
+      const client = new Client({ name: 'Zuby Agent', version: this.ctx.deps.version }, { capabilities: {} });
       live.stderr = '';
       const transport = await this.transportFor(c, live);
       try { await withTimeout(client.connect(transport, { timeout: CONNECT_TIMEOUT_MS }), CONNECT_TIMEOUT_MS + 1_000, 'connecting'); }
@@ -591,7 +591,7 @@ export class ConnectorsService {
       await this.drop(id);
       const now = this.all().find((x) => x.id === id);
       if (!now) return;
-      // a server that wants a sign-in AppuBot can do: say so, rather than an error
+      // a server that wants a sign-in Zuby Agent can do: say so, rather than an error
       if (now.transport !== 'stdio' && /401|Unauthorized|sign-in ended/i.test(`${errMsg(e)} ${String((e as { code?: unknown }).code ?? '')}`) && !now.headers.some((h) => /^authorization$/i.test(h.name))) {
         const at = await this.api.signIn(now.url!).catch(() => null);
         if (at) {
@@ -649,14 +649,14 @@ export class ConnectorsService {
     const fail = (text: string) => ({ content: [{ type: 'text' as const, text }], isError: true });
     if (!found) return fail(`There's no connector tool called ${name}. It may have been removed: the tools you have are the ones listed now.`);
     const { c, tool } = found;
-    if (!botMayUse(c.bots, botId)) return fail(`This bot isn't allowed to use ${c.name}. The user can allow it in AppuBot → Settings → Apps.`);
-    if (c.off.includes(tool)) return fail(`${tool} is switched off for ${c.name}. The user can switch it on in AppuBot → Settings → Apps.`);
+    if (!botMayUse(c.bots, botId)) return fail(`This bot isn't allowed to use ${c.name}. The user can allow it in Zuby Agent → Settings → Apps.`);
+    if (c.off.includes(tool)) return fail(`${tool} is switched off for ${c.name}. The user can switch it on in Zuby Agent → Settings → Apps.`);
     for (let attempt = 0; ; attempt++) {
       let link: Link;
       try { link = await this.link(c.id); }
       catch (e) {
         const live = this.liveOf(c.id);
-        if ((e as { signIn?: boolean }).signIn) { live.status = 'signIn'; this.emit(); return fail(`${c.name}'s sign-in ended: ask the user to sign in again in AppuBot → Settings → Apps.`); }
+        if ((e as { signIn?: boolean }).signIn) { live.status = 'signIn'; this.emit(); return fail(`${c.name}'s sign-in ended: ask the user to sign in again in Zuby Agent → Settings → Apps.`); }
         live.status = 'error';
         live.error = plainReason(e, c, live.stderr);
         this.emit();

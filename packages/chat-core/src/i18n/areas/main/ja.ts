@@ -145,7 +145,7 @@ export default {
   'telegram.routines.none': '{name}にはまだルーティンがありません。「平日の9時にニュースを送って」のように頼んでみてください。',
   'telegram.routines.pause': '一時停止',
   'telegram.routines.resume': '再開',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agentがもう一度試します。',
   'telegram.error.tokenElsewhere': 'このTelegramボットは別のZuby Agentコンピュータに接続されています。先にそちらで接続を解除してから、ここで接続してください。',
   'telegram.error.noPublicUrl': 'このコンピュータのZuby Agent Cloudアドレスを待っています。',
@@ -612,7 +612,7 @@ export default {
   'main.github.noKeygen': 'このコンピューターには ssh-keygen がインストールされていないため、SSH キーを作成できません。',
   'main.github.sshDir': '~/.ssh を作成できませんでした: {error}',
   'main.github.keyFailed': 'SSH キーを作成できませんでした: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect は現在満員です。接続を試み続けます。',
   'main.connect.relayBusy': 'Zuby Agent Connect は現在混み合っています。接続を試み続けます。',
   'main.connect.rateLimited': 'Zuby Agent Connect からこのコンピューターに速度を落とすよう求められました。まもなく再試行します。',
@@ -658,7 +658,7 @@ export default {
   'main.deviceLogin.noToken': '{name} がトークンを出力しませんでした。もう一度ログインを始めてください。',
   'main.deviceLogin.tokenRefused': '{name} がトークンを受け付けませんでした。',
   'main.deviceLogin.keepFailed': 'トークンを保存できませんでした: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'まず Zuby Agent にサインインしてください。',
   'main.cloudAccount.manageElsewhere': 'Zuby Agent アカウントは、スマートフォンかコンピューターの Zuby Agent から管理してください。',
   'main.cloudAccount.signInFailed': 'Zuby Agent へのサインインが完了しませんでした: {error}',
@@ -678,7 +678,7 @@ export default {
   'main.authReturn.notThisSignIn': 'そのアドレスはこのサインインのものではありません。もう一度始めて、最後のページのアドレスを貼り付けてください。',
   'main.authReturn.refused': 'エージェントがこのサインインを受け付けませんでした（{status}）。もう一度始めてください。',
   'main.authReturn.ended': 'このサインインはすでに終了しています。もう一度始めてください。',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Zuby Agent コンピューターはこの方法でファイルを貸し出しません。',
   'main.macLink.loopback': 'このコンピューターは自分自身にだけ応答する設定になっているため（設定 › デバイス）、ほかからファイルにアクセスできません。',
   'main.macLink.connectOff': 'このコンピューターでは Zuby Agent Connect がオフです（設定 › デバイス）。Zuby Agent コンピューターがこれらのファイルにアクセスできるよう、オンにしてください。',

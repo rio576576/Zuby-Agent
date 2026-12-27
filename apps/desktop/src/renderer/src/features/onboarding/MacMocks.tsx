@@ -1,6 +1,6 @@
 /**
- * Pictures of what macOS shows when AppuBot asks for something, so onboarding's Permissions step can say "press this":
- * System Settings › Privacy & Security with AppuBot's switch (Accessibility, Screen Recording), the notification
+ * Pictures of what macOS shows when Zuby Agent asks for something, so onboarding's Permissions step can say "press this":
+ * System Settings › Privacy & Security with Zuby Agent's switch (Accessibility, Screen Recording), the notification
  * request at the top right, and the microphone alert. Drawn here (no screenshots), in macOS's light and dark colours,
  * with a pointer that presses the right thing in a loop (still under Reduce motion). Once granted, the switch is on.
  */
@@ -82,7 +82,7 @@ function AppRow({ icon, name, on, children, className }: { icon: ReactNode; name
 }
 
 /**
- * System Settings › Privacy & Security › Accessibility (or Screen Recording): the list of apps, AppuBot's switch
+ * System Settings › Privacy & Security › Accessibility (or Screen Recording): the list of apps, Zuby Agent's switch
  * ringed and pressed by the pointer with "Turn this on"; `on` once macOS reports it granted.
  */
 export function SettingsPaneMock({ pane, on }: { pane: keyof typeof PANES; on: boolean }) {
@@ -171,7 +171,7 @@ export function NotificationPromptMock({ on }: { on: boolean }) {
   );
 }
 
-/** macOS's microphone alert: AppuBot's icon, the reason from Info.plist, Allow under the pointer. */
+/** macOS's microphone alert: Zuby Agent's icon, the reason from Info.plist, Allow under the pointer. */
 export function MicPromptMock({ on }: { on: boolean }) {
   return (
     <MacStage className="h-full w-full">

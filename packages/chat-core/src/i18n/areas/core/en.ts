@@ -164,7 +164,7 @@ export const en = {
   'general.openAtLogin': 'Open Zuby Agent at login',
   'general.openAtLogin.menubar': 'Starts quietly in the menu bar, so routines and Telegram run without the window.',
   'general.openAtLogin.tray': 'Starts quietly in the tray, so routines and Telegram run without the window.',
-  // with an AppuBot computer on screen: the app still opens at login on this computer (its notifications, its updates)
+  // with an Zuby Agent computer on screen: the app still opens at login on this computer (its notifications, its updates)
   'general.openAtLogin.cloud': 'Starts quietly in the background, so you hear from your bots and Zuby Agent stays up to date.',
 
   // Settings › Appearance

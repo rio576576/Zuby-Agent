@@ -1,8 +1,8 @@
 /**
- * Credits: whose work AppuBot is made with, for people to read (the desktop's Settings › About › Credits, the phone's
+ * Credits: whose work Zuby Agent is made with, for people to read (the desktop's Settings › About › Credits, the phone's
  * About) and for the notices file every build writes (apps/desktop/scripts/notices.mjs reads `credits.json` itself).
  * One list, so nothing is credited in one place and missed in another:
- *  - `code`: code or a design ported into AppuBot's own source (`files` says which files hold it);
+ *  - `code`: code or a design ported into Zuby Agent's own source (`files` says which files hold it);
  *  - `asset`: faces and icons the apps carry;
  *  - `service`: what the apps run on or talk to.
  * Only what is in the apps is listed: products whose ideas were merely studied are not named here (the owner's call).
@@ -21,7 +21,7 @@ export interface Credit {
   /** who made it */
   by?: string;
   url?: string;
-  /** what of it AppuBot uses, in plain words */
+  /** what of it Zuby Agent uses, in plain words */
   used: string;
   /** a port's files, from the repository's root; a folder (ending in `/`) stands for all it holds */
   files?: string[];

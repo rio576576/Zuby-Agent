@@ -1,6 +1,6 @@
 /**
  * How a page names the computer on screen in a sentence: "this Mac" (lib/platform `THIS_MACHINE`) on this Mac, else
- * the remote computer: "your AppuBot computer", "AppuBot Cloud" where the person's bots have no computer of their own, or a
+ * the remote computer: "your Zuby Agent computer", "Zuby Agent Cloud" where the person's bots have no computer of their own, or a
  * team's "Acme Cloud Computer" (chat-core `computerDisplayName`). Settings pages
  * and dialogs that say where something is kept or runs read it, so a cloud computer's pages never say "this Mac".
  */
@@ -15,11 +15,11 @@ import { CLOUD_ITSELF, yourComputer } from './names';
 import { t } from '../../lib/i18n';
 
 export interface ThisComputer {
-  /** mid-sentence: "this Mac", "your AppuBot computer", "Acme Cloud Computer" */
+  /** mid-sentence: "this Mac", "your Zuby Agent computer", "Acme Cloud Computer" */
   name: string;
   /** at the start of a sentence */
   cap: string;
-  /** possessive in English: "this Mac’s", "your AppuBot computer’s", "Acme Cloud Computer’s"; other languages get `name` */
+  /** possessive in English: "this Mac’s", "your Zuby Agent computer’s", "Acme Cloud Computer’s"; other languages get `name` */
   of: string;
   /** the computer on screen isn't this one */
   remote: boolean;
@@ -47,7 +47,7 @@ export function useThisComputer(): ThisComputer {
   return thisComputer(remote, remote ? teamName : undefined, remote ? named : undefined, cloudItself);
 }
 
-/** What Account and Billing call the person's own cloud: "AppuBot Cloud" where it has no computer, else its computer's name. */
+/** What Account and Billing call the person's own cloud: "Zuby Agent Cloud" where it has no computer, else its computer's name. */
 export const ownCloudName = (v: CloudAccountView | null | undefined): string => (brainOwnView(v) ? CLOUD_ITSELF : ownComputerName(v));
 
 /**

@@ -34,7 +34,7 @@ export interface ImportSource {
   hint: string;
 }
 
-/** Where people come from: the products that keep bots for someone, the ones most like AppuBot first. (Plain chat
+/** Where people come from: the products that keep bots for someone, the ones most like Zuby Agent first. (Plain chat
  * assistants and a free-for-all "another assistant" were listed at first and taken out: they aren't bots.) */
 export const IMPORT_SOURCES: ImportSource[] = [
   { id: 'grokbot', name: 'Grok Bot', hint: 'Cover every bot I have: each one’s profile, its memory, its routines and its skills. Ask the other bots or read their files on our shared computer if you need to.' },
@@ -56,7 +56,7 @@ export function importPrompt(sourceId: string): string {
   const src = importSource(sourceId);
   const from = src.name;
   return [
-    'I’m moving my setup to AppuBot. Write out everything of mine that you hold as one JSON document, so AppuBot can read it in.',
+    'I’m moving my setup to AppuBot. Write out everything of mine that you hold as one JSON document, so Zuby Agent can read it in.',
     '',
     src.hint,
     '',

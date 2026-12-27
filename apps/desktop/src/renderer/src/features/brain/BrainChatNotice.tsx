@@ -112,7 +112,7 @@ export function BrainOfferNotice({ offer }: { offer: BrainOffer }) {
   );
 }
 
-/** the cloud brain's own AI (AppuBot AI, Claude), which Usage Credits pay for */
+/** the cloud brain's own AI (Zuby Agent AI, Claude), which Usage Credits pay for */
 const BRAIN_AI_ID = 'appubot-ai';
 
 /** The chat's agent runs on Usage Credits, and none are left. Not on Free (no month of its own): its replies say to join a plan. */

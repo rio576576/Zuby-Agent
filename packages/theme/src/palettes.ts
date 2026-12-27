@@ -31,7 +31,7 @@ export const DEFAULT_PALETTE = 'appubot';
 
 export const PALETTES: readonly Palette[] = [
   {
-    id: 'appubot', name: 'AppuBot',
+    id: 'appubot', name: 'Zuby Agent',
     light: { side: '#efeff0', page: '#fdfdfd', raised: '#ffffff', ink: '#1c1c1c', accent: '#ee7944' },
     dark: { side: '#0e0e0e', page: '#121212', raised: '#1f1f1f', ink: '#fcfcfc', accent: '#f58056' },
   },

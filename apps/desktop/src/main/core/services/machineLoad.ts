@@ -1,6 +1,6 @@
 /**
  * How busy this computer is, for the Usage page's machine meter: the processor's busy share since the last read, the
- * memory in use and the disk AppuBot's data is on. macOS counts memory as Activity Monitor's "Memory Used" (app
+ * memory in use and the disk Zuby Agent's data is on. macOS counts memory as Activity Monitor's "Memory Used" (app
  * memory, wired and compressed, from vm_stat), since its free pages alone leave out what the system can reclaim.
  */
 import { execFile } from 'node:child_process';

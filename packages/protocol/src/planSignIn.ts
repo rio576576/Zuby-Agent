@@ -1,5 +1,5 @@
 /**
- * A person's own AI plans on AppuBot's cloud computers: their ChatGPT, Claude, GitHub Copilot, Grok or Cursor plan, signed
+ * A person's own AI plans on Zuby Agent's cloud computers: their ChatGPT, Claude, GitHub Copilot, Grok or Cursor plan, signed
  * in once from any app, then used by that maker's own agent (Codex, Claude Code, Copilot CLI, Grok, Cursor CLI) on the computer a
  * task runs on. The login is kept encrypted on the backend and handed to one task at a time.
  *
@@ -14,7 +14,7 @@ import { z } from 'zod';
 
 export const PLANS_API_PREFIX = '/v1/plans';
 
-/** the refusal of what the account's plan doesn't have (an AI plan, an agent that runs on the included computer, Claude on AppuBot AI, on Free), over REST and the wire: the app shows the plans */
+/** the refusal of what the account's plan doesn't have (an AI plan, an agent that runs on the included computer, Claude on Zuby Agent AI, on Free), over REST and the wire: the app shows the plans */
 export const PLAN_REQUIRED = 'plan_required';
 
 export const PlanId = z.enum(['chatgpt', 'claude', 'copilot', 'grok', 'cursor']);

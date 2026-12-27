@@ -16,7 +16,7 @@
 // row with something to show opens onto it (a command's output, a diff, the screen after a computer step: the chat's
 // own ToolDetails), not only a failed one, and a failure's explaining line shows under its row unopened; edits open
 // their diff inline rather than in a hover popover; there are no subagent rows or background tasks; the tab-visibility
-// context is left out (AppuBot keeps one transcript); Reduce motion turns every move off (workTrail.css).
+// context is left out (Zuby Agent keeps one transcript); Reduce motion turns every move off (workTrail.css).
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Message } from '@appubot/protocol';
 import {

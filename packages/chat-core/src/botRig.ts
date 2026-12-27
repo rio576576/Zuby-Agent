@@ -268,7 +268,7 @@ export interface BotRigState {
 const YAW = 0, PITCH = 2, EX = 4, EY = 6, SX = 8, SY = 10, JOY = 12, LID = 14;
 const SLOTS = [EX, EY, YAW, PITCH, SX, SY, JOY, LID] as const;
 
-/** A face at rest, facing you. `happy`: the app icon's happy eyes whatever the mood (AppuBot itself). */
+/** A face at rest, facing you. `happy`: the app icon's happy eyes whatever the mood (Zuby Agent itself). */
 export function botRigState(seed: number, happy = false): BotRigState {
   return {
     sp: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, happy ? 1 : 0, 0, 0, 0], now: -1, mood: 'rest', compact: false, since: 0, happy,

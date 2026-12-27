@@ -7,7 +7,7 @@ import {
 const parse = (m: string) => JSON.parse(m.slice(CHATWOOT_PREFIX.length)) as Record<string, unknown>;
 
 describe('support chat (Chatwoot)', () => {
-  it('opens AppuBot’s chat page', () => {
+  it('opens Zuby Agent’s chat page', () => {
     expect(chatwootChatUrl()).toBe(`https://app.chatwoot.com/widget?website_token=${CHATWOOT.websiteToken}&locale=en`);
   });
 
@@ -20,7 +20,7 @@ describe('support chat (Chatwoot)', () => {
     const plain = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Electron/44.7.0 Safari/537.36';
     expect(chatwootUserAgent(plain.replace('Chrome/', 'AppuBot/2026.1205.1 Chrome/'))).toBe(plain);
     expect(chatwootUserAgent(plain.replace('Chrome/', 'appubot/0.1.0 Chrome/'))).toBe(plain);
-    expect(chatwootUserAgent(`${plain} AppuBot`)).toBe(plain);
+    expect(chatwootUserAgent(`${plain} Zuby Agent`)).toBe(plain);
     expect(chatwootUserAgent(plain)).toBe(plain);
     expect(chatwootUserAgent(plain.replace('Safari/', 'MyAppuBotHelper/1 Safari/'))).toContain('MyAppuBotHelper/1');
   });

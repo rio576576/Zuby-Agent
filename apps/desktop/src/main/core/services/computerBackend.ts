@@ -56,7 +56,7 @@ export interface ActOptions {
    */
   borrow?: Borrow;
   /**
-   * The screen is the bots' own (your AppuBot computer): their input goes out for real, in the foreground (real pointer
+   * The screen is the bots' own (your Zuby Agent computer): their input goes out for real, in the foreground (real pointer
    * and keystrokes on the display, the window raised), never through the background routes that exist so a person can
    * keep working beside them.
    */

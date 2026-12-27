@@ -11,7 +11,7 @@ import { diffLines, diffStats } from './diff';
 
 export type ToolCallPart = Extract<Part, { type: 'tool_call' }>;
 
-/** AppuBot's own bridge tool behind a raw title (`mcp__appubot__apps_execute`, `mcp.appubot.get_workflow`, `appubot.send_message`, OpenCode's `appubot_send_message`), if any. */
+/** Zuby Agent's own bridge tool behind a raw title (`mcp__appubot__apps_execute`, `mcp.appubot.get_workflow`, `appubot.send_message`, OpenCode's `appubot_send_message`), if any. */
 export function bridgeTool(title: string): string | undefined {
   return /^(?:mcp(?:__|[./:_-]))?(?:appubot__|appubot[./:_-])([a-z_]+)(?::\s*[a-z_]+)?$/.exec(title.trim())?.[1];
 }

@@ -1,5 +1,5 @@
 /**
- * Custom connectors: MCP servers the person adds, reached by AppuBot itself (a local command over stdio, a remote one
+ * Custom connectors: MCP servers the person adds, reached by Zuby Agent itself (a local command over stdio, a remote one
  * over streamable HTTP or SSE, with headers or the standard sign-in), their values sealed and never on the wire, and
  * their tools offered to the bots that may use them through the bridge.
  */

@@ -1,4 +1,4 @@
-// Settings › Notifications: where AppuBot tells you things (this Mac's desktop, paired phones, the morning digest, plan
+// Settings › Notifications: where Zuby Agent tells you things (this Mac's desktop, paired phones, the morning digest, plan
 // limits), which bots' notices this Mac shows, the levels past which the computer's processor, memory or disk raise
 // one (core `MachineAlertsService`), and whether the system lets this Mac show them.
 import { intlLocale } from '@appubot/chat-core';
@@ -60,7 +60,7 @@ function NotificationsGroup({ settings, remote, mac }: { settings: Settings; rem
       {desktop === undefined || !mac ? null : <SettingRow
         title={t('general.desktopNotifications')}
         description={blocked
-          // when the OS won't show them: on macOS, AppuBot is off (or never allowed) in System Settings › Notifications
+          // when the OS won't show them: on macOS, Zuby Agent is off (or never allowed) in System Settings › Notifications
           ? <span className="text-warning">{t(`general.notifications.blocked.${OS_KEY}`)}</span>
           : t('general.desktopNotifications.desc')}
       >
@@ -77,7 +77,7 @@ function NotificationsGroup({ settings, remote, mac }: { settings: Settings; rem
           onChange={(mobile) => void updateSettings({ notifications: { ...settings.notifications, mobile } })}
         />
       </SettingRow>
-      {/* the morning digest is a notification of this computer's own: one there isn't seen from an AppuBot computer */}
+      {/* the morning digest is a notification of this computer's own: one there isn't seen from an Zuby Agent computer */}
       {remote ? null : <SettingRow title={t('general.digest')} description={t('general.digest.desc')}>
         <Switch
           label={t('general.digest')}

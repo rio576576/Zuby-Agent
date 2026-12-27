@@ -44,7 +44,7 @@ extraResources:
 # which electron-updater reads (electron/appUpdater.ts; no token needed, the repo is public).
 publish:
   provider: github
-  owner: sarthakguptadev
+  owner:     rio576576
   repo: appubot
 asarUnpack:
   - "**/node_modules/@trycua/**"
@@ -96,7 +96,7 @@ mac:
   extraFiles:
     - from: ../../native/appubot-helper/.build/release/appubot-notify
       to: MacOS/appubot-notify
-    # starts a bot without computer use apart from AppuBot's Screen Recording and Accessibility (agent-runtime `apart`)
+    # starts a bot without computer use apart from Zuby Agent's Screen Recording and Accessibility (agent-runtime `apart`)
     - from: ../../native/appubot-helper/.build/release/appubot-spawn
       to: MacOS/appubot-spawn
   # The Icon Composer bundle (resources/AppuBot.icon: Default, Dark, Clear and Tinted on macOS 26) compiled by
@@ -130,7 +130,7 @@ mac:
     - "!**/node_modules/node-gyp-build{,/**}"
     # pnpm installs only this platform's speech runtime; the others stay out should one be there
     - "!**/node_modules/sherpa-onnx-{win,linux}-*{,/**}"
-# The window the .dmg opens in: AppuBot and Applications on scripts/make-installer-art.mjs's picture (resources/
+# The window the .dmg opens in: Zuby Agent and Applications on scripts/make-installer-art.mjs's picture (resources/
 # background.tiff, its 2x inside), at the points its arrow runs between; Finder draws the labels black or white with the
 # Mac's appearance, so the picture is a deep orange both read on
 dmg:
@@ -185,7 +185,7 @@ linux:
     - "!**/node_modules/sherpa-onnx-{darwin,win}-*{,/**}"
   synopsis: Your computer's AI agents, reachable from Telegram.
   # deb packages list a maintainer (published in every .deb)
-  maintainer: Sarthak Gupta <sarthakguptadev@users.noreply.github.com>
+  maintainer: Sarthak Gupta <    rio576576@users.noreply.github.com>
   # the window and tray icon (electron/window.ts appIconPath)
   extraResources:
     - from: resources/icon.png

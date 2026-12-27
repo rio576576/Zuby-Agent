@@ -1,5 +1,5 @@
 /**
- * AppuBot Connect: this computer reachable from anywhere through one relay (connect.appubot.com), so a
+ * Zuby Agent Connect: this computer reachable from anywhere through one relay (connect.appubot.com), so a
  * paired phone needs neither the same Wi-Fi nor Tailscale, and nothing on this computer listens on the internet.
  *
  * The computer dials out: one WebSocket to the relay's `/host`, where it claims its room by signing the relay's
@@ -141,7 +141,7 @@ const BODY_WAIT_MS = 60_000;
 const DROP_LOG_MS = 10_000;
 
 /** `connect.set` and `connect.reset` on a person's own server (no screen offers either there) */
-const SERVER_RELAY = 'A server is always reached through AppuBot Connect.';
+const SERVER_RELAY = 'A server is always reached through Zuby Agent Connect.';
 
 /** What the relay's refusal means, in words. */
 function relayError(reason: string | undefined): string | undefined {
@@ -259,7 +259,7 @@ export class ConnectService {
   wanted(): boolean {
     // tests never reach the real relay: only a test that points it elsewhere (`deps.connect`) runs it
     if (process.env.VITEST && !this.ctx.deps.connect) return false;
-    // an AppuBot Cloud computer has a public door of its own: phones reach it there, never through the relay (which
+    // an Zuby Agent Cloud computer has a public door of its own: phones reach it there, never through the relay (which
     // couldn't wake it: its traffic is outbound). Its identity is still made and used, for the channel and for pushes.
     if (publicDoor(this.ctx.deps)) return false;
     // a person's own server: the relay is the only way in, so it runs from the claim on, whatever the settings say and
@@ -268,7 +268,7 @@ export class ConnectService {
     const s = this.ctx.s.settings.get();
     // `bind: loopback` admits only this computer: no phone through the relay either
     if (!s.connect.enabled || s.gateway.bind === 'loopback') return false;
-    // AppuBot Connect is for people signed in to AppuBot
+    // Zuby Agent Connect is for people signed in to Zuby Agent
     if (this.ctx.deps.accountRequired && !this.ctx.s.cloudAccount.isSignedIn()) return false;
     // a phone to reach it, a pairing under way, or another of the person's computers linked to read its folders
     return this.pairingOpen || this.ctx.s.devices.list().length > 0 || !!this.ctx.s.macLink?.hasLinks();
@@ -280,7 +280,7 @@ export class ConnectService {
     else if (this.running) void this.stop('nothing paired');
   }
 
-  /** Signing in or out of AppuBot on this computer starts or stops the relay (`wanted`). */
+  /** Signing in or out of Zuby Agent on this computer starts or stops the relay (`wanted`). */
   accountChanged(signedIn: boolean): void {
     this.pass = null;
     if (signedIn) void this.start('signed in');
@@ -515,7 +515,7 @@ export class ConnectService {
       this.streams.get(f.streamId)?.close(false);
       // full: a phone that hasn't signed in yet makes room; one that has never does
       if (this.streams.size >= MAX_STREAMS && !this.makeRoom(this.streams.values())) {
-        this.noteDrop('too many phones on AppuBot Connect');
+        this.noteDrop('too many phones on Zuby Agent Connect');
         this.sendFrame(encodeRelayFrame(RelayFrame.CLOSE, f.streamId));
         return;
       }

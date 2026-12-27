@@ -89,9 +89,9 @@ describe('cmd-shims', () => {
     const pnpm = '@SETLOCAL\r\n@IF NOT DEFINED NODE_PATH (\r\n  @SET "NODE_PATH=C:\\x"\r\n)\r\n@IF EXIST "%~dp0\\node.exe" (\r\n  "%~dp0\\node.exe"  "%~dp0\\..\\@openai\\codex\\bin\\codex.js" %*\r\n) ELSE (\r\n  node  "%~dp0\\..\\@openai\\codex\\bin\\codex.js" %*\r\n)';
     expect(parseCmdShim(pnpm)).toEqual({ target: '..\\@openai\\codex\\bin\\codex.js', node: true });
   });
-  it('reads the shim AppuBot writes for an agent it installed: the .exe by its full path, spaces and a doubled % included', () => {
-    expect(parseCmdShim('@echo off\r\n"C:\\Users\\RISEIM~1\\AppData\\Roaming\\AppuBot\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe" %*\r\n'))
-      .toEqual({ target: 'C:\\Users\\RISEIM~1\\AppData\\Roaming\\AppuBot\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', node: false });
+  it('reads the shim Zuby Agent writes for an agent it installed: the .exe by its full path, spaces and a doubled % included', () => {
+    expect(parseCmdShim('@echo off\r\n"C:\\Users\\RISEIM~1\\AppData\\Roaming\\Zuby Agent\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe" %*\r\n'))
+      .toEqual({ target: 'C:\\Users\\RISEIM~1\\AppData\\Roaming\\Zuby Agent\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', node: false });
     expect(parseCmdShim('@echo off\r\n"C:\\Users\\Ana Lima\\100%%\\copilot.exe" %*\r\n')).toEqual({ target: 'C:\\Users\\Ana Lima\\100%\\copilot.exe', node: false });
     expect(parseCmdShim('@echo off\r\n"C:\\tools\\run.js" %*\r\n')).toBeUndefined();
   });
@@ -123,8 +123,8 @@ describe('cmd.exe quoting', () => {
     expect(cmdLaunch('x.bat', [], { SystemRoot: 'D:\\Win' }).command).toBe('D:\\Win\\System32\\cmd.exe');
   });
   it('writes a line for a cmd.exe console', () => {
-    expect(cmdLine({ command: 'C:\\Program Files\\AppuBot\\AppuBot.exe', args: ['C:\\a b\\index.js', '--cli', 'auth', 'login'], env: { ELECTRON_RUN_AS_NODE: '1' } }))
-      .toBe('set "ELECTRON_RUN_AS_NODE=1" && "C:\\Program Files\\AppuBot\\AppuBot.exe" "C:\\a b\\index.js" --cli auth login');
+    expect(cmdLine({ command: 'C:\\Program Files\\Zuby Agent\\AppuBot.exe', args: ['C:\\a b\\index.js', '--cli', 'auth', 'login'], env: { ELECTRON_RUN_AS_NODE: '1' } }))
+      .toBe('set "ELECTRON_RUN_AS_NODE=1" && "C:\\Program Files\\Zuby Agent\\AppuBot.exe" "C:\\a b\\index.js" --cli auth login');
     expect(cmdLine({ command: 'C:\\x\\claude.cmd', args: ['say "hi"'] })).toBe('C:\\x\\claude.cmd "say ""hi"""');
   });
 });

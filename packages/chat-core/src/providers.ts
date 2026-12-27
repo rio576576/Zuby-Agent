@@ -42,10 +42,10 @@ const GROK_B =
 const COPILOT =
   'M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z';
 
-/** the new cloud's own agent, AppuBot AI */
+/** the new cloud's own agent, Zuby Agent AI */
 export const CLOUD_AI_ID = 'appubot-ai';
 
-/** AppuBot AI's mark: the app icon drawn flat, its orange tile and two white eyes (the bolder ones of a small size) */
+/** Zuby Agent AI's mark: the app icon drawn flat, its orange tile and two white eyes (the bolder ones of a small size) */
 const APPUBOT: ProviderMark = (() => {
   const { size, eyeSmall: e, tileRadius: r, tileColor, eyeColor } = APP_MARK;
   const eye = (x: number): string => `M${x} ${e.cy - e.h / 2 + e.w / 2}a${e.w / 2} ${e.w / 2} 0 0 1 ${e.w} 0v${e.h - e.w}a${e.w / 2} ${e.w / 2} 0 0 1-${e.w} 0z`;
@@ -80,7 +80,7 @@ export const MODEL_MARKS: Readonly<Record<string, ProviderMark>> = {
 };
 
 /**
- * Marks of agents added from the ACP registry that AppuBot knows, by registry id: Gemini's sparkle in its blue,
+ * Marks of agents added from the ACP registry that Zuby Agent knows, by registry id: Gemini's sparkle in its blue,
  * Kimi's "K" in the text colour with its blue dot. Paths from LobeHub's icons (MIT).
  */
 export const REGISTRY_MARKS: Readonly<Record<string, ProviderMark>> = {
@@ -188,7 +188,7 @@ export function providerLogin(p: LoginFields): ProviderLoginView {
 type ListedFields = LoginFields & Pick<Provider, 'id' | 'enabled' | 'keysSaved' | 'locked' | 'profile'>;
 
 /**
- * Whether the new cloud offers this agent at all: not AppuBot AI's credit profile of Claude Code (AppuBot AI is an agent
+ * Whether the new cloud offers this agent at all: not Zuby Agent AI's credit profile of Claude Code (Zuby Agent AI is an agent
  * of its own there), and the free agent only with a key saved for it (Settings' Add still has it, to save one).
  */
 export function offeredInCloud(p: Pick<Provider, 'id' | 'keysSaved' | 'profile'>): boolean {
@@ -234,14 +234,14 @@ type AgentLike = Pick<Provider, 'id' | 'name'> & Partial<Pick<Provider, 'profile
  * The profile's name ("work", "Main") of an agent that has profiles: a profile itself, or a built-in that has some
  * (its own default one is "Main" until renamed); '' for an agent without any.
  */
-/** AppuBot's launch gift (the free Claude day's agent): "Claude" under the profile "AppuBot Launch Gift" */
+/** Zuby Agent's launch gift (the free Claude day's agent): "Claude" under the profile "Zuby Agent Launch Gift" */
 export const isLaunchGift = (a: AgentLike | undefined): boolean => a?.profile?.source === 'credit' && a.profile.name === PROMO_PROFILE_NAME;
 /** what a model of an agent is called when its list doesn't name it: the gift's is "Claude", never its id's name */
 export const giftModelName = (a: AgentLike | undefined): string | undefined => (isLaunchGift(a) ? PROMO_AGENT_NAME : undefined);
 
 export function agentProfileLabel(a: AgentLike, all: readonly AgentLike[]): string {
-  // AppuBot AI (the included credit's own Claude Code profile) is an agent of its own name, not "Claude Code · AppuBot AI";
-  // the launch gift is "Claude" under its profile, "AppuBot Launch Gift"
+  // Zuby Agent AI (the included credit's own Claude Code profile) is an agent of its own name, not "Claude Code · Zuby Agent AI";
+  // the launch gift is "Claude" under its profile, "Zuby Agent Launch Gift"
   if (a.profile?.source === 'credit') return isLaunchGift(a) ? a.profile.name : '';
   if (!a.profile && !all.some((p) => p.profile?.of === a.id && p.profile.source !== 'credit')) return '';
   return a.profile?.name ?? a.profileName ?? t('shared.provider.mainProfile');
@@ -258,7 +258,7 @@ export function agentDisplayName(a: AgentLike, all: readonly AgentLike[]): strin
 /* ---------- permission modes ---------- */
 
 /**
- * AppuBot offers four approval levels on every agent (protocol `APPROVAL_LEVELS`): Ask, Edits, Auto and Full access.
+ * Zuby Agent offers four approval levels on every agent (protocol `APPROVAL_LEVELS`): Ask, Edits, Auto and Full access.
  * Claude Code's ids are `default`/`acceptEdits`/`auto`/`bypassPermissions`, Codex's
  * `read-only`/`workspace-write`/`agent`/`agent-full-access`; Settings' default is stored as Claude Code's.
  */
@@ -281,12 +281,12 @@ export function genericModeId(id: string): string {
   return level ? LEVEL_MODE_ID[level] : id;
 }
 
-/** AppuBot's own names and lines for the levels it offers (agent-runtime's `APPROVAL_MODES` and `PROVIDER_MODES`), by their English. */
+/** Zuby Agent's own names and lines for the levels it offers (agent-runtime's `APPROVAL_MODES` and `PROVIDER_MODES`), by their English. */
 const MODE_TEXT: ReadonlyMap<string, MessageKey> = new Map(
   (['shared.mode.ask', 'shared.mode.edits', 'shared.mode.auto', 'shared.mode.bypass', 'shared.mode.askDesc', 'shared.mode.editsDesc', 'shared.mode.autoDesc', 'shared.mode.approvalDesc', 'shared.mode.bypassDesc'] as const).map((k) => [en[k], k]),
 );
 
-/** A permission mode in the app's language: AppuBot's own name and description translated, an agent's own kept as it is. */
+/** A permission mode in the app's language: Zuby Agent's own name and description translated, an agent's own kept as it is. */
 export function modeText<M extends { name: string; description?: string | null }>(m: M): M {
   const name = MODE_TEXT.get(m.name);
   const description = m.description ? MODE_TEXT.get(m.description) : undefined;

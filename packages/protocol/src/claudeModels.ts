@@ -3,7 +3,7 @@
  * newest: Fable, Opus, Sonnet, Haiku, so a new model shows up by itself) plus a built-in catalog of the older
  * versions still offered (`CLAUDE_MODEL_CATALOG`, newest first; a model that runs at two context windows has a row
  * for each, the wider one's id ending `[1m]`: the pickers show the two as one model with a Context Window choice,
- * protocol `agentModels.ts`). AppuBot hands the catalog to Claude
+ * protocol `agentModels.ts`). Zuby Agent hands the catalog to Claude
  * Code as a `modelPicker` lineup in the settings every Claude session starts with (agent-runtime
  * `providerSessionMeta`, the adapter's `_meta.claudeCode.options.settings`: nothing is written to disk); Claude Code
  * adds those rows after its own, skips one its own rows already cover (Opus 5.5 is its `opus`) and drops one the
@@ -29,7 +29,7 @@ export const CLAUDE_MODEL_CATALOG: readonly { model: string; label: string }[] =
 
 /**
  * The settings a Claude Code session starts with: the catalog as extra picker rows after Claude Code's own; `keep`
- * narrows them (AppuBot AI: the Sonnet and Haiku rows the launch bonus pays for).
+ * narrows them (Zuby Agent AI: the Sonnet and Haiku rows the launch bonus pays for).
  */
 export function claudeSessionSettings(keep: (model: string) => boolean = () => true): { modelPicker: { options: { model: string; label: string }[] } } {
   return { modelPicker: { options: CLAUDE_MODEL_CATALOG.filter((r) => keep(r.model)).map((r) => ({ ...r })) } };
@@ -63,7 +63,7 @@ export function tidyModels<T extends { id: string; name: string }>(models: T[]):
   const labelled = labelFreeModels(models);
   if (labelled !== models) return labelled;
   const named = models.map((m) => {
-    // an alias Claude Code names by its family alone ("Sonnet", where AppuBot AI sets the models) takes the model its
+    // an alias Claude Code names by its family alone ("Sonnet", where Zuby Agent AI sets the models) takes the model its
     // description says it runs ("Sonnet 5.5 · Efficient for routine tasks")
     const described = ALIAS_NAMES[m.id] === m.name ? aliasModel(m) : undefined;
     if (described) return { ...m, name: described };
@@ -93,7 +93,7 @@ const ALIAS_NAMES: Record<string, string> = { default: 'Default', fable: 'Fable'
 
 /**
  * A model's name for people when the agent's own list doesn't name it (a model set before the list arrived, one the
- * account's list leaves out, AppuBot AI's `claude-haiku-5-5`): the catalog's label, else a Claude id read as its
+ * account's list leaves out, Zuby Agent AI's `claude-haiku-5-5`): the catalog's label, else a Claude id read as its
  * family and version (`claude-haiku-5-5` → "Haiku 5.5", also with a date (`-20251001`), a `[1m]` context suffix or a
  * Bedrock/Vertex prefix), else a family alias ("sonnet" → "Sonnet"). Anything else comes back as given.
  */

@@ -14,7 +14,7 @@ export function floorVerdict(input: string, home = homedir()): string | undefine
   const command = commandOfInput(hook.tool_input);
   const reason = command ? neverAllowed(command, home) : undefined;
   if (!reason) return undefined;
-  return `AppuBot never allows this command, at any approval level: it ${FLOOR_TEXT[reason]}. Don't look for another way to do it. Tell the user what you were trying to do instead.`;
+  return `Zuby Agent never allows this command, at any approval level: it ${FLOOR_TEXT[reason]}. Don't look for another way to do it. Tell the user what you were trying to do instead.`;
 }
 
 export async function runFloorHook(): Promise<never> {

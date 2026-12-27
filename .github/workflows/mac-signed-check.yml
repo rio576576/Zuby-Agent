@@ -136,16 +136,16 @@ jobs:
           xcrun stapler validate "$q/AppuBot.app"
           node native/cua-driver/check-packaged.mjs "$q" source
           # the app itself, started from the quarantined copy: macOS kills code Gatekeeper refuses as it starts
-          "$q/AppuBot.app/Contents/MacOS/AppuBot" > "$RUNNER_TEMP/app.log" 2>&1 &
+          "$q/AppuBot.app/Contents/MacOS/Zuby Agent" > "$RUNNER_TEMP/app.log" 2>&1 &
           sleep 25
-          pgrep -fl "AppuBot.app/Contents/MacOS/AppuBot"
-          pkill -f "AppuBot.app/Contents/MacOS/AppuBot" || true
+          pgrep -fl "AppuBot.app/Contents/MacOS/Zuby Agent"
+          pkill -f "AppuBot.app/Contents/MacOS/Zuby Agent" || true
           log show --last 5m --style compact --predicate 'process == "syspolicyd" AND eventMessage CONTAINS[c] "appubot"' | tail -30 || true
           # Opened through Launch Services, as a double-click does, a download is held at macOS's "downloaded from the
           # Internet" question until a person answers it: `open` is not waited for, and only what it shows is reported
           open -n "$q/AppuBot.app" > "$RUNNER_TEMP/open.log" 2>&1 &
           sleep 20
-          pgrep -fl "AppuBot.app/Contents/MacOS/AppuBot" || echo "AppuBot is not running yet (waiting for the question to be answered)"
+          pgrep -fl "AppuBot.app/Contents/MacOS/Zuby Agent" || echo "Zuby Agent is not running yet (waiting for the question to be answered)"
           pgrep -fl CoreServicesUIAgent || true
           kill %1 2> /dev/null || true
-          pkill -f "AppuBot.app/Contents/MacOS/AppuBot" || true
+          pkill -f "AppuBot.app/Contents/MacOS/Zuby Agent" || true

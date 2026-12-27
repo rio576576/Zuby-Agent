@@ -1,6 +1,6 @@
 /**
  * The top of a bot's side panel: a row for each computer whose screen it opens, by its name. One made on demand has a
- * row only while the bot is at work on it. A computer that is always there (an AppuBot computer from before those, a
+ * row only while the bot is at work on it. A computer that is always there (an Zuby Agent computer from before those, a
  * team's) keeps its row, as this is where a person opens its screen to look or to sign in to a site by hand.
  */
 import type { Bot, SandboxComputer, SandboxStatus } from '@appubot/protocol';

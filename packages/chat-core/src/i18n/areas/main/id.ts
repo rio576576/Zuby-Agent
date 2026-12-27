@@ -145,7 +145,7 @@ export default {
   'telegram.routines.none': '{name} belum punya rutinitas. Minta satu, misalnya “setiap hari kerja jam 9, kirimi saya berita”.',
   'telegram.routines.pause': 'Jeda',
   'telegram.routines.resume': 'Lanjutkan',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent akan mencoba lagi.',
   'telegram.error.tokenElsewhere': 'Bot Telegram ini terhubung ke komputer Zuby Agent lain. Putuskan dulu di sana, lalu hubungkan di sini.',
   'telegram.error.noPublicUrl': 'Menunggu alamat Zuby Agent Cloud komputer ini.',
@@ -612,7 +612,7 @@ export default {
   'main.github.noKeygen': 'ssh-keygen tidak terpasang di komputer ini, jadi kunci SSH tidak bisa dibuat.',
   'main.github.sshDir': 'Tidak bisa membuat ~/.ssh: {error}',
   'main.github.keyFailed': 'Tidak bisa membuat kunci SSH: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect sedang penuh. Zuby Agent akan terus mencoba.',
   'main.connect.relayBusy': 'Zuby Agent Connect sedang sibuk. Zuby Agent akan terus mencoba.',
   'main.connect.rateLimited': 'Zuby Agent Connect meminta komputer ini memperlambat. Akan dicoba lagi sebentar lagi.',
@@ -658,7 +658,7 @@ export default {
   'main.deviceLogin.noToken': '{name} tidak menampilkan token. Mulai login lagi.',
   'main.deviceLogin.tokenRefused': '{name} tidak menerima token itu.',
   'main.deviceLogin.keepFailed': 'Tidak bisa menyimpan token: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'Masuk ke Zuby Agent dulu.',
   'main.cloudAccount.manageElsewhere': 'Kelola akun Zuby Agent Anda dari Zuby Agent di ponsel atau komputer Anda.',
   'main.cloudAccount.signInFailed': 'Proses masuk ke Zuby Agent tidak selesai: {error}',
@@ -678,7 +678,7 @@ export default {
   'main.authReturn.notThisSignIn': 'Alamat itu bukan milik proses masuk ini. Mulai lagi dan tempel alamat tempat halaman terakhirnya berakhir.',
   'main.authReturn.refused': 'Agen tidak menerima proses masuk ini ({status}). Mulai lagi.',
   'main.authReturn.ended': 'Proses masuk ini sudah berakhir di sini. Mulai lagi.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Komputer Zuby Agent tidak meminjamkan file-nya dengan cara ini.',
   'main.macLink.loopback': 'Komputer ini diatur hanya menjawab dirinya sendiri (Pengaturan › Perangkat), jadi tidak ada yang lain bisa menjangkau file-nya.',
   'main.macLink.connectOff': 'Zuby Agent Connect nonaktif di komputer ini (Pengaturan › Perangkat). Aktifkan agar komputer Zuby Agent Anda bisa menjangkau file ini.',

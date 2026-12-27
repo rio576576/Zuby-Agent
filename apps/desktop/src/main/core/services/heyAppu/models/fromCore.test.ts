@@ -37,7 +37,7 @@ describe("Hey Appu's models from the core", () => {
     expect(deps.defaultModel?.('codex')).toBe('gpt-5.5');
   });
 
-  it('has AppuBot AI only while signed in, and passes the servers and the version through', () => {
+  it('has Zuby Agent AI only while signed in, and passes the servers and the version through', () => {
     expect(coreModelDeps(core()).lane).toBeNull();
     const deps = coreModelDeps(core({ signedIn: true }));
     expect(deps.lane).not.toBeNull();
@@ -46,7 +46,7 @@ describe("Hey Appu's models from the core", () => {
     expect(deps.workDir).toContain('hey-appu');
   });
 
-  it('resolves on the person’s key when signed out, and on AppuBot AI first when signed in', async () => {
+  it('resolves on the person’s key when signed out, and on Zuby Agent AI first when signed in', async () => {
     const out = await heyAppuModelsFor(core()).resolve();
     expect(out.planners.map((p) => p.id)).toEqual([`anthropic-key:${APPUBOT_AI_DEFAULT_MODEL}`]);
     const signedIn = await heyAppuModelsFor(core({ signedIn: true })).resolve();

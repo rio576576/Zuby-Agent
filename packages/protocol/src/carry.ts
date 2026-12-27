@@ -2,14 +2,14 @@ import { z } from 'zod';
 import { ComputerActionSchema, ComputerFrameSchema, Id, Timestamp } from './entities';
 
 /**
- * What a person's own computer lends their AppuBot computer (Settings › Transfer), beside bots:
+ * What a person's own computer lends their Zuby Agent computer (Settings › Transfer), beside bots:
  *
  *  - **Git and GitHub** (`github.*`): the name and email git signs commits with and the GitHub sign-in, carried by
  *    the computer's own window from one to the other. The private SSH key never travels: the other computer makes a
  *    key of its own.
- *  - **Files on this computer** (`macLink.*` here, `macFiles.*` there): the bots on the AppuBot computer may read
+ *  - **Files on this computer** (`macLink.*` here, `macFiles.*` there): the bots on the Zuby Agent computer may read
  *    the folders the person picks on this one, while it is on. This computer hands the other a token and where to
- *    find it on AppuBot Connect; the other dials in when a bot asks, through the same end-to-end channel a phone uses.
+ *    find it on Zuby Agent Connect; the other dials in when a bot asks, through the same end-to-end channel a phone uses.
  *    The picked folders only, checked on this computer. Read-only unless the person switches a folder to "Bots can
  *    save changes here" (`macLink.setWritable`): then a bot may create a file there or replace one (`/api/link/put`),
  *    the old version going to this computer's Trash. Never a delete, rename or move.
@@ -96,7 +96,7 @@ export const MacLinkStatusSchema = z.object({
   /** the lent folders whose files the bots may also change (create or replace; never delete): off for each by default */
   writable: z.array(z.string()).optional(),
   links: z.array(MacLinkSchema),
-  /** why the other computer can't reach this one right now (AppuBot Connect off, signed out…); absent when it can */
+  /** why the other computer can't reach this one right now (Zuby Agent Connect off, signed out…); absent when it can */
   blocked: z.string().optional(),
   /** bots there using this computer (absent from a computer from before) */
   control: z.lazy(() => MacControlStatusSchema).optional(),
@@ -107,7 +107,7 @@ export type MacLinkStatus = z.infer<typeof MacLinkStatusSchema>;
 export const MacLinkGrantSchema = z.object({
   id: Id,
   token: z.string(),
-  /** this computer's room on AppuBot Connect and the key that pins it */
+  /** this computer's room on Zuby Agent Connect and the key that pins it */
   connectId: z.string(),
   connectKey: z.string(),
   hostName: z.string(),
@@ -158,7 +158,7 @@ export const LinkRootsSchema = z.object({
 });
 /** `GET /api/link/list?path=` and `/api/link/find?q=&path=` */
 export const LinkEntriesSchema = z.object({ path: z.string().optional(), entries: z.array(MacEntrySchema), truncated: z.boolean().optional() });
-/** `POST /api/link/put?path=`: what was saved; a file replaced kept its old version in the Trash (`trash`) or in AppuBot's own folder (`kept`) */
+/** `POST /api/link/put?path=`: what was saved; a file replaced kept its old version in the Trash (`trash`) or in Zuby Agent's own folder (`kept`) */
 export const LinkPutSchema = z.object({
   path: z.string(),
   bytes: z.number(),

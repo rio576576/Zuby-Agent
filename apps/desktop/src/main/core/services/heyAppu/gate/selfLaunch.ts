@@ -1,5 +1,5 @@
 /**
- * Typing a command that starts another coding agent (AppuBot's CLI, Claude Code, Codex, Gemini, Cursor's agent…) asks:
+ * Typing a command that starts another coding agent (Zuby Agent's CLI, Claude Code, Codex, Gemini, Cursor's agent…) asks:
  * a model that retypes such a command it saw on screen would start an agent nobody asked for. One that also switches
  * the new agent's own checks off is refused. Read where a command starts, through wrappers and package runners
  * (`npx @openai/codex`), inside `bash -c "…"` and substitutions.

@@ -1,5 +1,5 @@
 /**
- * Messages go without waiting, to whichever computer is on screen (this Mac, your AppuBot computer, a team's): a send
+ * Messages go without waiting, to whichever computer is on screen (this Mac, your Zuby Agent computer, a team's): a send
  * shows in the chat at once as a local copy (`local:` id, its `clientId` on the computer; chat-core sendQueue.ts), with
  * the bot's working row under it when the bot was idle, and the composer is free again. It goes out in order, one at a
  * time per computer, once that computer is connected (a cloud computer may first have to wake: the copy is kept

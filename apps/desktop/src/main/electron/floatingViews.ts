@@ -1,5 +1,5 @@
 /**
- * What AppuBot puts on the screen outside its window, as Settings › General › On your screen says (`settings.floating›):
+ * What Zuby Agent puts on the screen outside its window, as Settings › General › On your screen says (`settings.floating›):
  * push to talk (`talkPanel.ts›), the bots at the top of the screen (`glance.ts›) and the dock (`dock.ts›), all on
  * `floating.ts›'s windows, and Hey Appu's drawings while it is on (`drawLayer.ts›, `settings.heyAppu.enabled›).
  * Settings are applied at start and whenever they change. Their pages open a bot in the main window

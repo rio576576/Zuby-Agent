@@ -10,7 +10,7 @@ import { fixOffer, repairCard, unreachableFixes, updateLine } from '@appubot/cha
 import { FixComputerGroup, RepairProgress } from './FixComputer';
 
 const NOW = Date.parse('2026-11-05T15:00:00');
-const machine = { id: 'cmp_1', region: 'us' as const, version: 13, publicUrl: 'https://abc.agent37.app', hostName: 'AppuBot Cloud', recentWakes: [] };
+const machine = { id: 'cmp_1', region: 'us' as const, version: 13, publicUrl: 'https://abc.agent37.app', hostName: 'Zuby Agent Cloud', recentWakes: [] };
 const computer = (o: Partial<CloudComputer> = {}): CloudComputer => ({ state: 'asleep', noticeSeq: 0, computer: machine, fix: { latestVersion: 14, upToDate: false }, ...o });
 const repair = (o: Partial<CloudRepair> = {}): CloudRepair => ({ id: 'rep_1', kind: 'recover', state: 'restoring', startedAt: NOW - 120_000, updatedAt: NOW, notes: [], backup: { id: 'bk', kind: 'manual', createdAt: Date.parse('2026-11-05T14:58:00') }, ...o });
 
@@ -19,7 +19,7 @@ describe('fixOffer', () => {
     const o = fixOffer(computer(), true);
     expect(o).toMatchObject({ show: true, canFix: true, running: false, upToDate: false, latestVersion: 14 });
     expect(updateLine(o, 13)).toBe('Version 13 → 14. Try this first.');
-    expect(updateLine({ upToDate: true }, 14)).toBe('Moves your AppuBot computer to the newest version.');
+    expect(updateLine({ upToDate: true }, 14)).toBe('Moves your Zuby Agent computer to the newest version.');
   });
 
   it('hides from an older backend (no `fix`), before set-up and while billing stops the computer', () => {
@@ -42,7 +42,7 @@ describe('fixOffer', () => {
 describe('repairCard', () => {
   it('a running recover: its step, how far, the copy it uses', () => {
     const c = repairCard(repair(), NOW);
-    expect(c.headline).toBe('Recovering your AppuBot computer');
+    expect(c.headline).toBe('Recovering your Zuby Agent computer');
     expect(c.step).toBe('Putting your files back · Step 3 of 4');
     expect(c.fraction).toBeCloseTo(0.625);
     expect(c.tone).toBe('running');
@@ -52,7 +52,7 @@ describe('repairCard', () => {
 
   it('a finished update: on the version, everything as it was, nothing left to do', () => {
     const c = repairCard(repair({ kind: 'update', state: 'done', toVersion: 14, backup: undefined }), NOW);
-    expect(c.headline).toBe('Updated your AppuBot computer');
+    expect(c.headline).toBe('Updated your Zuby Agent computer');
     expect(c.result).toBe('It’s on version 14, with everything as it was.');
     expect(c.after).toBe('');
     expect(c.step).toBe('');
@@ -92,12 +92,12 @@ describe('the section, rendered', () => {
     for (const t of ['Update…', 'Recover…', 'Reset…']) expect(html).toContain(t);
     expect(html).toContain('Version 13 → 14');
     expect(html).toContain('stuck or won’t answer');
-    expect(html).not.toMatch(/AppuBot Cloud|\bCloud\b/);
+    expect(html).not.toMatch(/Zuby Agent Cloud|\bCloud\b/);
   });
 
   it('while one runs, its progress and the buttons waiting', () => {
     const html = renderToStaticMarkup(createElement(FixComputerGroup, { computer: computer({ repair: repair() }) }));
-    expect(html).toContain('Recovering your AppuBot computer');
+    expect(html).toContain('Recovering your Zuby Agent computer');
     expect(html).toContain('Step 3 of 4');
     expect(html).toContain('role="progressbar"');
     expect((html.match(/disabled=""/g) ?? []).length).toBe(3);
@@ -109,7 +109,7 @@ describe('the section, rendered', () => {
 
   it('the result card after it ended', () => {
     const html = renderToStaticMarkup(createElement(RepairProgress, { repair: repair({ state: 'done' }) }));
-    expect(html).toContain('Recovered your AppuBot computer');
+    expect(html).toContain('Recovered your Zuby Agent computer');
     expect(html).toContain('It’s rebuilt on the newest version, with your files from Today');
   });
 });

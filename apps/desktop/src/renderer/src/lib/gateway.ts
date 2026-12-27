@@ -18,7 +18,7 @@ export interface GatewayLike {
   onAny(fn: (event: EventName, payload: unknown, seq: number) => void): () => void;
   onState(fn: (s: ConnectionState, err?: string) => void): () => void;
   fileUrl(file: Pick<FileAttachment, 'url'> | string): string;
-  /** stores a file in AppuBot (the dev mock's own; the real client goes through `POST /api/files`) */
+  /** stores a file in Zuby Agent (the dev mock's own; the real client goes through `POST /api/files`) */
   upload?(file: Blob, name: string): Promise<FileAttachment>;
   /** what the computer reads beyond its protocol (its hello's `features`; none from one that predates them) */
   serverFeatures?: readonly string[];
@@ -45,7 +45,7 @@ let pending: Promise<GatewayLike> | null = null;
 /* ---------- which computer the window shows (features/cloud) ---------- */
 
 /**
- * The computer whose bots the window shows: this Mac (`local`, the window's own gateway) or the user's AppuBot Cloud
+ * The computer whose bots the window shows: this Mac (`local`, the window's own gateway) or the user's Zuby Agent Cloud
  * computer (`cloud`, a second client over the end-to-end channel, features/cloud/cloudClient.ts). Everything that goes
  * through `gateway()` / `rpc()` talks to the one on screen; the cloud account itself (`cloudAccount.*`) is always the
  * Mac's (`localGateway()`).
@@ -118,7 +118,7 @@ export function rpc<M extends MethodName>(method: M, params?: MethodParams<M>, o
   return gateway().call(method, params, opts);
 }
 
-/** Stores a file in AppuBot (`POST /api/files`, not copied into any bot's inbox): a spoken message's recording. */
+/** Stores a file in Zuby Agent (`POST /api/files`, not copied into any bot's inbox): a spoken message's recording. */
 export function upload(file: Blob, name: string): Promise<FileAttachment> {
   return uploadTo(gateway(), file, name);
 }
@@ -170,7 +170,7 @@ export function fileUrl(file: Pick<FileAttachment, 'url'> | string): string {
 
 /**
  * Where a link in a tool's output (`resource_link`) opens: a web address as it is (`url`, in the browser); one of
- * AppuBot's own files or pages (a gateway `/files/<id>` or `/pages/<id>` path) by its id (`fileId`: `files.open`, in its
+ * Zuby Agent's own files or pages (a gateway `/files/<id>` or `/pages/<id>` path) by its id (`fileId`: `files.open`, in its
  * own Mac app); anything else nowhere (null). A gateway URL never leaves the app: with the owner token on it, it would
  * land in the browser's history, sync and extensions.
  */

@@ -108,7 +108,7 @@ export function checkRole(method: MethodName, params: unknown, cx: CallCtx): voi
       if (!LIMITED_ALLOWED.has(method)) deny();
       return;
     case 'full': {
-      // the Mac's AppuBot Cloud account is the Mac's own: a phone has its own account with the backend
+      // the Mac's Zuby Agent Cloud account is the Mac's own: a phone has its own account with the backend
       if (method.startsWith('cloudAccount.') || method.startsWith('promo.') || method.startsWith('brain.')) deny();
       // a team member on the team's shared computer signs in only agent profiles of their own; the shared logins are
       // the admins' (their keys too: a member's own profile's keys are theirs to set)
@@ -159,7 +159,7 @@ export function checkRole(method: MethodName, params: unknown, cx: CallCtx): voi
 }
 
 /**
- * What an agent may still do during a hidden turn (AppuBot asking what to remember, or about a reaction): its memory,
+ * What an agent may still do during a hidden turn (Zuby Agent asking what to remember, or about a reaction): its memory,
  * and reacting back to the user's message; nothing else the user would see.
  */
 const HIDDEN_ALLOWED = new Set<MethodName>(['agent.remember', 'agent.memory.read', 'agent.memory.update', 'agent.memory.forget', 'agent.memory.recall', 'agent.context', 'agent.react', 'system.ping']);
@@ -412,7 +412,7 @@ export function buildHandlers(ctx: CoreCtx): Handlers {
     'macLink.resumeControl': () => { s.desktopControl.resume(); return s.macLink.status(); },
     'macFiles.status': () => s.macFiles.status(),
     'macFiles.link': (p, cx) => {
-      // one person's files for a whole team's bots is nobody's intent: a person's own AppuBot computer only
+      // one person's files for a whole team's bots is nobody's intent: a person's own Zuby Agent computer only
       if (cx.member || s.system.cloudLogins()) throw new RpcError('forbidden', t('main.handlers.teamNoMacFiles'));
       return s.macFiles.link(p);
     },
@@ -428,7 +428,7 @@ export function buildHandlers(ctx: CoreCtx): Handlers {
 
     // the app's own ask re-checks the grants (macOS applies a new one without a restart); a bot gets what is known
     'computer.status': (_p, cx) => (cx.agent ? s.computer.status() : s.computer.refreshPermissions()),
-    // a bot's steps and pictures go to its own screen where it has one (your AppuBot computer: `botScreens.ts`)
+    // a bot's steps and pictures go to its own screen where it has one (your Zuby Agent computer: `botScreens.ts`)
     'computer.screenshot': async (p, cx) => {
       if (!cx.agent) return s.computer.screenshot(p.maxWidth, p.quality);
       checkAgentComputer(ctx, cx.agent);
@@ -448,7 +448,7 @@ export function buildHandlers(ctx: CoreCtx): Handlers {
         s.screens.dropWatcher(cx.conn.id);
         return s.liveView.watch(cx.conn, false);
       }
-      // a bot's own screen (your AppuBot computer); where bots have none, the computer's own screen (no `screenBot`)
+      // a bot's own screen (your Zuby Agent computer); where bots have none, the computer's own screen (no `screenBot`)
       if (p.screen && s.screens.watchable) {
         s.liveView.drop(cx.conn.id);
         s.computer.releaseControl(key);
@@ -753,9 +753,9 @@ export function buildHandlers(ctx: CoreCtx): Handlers {
     'agent.mac.fetch': (p, cx) => s.macFiles.agentFetch(agentCtx(cx), p.path),
     'agent.mac.put': (p, cx) => s.macFiles.agentPut(agentCtx(cx), p),
     'agent.desktop.control': (p, cx) => s.macFiles.agentControl(agentCtx(cx), p.op),
-    // answered by AppuBot Cloud for the bots it runs; a computer of the user's has none to offer
-    'agent.devices.list': () => { throw new RpcError('unavailable', 'Devices are for bots in AppuBot Cloud.'); },
-    'agent.devices.use': () => { throw new RpcError('unavailable', 'Devices are for bots in AppuBot Cloud.'); },
+    // answered by Zuby Agent Cloud for the bots it runs; a computer of the user's has none to offer
+    'agent.devices.list': () => { throw new RpcError('unavailable', 'Devices are for bots in Zuby Agent Cloud.'); },
+    'agent.devices.use': () => { throw new RpcError('unavailable', 'Devices are for bots in Zuby Agent Cloud.'); },
     'agent.vault.request': (p, cx) => s.vault.request(agentCtx(cx), p),
     'agent.react': (p, cx) => s.agentBridge.react(agentCtx(cx), p.emoji, p.messageId),
 
@@ -790,7 +790,7 @@ export function buildHandlers(ctx: CoreCtx): Handlers {
     // the first switch-on asks for the Mac's password, so only the Mac itself can do that part
     'power.setLidClosed': (p, cx) => s.power.setLidClosed(p.on, { forgetRule: p.forgetRule, onMac: cx.role === 'owner' }),
 
-    // AppuBot Cloud: the Mac's account (owner only, see checkRole) and the cloud computer's export
+    // Zuby Agent Cloud: the Mac's account (owner only, see checkRole) and the cloud computer's export
     'cloudAccount.status': (p) => s.cloudAccount.status(p.refresh),
     'cloudAccount.signIn': (p) => s.cloudAccount.startSignIn(p),
     'cloudAccount.finishSignIn': (p) => s.cloudAccount.finishSignIn(p),

@@ -1,6 +1,6 @@
 /**
  * The ACP registry outside any app: the snapshot that ships, which entries run where and why not, and installing a
- * package agent on a machine with no npm or uv (AppuBot's own Node.js or uv, checked and unpacked once).
+ * package agent on a machine with no npm or uv (Zuby Agent's own Node.js or uv, checked and unpacked once).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
@@ -96,7 +96,7 @@ describe('installing without npm or uv on the machine', () => {
   beforeAll(() => { root = mkdtempSync(join(tmpdir(), 'appubot-reg-')); });
   afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
 
-  it("installs an npm agent with AppuBot's own Node.js and runs its script on it", async () => {
+  it("installs an npm agent with Zuby Agent's own Node.js and runs its script on it", async () => {
     const url = 'https://nodejs.test/node.tar.gz';
     const sha256 = serveTar(url, { 'node-v9/bin/node': '', 'node-v9/lib/node_modules/npm/bin/npm-cli.js': '' });
     const installer = new RegistryInstaller({ agentsDir: join(root, 'agents'), runtimesDir: join(root, 'runtimes'), fetch: fetchFn, runner, platform: 'linux', runtimes: { node: { url, sha256, version: '9.0.0' } } });
@@ -111,7 +111,7 @@ describe('installing without npm or uv on the machine', () => {
     expect(runs.length).toBe(n);
   });
 
-  it("installs a Python agent with AppuBot's own uv, its Python kept beside it", async () => {
+  it("installs a Python agent with Zuby Agent's own uv, its Python kept beside it", async () => {
     const url = 'https://uv.test/uv.tar.gz';
     const sha256 = serveTar(url, { 'uv-x/uv': '' });
     const installer = new RegistryInstaller({ agentsDir: join(root, 'agents'), runtimesDir: join(root, 'runtimes'), fetch: fetchFn, runner, platform: 'linux', runtimes: { uv: { url, sha256, version: '0.0.1' } } });

@@ -76,7 +76,7 @@ function fakeClient(name: string) {
 const settle = () => new Promise((res) => setTimeout(res, 0));
 const owner = () => (getState().settings as unknown as { owner?: string } | null)?.owner;
 const updatesOn = () => calls.filter((c) => c.method === 'settings.update').map((c) => c.on);
-const OWN: ComputerEntry = { key: 'cloud', kind: 'cloud', name: 'AppuBot Cloud', short: 'Cloud', current: false, warn: false, pending: false, needs: false };
+const OWN: ComputerEntry = { key: 'cloud', kind: 'cloud', name: 'Zuby Agent Cloud', short: 'Cloud', current: false, warn: false, pending: false, needs: false };
 
 beforeEach(async () => {
   calls.length = 0;

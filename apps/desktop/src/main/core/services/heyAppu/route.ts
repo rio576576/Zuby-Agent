@@ -9,7 +9,7 @@
  * - Long jobs go to Settings' default bot (`settings.heyAppu.defaultBot`, an id or a name), else the bot used last.
  *
  * The hand-off is an ordinary `chat.send` to the bot's current chat, marked `Message.heyAppu` so the chat says where it
- * came from, waiting behind any turn the bot is in; its turn leaves AppuBot where it is when it ends. `warm` starts
+ * came from, waiting behind any turn the bot is in; its turn leaves Zuby Agent where it is when it ends. `warm` starts
  * the bot's agent when the island opens, so the hand-off doesn't wait for it.
  */
 import type { Bot, HeyAppuAppRef } from '@appubot/protocol';
@@ -34,7 +34,7 @@ export interface RouteParts {
   send(botId: string, text: string, o: { preface: string; origin: HandoffOrigin }): Sent | Promise<Sent>;
   /** the bot's agent, started ahead of its first message */
   warm(botId: string): void;
-  /** the turn answering it doesn't bring AppuBot forward */
+  /** the turn answering it doesn't bring Zuby Agent forward */
   stayBehind?(agentMessageId: string): void;
 }
 
@@ -129,8 +129,8 @@ export class HeyAppuRouter implements Router {
     const bot = this.find(to) ?? this.defaultBot();
     if (!bot) throw new Error('there is no bot to hand it to');
     const preface = origin === 'voice'
-      ? '(The person said this to Hey Appu, AppuBot’s voice and screen mode, which handed it to you. Work on it as their message.)'
-      : '(The person typed this to Hey Appu, AppuBot’s voice and screen mode, which handed it to you. Work on it as their message.)';
+      ? '(The person said this to Hey Appu, Zuby Agent’s voice and screen mode, which handed it to you. Work on it as their message.)'
+      : '(The person typed this to Hey Appu, Zuby Agent’s voice and screen mode, which handed it to you. Work on it as their message.)';
     const done = (sent: Sent): Handed => {
       // the cloud's turn has no window here to bring forward
       if (!sent.computer) this.parts.stayBehind?.(sent.agentMessageId);

@@ -2,13 +2,13 @@ import { APP_MARK, appMarkEyes } from '@appubot/chat-core';
 import appIcon from '../../assets/app-icon.png';
 import { cn } from './cn';
 
-/** AppuBot's app icon (Appu: the orange tile with two white eyes; `scripts/make-icon.mjs` renders it from the Icon Composer bundle). */
+/** Zuby Agent's app icon (Appu: the orange tile with two white eyes; `scripts/make-icon.mjs` renders it from the Icon Composer bundle). */
 export function Logo({ size = 40, className }: { size?: number; className?: string }) {
   return <img src={appIcon} width={size} height={size} alt="Zuby Agent" draggable={false} className={className} />;
 }
 
 /**
- * AppuBot's mark (chat-core `APP_MARK`: the app icon's two white pill eyes), drawn edge to edge over whatever fill
+ * Zuby Agent's mark (chat-core `APP_MARK`: the app icon's two white pill eyes), drawn edge to edge over whatever fill
  * sits behind it: a team's tile wears it on the team's colour. Vector, so it stays crisp at any size; under 24 px the
  * eyes are drawn a little bolder.
  */

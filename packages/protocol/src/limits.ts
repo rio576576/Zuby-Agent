@@ -4,7 +4,7 @@ import { Timestamp } from './entities';
 /**
  * Plan limits (`providers.limits`): how much of an agent's subscription is left, per window, read on the computer
  * from the agent's own sign-in (Claude Code's usage request, Codex's app-server, OpenCode Go's usage endpoint, Grok's
- * billing request, Cursor's and Kimi's usage endpoints, Google Antigravity's `/usage` answer, the AppuBot AI credit)
+ * billing request, Cursor's and Kimi's usage endpoints, Google Antigravity's `/usage` answer, the Zuby Agent AI credit)
  * and kept up live from the agents' own sessions. Percentages, reset times and plan names only:
  * never a token, an account or what was said. An API-key login has no plan limits (`unavailable`).
  */

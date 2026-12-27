@@ -144,7 +144,7 @@ describe("Claude Code's models", () => {
   });
 });
 
-describe("AppuBot AI's models", () => {
+describe("Zuby Agent AI's models", () => {
   /** as its session lists them: `opus` runs Sonnet there */
   const rows: AgentSessionRow[] = [
     { id: 'sonnet', name: 'Sonnet', description: 'Sonnet 5.5 · Efficient for routine tasks · $2/$10 per Mtok' },

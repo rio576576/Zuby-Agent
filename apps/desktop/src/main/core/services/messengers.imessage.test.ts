@@ -108,7 +108,7 @@ describe('connecting with one click', () => {
     expect(await core.services.messengers.finishSignIn({ code: 'wrong', state: 'nope' })).toEqual({ ok: false });
     const r = await core.services.messengers.finishSignIn(back);
     expect(r).toMatchObject({ ok: true, messenger: { awaiting: 'handle', signedIn: false } });
-    expect(photon.projects).toEqual([{ projectId: FAKE_PROJECT, name: `AppuBot · ${bot.name}`, organizationId: 'pho_org_fake1' }]);
+    expect(photon.projects).toEqual([{ projectId: FAKE_PROJECT, name: `Zuby Agent · ${bot.name}`, organizationId: 'pho_org_fake1' }]);
     // the code is one-time
     expect((await core.services.messengers.finishSignIn(back)).ok).toBe(false);
     expect(JSON.stringify(core.services.messengers.list())).not.toMatch(/rt_cli|at_/);
@@ -216,7 +216,7 @@ describe('a copy of the bot on another computer', () => {
       paths: { dataDir: join(root2, 'data'), botsRoot: join(root2, 'bots'), filesDir: join(root2, 'data', 'files'), logsDir: join(root2, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
       runtime: (hooks) => new FakeRuntime(hooks),
       openExternal: (url) => { opened2.push(url); }, openTerminal: () => undefined, nativeNotify: () => undefined,
-      version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, port: 0, quiet: true,
+      version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, port: 0, quiet: true,
       computerBackends: () => [], helperTransport: () => null,
       photon: { oauth: photon.origin, api: photon.origin },
     });
@@ -226,13 +226,13 @@ describe('a copy of the bot on another computer', () => {
       const copy = other.services.bots.list()[0]!;
       other.services.bots.update(copy.id, { name: bot.name });
       const before = photon.projects.length;
-      expect(photon.projects.some((p) => p.name === `AppuBot · ${bot.name}`)).toBe(true);
+      expect(photon.projects.some((p) => p.name === `Zuby Agent · ${bot.name}`)).toBe(true);
       const id2 = other.services.messengers.add({ kind: 'imessage', botId: copy.id }).id;
       await other.services.messengers.signIn({ id: id2 });
       const r = await other.services.messengers.finishSignIn(photon.approve(opened2.at(-1)!));
       expect(r).toMatchObject({ ok: true, messenger: { awaiting: 'handle', signedIn: false } });
       expect(photon.projects).toHaveLength(before + 1);
-      expect(photon.projects.at(-1)).toMatchObject({ name: `AppuBot · ${bot.name}` });
+      expect(photon.projects.at(-1)).toMatchObject({ name: `Zuby Agent · ${bot.name}` });
       expect(photon.projects.at(-1)!.projectId).not.toBe(FAKE_PROJECT);
     } finally {
       await other.stop();

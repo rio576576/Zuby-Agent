@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Writes packages/agent-runtime/src/registry/snapshot.ts: the ACP registry and its icons as they are now, the list
-// AppuBot shows when it has never reached the registry (no network at first start, the CDN down). The live registry
+// Zuby Agent shows when it has never reached the registry (no network at first start, the CDN down). The live registry
 // replaces it as soon as it is read. Run: node scripts/acp-registry-snapshot.mjs
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

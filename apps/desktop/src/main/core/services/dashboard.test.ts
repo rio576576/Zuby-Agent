@@ -487,7 +487,7 @@ describe('a refresh answer', () => {
 });
 
 describe('a refresh command', () => {
-  it('runs with a bare environment: none of AppuBot\'s own variables', async () => {
+  it('runs with a bare environment: none of Zuby Agent\'s own variables', async () => {
     process.env.APPUBOT_DASHBOARD_TEST_SECRET = 'sk-test-123';
     try {
       const env = await commandEnv();

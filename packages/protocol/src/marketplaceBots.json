@@ -64,7 +64,7 @@
           "color": "#ffa826"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -103,7 +103,7 @@
           "color": "#ffa826"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -139,7 +139,7 @@
           "color": "#ffa826"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -182,7 +182,7 @@
           "color": "#ff4fa8"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -218,7 +218,7 @@
           "color": "#9a68ff"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -256,7 +256,7 @@
           "color": "#ff7a1f"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -294,7 +294,7 @@
           "color": "#2e8eff"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -330,7 +330,7 @@
           "color": "#ff4fa8"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -368,7 +368,7 @@
           "color": "#8e8e93"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -404,7 +404,7 @@
           "color": "#ff7a1f"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -440,7 +440,7 @@
           "color": "#2e8eff"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -479,7 +479,7 @@
           "color": "#1fbfae"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -515,7 +515,7 @@
           "color": "#9a68ff"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -553,7 +553,7 @@
           "color": "#8e8e93"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -589,7 +589,7 @@
           "color": "#16c47a"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -625,7 +625,7 @@
           "color": "#16c47a"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -664,7 +664,7 @@
           "color": "#1fbfae"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -695,7 +695,7 @@
           "color": "#ee7944"
         },
         "author": {
-          "name": "AppuBot",
+          "name": "Zuby Agent",
           "x": "appudotbot",
           "url": null,
           "official": true
@@ -762,7 +762,7 @@
         "reminders"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -798,7 +798,7 @@
         "alerts"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -847,7 +847,7 @@
         "spreadsheet"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -883,7 +883,7 @@
         "check-in"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -929,7 +929,7 @@
         "inbox-zero"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -969,7 +969,7 @@
         "follow-up"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1011,7 +1011,7 @@
         "search"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1057,7 +1057,7 @@
         "releases"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1093,7 +1093,7 @@
         "weekly"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1129,7 +1129,7 @@
         "groceries"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1172,7 +1172,7 @@
         "notes"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1214,7 +1214,7 @@
         "morning"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1254,7 +1254,7 @@
         "code-review"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1290,7 +1290,7 @@
         "summaries"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1326,7 +1326,7 @@
         "performance"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1369,7 +1369,7 @@
         "standup"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1398,7 +1398,7 @@
         "itinerary"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     },
@@ -1441,7 +1441,7 @@
         "weekly"
       ],
       "author": {
-        "name": "AppuBot",
+        "name": "Zuby Agent",
         "x": "appudotbot"
       }
     }

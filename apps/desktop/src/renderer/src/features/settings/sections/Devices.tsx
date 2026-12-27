@@ -56,7 +56,7 @@ function DeviceRow({ device: d, self, now }: { device: Device; self: boolean; no
       },
     });
 
-  // a phone's notifications from here: it registers for them itself (AppuBot on the phone › Settings › Notifications);
+  // a phone's notifications from here: it registers for them itself (Zuby Agent on the phone › Settings › Notifications);
   // this switch only stops or allows them, and the computer-wide one in General stops every phone's
   const phone = d.platform === 'ios' || d.platform === 'android';
   const pushSetUp = d.pushOn !== undefined || !!d.pushOff;
@@ -118,7 +118,7 @@ function DeviceRow({ device: d, self, now }: { device: Device; self: boolean; no
   );
 }
 
-/** What AppuBot Connect's state means, in the row's words. */
+/** What Zuby Agent Connect's state means, in the row's words. */
 function connectDescription(c: ConnectStatus | undefined, enabled: boolean, paired: boolean): string {
   if (!enabled) return t('prefs.devices.connect.off', machineParams());
   if (!paired) return t('prefs.devices.connect.unpaired');
@@ -131,7 +131,7 @@ function connectDescription(c: ConnectStatus | undefined, enabled: boolean, pair
   }
 }
 
-/** AppuBot Connect: its switch, state and key (settings.connect.enabled, SystemInfo.connect). */
+/** Zuby Agent Connect: its switch, state and key (settings.connect.enabled, SystemInfo.connect). */
 function ConnectRow() {
   const t = useT();
   const enabled = useStore((s) => s.settings?.connect.enabled ?? true);
@@ -173,7 +173,7 @@ function ConnectRow() {
   );
 }
 
-/** AppuBot Connect, local-network access (settings.gateway.allowLan) and the Tailscale guide. */
+/** Zuby Agent Connect, local-network access (settings.gateway.allowLan) and the Tailscale guide. */
 function ConnectionGroup() {
   const t = useT();
   const gateway = useStore((s) => s.settings?.gateway);

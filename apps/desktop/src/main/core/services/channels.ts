@@ -1,7 +1,7 @@
 /**
  * Channels: Telegram bots (grammY long polling) → threads (one per chat), replies on completion. There can be several,
- * each its own token and @handle wired to one AppuBot bot (`TelegramRunner` per channel). A Telegram bot wears its
- * AppuBot bot's face: its name, its job as the description and its avatar as the profile photo, pushed when Telegram
+ * each its own token and @handle wired to one Zuby Agent bot (`TelegramRunner` per channel). A Telegram bot wears its
+ * Zuby Agent bot's face: its name, its job as the description and its avatar as the profile photo, pushed when Telegram
  * connects and whenever that bot changes (only what changed since the last push, `StoredChannel.profile`).
  * A Telegram message goes to its bot's current chat (`threads.chatFor`), like a message from the app, and only the
  * turns Telegram started answer there (`telegramTurns`): what is asked from the app stays in the app.
@@ -270,10 +270,10 @@ export class ChannelsService {
     for (const r of this.runners.values()) if (!id || r.id === id) await r.syncProfile();
   }
 
-  /* ------------------------------------------------------- AppuBot Cloud */
+  /* ------------------------------------------------------- Zuby Agent Cloud */
 
   /**
-   * A Telegram update for channel `id` (the gateway's `/telegram/:id` on an AppuBot Cloud computer): handed to that
+   * A Telegram update for channel `id` (the gateway's `/telegram/:id` on an Zuby Agent Cloud computer): handed to that
    * bot's webhook handler, which checks Telegram's secret token. 404 for a channel that isn't listening (Telegram
    * retries, and the update waits with it).
    */
@@ -310,7 +310,7 @@ export class ChannelsService {
 
   /** the waits between a start that failed for a passing reason and the next try (tests shorten them) */
   retryDelays: number[] = START_RETRY_DELAYS_MS;
-  /** how often a bot whose token another AppuBot computer holds looks again (tests shorten it) */
+  /** how often a bot whose token another Zuby Agent computer holds looks again (tests shorten it) */
   elsewhereRetryMs = ELSEWHERE_RETRY_MS;
 
   /**

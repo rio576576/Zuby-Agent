@@ -216,7 +216,7 @@ describe('fallback order', () => {
   });
 });
 
-/** the resolver's world: agents, their keys, AppuBot AI's lane */
+/** the resolver's world: agents, their keys, Zuby Agent AI's lane */
 function world(o: { settings?: Partial<HeyAppuSettings>; agents?: AgentState[]; env?: Record<string, Record<string, string>>; lane?: 'ready' | 'unpaid' | 'none'; check?: () => Promise<HeyAppuAnswer[]>; offlineRisk?: number; codexCli?: boolean }): ModelDeps {
   const settings: HeyAppuSettings = { ...HEY_APPU_SETTINGS_DEFAULTS, consent: [{ company: 'Anthropic', at: 1 }], ...o.settings };
   const token: HeyAppuCloudToken = { token: 'ha_x', expiresAt: Date.now() + 3_600_000, ready: o.lane !== 'unpaid' } as HeyAppuCloudToken;
@@ -240,7 +240,7 @@ function world(o: { settings?: Partial<HeyAppuSettings>; agents?: AgentState[]; 
 const agent = (id: string, more: Partial<AgentState> = {}): AgentState => ({ id, installed: true, enabled: true, ...more });
 
 describe('resolving the pick', () => {
-  it('runs Automatic on AppuBot AI, with the Anthropic key behind it', async () => {
+  it('runs Automatic on Zuby Agent AI, with the Anthropic key behind it', async () => {
     const r = await new HeyAppuModels(world({ agents: [agent('claude-code')], env: { 'claude-code': { ANTHROPIC_API_KEY: 'k' } } })).resolve();
     expect(r.planners.map((p) => p.id)).toEqual([`appubot-ai:${APPUBOT_AI_DEFAULT_MODEL}`, `anthropic-key:${APPUBOT_AI_DEFAULT_MODEL}`]);
     expect(r.fallback).toBeUndefined();
@@ -255,7 +255,7 @@ describe('resolving the pick', () => {
     expect(none.fallback).toBe('Demo');
   });
 
-  it('puts the person’s pick first, then AppuBot AI, then their key', async () => {
+  it('puts the person’s pick first, then Zuby Agent AI, then their key', async () => {
     const r = await new HeyAppuModels(world({
       settings: { planner: { providerId: 'opencode', modelId: 'openrouter/google/gemini-3.1-flash-lite' }, consent: [{ company: 'Anthropic', at: 1 }, { company: 'OpenRouter', at: 1 }] },
       agents: [agent('opencode'), agent('claude-code')], env: { opencode: { OPENROUTER_API_KEY: 'or' }, 'claude-code': { ANTHROPIC_API_KEY: 'k' } },

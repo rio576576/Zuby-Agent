@@ -15,7 +15,7 @@ let quitting = false;
 
 /** Permanent: only once a quit is confirmed (or the system is logging out); until then close just hides. */
 export function markQuitting(): void { quitting = true; }
-/** An update's install that didn't quit AppuBot after all (appUpdater.ts): closing the window hides it again, quitting asks. */
+/** An update's install that didn't quit Zuby Agent after all (appUpdater.ts): closing the window hides it again, quitting asks. */
 export function unmarkQuitting(): void { quitting = false; }
 export function isQuitting(): boolean { return quitting; }
 /** Dev harness (APPUBOT_DEV_CAPTURE): the window stays invisible and click-through. */
@@ -80,7 +80,7 @@ export function tellFullScreen(w: BrowserWindow): void {
 const windowWatchers = new Set<(w: BrowserWindow) => void>();
 export function onMainWindow(fn: (w: BrowserWindow) => void): void { windowWatchers.add(fn); }
 
-/** Closing the window only hides it: the first time on Windows and Linux, a notification says AppuBot is still there. */
+/** Closing the window only hides it: the first time on Windows and Linux, a notification says Zuby Agent is still there. */
 let onHidden: (() => void) | null = null;
 export function onFirstHide(fn: () => void): void { onHidden = fn; }
 

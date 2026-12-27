@@ -1,5 +1,5 @@
 /**
- * A remote computer's files in this window (your AppuBot computer, a team's: whichever is on screen): thumbnails and
+ * A remote computer's files in this window (your Zuby Agent computer, a team's: whichever is on screen): thumbnails and
  * players from main's cache, Open (brought here, then opened in its own Mac app) and Download (into Downloads, shown
  * in Finder). The pure part is remoteFileCore.ts; main's cache is electron/remoteFiles.ts (`native().remoteFile`).
  *
@@ -104,7 +104,7 @@ const deps: Omit<RemoteFileDeps, 'disk'> = {
     const info = await connectionOf(team);
     const macKey = info ? fromBase64Url(info.key) : null;
     if (!info || !macKey || macKey.length !== 32) throw new Error(t('cloud.view.notReady'));
-    // a server's files come through its room on AppuBot Connect, a cloud computer's straight from its public port
+    // a server's files come through its room on Zuby Agent Connect, a cloud computer's straight from its public port
     const session = 'room' in info ? relaySession({ connectId: info.room, macKey }) : directSession({ url: cloudDirectUrl(info.publicUrl), macKey, cloud: true });
     const res = await session.request(
       { method: 'GET', path: `/files/${encodeURIComponent(ref.id)}?download=1`, headers: { authorization: `Bearer ${info.token}` } },

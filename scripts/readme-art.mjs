@@ -96,7 +96,7 @@ function header(theme) {
   body > img { position: absolute; }
   h1 { position: absolute; inset: auto 0 0; height: 160px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 26px; font-size: 136px; font-weight: 600; letter-spacing: -.055em; line-height: 1; }
   h1 i { width: 124px; height: 124px; background: url(icon.svg) center / 124.3% no-repeat; }
-</style>${bots}<h1><i></i>AppuBot</h1>`;
+</style>${bots}<h1><i></i>Zuby Agent</h1>`;
 }
 
 /** a screen in its window on the landing hero's ground; `at`: [width of the window, its left, its top], a crop of the screen */

@@ -234,7 +234,7 @@ describe('runItem', () => {
     expect(end).toMatchObject({ status: 'done', botId: 'landed' });
   });
 
-  it('sends nothing when the Mac packed more than was picked (an AppuBot from before)', async () => {
+  it('sends nothing when the Mac packed more than was picked (an Zuby Agent from before)', async () => {
     const old = fakeIo({ included: null });
     expect((await run(botItem(), old)).end).toMatchObject({ status: 'failed', error: OLD_MAC_TEXT });
     expect(old.calls).toEqual(['export:m1']);
@@ -302,7 +302,7 @@ describe('a bot too big for the computer it goes to', () => {
     const mac: Exportable = { ...MAC, bots: [her] };
     const picks = defaultPicks(mac, [], limit);
     expect(picks.m1).toMatchObject({ selected: true, include: { chats: false, files: true }, trimmed: ['chats'] });
-    expect(trimmedText(her, picks.m1!, limit, { target: 'your AppuBot computer' })).toBe('Its chat history (203 MB) stays on this Mac: with it, Ada is too big to send at once (your AppuBot computer takes 296 MB at a time).');
+    expect(trimmedText(her, picks.m1!, limit, { target: 'your Zuby Agent computer' })).toBe('Its chat history (203 MB) stays on this Mac: with it, Ada is too big to send at once (your Zuby Agent computer takes 296 MB at a time).');
     // ticked back on, the row says nothing more: the plan's own problem does
     expect(trimmedText(her, { ...picks.m1!, include: { ...picks.m1!.include, chats: true } }, limit, { target: 'x' })).toBeNull();
     const plan = planTransfer({ mac, cloudBots: [], picks: { m1: { ...picks.m1!, include: { ...DEFAULT_INCLUDE } } }, shared: NO_SHARED, limit });
@@ -316,7 +316,7 @@ describe('a bot too big for the computer it goes to', () => {
     const { end } = await run(botItem({ limit }), io);
     expect(end.error).toMatch(/came to 297 MB, more than the 296 MB/);
     expect(io.calls).toEqual(['export:m1']);
-    expect(sizeRefusalText(new Error('request too large'), { name: 'Ada', bytes: 339 * MB, target: 'your AppuBot computer' })).toBe('Ada’s bundle (339 MB) is more than your AppuBot computer takes at once. Leave out its chat history or files (untick them) and try again.');
+    expect(sizeRefusalText(new Error('request too large'), { name: 'Ada', bytes: 339 * MB, target: 'your Zuby Agent computer' })).toBe('Ada’s bundle (339 MB) is more than your Zuby Agent computer takes at once. Leave out its chat history or files (untick them) and try again.');
     expect(sizeRefusalText(new Error('Upload failed (413)'), { name: 'Ada', bytes: 1, target: 'x' })).not.toBeNull();
     expect(sizeRefusalText(new Error('offline'), { name: 'Ada', bytes: 1, target: 'x' })).toBeNull();
   });
@@ -342,7 +342,7 @@ describe('planning groups', () => {
     expect(g.leadMacId).toBeUndefined();
     expect(p.held).toEqual({ g2: 'None of its bots will be there: bring Dee with it.' });
     expect(p.ready).toBe(true);
-    expect(groupPlanText(g, 'your AppuBot computer')).toBe('With Ada (copy) and Ben, on the model it picked. Its chat history comes too. Dee isn’t coming, so it stays out of it.');
+    expect(groupPlanText(g, 'your Zuby Agent computer')).toBe('With Ada (copy) and Ben, on the model it picked. Its chat history comes too. Dee isn’t coming, so it stays out of it.');
   });
   it('starts a group whose name is there unticked, and brings one ticked anyway as a copy', () => {
     const team = group('g1', 'Team', ['m1'], { leadId: 'm1' });
@@ -351,7 +351,7 @@ describe('planning groups', () => {
     const p = planTransfer({ mac: MAC, cloudBots: [], picks: { m1: pick() }, shared: NO_SHARED, groups: groupsIn([team], { cloud, picks: { g1: { selected: true } }, rooms: false }) });
     const g = p.items.find((i) => i.kind === 'group') as GroupPlanItem;
     expect(g).toMatchObject({ name: 'Team (copy)', leadMacId: 'm1', room: false });
-    expect(groupPlanText(g, 'your AppuBot computer')).toMatch(/stays here: your AppuBot computer can’t take it yet, so the room starts empty/);
+    expect(groupPlanText(g, 'your Zuby Agent computer')).toMatch(/stays here: your Zuby Agent computer can’t take it yet, so the room starts empty/);
   });
   it('a run of groups alone is a run', () => {
     const p = planTransfer({ mac: MAC, cloudBots: [{ id: 'c1', name: 'Ada' }], picks: {}, shared: NO_SHARED, groups: groupsIn([group('g1', 'Team', ['m1'])]) });

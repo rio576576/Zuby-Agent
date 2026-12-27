@@ -5,7 +5,7 @@ import { useCloud } from './cloudAccount';
 import { brainComputerView, useBrainComputer, useSandbox } from '../brain/brainSandbox';
 
 /**
- * What the computer on screen can't do because it is an AppuBot Cloud computer (its `SystemInfo.cloud`): voice, power
+ * What the computer on screen can't do because it is an Zuby Agent Cloud computer (its `SystemInfo.cloud`): voice, power
  * and lid, the system's permissions, teach recording, the agent cursor, Vault payment cards. Nothing, on this Mac.
  */
 export function useCloudLacks(): CloudLacks {

@@ -1,7 +1,7 @@
 /**
  * An agent's models for its catalog (`modelCatalog.ts`), from what its sessions list.
  *
- * Claude Code's (its profiles' and AppuBot AI's too) come from the bundled catalog, routed to the ids a session lists
+ * Claude Code's (its profiles' and Zuby Agent AI's too) come from the bundled catalog, routed to the ids a session lists
  * (`model/claudeSessionModels.ts`): each model's reasoning levels, their default and its switches are the catalog's,
  * the same on every tab. Codex's are the models a session lists with the levels and default it reported for each
  * (`model/codexSessionModels.ts`), marked current or older by the bundled catalog. Any other agent's are what its

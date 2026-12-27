@@ -83,7 +83,7 @@ jobs:
           if [ -n "$missing" ]; then echo "::error::Secrets not set:$missing"; exit 1; fi
       - uses: actions/checkout@v7
         with:
-          repository: sarthakguptadev/appubot-source
+          repository:     rio576576/Zuby Agent-source
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           # the app and its packages: this repository's code, the source's public/ submodule
@@ -96,7 +96,7 @@ jobs:
           build=$(node -p "require('./apps/mobile/app.json').expo.ios.buildNumber")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
-          echo "AppuBot for iOS $version ($build)"
+          echo "Zuby Agent for iOS $version ($build)"
       # App Store Connect refuses a build number it already has: say so now rather than after the build
       - if: inputs.upload
         env:

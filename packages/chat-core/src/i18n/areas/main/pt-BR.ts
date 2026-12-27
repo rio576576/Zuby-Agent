@@ -147,7 +147,7 @@ export default {
   'telegram.routines.none': '{name} ainda não tem nenhuma. Peça uma, como “todo dia útil às 9, me mande as notícias”.',
   'telegram.routines.pause': 'Pausar',
   'telegram.routines.resume': 'Retomar',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} O Zuby Agent vai tentar de novo.',
   'telegram.error.tokenElsewhere': 'Este bot do Telegram está conectado a outro computador Zuby Agent. Desconecte-o lá primeiro e depois conecte aqui.',
   'telegram.error.noPublicUrl': 'Esperando o endereço do Zuby Agent Cloud deste computador.',
@@ -615,7 +615,7 @@ export default {
   'main.github.noKeygen': 'O ssh-keygen não está instalado neste computador, então não dá para criar uma chave SSH.',
   'main.github.sshDir': 'Não foi possível criar ~/.ssh: {error}',
   'main.github.keyFailed': 'Não foi possível criar uma chave SSH: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'O Zuby Agent Connect está cheio agora. Ele vai continuar tentando.',
   'main.connect.relayBusy': 'O Zuby Agent Connect está ocupado agora. Ele vai continuar tentando.',
   'main.connect.rateLimited': 'O Zuby Agent Connect pediu para este computador ir mais devagar. Ele vai tentar de novo em breve.',
@@ -664,7 +664,7 @@ export default {
   'main.deviceLogin.noToken': '{name} não mostrou nenhum token. Comece o login de novo.',
   'main.deviceLogin.tokenRefused': '{name} não aceitou o token.',
   'main.deviceLogin.keepFailed': 'Não foi possível guardar o token: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'Entre no Zuby Agent primeiro.',
   'main.cloudAccount.manageElsewhere': 'Gerencie sua conta Zuby Agent pelo Zuby Agent no seu celular ou computador.',
   'main.cloudAccount.signInFailed': 'O login no Zuby Agent não terminou: {error}',
@@ -684,7 +684,7 @@ export default {
   'main.authReturn.notThisSignIn': 'Esse endereço não pertence a este login. Comece de novo e cole o endereço em que a última página terminou.',
   'main.authReturn.refused': 'O agente não aceitou este login ({status}). Comece de novo.',
   'main.authReturn.ended': 'O login já tinha terminado aqui. Comece de novo.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Um computador Zuby Agent não empresta os arquivos dele dessa forma.',
   'main.macLink.loopback': 'Este computador está configurado para responder só a si mesmo (Ajustes › Dispositivos), então nada mais alcança os arquivos dele.',
   'main.macLink.connectOff': 'O Zuby Agent Connect está desligado neste computador (Ajustes › Dispositivos). Ligue-o para que seu computador Zuby Agent alcance esses arquivos.',

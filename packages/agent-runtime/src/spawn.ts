@@ -151,7 +151,7 @@ export function whichSync(name: string, pathValue: string, platform: Platform = 
 /**
  * A cmd-shim (the `.cmd` npm, pnpm and Yarn write for a package's bin): the program it runs, relative to the shim's
  * folder, and whether node runs it. Undefined for any other batch file, and for shims that pass node flags of their
- * own or run something other than node or an `.exe`. The one-line shim AppuBot writes for an agent it installed
+ * own or run something other than node or an `.exe`. The one-line shim Zuby Agent writes for an agent it installed
  * (`"C:\…\codex.exe" %*`, a `%` in the path doubled) names its `.exe` by its full path.
  */
 export function parseCmdShim(text: string): { target: string; node: boolean } | undefined {

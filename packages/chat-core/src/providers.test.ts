@@ -149,7 +149,7 @@ describe('signsInHere', () => {
 describe('modeText and effortText', () => {
   afterEach(() => setLocale('en'));
 
-  it('translates AppuBot’s own mode wording and effort levels, and keeps an agent’s own', () => {
+  it('translates Zuby Agent’s own mode wording and effort levels, and keeps an agent’s own', () => {
     addTranslations({ de: TRANSLATIONS.de });
     setLocale('de');
     expect(modeText({ id: 'bypassPermissions', name: 'Full access', description: 'Never asks' }))
@@ -174,9 +174,9 @@ describe('what a picker lists', () => {
   const grok = agent('grok');
   const copilot = agent('copilot');
   const server = agent('endpoint:ep1', { builtin: false, authStatus: 'authenticated', auth: undefined });
-  const credit = agent('claude-code@appubot-ai', { ...on, profile: { of: 'claude-code', name: 'AppuBot AI', home: '/h', source: 'credit' } });
+  const credit = agent('claude-code@appubot-ai', { ...on, profile: { of: 'claude-code', name: 'Zuby Agent AI', home: '/h', source: 'credit' } });
 
-  it('on the new cloud: AppuBot AI, the plans connected and the servers of their own', () => {
+  it('on the new cloud: Zuby Agent AI, the plans connected and the servers of their own', () => {
     expect(ids(pickerAgents([ai, claude, codex, grok, copilot, credit, server], { cloud: true, current: 'appubot-ai' }))).toEqual(['appubot-ai', 'codex', 'endpoint:ep1']);
   });
 
@@ -221,7 +221,7 @@ describe('what a picker lists', () => {
   });
 });
 
-describe("AppuBot AI's mark", () => {
+describe("Zuby Agent AI's mark", () => {
   it('is the orange tile with two white eyes, and never the initials', () => {
     const mark = providerMark('appubot-ai')!;
     expect(mark.paths.map((p) => p.color)).toEqual(['#F28327', '#FFFFFF', '#FFFFFF']);

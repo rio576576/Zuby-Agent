@@ -6,7 +6,7 @@ import { radioTarget } from './menuKeys';
 import { SEGMENT, SEGMENT_SIZE, SEGMENT_TRACK, SegmentChip } from './Tabs';
 
 /*
- * The Settings window's building blocks, in AppuBot colours, shared
+ * The Settings window's building blocks, in Zuby Agent colours, shared
  * by every dialog so a bot's editor, a routine or Add custom read like a Settings page: titled cards of rows with
  * hairlines between them, a 14px row title over a 12px description, the control at the right. The `settings-*` class
  * names mark the parts for Settings' own look (features/settings/settings.css); elsewhere they do nothing.

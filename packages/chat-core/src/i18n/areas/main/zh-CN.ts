@@ -145,7 +145,7 @@ export default {
   'telegram.routines.none': '{name} 还没有例程。让它建一个，比如“每个工作日 9 点给我发新闻”。',
   'telegram.routines.pause': '暂停',
   'telegram.routines.resume': '恢复',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent 会再试一次。',
   'telegram.error.tokenElsewhere': '这个 Telegram 机器人已连接到另一台 Zuby Agent 电脑。请先在那里断开，再在这里连接。',
   'telegram.error.noPublicUrl': '正在等待这台电脑的 Zuby Agent Cloud 地址。',
@@ -612,7 +612,7 @@ export default {
   'main.github.noKeygen': '这台电脑没有安装 ssh-keygen，因此无法生成 SSH 密钥。',
   'main.github.sshDir': '无法创建 ~/.ssh：{error}',
   'main.github.keyFailed': '无法生成 SSH 密钥：{error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect 目前已满。它会持续尝试。',
   'main.connect.relayBusy': 'Zuby Agent Connect 目前繁忙。它会持续尝试。',
   'main.connect.rateLimited': 'Zuby Agent Connect 要求这台电脑放慢速度。稍后会再试。',
@@ -658,7 +658,7 @@ export default {
   'main.deviceLogin.noToken': '{name} 没有输出令牌。请重新开始登录。',
   'main.deviceLogin.tokenRefused': '{name} 不接受该令牌。',
   'main.deviceLogin.keepFailed': '无法保存令牌：{error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': '请先登录 Zuby Agent。',
   'main.cloudAccount.manageElsewhere': '请在手机或电脑上的 Zuby Agent 中管理你的 Zuby Agent 账户。',
   'main.cloudAccount.signInFailed': '登录 Zuby Agent 未完成：{error}',
@@ -678,7 +678,7 @@ export default {
   'main.authReturn.notThisSignIn': '该地址不属于此次登录。请重新开始，并粘贴最后一页的地址。',
   'main.authReturn.refused': '智能体不接受此次登录（{status}）。请重新开始。',
   'main.authReturn.ended': '此次登录在这里已经结束。请重新开始。',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Zuby Agent 电脑不会以这种方式出借文件。',
   'main.macLink.loopback': '这台电脑设置为只回应自己（设置 › 设备），因此其他设备无法访问它的文件。',
   'main.macLink.connectOff': '这台电脑上的 Zuby Agent Connect 已关闭（设置 › 设备）。请打开它，让你的 Zuby Agent 电脑能访问这些文件。',

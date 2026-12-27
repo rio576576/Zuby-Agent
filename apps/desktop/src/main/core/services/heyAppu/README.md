@@ -1,6 +1,6 @@
 # Hey Appu
 
-Speak or type to the notch and AppuBot acts on this computer. Instant commands (scroll, keys, open) run with no model;
+Speak or type to the notch and Zuby Agent acts on this computer. Instant commands (scroll, keys, open) run with no model;
 anything else is planned by a fast model that writes one action per line, and each line is checked by the gate and sent
 while the model is still writing. Long jobs go to a bot. Background by default; Esc twice stops everything.
 
@@ -68,7 +68,7 @@ flowchart LR
 | `gate/focus.ts`, `gate/fastPath.ts` | Focus reports tagged with their command; one plain line into a named ordinary field skips the risk call | `contracts.ts` `FocusReport` | 2 |
 | `gate/risk.ts`, `gate/floors.ts`, `gate/words.ts` | The risk score with the offline words under it; the name, dialog and focus floors | P `HEY_APPU_THRESHOLDS`, `isPurchaseLabel` | 2 |
 | `decider.ts`, `decider/cloud.ts`, `decider/anthropicKey.ts`, `decider/offline.ts` | `Decider`: strict answers, timeouts, offline fallback, never lower than the offline score | P `HEY_APPU_QUESTIONS`, `HeyAppuAnswerSchema`, `HEY_APPU_TIMEOUTS` | 5 |
-| `models/index.ts`, `models/*.ts` | `ModelResolver` and the `PlannerModel`s: AppuBot AI, an Anthropic key, the ChatGPT plan, OpenAI-compatible servers; the fallback chain | P `HeyAppuPlanRequestSchema`, `HeyAppuPlanEventSchema`, settings `planner` / `fastCheck` | 5b |
+| `models/index.ts`, `models/*.ts` | `ModelResolver` and the `PlannerModel`s: Zuby Agent AI, an Anthropic key, the ChatGPT plan, OpenAI-compatible servers; the fallback chain | P `HeyAppuPlanRequestSchema`, `HeyAppuPlanEventSchema`, settings `planner` / `fastCheck` | 5b |
 | `cloudLane.ts` | The cloud's fast lane from the desktop: the short-lived token (`cloudAccount.heyAppuToken`), streamed planner turns, fast checks, the warm-up | P `heyAppuCloud.ts` | 4 |
 | `cloud/ai/fastLane.ts` (private) | `POST /ai/heyappu/plan` (streamed) and `/check`, metered as `hey_appu` | P `HeyAppuPlanRequestSchema`, `HeyAppuCheckRequestSchema` | 4 |
 | `frames.ts` | `FrameStore`: the ring, settle by capture time, stale targets, held frames (pause at 2 s, end at 30 s), crops | `contracts.ts` `Frame`, P `HeyAppuFrameMetaSchema` | 6 |
@@ -81,7 +81,7 @@ flowchart LR
 | `place.ts` | A drawing placed on the screen in points, `#N` read from the turn's table | P `HeyAppuDrawingSchema` | 7 |
 | `fakes.ts` | A scripted planner, a fast check with set answers, frame and element stores and a small parser, for tests and the bench | `contracts.ts` | 7 |
 | `M/core/services/actorLease.ts`, `computer.ts` | `ActorLease`: one actor on this computer, Hey Appu or the bots; a bot's call is refused while Hey Appu runs | `contracts.ts` `ActorLease` | 7 |
-| `route.ts` | `Router`: the fast lane, a bot (one named the way work is handed over, else the default or the last), or an answer (a Guide run); the hand-off by `chat.send`, marked `Message.heyAppu`, whose turn leaves AppuBot behind; warm the bot when the island opens | `contracts.ts` `Router` | 11 |
+| `route.ts` | `Router`: the fast lane, a bot (one named the way work is handed over, else the default or the last), or an answer (a Guide run); the hand-off by `chat.send`, marked `Message.heyAppu`, whose turn leaves Zuby Agent behind; warm the bot when the island opens | `contracts.ts` `Router` | 11 |
 | `R/features/floating/heyAppu/talkTurn.ts`, `useHeyAppuTalk.ts`, `M/electron/heyAppuKeys.ts` | The talk key: the island under the pointer listens (held: until the keys come up; tapped: until the speech ends); phrases heard as they are said, the last one already in a pause before the keys come up; silence and noise start nothing; cut at `talkSeconds`; answers read aloud on the island that is Hey Appu's voice | `heyAppu.listen`, `heyAppu.start`, `voice.transcribe`, `voice.speak` | 9 |
 | `memory.ts`, `appNotes.ts`, `routines.ts` | Memory, notes per app, saved routines replayed against the current table | P settings `memory`, `appNotes`, `HeyAppuRoutineSchema` | 12 |
 | `history.ts`, `records.ts`, `insert.ts` | The run history (typed text kept as a count), the hub that feeds history, routines and Memory from `onLine`/`onRun`; Insert as one `type` line | P `HeyAppuRunRecordSchema`, `heyAppu.history*`, `heyAppu.routine*`, `heyAppu.memory*` | 12 |

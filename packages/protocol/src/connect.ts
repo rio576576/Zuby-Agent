@@ -1,5 +1,5 @@
 /**
- * AppuBot Connect — the shared contract for the relay that lets a paired phone reach its computer from anywhere.
+ * Zuby Agent Connect — the shared contract for the relay that lets a paired phone reach its computer from anywhere.
  *
  * Both the Mac and the phone dial out to one relay (connect.appubot.com, and connect.appu.bot once the move's switch is
  * on); the relay pairs them by a *room* and copies bytes it cannot read. This module is the part both ends (and the
@@ -600,7 +600,7 @@ export function decodeRelayFrame(buf: Uint8Array): { type: RelayFrameType; strea
 }
 
 /**
- * The header the Mac's bridge sets on every request and WebSocket it makes to its own gateway for a phone on AppuBot
+ * The header the Mac's bridge sets on every request and WebSocket it makes to its own gateway for a phone on Zuby Agent
  * Connect (value: the phone's address as the relay saw it). It only ever demotes a loopback peer from route `local` to
  * the stricter `connect`, so a local process that sets it gains nothing.
  */

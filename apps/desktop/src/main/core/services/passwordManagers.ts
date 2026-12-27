@@ -34,7 +34,7 @@ export interface ManagerLogin {
 }
 export type ManagerField = 'username' | 'password' | 'otp';
 
-/** What AppuBot needs of a password manager (tests swap them: `deps.passwordManagers`). */
+/** What Zuby Agent needs of a password manager (tests swap them: `deps.passwordManagers`). */
 export interface ManagerBackend {
   /** checks the token: who it signs in as and its vaults; throws words when it doesn't work */
   open(token: string, home: string | undefined): Promise<{ account?: string; vaults: { id: string; name: string }[] }>;

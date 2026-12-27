@@ -1,5 +1,5 @@
 /**
- * AppuBot Cloud as the desktop shows it: one phase for the account and its computer (signed out, no plan, running,
+ * Zuby Agent Cloud as the desktop shows it: one phase for the account and its computer (signed out, no plan, running,
  * asleep, payment on hold…), its words and badge, the plan card's lines and the quiet awake line, in chat-core's
  * terms. Pure functions over the Mac's `CloudAccountView` (protocol cloud.ts), so Settings › Cloud, the computer
  * switcher and the chat's notice all say the same thing. Prices, plan names and shapes come from the backend's
@@ -60,7 +60,7 @@ export function phaseWords(p: CloudPhase, v?: CloudAccountView | null, now = Dat
 }
 
 /**
- * The sidebar's computer dropdown, the AppuBot computer's row: no state shown (Awake, Asleep… aren't the switcher's
+ * The sidebar's computer dropdown, the Zuby Agent computer's row: no state shown (Awake, Asleep… aren't the switcher's
  * business), only `warn` when it can't work for money or a review (its icon turns amber). Null: no dropdown at all
  * (signed out, no plan, being set up), the free app's top strip.
  */
@@ -274,7 +274,7 @@ export function ownComputerName(v: CloudAccountView | null | undefined): string 
   return firstComputerName(v);
 }
 
-/** Every AppuBot computer the switcher lists (none: the free app's strip, no dropdown). */
+/** Every Zuby Agent computer the switcher lists (none: the free app's strip, no dropdown). */
 export function cloudTargets(v: CloudAccountView | null | undefined): CloudTarget[] {
   if (!v) return [];
   const out: CloudTarget[] = [];

@@ -1,5 +1,5 @@
 /**
- * Saving many Vault items on one computer (a password file brought in, this Mac's Vault carried to an AppuBot
+ * Saving many Vault items on one computer (a password file brought in, this Mac's Vault carried to an Zuby Agent
  * computer): `vault.saveMany` in runs of `VAULT_SAVE_MANY_MAX`, each run all or nothing, so a file of hundreds is a
  * few calls rather than a round trip each. A computer from before `vault.saveMany` gets them one `vault.save` at a time.
  */

@@ -1,5 +1,5 @@
 /**
- * The rail at the window's left edge: AppuBot's icon, its tabs (Bots, for now), the pages pinned and the ⋯ of every page, then who is signed in
+ * The rail at the window's left edge: Zuby Agent's icon, its tabs (Bots, for now), the pages pinned and the ⋯ of every page, then who is signed in
  * (Settings, Support and the account in its menu). The computers moved to the sidebar's top strip: a filter of All, each
  * computer's icon (a computer off screen with a bot waiting, or on hold, carries the attention dot) and Add a computer,
  * left of search and +. Connect apps is a full-width pill at the sidebar's foot with four apps' logos after its name.
@@ -199,7 +199,7 @@ describe('rail', async () => {
     expect(html.match(/class="rail-solid"/g)).toHaveLength(6);
   });
 
-  it('starts with the tabs, on the sidebar\'s own background, with no icon of AppuBot above them', async () => {
+  it('starts with the tabs, on the sidebar\'s own background, with no icon of Zuby Agent above them', async () => {
     show(await mockCloudView('running'), { computer: 'local' });
     const html = rail();
     expect(html).toMatch(/^<div class="[^"]*"[^>]*><div role="tablist"/);

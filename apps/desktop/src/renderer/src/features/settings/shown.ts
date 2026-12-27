@@ -9,7 +9,7 @@ import { useHeyAppuShown } from './sections/HeyAppu';
 
 /**
  * Whether a page, or a section of one, shows here: Voice on a cloud computer only once it reads aloud, no Account or
- * Billing without the account service, Team only on a team, Transfer only with an AppuBot computer on screen and the
+ * Billing without the account service, Team only on a team, Transfer only with an Zuby Agent computer on screen and the
  * API only without, Backups not on a cloud whose bots have no computer of their own, Shortcuts only with a keyboard,
  * Hey Appu on this computer's own screen. A section shows only where its page does.
  */

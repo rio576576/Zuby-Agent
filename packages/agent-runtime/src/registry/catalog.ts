@@ -27,7 +27,7 @@ export type RegistryPackage = z.infer<typeof RegistryPackageSchema>;
 /** The registry as it was read: its entries (the ones that parse) and their icons by URL. */
 export interface RegistrySnapshot { fetchedAt: number; entries: RegistryEntry[]; icons: Record<string, string> }
 
-/** Registry entries that are AppuBot's built-in agents (they run through the built-in, nothing to add). */
+/** Registry entries that are Zuby Agent's built-in agents (they run through the built-in, nothing to add). */
 export const REGISTRY_BUILTIN_OF: Readonly<Record<string, string>> = {
   'claude-acp': 'claude-code',
   'codex-acp': 'codex',

@@ -2,7 +2,7 @@
  * A bot's contact card on iMessage, against the stand-in Photon (`testing/photonFake.ts`): sent as `<name>.vcf`
  * (text/vcard) right after the bot's first reply to someone and never before it, once per person; not again after a
  * restart; once more after the bot's name or picture changes; none while the channel's setting is off; and a vCard 3.0
- * that parses to the bot's name, AppuBot, its number and its picture.
+ * that parses to the bot's name, Zuby Agent, its number and its picture.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -122,11 +122,11 @@ describe('the bot’s contact card', () => {
     expect(photon.sent.at(-1)!.body).toEqual({ spaceId: 'pho_spc_1', senderId: 'pho_usr_agent', content: { type: 'attachment', attachmentId: card!.id } });
   });
 
-  it('is a vCard 3.0 with the bot’s name, AppuBot, its number and its picture', () => {
+  it('is a vCard 3.0 with the bot’s name, Zuby Agent, its number and its picture', () => {
     const p = parse(cards()[0]!.data.toString('utf8'));
     expect(p.FN).toBe(bot.name);
     expect(p.N).toBe(`;${bot.name};;;`);
-    expect(p.ORG).toBe('AppuBot');
+    expect(p.ORG).toBe('Zuby Agent');
     expect(p['TEL;TYPE=CELL']).toBe(LINE);
     expect(Buffer.from(p['PHOTO;ENCODING=b;TYPE=JPEG']!, 'base64')).toEqual(JPEG);
     // the bot's avatar, drawn small and square

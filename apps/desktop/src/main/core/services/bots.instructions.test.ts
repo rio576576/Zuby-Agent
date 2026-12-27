@@ -1,6 +1,6 @@
 /**
  * A bot's generated CLAUDE.md is part of its profile key: a byte that changes restarts every bot's agent at its next
- * turn. AppuBot Cloud adds one paragraph to cloud bots' instructions and must leave the Mac's text exactly as it was,
+ * turn. Zuby Agent Cloud adds one paragraph to cloud bots' instructions and must leave the Mac's text exactly as it was,
  * so the macOS rendering is pinned here byte for byte (`fixtures/instructions.darwin.txt`, rendered on a Mac from the
  * generator as it was before the cloud paragraph existed). Regenerate the fixture only when the text is meant to change.
  */

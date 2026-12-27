@@ -1,7 +1,7 @@
 /**
  * Menu bar (macOS) / tray (Windows, Linux) icon, laid out top to bottom: the status (plus any warning), "Talk to:"
  * with the bots talked to last (a voice call from the menu bar, `voiceBar.ts`; More Bots for the rest, End Call during
- * one), Open AppuBot, Quick Settings (pause computer use, work in the background, keep awake), Settings…, About,
+ * one), Open Zuby Agent, Quick Settings (pause computer use, work in the background, keep awake), Settings…, About,
  * Feedback & Support (the support chat widget, email, What's New, the site), Restart to Update once one is downloaded and Quit
  * (asks only while a bot is working). Shortcuts are shown, not registered (the app menu owns ⌘Q). On macOS the icon is the logo's bot as a template glyph
  * (`trayGlyph.ts`); elsewhere it is the app icon, which a dark or light taskbar both show (a black template glyph would

@@ -1,5 +1,5 @@
 /**
- * More computers of the person's own on the Mac's AppuBot Cloud account. The fake backend sells none, so a small
+ * More computers of the person's own on the Mac's Zuby Agent Cloud account. The fake backend sells none, so a small
  * stand-in for the backend's `/v1/computers` routes sits before it here: it lists them in the overview when asked
  * to, and answers a computer's own calls as the person's first one's are answered. Pinned: while the account lists
  * none, the view has none and nothing asks the backend about one; once it does, each lists with whether this Mac is

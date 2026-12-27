@@ -1,14 +1,14 @@
 /**
- * Claude Code at an AppuBot Cloud computer's first start. The
+ * Claude Code at an Zuby Agent Cloud computer's first start. The
  * image ships no agent CLI (each person installs what they use, into the home folder), but every plan comes with the
- * launch bonus's AppuBot AI (`credit.ts`), a Claude Code profile: without Claude Code itself the first message to a bot
+ * launch bonus's Zuby Agent AI (`credit.ts`), a Claude Code profile: without Claude Code itself the first message to a bot
  * failed with "claude was not found on PATH" until the user installed it from Settings › Agents. So a computer with a
  * plan installs it by itself, the same way that Install button does (`ProvidersService.install` → `installHere`:
  * Claude's own `install.sh` into `~/.local`, as user node), in the background, at every start where it is missing (a
  * new computer, and one from before this that never had it); nothing else of the setup waits for it.
  *
  * Meanwhile `SystemInfo.cloud.agentSetup` says so (the apps' "Setting up Claude…" above the composer; Settings ›
- * Agents shows the provider's `installing` as for a click), and a turn on Claude Code or one of its profiles (AppuBot
+ * Agents shows the provider's `installing` as for a click), and a turn on Claude Code or one of its profiles (Zuby Agent
  * AI) waits for it rather than failing (`ready`, from `ChatService.openSession`). A try that fails is tried again
  * (`RETRY_DELAYS_MS`); after the last one it says `failed`, and the next turn on Claude, a later timer
  * (`LATER_MS`) or a restart try again. Other agents stay on demand. A Mac has none of this (`deps.cloud` absent), and
@@ -54,7 +54,7 @@ export class AgentSetupService {
     return !!this.ctx.deps.cloud && !this.stopped && this.ctx.s.system.cloudState() !== 'export-only';
   }
 
-  /** whether `providerId` runs Claude Code's own CLI (Claude Code, its profiles, AppuBot AI) */
+  /** whether `providerId` runs Claude Code's own CLI (Claude Code, its profiles, Zuby Agent AI) */
   covers(providerId: string | undefined): boolean {
     return !!providerId && providerBase(providerId) === SETUP_PROVIDER_ID;
   }
@@ -138,7 +138,7 @@ export class AgentSetupService {
       if (r.ok || this.installed() === true) {
         this.done = true;
         this.ctx.log.info(`cloud setup: Claude Code installed in ${Math.round((Date.now() - startedAt) / 1000)} s (try ${attempt})`);
-        // AppuBot AI runs the same CLI: its status follows
+        // Zuby Agent AI runs the same CLI: its status follows
         if (this.ctx.s.credit?.offered()) await providers.refresh([APPUBOT_AI_PROVIDER_ID]).catch(() => undefined);
         this.set(undefined);
         this.ctx.bus.emit('providers.updated', providers.list());

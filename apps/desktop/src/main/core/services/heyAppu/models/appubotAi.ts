@@ -1,5 +1,5 @@
 /**
- * A planner on AppuBot AI: the cloud's fast lane (`../cloudLane.ts`), on the plan's credit, no key needed. Haiku by
+ * A planner on Zuby Agent AI: the cloud's fast lane (`../cloudLane.ts`), on the plan's credit, no key needed. Haiku by
  * default; Sonnet when picked, marked Slow. The screen goes to Anthropic through our cloud.
  */
 import { APPUBOT_AI_DEFAULT_MODEL, type HeyAppuPlanRequest, type HeyAppuUsage } from '@appubot/protocol';

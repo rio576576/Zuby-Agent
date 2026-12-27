@@ -293,7 +293,7 @@ describe('LimitsService on a person’s own server', () => {
     }
   };
 
-  it('a Mac and an AppuBot Cloud computer poll from start, as before', () => {
+  it('a Mac and an Zuby Agent Cloud computer poll from start, as before', () => {
     expect(polling(() => undefined)).toBe(1);
     expect(polling(() => undefined, { ...HOSTED })).toBe(1);
     expect(polling(() => undefined, { ...HOSTED, host: 'a37' })).toBe(1);

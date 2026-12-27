@@ -100,7 +100,7 @@ describe('resuming', () => {
     expect(replay[0]).toMatchObject({ type: 'hello', ok: true, bootId });
     expect(replay[0]!.gap).toBeUndefined();
 
-    // the phone's count is from before AppuBot restarted: no replay, and the hello says so
+    // the phone's count is from before Zuby Agent restarted: no replay, and the hello says so
     const restarted = await rawSession({ lastSeq: since, bootId: 'an-earlier-run' }, (f) => f.length >= 1);
     expect(restarted[0]).toMatchObject({ type: 'hello', ok: true, gap: true });
     // an older phone that sends no bootId, with a count past this run's

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-/* Settings › Apps reads the custom connectors of the computer on screen: one whose AppuBot predates them must say so,
+/* Settings › Apps reads the custom connectors of the computer on screen: one whose Zuby Agent predates them must say so,
    not raise an error and stay on Loading. */
 const h = vi.hoisted(() => {
   class GatewayError extends Error {
@@ -38,7 +38,7 @@ beforeEach(() => {
 });
 
 describe('custom connectors on the computer on screen', () => {
-  it('a computer whose AppuBot predates them says so, with no error toast', async () => {
+  it('a computer whose Zuby Agent predates them says so, with no error toast', async () => {
     h.active = 'cloud';
     h.rpc.mockRejectedValue(new h.GatewayError('unknown_method', 'Unknown method connectors.list'));
     await reloadConnectors();

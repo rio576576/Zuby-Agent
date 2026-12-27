@@ -259,12 +259,12 @@ export function createCore(deps: CoreDeps): Core {
       // Hey Appu: only on a Mac with the helper, while it's on in Settings
       offHeyAppu = runHeyAppu(ctx, () => heyAppuModelsFor(ctx), () => heyAppuRecordsFor(ctx));
       traceMark('core:voice-routines');
-      // AppuBot Connect runs only while a phone is paired (a no-op otherwise)
+      // Zuby Agent Connect runs only while a phone is paired (a no-op otherwise)
       void s.connect.start('launch');
       // after a sleep its relay socket may look open and be long dead: checked at once
       offWake = deps.onWake?.((why) => { s.connect.nudge(why); void s.channels.afterWake(why); }) ?? null;
       if (!deps.quiet) {
-        // the user's own computer: their AppuBot Cloud account's notices while the window is hidden (nothing without one)
+        // the user's own computer: their Zuby Agent Cloud account's notices while the window is hidden (nothing without one)
         if (!deps.cloud) s.cloudAccount.startPolling();
         void s.tailscale.status(true).then(() => bus.emit('system.updated', s.system.info())).catch(() => undefined);
         s.system.watchNetwork();
@@ -359,8 +359,8 @@ export function createCore(deps: CoreDeps): Core {
 }
 
 /**
- * The agents' upkeep at start. On a Mac and an AppuBot Cloud computer: Claude Code installs itself where it is missing
- * (an AppuBot Cloud computer: the launch bonus runs on it), OpenCode, the agent that needs no account, installs where
+ * The agents' upkeep at start. On a Mac and an Zuby Agent Cloud computer: Claude Code installs itself where it is missing
+ * (an Zuby Agent Cloud computer: the launch bonus runs on it), OpenCode, the agent that needs no account, installs where
  * missing and becomes the default where it should be, the agents' updates are checked shortly after launch and every
  * hour, and their model lists are read in the background. A person's own server (`relayReached`) installs and updates
  * no agent by itself and reads nothing at start: OpenCode is still made the default where it is there (the server image

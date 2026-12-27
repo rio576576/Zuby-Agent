@@ -1,11 +1,11 @@
 /**
  * Tokens & pairing codes.
  *  - owner token: random, regenerated every launch, handed to the renderer over IPC. It (and an agent token) counts
- *    only from this computer itself (route `local`): never over Tailscale, AppuBot Connect, the channel or the Wi-Fi.
+ *    only from this computer itself (route `local`): never over Tailscale, Zuby Agent Connect, the channel or the Wi-Fi.
  *  - device tokens: random, only the sha256 hash is persisted (devices.json).
  *  - agent tokens: per ACP session, in-memory only, role 'agent'.
  *  - pairing codes: 6 digits, TTL, single use; 5 wrong tries per address (IPv4, IPv6 /64), 50 in all before the code
- *    is used up (anyone with the QR, over AppuBot Connect too, could otherwise end the owner's pairing with five).
+ *    is used up (anyone with the QR, over Zuby Agent Connect too, could otherwise end the owner's pairing with five).
  */
 import { randomInt } from 'node:crypto';
 import type { NetRoute } from '@appubot/protocol';
@@ -48,7 +48,7 @@ export class Auth {
 
   /**
    * Who `token` is, for a caller that reached the gateway by `route`. The owner token (this computer's window and dev
-   * scripts) and the bots' tokens are this computer's own: from anywhere else (Tailscale, AppuBot Connect, the channel,
+   * scripts) and the bots' tokens are this computer's own: from anywhere else (Tailscale, Zuby Agent Connect, the channel,
    * the Wi-Fi) they are no token at all, so one that got out (a URL in a browser's history, a bot's output) opens
    * nothing from another device. Paired devices' tokens count from every route the gateway admits.
    */
@@ -96,7 +96,7 @@ export class Auth {
 
   /**
    * The agent with this token had its tools bridge connected and lost it: the bridge exited or the agent dropped it,
-   * and the agent goes on without AppuBot's tools. An agent whose bridge never connected yet isn't counted.
+   * and the agent goes on without Zuby Agent's tools. An agent whose bridge never connected yet isn't counted.
    */
   bridgeGone(token: string): boolean { return this.bridgesGone.has(token); }
 

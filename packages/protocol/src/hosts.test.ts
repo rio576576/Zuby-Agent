@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ACCOUNT_URL, APPU_BOT_CONNECT_RELAY_URL, CLOUD_API_URL, CONNECT_RELAY_PREFERS_APPU_BOT, CONNECT_RELAY_URL, CONNECT_RELAY_URLS, LEGACY_ACCOUNT_URL, LEGACY_SITE_HOSTS, SITE_HOSTS, SITE_URL, siteUrl } from './index';
 
-describe('AppuBot hosts', () => {
+describe('Zuby Agent hosts', () => {
   it('lives at appu.bot, the backend under /app', () => {
     expect(SITE_URL).toBe('https://appu.bot');
     expect(ACCOUNT_URL).toBe('https://appu.bot/app');

@@ -13,7 +13,7 @@
  * you; typing, it turns a little toward the text; done, it grows back with happy eyes and gives one soft hop, and stays
  * happy a while. Every motion keeps the avatar centred in its place. Needing you it looks up and hops a little. Pressed
  * it squishes and springs back. Each bot blinks and loops on its own clock (motionSeed). happy draws the app icon's
- * face (scripts/make-icon.mjs): both eyes closed in a smile, for AppuBot itself. A bot wearing a custom character
+ * face (scripts/make-icon.mjs): both eyes closed in a smile, for Zuby Agent itself. A bot wearing a custom character
  * (Bot.characterId, chat-core characters.ts) is drawn as that character, looked up in the store's library: an outline
  * gets the eyes and the motion, a picture is shown round (characterPhotos.ts) and keeps the hops and the cheer; a
  * gone one draws its shape. Where a place asks for it (`badge`: only the sidebar's bot list), a chief (Bot.chief)
@@ -370,7 +370,7 @@ export function BotAvatar({ bot, shape: shapeProp, figure: figureProp, color: co
   color?: string;
   /** what it wears, over the bot's own (null: nothing; the look pickers' previews) */
   accessory?: BotAccessory | null;
-  /** the app icon's happy eyes: both closed in a smile (AppuBot itself, not a bot) */
+  /** the app icon's happy eyes: both closed in a smile (Zuby Agent itself, not a bot) */
   happy?: boolean;
   /** px */
   size?: number;

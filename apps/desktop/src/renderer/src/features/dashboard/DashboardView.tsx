@@ -429,7 +429,7 @@ function NetworkAsk({ card }: { card: DashboardCard }) {
   );
 }
 
-/** where an ask can be allowed, when not from here: AppuBot on that computer itself */
+/** where an ask can be allowed, when not from here: Zuby Agent on that computer itself */
 function AllowThere() {
   const t = useT();
   const { name } = useThisComputer();

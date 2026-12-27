@@ -19,7 +19,7 @@ const CHOICES: { id: HeardFrom; label: string | null }[] = [
 ];
 
 /**
- * One optional question: where the person heard of AppuBot (kept on them as `heard_from`, so a payment can be traced
+ * One optional question: where the person heard of Zuby Agent (kept on them as `heard_from`, so a payment can be traced
  * to where it came from). A pick goes straight on; Skip goes on without.
  */
 export function HeardStep({ onNext, onSkip = onNext, onBack }: { onNext: () => void; onSkip?: () => void; onBack: () => void }) {

@@ -84,10 +84,10 @@ describe.skipIf(process.platform === 'win32')('a session started apart', () => {
 
   it('starts an agent of its own through the launcher', () => {
     const wrapper = (p: string) => `/data/apart/${p.split('/').pop()}`;
-    expect(apartSpec({ command: '/usr/local/bin/opencode', args: ['acp'], env: {} }, '/app/MacOS/appubot-spawn', '/app/MacOS/AppuBot'))
+    expect(apartSpec({ command: '/usr/local/bin/opencode', args: ['acp'], env: {} }, '/app/MacOS/appubot-spawn', '/app/MacOS/Zuby Agent'))
       .toEqual({ command: '/app/MacOS/appubot-spawn', args: ['/usr/local/bin/opencode', 'acp'], env: {}, launcher: '/app/MacOS/appubot-spawn' });
-    expect(apartSpec({ command: '/app/MacOS/AppuBot', args: ['adapter.js'], env: { CODEX_PATH: '/usr/local/bin/codex' } }, '/app/MacOS/appubot-spawn', '/app/MacOS/AppuBot', { env: 'CODEX_PATH', wrapper }))
-      .toEqual({ command: '/app/MacOS/AppuBot', args: ['adapter.js'], env: { CODEX_PATH: '/data/apart/codex' }, launcher: '/app/MacOS/appubot-spawn' });
+    expect(apartSpec({ command: '/app/MacOS/Zuby Agent', args: ['adapter.js'], env: { CODEX_PATH: '/usr/local/bin/codex' } }, '/app/MacOS/appubot-spawn', '/app/MacOS/Zuby Agent', { env: 'CODEX_PATH', wrapper }))
+      .toEqual({ command: '/app/MacOS/Zuby Agent', args: ['adapter.js'], env: { CODEX_PATH: '/data/apart/codex' }, launcher: '/app/MacOS/appubot-spawn' });
     expect(launcherScript("/a b/spawn", "/it's/claude")).toBe(`#!/bin/sh\nexec '/a b/spawn' '/it'\\''s/claude' "$@"\n`);
   });
 });

@@ -1,7 +1,7 @@
 /**
  * The X (Twitter) account's pictures, drawn from the app icon ("Appu", resources/icon.svg) and chat-core's avatars:
  * - `x-avatar-v2.png`, 1000×1000 (X shows it as a circle, 400×400 at most): the icon's face on its orange, edge to edge.
- * - `x-banner.png`, 3000×1000 (X's 1500×500 at 2x): "Meet [icon] AppuBot" on the site's #0a0a0a, the crew (flat, as
+ * - `x-banner.png`, 3000×1000 (X's 1500×500 at 2x): "Meet [icon] Zuby Agent" on the site's #0a0a0a, the crew (flat, as
  *   chat-core draws bots now) peeking up from the bottom right. X lays the profile picture over the banner's bottom left and crops its top and bottom a
  *   little on wide screens, so the words sit in the middle and nothing important is down at the left.
  * Electron renders the pages (the app's own Instrument Sans), so run it with Electron:
@@ -76,7 +76,7 @@ function bannerBody(pictures) {
 <div class="abs" style="inset:0; background:radial-gradient(55% 75% at 50% 38%, rgba(247,131,30,.13), transparent 70%)"></div>
 <div class="abs" style="inset:0; background:url('${GRAIN}'); opacity:.05"></div>
 <div class="abs" style="left:0; right:0; top:118px; display:flex; justify-content:center; align-items:center; gap:22px; font-size:92px; font-weight:600; letter-spacing:-2.2px; line-height:1">
-  <span>Meet</span><img src="${tileSvg()}" style="width:98px; height:98px; transform:translateY(4px); filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))"><span>AppuBot</span>
+  <span>Meet</span><img src="${tileSvg()}" style="width:98px; height:98px; transform:translateY(4px); filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))"><span>Zuby Agent</span>
 </div>
 <div class="abs" style="left:0; right:0; top:240px; text-align:center; font-size:29px; font-weight:450; letter-spacing:-.2px; color:#a3a7ad">AI teammates that use your apps for you.</div>
 <div class="abs" style="left:0; right:0; top:296px; text-align:center; font-size:19px; font-weight:550; letter-spacing:.2px; color:#F7831E">appu.bot</div>
@@ -121,7 +121,7 @@ try {
   const mock = `<div class="abs" style="inset:0; background:#000"></div>
 <img class="abs" src="${bannerUrl}" style="left:0; top:0; width:600px; height:200px">
 <img class="abs" src="${avatarUrl}" style="left:16px; top:134px; width:134px; height:134px; border-radius:50%; border:4px solid #000">
-<div class="abs" style="left:16px; top:282px; font-size:20px; font-weight:700">AppuBot</div>
+<div class="abs" style="left:16px; top:282px; font-size:20px; font-weight:700">Zuby Agent</div>
 <div class="abs" style="left:16px; top:308px; font-size:15px; color:#71767b">@appudotbot</div>`;
   writeFileSync(join(out, 'x-profile-preview.png'), (await render(600, 340, mock, 2)).toPNG());
   console.log(`wrote x-avatar-v2.png, x-banner.png and x-profile-preview.png in ${out}`);

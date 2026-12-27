@@ -124,8 +124,8 @@ function tintWindowButtons(w: BrowserWindow, color: string, height?: number): vo
 
 export async function openExternalSafe(url: string): Promise<void> {
   if (!SAFE_EXTERNAL.test(url)) throw new Error(`Refusing to open ${url.split(':')[0]}: URLs`);
-  // AppuBot's own key never goes to the browser (its history and sync would keep it): its files open in their own app
-  if (!browserMayOpen(url)) throw new Error('Refusing to open a link that carries AppuBot’s own key');
+  // Zuby Agent's own key never goes to the browser (its history and sync would keep it): its files open in their own app
+  if (!browserMayOpen(url)) throw new Error('Refusing to open a link that carries Zuby Agent’s own key');
   await shell.openExternal(url);
 }
 
@@ -142,10 +142,10 @@ export function registerIpc(core: Core): void {
   // this Mac's name as Finder shows it (the switcher's row, Settings › Account), read again on every ask
   ipcMain.handle('appubot:computerName', () => refreshComputerName());
   // whether the person is at this Mac (window in front, or input lately with the screen unlocked): the window tells an
-  // AppuBot computer it shows, so their phones aren't pushed meanwhile (cloudPresence.ts)
+  // Zuby Agent computer it shows, so their phones aren't pushed meanwhile (cloudPresence.ts)
   ipcMain.handle('appubot:atComputer', () => core.ctx.s.notifications.atComputer());
-  // typing or clicking in the window counts as using AppuBot (a downloaded update waits), whichever computer is on
-  // screen: this Mac's gateway hears nothing of what is sent to an AppuBot computer
+  // typing or clicking in the window counts as using Zuby Agent (a downloaded update waits), whichever computer is on
+  // screen: this Mac's gateway hears nothing of what is sent to an Zuby Agent computer
   ipcMain.on('appubot:usedApp', () => core.ctx.s.appUpdate.noteActivity());
   // the window's analytics: the person's own catalog events and features only (AnalyticsService checks each), this
   // app's own whichever computer is on screen
@@ -157,7 +157,7 @@ export function registerIpc(core: Core): void {
     else if (m?.op === 'error' && m.error) core.ctx.s.analytics.windowError({ name: String(m.error.name ?? ''), message: String(m.error.message ?? ''), stack: String(m.error.stack ?? '') });
   });
   ipcMain.handle('appubot:openExternal', (_e, url: string) => openExternalSafe(String(url)));
-  // an agent's sign-in on your AppuBot computer, finished in this computer's browser: its return is caught here
+  // an agent's sign-in on your Zuby Agent computer, finished in this computer's browser: its return is caught here
   ipcMain.handle('appubot:authRelay', (_e, req: AuthRelayRequest) => catchAuthReturn({ url: String(req?.url), port: Number(req?.port), path: String(req?.path) }, openExternalSafe));
   ipcMain.handle('appubot:authRelayCancel', (_e, port: number) => { cancelAuthRelay(Number(port)); });
   ipcMain.handle('appubot:showInFolder', (_e, p: string) => { shell.showItemInFolder(String(p)); });

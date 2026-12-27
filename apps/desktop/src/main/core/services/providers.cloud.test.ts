@@ -1,5 +1,5 @@
 /**
- * Agents on demand on an AppuBot Cloud computer: the image ships no agent CLI, and
+ * Agents on demand on an Zuby Agent Cloud computer: the image ships no agent CLI, and
  * `providers.install` runs the agent's own installer there, non-interactively, into the home folder, instead of
  * opening a terminal as on a Mac. Driven through a fake runner (`deps.updateIo.run`) and a fake runtime whose agents
  * are missing until the "installer" ran.
@@ -70,7 +70,7 @@ describe('providers.install on a cloud computer', () => {
           return result;
         },
       },
-      version: '2026.11.04', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+      version: '2026.11.04', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
       computerBackends: () => [], helperTransport: () => null,
       cloud: { publicUrl: '', controlToken: 'c', backendUrl: 'https://cloud.test', backendToken: 'b', maxLiveSessions: 3 },
     });

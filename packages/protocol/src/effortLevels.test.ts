@@ -15,11 +15,11 @@ describe('effort levels per agent and model', () => {
     expect(s.levels.map((l) => l.name)).toEqual(['Low', 'Medium', 'High', 'Extra High', 'Max']);
   });
 
-  it('knows the levels before the agent has said, per model (profiles and AppuBot AI too)', () => {
+  it('knows the levels before the agent has said, per model (profiles and Zuby Agent AI too)', () => {
     expect(ids(effortSteps('claude-code', '', []))).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
     expect(ids(effortSteps('claude-code@appubot-ai', 'sonnet', []))).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
     expect(ids(effortSteps('claude-code', 'claude-haiku-4-5', []))).toEqual([]);
-    // the newer ones and the family aliases, as a profile or AppuBot AI lists them
+    // the newer ones and the family aliases, as a profile or Zuby Agent AI lists them
     for (const m of ['claude-sonnet-5', 'claude-haiku-5-5', 'sonnet', 'haiku']) expect(ids(effortSteps('claude-code@work', m, []))).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
     expect(ids(effortSteps('claude-code@appubot-ai', 'claude-sonnet-4-6', []))).toEqual(['low', 'medium', 'high', 'max']);
     expect(effortSteps('codex', 'gpt-5.5', [])).toMatchObject({ defaultId: 'medium', levels: lv('low', 'medium', 'high', 'xhigh').map((l) => ({ id: l.id })) });

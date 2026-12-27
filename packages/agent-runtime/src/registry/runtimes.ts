@@ -1,5 +1,5 @@
 /**
- * A Node.js or uv of AppuBot's own, for installing a registry agent's npm or Python package on a machine that has
+ * A Node.js or uv of Zuby Agent's own, for installing a registry agent's npm or Python package on a machine that has
  * neither (a Mac without Node.js, a cloud computer without uv). Each is a pinned release from its maker
  * (nodejs.org, astral-sh/uv on GitHub), checked against the sha256 pinned here, unpacked once into
  * `<dir>/<kind>-<version>` and reused. uv brings its own Python when the agent needs one.
@@ -70,7 +70,7 @@ export function runtimeIn(kind: RuntimeKind, dir: string, platform: string, vers
   return existsSync(uv) ? { version, binDir: win ? dir : base, uv } : undefined;
 }
 
-/** AppuBot's own `kind`, downloaded and unpacked into `<dir>/<kind>-<version>` the first time. */
+/** Zuby Agent's own `kind`, downloaded and unpacked into `<dir>/<kind>-<version>` the first time. */
 export async function ensureRuntime(kind: RuntimeKind, o: { dir: string; fetch: typeof fetch; platform?: string; arch?: string; release?: RuntimeRelease }): Promise<Runtime> {
   const platform = o.platform ?? process.platform;
   const arch = o.arch ?? process.arch;

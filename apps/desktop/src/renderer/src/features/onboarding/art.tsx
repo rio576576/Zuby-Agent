@@ -9,7 +9,7 @@ import { botAvatarLook } from '@appubot/chat-core';
 import { BotAvatar } from '../../components/ui';
 import { useT } from '../../lib/i18n';
 
-/** AppuBot's own orange (the default bot). */
+/** Zuby Agent's own orange (the default bot). */
 export const APPU_ORANGE = BOT_COLORS[1];
 
 interface CrewMember { shape: BotShape; color: string; size: number }

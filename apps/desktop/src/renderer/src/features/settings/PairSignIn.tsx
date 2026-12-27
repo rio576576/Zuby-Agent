@@ -5,7 +5,7 @@ import { CloudSignIn } from '../cloud/CloudSignIn';
 
 /**
  * In place of the pairing code while this computer isn't signed in to AppuBot: pairing a phone (on the same Wi-Fi, over
- * Tailscale or through AppuBot Connect) needs both signed in. The code comes by itself once the browser comes back.
+ * Tailscale or through Zuby Agent Connect) needs both signed in. The code comes by itself once the browser comes back.
  */
 export function PairSignIn({ className, card = true }: { className?: string; card?: boolean }) {
   const t = useT();

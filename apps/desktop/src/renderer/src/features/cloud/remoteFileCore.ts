@@ -1,5 +1,5 @@
 /**
- * Files of the computer on screen when it isn't this Mac (your AppuBot computer, a team's): the pure part of bringing
+ * Files of the computer on screen when it isn't this Mac (your Zuby Agent computer, a team's): the pure part of bringing
  * them here (remoteFiles.ts wires it to the cloud client, the store and main). A file's bytes come through the
  * computer's end-to-end channel (`GET /files/:id`, as the phone does) into
  * main's per-computer cache (electron/remoteFiles.ts); thumbnails and players read them back from there, Open opens

@@ -1,6 +1,6 @@
 # Reaching your bots from outside the app
 
-AppuBot can be reached from scripts and from MCP clients on the same computer. Everything here is off until you turn it on in **Settings › API**.
+Zuby Agent can be reached from scripts and from MCP clients on the same computer. Everything here is off until you turn it on in **Settings › API**.
 
 - **Bot keys.** Each bot can have its own key. A script that holds it can send that bot a message and get the reply, as one answer or streamed as it's written. A key reaches its own bot and nothing else.
 - **MCP server.** With **MCP server** on, MCP clients such as Claude Desktop, Cursor or Codex can list your bots, send them work, wait for replies, read chats, stop a turn and switch a bot's model.
@@ -15,13 +15,13 @@ The API is served by the app itself while it runs, at the address Settings › A
 http://127.0.0.1:7890/api/v1
 ```
 
-(The port is the one AppuBot's gateway uses: 7890 unless something else had it.)
+(The port is the one Zuby Agent's gateway uses: 7890 unless something else had it.)
 
-Keys count only from this computer. Turn on **Over Tailscale** to use them from your own devices on your tailnet too, at the computer's Tailscale address. They never count from the local Wi-Fi in the clear, from AppuBot Connect or from the internet. The API doesn't answer web pages either, so a site you visit can't use a key even if it has one.
+Keys count only from this computer. Turn on **Over Tailscale** to use them from your own devices on your tailnet too, at the computer's Tailscale address. They never count from the local Wi-Fi in the clear, from Zuby Agent Connect or from the internet. The API doesn't answer web pages either, so a site you visit can't use a key even if it has one.
 
 ## Bot keys
 
-In Settings › API, press **Create key** next to a bot. The key is shown once, so copy it then. AppuBot keeps only a hash of it. Creating another key for the same bot replaces the old one, **Revoke** ends it, and deleting the bot ends it too.
+In Settings › API, press **Create key** next to a bot. The key is shown once, so copy it then. Zuby Agent keeps only a hash of it. Creating another key for the same bot replaces the old one, **Revoke** ends it, and deleting the bot ends it too.
 
 Send the key in the `Authorization` header:
 
@@ -133,7 +133,7 @@ Turn on **MCP server** in Settings › API, then press **Copy** next to **Config
 {
   "mcpServers": {
     "appubot": {
-      "command": "/Applications/AppuBot.app/Contents/MacOS/AppuBot",
+      "command": "/Applications/AppuBot.app/Contents/MacOS/Zuby Agent",
       "args": ["/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs"],
       "env": {
         "ELECTRON_RUN_AS_NODE": "1",
@@ -144,7 +144,7 @@ Turn on **MCP server** in Settings › API, then press **Copy** next to **Config
 }
 ```
 
-It runs AppuBot's own binary as a small stdio MCP server, so there's nothing else to install. The server reads where the app is and its key from `mcp-access.json` in AppuBot's data folder (readable by you alone). That file exists only while MCP server is on, and the server reads it again for every call, so restarting AppuBot or turning MCP on later just works. Turning MCP server off deletes the file and ends the key.
+It runs Zuby Agent's own binary as a small stdio MCP server, so there's nothing else to install. The server reads where the app is and its key from `mcp-access.json` in Zuby Agent's data folder (readable by you alone). That file exists only while MCP server is on, and the server reads it again for every call, so restarting Zuby Agent or turning MCP on later just works. Turning MCP server off deletes the file and ends the key.
 
 - **Claude Desktop:** Settings › Developer › Edit Config, and merge the `mcpServers` entry into `claude_desktop_config.json`.
 - **Cursor:** add the entry to `~/.cursor/mcp.json` (or the project's `.cursor/mcp.json`).
@@ -152,7 +152,7 @@ It runs AppuBot's own binary as a small stdio MCP server, so there's nothing els
 
   ```toml
   [mcp_servers.appubot]
-  command = "/Applications/AppuBot.app/Contents/MacOS/AppuBot"
+  command = "/Applications/AppuBot.app/Contents/MacOS/Zuby Agent"
   args = ["/Applications/AppuBot.app/Contents/Resources/bridge/outside.mjs"]
   env = { ELECTRON_RUN_AS_NODE = "1", APPUBOT_MCP_ACCESS = "/Users/you/Library/Application Support/AppuBot/mcp-access.json" }
   ```

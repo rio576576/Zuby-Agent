@@ -31,7 +31,7 @@ extern napi_status napi_get_undefined(napi_env env, napi_value *result);
 extern napi_status napi_create_function(napi_env env, const char *name, size_t length, napi_callback cb, void *data, napi_value *result);
 extern napi_status napi_set_named_property(napi_env env, napi_value object, const char *name, napi_value value);
 
-static NSString *const kGlassId = @"appubot-sidebar-glass";
+static NSString *const kGlassId = @"Zuby Agent-sidebar-glass";
 
 static napi_value boolean(napi_env env, bool v) { napi_value r = NULL; napi_get_boolean(env, v, &r); return r; }
 static napi_value undefined(napi_env env) { napi_value r = NULL; napi_get_undefined(env, &r); return r; }

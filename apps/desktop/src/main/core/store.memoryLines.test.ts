@@ -26,7 +26,7 @@ describe('memory lines older versions left in chats', () => {
       msg('m2', now - 3000, 'agent', [{ type: 'text', text: 'Booked for 8 pm.' }]),
       msg('m3', now - 2000, 'agent', [SAVED], { via: 'system' }),
       msg('m4', now - 1000, 'agent', [TIDY], { via: 'system' }),
-      msg('m5', now - 500, 'agent', [{ type: 'system', text: 'AppuBot updated to 2026.1201.1', level: 'info' }], { via: 'system' }),
+      msg('m5', now - 500, 'agent', [{ type: 'system', text: 'Zuby Agent updated to 2026.1201.1', level: 'info' }], { via: 'system' }),
     ]);
     const store = new Store(dir);
     expect(store.threads.getMessages('thr_a').map((m) => m.id)).toEqual(['m1', 'm2', 'm5']);

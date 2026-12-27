@@ -1,12 +1,12 @@
-// appubot-spawn: runs a command as a program of its own in macOS's eyes, not as part of AppuBot, so it doesn't share
-// AppuBot's privacy permissions (Screen Recording, Accessibility, Input Monitoring). macOS gives a program the
+// appubot-spawn: runs a command as a program of its own in macOS's eyes, not as part of Zuby Agent, so it doesn't share
+// Zuby Agent's privacy permissions (Screen Recording, Accessibility, Input Monitoring). macOS gives a program the
 // permissions of the app that started it (its "responsible" process) unless it is started disclaiming that; this
 // replaces itself with the command so started (same pid, stdio and environment).
 //
 //   appubot-spawn <command> [args...]
 //
 // Exits 126 when this macOS can't start a program that way and 127 when the command can't be run; either way the
-// command never runs with AppuBot's permissions.
+// command never runs with Zuby Agent's permissions.
 #include <dlfcn.h>
 #include <spawn.h>
 #include <stdio.h>
@@ -28,7 +28,7 @@ int main(int argc, char **argv) {
   disclaim_fn disclaim = (disclaim_fn)dlsym(RTLD_DEFAULT, "responsibility_spawnattrs_setdisclaim");
   posix_spawnattr_t attr;
   if (!disclaim || posix_spawnattr_init(&attr) != 0 || disclaim(&attr, 1) != 0) {
-    fprintf(stderr, "appubot-spawn: this macOS can't start %s apart from AppuBot\n", argv[1]);
+    fprintf(stderr, "appubot-spawn: this macOS can't start %s apart from Zuby Agent\n", argv[1]);
     return 126;
   }
   posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETEXEC);

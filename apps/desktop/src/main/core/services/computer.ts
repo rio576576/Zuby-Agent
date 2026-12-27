@@ -63,9 +63,9 @@ const MOST_ELEMENTS_MS = 8000;
 export const PAUSE_WAIT_MS = 25_000;
 /** a bot's step waits this long at most for the person in control to give it back (each input of theirs renews it) */
 export const CONTROL_WAIT_MS = 30 * 60_000;
-/** your AppuBot computer: a bot's step waits this long at most for another bot's turn on the screen */
+/** your Zuby Agent computer: a bot's step waits this long at most for another bot's turn on the screen */
 export const SCREEN_WAIT_MS = 10 * 60_000;
-/** your AppuBot computer: a bot that has the screen and made no computer call for this long lets a waiting bot have it */
+/** your Zuby Agent computer: a bot that has the screen and made no computer call for this long lets a waiting bot have it */
 export const SCREEN_IDLE_MS = 90_000;
 const GATE_POLL_MS = 200;
 const TURN_ENDED = 'Stopped: the turn ended.';
@@ -98,11 +98,11 @@ interface Until { label?: string; text?: string; gone?: boolean }
 function unavailableMsg(): string {
   const machine = machineName(process.platform);
   if (!computerUseSupported(process.platform)) return `Computer use is only available on macOS, Windows and Linux; it is not available on this ${machine}.`;
-  return `Computer use is not available on this ${machine} (no backend could start). Open AppuBot → Settings → Computer use.`;
+  return `Computer use is not available on this ${machine} (no backend could start). Open Zuby Agent → Settings → Computer use.`;
 }
 
 /**
- * A bot's own screen on your AppuBot computer (`botScreens.ts`): its ComputerService works on that display alone
+ * A bot's own screen on your Zuby Agent computer (`botScreens.ts`): its ComputerService works on that display alone
  * (Cua loaded for it by `importCua`), with its own Take control, and no turns to take with other bots.
  */
 export interface OwnScreen {
@@ -151,7 +151,7 @@ export class ComputerService {
   /** the bot's pointer on the computer's screen (see agentCursor.ts) */
   readonly cursor: AgentCursorController;
   private cursorWired = false;
-  /** bot turns (by their reply's id) that leave AppuBot where it is when they end: Hey Appu handed them over */
+  /** bot turns (by their reply's id) that leave Zuby Agent where it is when they end: Hey Appu handed them over */
   private readonly behind = new Set<string>();
   /** background mode: a step waiting for the user to pause (in the status: the app and the tray say so) */
   private waiting: ComputerStatus['waiting'];
@@ -173,7 +173,7 @@ export class ComputerService {
   private waits = new Map<string, ScreenWait>();
   /** ends those waits when their turn ends (a chat may have several calls waiting) */
   private gateStops = new Map<string, Set<() => void>>();
-  /** your AppuBot computer: the thread whose bot has the screen, and when it last used it (bots take turns: gate) */
+  /** your Zuby Agent computer: the thread whose bot has the screen, and when it last used it (bots take turns: gate) */
   private lease: { threadId: string; lastAt: number } | null = null;
   /** who acts on this computer, Hey Appu or the bots: a bot's call is refused while Hey Appu runs (and the other way) */
   readonly actors = new ActorLeaseHolder(SCREEN_IDLE_MS);
@@ -223,13 +223,13 @@ export class ComputerService {
   private get importCua(): CoreDeps['importCua'] { return this.own ? this.own.importCua : this.ctx.deps.importCua; }
   private get cfg() { return this.ctx.s.settings.get().computer; }
   /**
-   * Your AppuBot computer: its screen is the bots' own, so they always work on it for real (on-screen mode, windows
+   * Your Zuby Agent computer: its screen is the bots' own, so they always work on it for real (on-screen mode, windows
    * raised, real input) and take turns on it; there is no background mode there. A person steps in through live view.
    */
   get onScreenOnly(): boolean { return !!this.ctx.deps.cloud; }
   /** several bots share this screen, one at a time (not a bot's own, nor the one of a computer that is one bot's) */
   private get takesTurns(): boolean { return this.onScreenOnly && !this.own && !this.ctx.deps.oneBot; }
-  /** background mode as it applies here (never on your AppuBot computer) */
+  /** background mode as it applies here (never on your Zuby Agent computer) */
   private get background(): boolean { return !this.onScreenOnly && this.cfg.background; }
 
   /** Shared native helper transport (also used by Teach). */
@@ -364,7 +364,7 @@ export class ComputerService {
       this.cursorWired = true;
       // The cursor leaves with the turn that brought it (also when the user stops the run). Once the whole task is
       // done (the turn ended with its final message, not between its steps), the screen stops being recorded: the
-      // window streams that made its pictures quick end (macOS's indicator goes off), and AppuBot comes back to the
+      // window streams that made its pictures quick end (macOS's indicator goes off), and Zuby Agent comes back to the
       // front with the bot's answer, unless the bot worked in the background.
       this.ctx.s.chat.onTurnCompleted((e) => this.turnEnded(e.threadId, e.message?.id));
       let background = this.background;
@@ -446,7 +446,7 @@ export class ComputerService {
 
   /**
    * Before a bot's computer call: it waits while a person has control (live view's Take control), and on your
-   * AppuBot computer for its turn on the one screen while another bot has it (that bot's turn ends, or it makes no
+   * Zuby Agent computer for its turn on the one screen while another bot has it (that bot's turn ends, or it makes no
    * computer call for SCREEN_IDLE_MS). The waits show in the status (`waits`: "Paused while you're in control",
    * "Waiting for the screen") and end with the turn. Returns a line for the bot when it waited.
    */
@@ -518,7 +518,7 @@ export class ComputerService {
     return text ? `${line}\n${text}` : line;
   }
 
-  /** The bot's turn answering with `agentMessageId` doesn't bring AppuBot forward when it ends (a hand-off from Hey Appu). */
+  /** The bot's turn answering with `agentMessageId` doesn't bring Zuby Agent forward when it ends (a hand-off from Hey Appu). */
   stayBehind(agentMessageId: string): void {
     this.behind.add(agentMessageId);
     // a turn that never ended (a restart) isn't waited for forever
@@ -821,7 +821,7 @@ export class ComputerService {
   }
 
   private ensureUsable(): ComputerBackend {
-    if (!this.cfg.enabled) throw new RpcError('disabled', 'Computer use is turned off in AppuBot settings');
+    if (!this.cfg.enabled) throw new RpcError('disabled', 'Computer use is turned off in Zuby Agent settings');
     if (this.isPaused()) throw new RpcError('paused', 'Computer use is paused by the user');
     if (!this.backend) throw new RpcError('unavailable', unavailableMsg());
     return this.backend;
@@ -841,9 +841,9 @@ export class ComputerService {
 
   private screenshotHint(msg: string): string {
     if (this.perms.screenRecording) return msg;
-    if (process.platform === 'win32') return `${msg} - AppuBot can't capture the screen on this PC right now (Cua's screen capture check failed).`;
-    if (process.platform === 'linux') return `${msg} - AppuBot can't capture the screen here: it needs an X11 session (on Wayland, only apps running through XWayland).`;
-    return `${msg} - Screen Recording permission is not granted to AppuBot (System Settings → Privacy & Security → Screen Recording).`;
+    if (process.platform === 'win32') return `${msg} - Zuby Agent can't capture the screen on this PC right now (Cua's screen capture check failed).`;
+    if (process.platform === 'linux') return `${msg} - Zuby Agent can't capture the screen here: it needs an X11 session (on Wayland, only apps running through XWayland).`;
+    return `${msg} - Screen Recording permission is not granted to Zuby Agent (System Settings → Privacy & Security → Screen Recording).`;
   }
 
   /**
@@ -912,7 +912,7 @@ export class ComputerService {
   }
 
   /**
-   * The user's own hand on this computer where no native helper posts it (live view's take-over on the AppuBot Cloud
+   * The user's own hand on this computer where no native helper posts it (live view's take-over on the Zuby Agent Cloud
    * computer, teach mode there): whole-screen coordinates through the backend's desktop scope, under the same mutex as
    * the bots' steps, allowed while the bots are paused (that is what the pause is for) and whatever the setting says
    * about bots using the computer. No action event, no picture, no agent cursor: it is the user, not a bot.
@@ -930,7 +930,7 @@ export class ComputerService {
     return this.backend?.windowAtPoint?.(pt).catch(() => undefined);
   }
 
-  /** "Safari (“Sign in · GitHub”)" for a window AppuBot has looked at, else undefined. */
+  /** "Safari (“Sign in · GitHub”)" for a window Zuby Agent has looked at, else undefined. */
   windowName(pid: number, windowId: number): string | undefined {
     const t = this.windows.get(`${pid}:${windowId}`)?.target;
     if (!t?.app) return undefined;

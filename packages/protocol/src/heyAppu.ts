@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /*
- * Hey Appu: speak or type to the notch and AppuBot acts on this computer at once. Commands it can run without a model
+ * Hey Appu: speak or type to the notch and Zuby Agent acts on this computer at once. Commands it can run without a model
  * (scroll, press a key, open an app) run as soon as the request is heard; anything else is planned by a fast model
  * that writes one action per line, and each line is checked and sent while the model is still writing. Long jobs go
  * to a bot. It works in the background by default (the pointer stays with the person), and Esc twice stops it.
@@ -549,7 +549,7 @@ export const HeyAppuAnswerSchema = z.object({
 });
 export type HeyAppuAnswer = z.infer<typeof HeyAppuAnswerSchema>;
 
-/* ---------- the cloud's fast lane (AppuBot AI) ---------- */
+/* ---------- the cloud's fast lane (Zuby Agent AI) ---------- */
 
 /** A JPEG for a model, base64 (about 1.5 MB at most). */
 export const HeyAppuImageSchema = z.object({ mime: z.literal('image/jpeg'), data: z.string().min(1).max(2_000_000) });
@@ -559,7 +559,7 @@ export type HeyAppuImage = z.infer<typeof HeyAppuImageSchema>;
  * A planner turn on our cloud (`POST /ai/heyappu/plan`, with the desktop's token). Fresh context every turn, no chat
  * history: the system prompt, then one user turn of text and pictures. The answer streams back as Server-Sent Events
  * (`HeyAppuPlanEvent`): `delta` as the model writes, unbuffered, then `done` with the usage, or `error`. `model`: a
- * catalog id AppuBot AI allows (absent: its default, Haiku).
+ * catalog id Zuby Agent AI allows (absent: its default, Haiku).
  */
 export const HeyAppuPlanRequestSchema = z.object({
   model: z.string().max(120).optional(),
@@ -814,7 +814,7 @@ export type HeyAppuAppNotes = z.infer<typeof HeyAppuAppNotesSchema>;
  * - `limits`: the person's own turn and time limits for a run.
  * - `memory`: earlier tasks and preferences go to the planner. `appNotes`: notes per app.
  * - `privateApp`: Private mode's one app (its bundle id or path).
- * - `seeAppu`: frames may include AppuBot's own windows.
+ * - `seeAppu`: frames may include Zuby Agent's own windows.
  * - `consent`: the companies the person agreed may receive the screen, and when.
  * - `defaultBot`: the bot long jobs go to (absent: the one named, else the most recent).
  */

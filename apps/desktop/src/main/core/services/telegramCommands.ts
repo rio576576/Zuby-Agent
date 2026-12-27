@@ -116,7 +116,7 @@ export function chatsMenu(current: Thread, threads: readonly Thread[], now = Dat
 }
 
 export function modelMenu(thread: Thread, all: Thread['models']): MenuSpec {
-  // AppuBot AI (the launch bonus): Sonnet and Haiku only
+  // Zuby Agent AI (the launch bonus): Sonnet and Haiku only
   const models = offeredModels(thread.providerId, all);
   return {
     kind: 'model',

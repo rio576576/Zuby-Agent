@@ -145,7 +145,7 @@ export default {
   'telegram.routines.none': '{name} ยังไม่มีรูทีน ขอให้มันสร้างสักอัน เช่น “ทุกวันทำงานเวลา 9 โมง ส่งข่าวให้ฉัน”',
   'telegram.routines.pause': 'หยุดชั่วคราว',
   'telegram.routines.resume': 'ทำต่อ',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent จะลองอีกครั้ง',
   'telegram.error.tokenElsewhere': 'บอท Telegram นี้เชื่อมต่อกับคอมพิวเตอร์ Zuby Agent เครื่องอื่นอยู่ ยกเลิกการเชื่อมต่อที่นั่นก่อน แล้วเชื่อมต่อที่นี่',
   'telegram.error.noPublicUrl': 'กำลังรอที่อยู่ Zuby Agent Cloud ของคอมพิวเตอร์เครื่องนี้',
@@ -612,7 +612,7 @@ export default {
   'main.github.noKeygen': 'ไม่ได้ติดตั้ง ssh-keygen บนคอมพิวเตอร์เครื่องนี้ จึงสร้างคีย์ SSH ไม่ได้',
   'main.github.sshDir': 'สร้าง ~/.ssh ไม่ได้: {error}',
   'main.github.keyFailed': 'สร้างคีย์ SSH ไม่ได้: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect เต็มอยู่ในขณะนี้ ระบบจะพยายามต่อไป',
   'main.connect.relayBusy': 'Zuby Agent Connect ไม่ว่างในขณะนี้ ระบบจะพยายามต่อไป',
   'main.connect.rateLimited': 'Zuby Agent Connect ขอให้คอมพิวเตอร์เครื่องนี้ชะลอลง ระบบจะลองอีกครั้งในไม่ช้า',
@@ -658,7 +658,7 @@ export default {
   'main.deviceLogin.noToken': '{name} ไม่ได้แสดงโทเค็น เริ่มการเข้าสู่ระบบใหม่อีกครั้ง',
   'main.deviceLogin.tokenRefused': '{name} ไม่ยอมรับโทเค็น',
   'main.deviceLogin.keepFailed': 'เก็บโทเค็นไว้ไม่ได้: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'ลงชื่อเข้าใช้ Zuby Agent ก่อน',
   'main.cloudAccount.manageElsewhere': 'จัดการบัญชี Zuby Agent ของคุณจาก Zuby Agent บนโทรศัพท์หรือคอมพิวเตอร์ของคุณ',
   'main.cloudAccount.signInFailed': 'การลงชื่อเข้าใช้ Zuby Agent ไม่เสร็จสมบูรณ์: {error}',
@@ -678,7 +678,7 @@ export default {
   'main.authReturn.notThisSignIn': 'ที่อยู่นั้นไม่ใช่ของการลงชื่อเข้าใช้นี้ เริ่มใหม่แล้ววางที่อยู่ของหน้าสุดท้าย',
   'main.authReturn.refused': 'เอเจนต์ไม่ยอมรับการลงชื่อเข้าใช้นี้ ({status}) เริ่มใหม่อีกครั้ง',
   'main.authReturn.ended': 'การลงชื่อเข้าใช้นี้สิ้นสุดไปแล้วที่นี่ เริ่มใหม่อีกครั้ง',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'คอมพิวเตอร์ Zuby Agent ไม่ให้ยืมไฟล์ด้วยวิธีนี้',
   'main.macLink.loopback': 'คอมพิวเตอร์เครื่องนี้ตั้งค่าให้ตอบเฉพาะตัวเอง (การตั้งค่า › อุปกรณ์) จึงไม่มีอะไรอื่นเข้าถึงไฟล์ได้',
   'main.macLink.connectOff': 'Zuby Agent Connect ปิดอยู่บนคอมพิวเตอร์เครื่องนี้ (การตั้งค่า › อุปกรณ์) เปิดใช้เพื่อให้คอมพิวเตอร์ Zuby Agent ของคุณเข้าถึงไฟล์เหล่านี้ได้',

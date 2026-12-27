@@ -64,8 +64,8 @@ export function providerKeyFor(e: Pick<ModelEndpoint, 'kind' | 'name' | 'preset'
 /**
  * OpenCode's config as `OPENCODE_CONFIG_CONTENT` carries it: these endpoints as `provider` entries, and its Code Mode
  * off. OpenCode 2 starts the MCP servers a session brings but keeps their tools from the model: they sit in a catalog
- * reached only by writing JavaScript for its `execute` tool, so a bot had none of AppuBot's tools to call
- * (AppuBot#41). With `execute` denied OpenCode offers every tool to the model itself, as the other agents do.
+ * reached only by writing JavaScript for its `execute` tool, so a bot had none of Zuby Agent's tools to call
+ * (Zuby Agent#41). With `execute` denied OpenCode offers every tool to the model itself, as the other agents do.
  * OpenCode 1 has no such tool and ignores the rule; OpenCode 2.0 and 2.1 (`version`) have no other way to a server's
  * tools than Code Mode, so there it stays on.
  */

@@ -41,9 +41,9 @@ export function accountPlan(v: CloudAccountView | null | undefined): AccountPlan
 }
 
 export interface AccountMenu {
-  /** signed in to AppuBot (its account, its plan) */
+  /** signed in to Zuby Agent (its account, its plan) */
   signedIn: boolean;
-  /** this window's computer signs in to AppuBot at all (false: no account rows) */
+  /** this window's computer signs in to Zuby Agent at all (false: no account rows) */
   supported: boolean;
   /** a sign-in is waiting for the browser */
   signingIn: boolean;
@@ -61,7 +61,7 @@ export interface AccountMenu {
 /**
  * The account button's menu, by sign-in. Signed out: Sign in (Open the sign-in again while the browser has it) and
  * Create account first. Signed in: Upgrade plan and Invite teammates where they apply, then the person (Settings ›
- * Account) and Billing. Then, either way, AppuBot on your phone, Support (a chat with us or an email) and Settings;
+ * Account) and Billing. Then, either way, Zuby Agent on your phone, Support (a chat with us or an email) and Settings;
  * Log out last, set apart.
  */
 export function accountMenuItems(a: AccountMenu): MenuItems {

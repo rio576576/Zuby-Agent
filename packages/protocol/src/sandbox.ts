@@ -3,11 +3,11 @@ import { Id, Timestamp } from './entities';
 import { CloudShapeSchema, type CloudShape } from './cloud';
 
 /*
- * The computer on demand of an account whose bots live in AppuBot Cloud with no computer of their own: one is made
+ * The computer on demand of an account whose bots live in Zuby Agent Cloud with no computer of their own: one is made
  * when a bot's turn needs hands or the person opens the computer, its home comes back from the last save, and when
  * nothing needs it any more the home is saved and the computer deleted. The apps' computer entry reads where it is
  * (`GET SANDBOX_PATHS.status`, then the `sandbox.status` event), starts one (`POST …/start`) and asks for its
- * screen (`POST …/screen`): links straight to that computer, signed for a minute, that never pass through AppuBot's
+ * screen (`POST …/screen`): links straight to that computer, signed for a minute, that never pass through Zuby Agent's
  * own servers.
  */
 

@@ -6,7 +6,7 @@
  * lead, every member or the lead by who wrote it) as a turn in each one's own thread for the group (`Thread.source:
  * 'group'`, one per bot and group, never the bot's current thread), with chat-core's `renderGroupPrompt` before it; a
  * member's reply is posted back to the room as its message (NO_REPLY posts nothing) and dispatched again, until
- * `GROUP_HOPS_MAX` bot messages follow the user's last, when AppuBot pauses the room with a note. Members take turns:
+ * `GROUP_HOPS_MAX` bot messages follow the user's last, when Zuby Agent pauses the room with a note. Members take turns:
  * `GROUP_TURNS_AT_ONCE` of them answer at a time per room and the rest queue (`waiting`), so a `@everyone` to five bots
  * runs five agents one after another, never five at once; each one's prompt carries the room as it stands when its turn
  * comes. `working` on the group says who is taking a turn right now; `groups.stop` cancels them all and empties the queue.
@@ -313,7 +313,7 @@ export class GroupsService {
     return this.post(g, currentGroupChat(g).id, { kind: 'bot', botId: bot.id, name: bot.name }, text, 1);
   }
 
-  /** AppuBot's own note in one of the room's threads. */
+  /** Zuby Agent's own note in one of the room's threads. */
   private note(g: Group, chatId: string, text: string): GroupMessage { return this.post(g, chatId, { kind: 'system' }, text, 0); }
 
   /**
@@ -449,7 +449,7 @@ export class GroupsService {
 
   private async dispatch(g: Group, chatId: string, to: GroupBot, msgs: GroupMessage[], members: GroupBot[], lead: GroupBot | undefined, recent: GroupMessage[], hold: string): Promise<void> {
     const [msg, ...also] = msgs as [GroupMessage, ...GroupMessage[]];
-    // a paused AppuBot computer answers a send at once with its own note, before this turn would be counted: the room
+    // a paused Zuby Agent computer answers a send at once with its own note, before this turn would be counted: the room
     // waits instead (a goal there pauses), and carries on when the user writes once it works again
     if (!this.ctx.s.system.cloudWorking()) {
       this.pending.delete(hold);

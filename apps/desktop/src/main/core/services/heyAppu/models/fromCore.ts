@@ -1,6 +1,6 @@
 /**
  * Hey Appu's models built from the core: the agents and their keys (`providers`), each agent's catalog, the custom
- * model servers (`endpoints`), the agents' CLIs as their sessions run them, AppuBot AI's lane on this computer's
+ * model servers (`endpoints`), the agents' CLIs as their sessions run them, Zuby Agent AI's lane on this computer's
  * sign-in, and the gate's risk words under every fast check. Everything is read when a run resolves its models, so a
  * pick, a key or a sign-in changed in Settings counts from the next run.
  */
@@ -28,7 +28,7 @@ async function agentCli(ctx: CoreCtx, providerId: string): Promise<ProgramCli | 
   return command ? { command, args: [], env } : undefined;
 }
 
-/** the deps as the core has them now; `lane` is null while this computer isn't signed in to AppuBot */
+/** the deps as the core has them now; `lane` is null while this computer isn't signed in to Zuby Agent */
 export function coreModelDeps(ctx: CoreCtx): ModelDeps {
   const lane = new CloudLane({ token: () => ctx.s.cloudAccount.heyAppuToken() });
   const catalog = (providerId: string) => ctx.s.providers.catalog.get([providerId])[0];
@@ -52,7 +52,7 @@ export function coreModelDeps(ctx: CoreCtx): ModelDeps {
   };
 }
 
-/** Hey Appu's model resolver on this computer's agents, keys, catalogs, servers and AppuBot AI. */
+/** Hey Appu's model resolver on this computer's agents, keys, catalogs, servers and Zuby Agent AI. */
 export function heyAppuModelsFor(ctx: CoreCtx): HeyAppuModels {
   return new HeyAppuModels(coreModelDeps(ctx));
 }

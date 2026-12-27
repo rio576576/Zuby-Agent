@@ -1,5 +1,5 @@
 /**
- * What the desktop keeps of its AppuBot computers' files and pages, so a chat shows them at once (even while the
+ * What the desktop keeps of its Zuby Agent computers' files and pages, so a chat shows them at once (even while the
  * computer sleeps): `<dataDir>/cloud-files/<own|team-<id>>/<file id>/…` (chat-core `cloudFilesDir`; folders 0700,
  * files 0600). The window's file copies (main's electron/remoteFiles.ts: `<name>`, a thumbnail beside it as its own
  * `<id>.thumb` entry) and the pages (services/cloudPages.ts: `.page.json`, sealed) share each computer's folder, so

@@ -152,7 +152,7 @@ export function createWebNative(version: string): AppuBotDesktopApi {
     },
     ...support(version, os),
     showInFolder: async () => undefined,
-    openNotices: async () => { window.open('https://github.com/sarthakguptadev/AppuBot/blob/main/THIRD_PARTY_NOTICES.md', '_blank', 'noopener'); return true; },
+    openNotices: async () => { window.open('https://github.com/    rio576576/Zuby Agent/blob/main/THIRD_PARTY_NOTICES.md', '_blank', 'noopener'); return true; },
     chatPicture: async (req) => {
       if (req.op === 'pick') {
         const [f] = await pickWithBrowser({ accept: 'image/png,image/jpeg,image/webp' });

@@ -1,7 +1,7 @@
 /**
  * How a person's own server answers, as the apps' dot on it shows it, and how many of its chats wait unread. Nothing
  * here is a word the backend or a server sends: the account read's `server.online` and `server.lastSeenAt`, and the
- * last check an app made through AppuBot Connect (a round trip to the server's `/api/health`), read together.
+ * last check an app made through Zuby Agent Connect (a round trip to the server's `/api/health`), read together.
  *
  * - `offline`: the app's last check found no answer, or the account says it isn't heard from (and no check since
  *   found an answer).
@@ -17,7 +17,7 @@ import { serverState } from './cloudPhase';
  * writes an unchanged beat every two, so a server in reach is at most about three minutes old.
  */
 export const SERVER_LATE_MS = 200_000;
-/** a round trip through AppuBot Connect to the server slower than this reads as slow */
+/** a round trip through Zuby Agent Connect to the server slower than this reads as slow */
 export const SERVER_SLOW_MS = 1_500;
 /** the check before switching to a server gives up after this long (the channel opening included) */
 export const SERVER_CHECK_TIMEOUT_MS = 8_000;

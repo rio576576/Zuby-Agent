@@ -265,7 +265,7 @@ describe('outside agents', () => {
     await o.session.settled();
   });
 
-  it('let a caller pick only the person\'s planner, AppuBot AI or a local server', async () => {
+  it('let a caller pick only the person\'s planner, Zuby Agent AI or a local server', async () => {
     const o = outside(['say "x"\n', 'say "x"\n', 'say "x"\n'], { picked: { providerId: 'claude-code', modelId: 'claude-haiku-5-5' } });
     await expect(o.out.runTask(A, { text: 'x', planner: { providerId: 'openrouter-agent', modelId: 'some/model' } })).rejects.toThrow(/isn't one the person set up/);
     await expect(o.out.runTask(A, { text: 'x', planner: { providerId: 'claude-code', modelId: 'claude-opus-5' } })).rejects.toThrow(/isn't one the person set up/);

@@ -95,7 +95,7 @@ describe('switching accounts at a limit', () => {
     profile('claude-code@zed', 'Zed'),
     agent('claude-code'),
     profile('claude-code@work', 'Work'),
-    profile('claude-code@appubot-ai', 'AppuBot AI', { profile: { of: 'claude-code', name: 'AppuBot AI', source: 'credit' } as Provider['profile'] }),
+    profile('claude-code@appubot-ai', 'Zuby Agent AI', { profile: { of: 'claude-code', name: 'Zuby Agent AI', source: 'credit' } as Provider['profile'] }),
     profile('claude-code@key', 'Key', { auth: { state: 'logged_in', plan: 'API key', checkedAt: 0 } }),
   ];
   const own = { providerId: 'claude-code', modelId: 'opus', effort: 'high' };

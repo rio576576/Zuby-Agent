@@ -4,7 +4,7 @@
 // elsewhere).
 // The field, its looks, speeds, ripples and lifecycle are ported from Synara's AsciiWaveBackground
 // (apps/web/src/components/chat/AsciiWaveBackground.tsx, https://github.com/emanuele-web04/synara, MIT, (c) 2026 T3
-// Tools Inc. and Emanuele Di Pietro), where they were drawn as letters. AppuBot's changes: drawn as an ordered (8×8
+// Tools Inc. and Emanuele Di Pietro), where they were drawn as letters. Zuby Agent's changes: drawn as an ordered (8×8
 // Bayer) dither on a grid of `DOT_PX` squares, one byte-sized pixel per dot scaled up with no smoothing, so the dots
 // stay crisp at any device pixel ratio; the ink and accent are the theme's `--ab-fg`/`--ab-accent`; built on the next
 // frame and shown at once; drawing also stops while the window isn't focused; still under Reduce motion, where only a

@@ -5,7 +5,7 @@
  * Ported from Rare UI's `components/ui/password-input.tsx` (https://rareui.com).
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution (apps/desktop/scripts/licenses/RareUI.txt).
  *
- * The field, the glyphs, the meter, their colours and springs are Rare UI's. Changed for AppuBot's cards
+ * The field, the glyphs, the meter, their colours and springs are Rare UI's. Changed for Zuby Agent's cards
  * (features/chat/FormCard.tsx): a `sm` size beside a form's other fields; `meter="flow"` puts the strength meter in
  * the layout (Rare UI floats it under the field, which would sit on the next field of a form); `invalid` rings the
  * field; the meter is off unless asked for (a card number or an API key has no strength); autofill defaults to

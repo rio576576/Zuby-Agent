@@ -5,8 +5,8 @@ import { macCall } from '../../lib/thisMac';
 import { t } from '../../lib/i18n';
 
 /**
- * Reads afresh whether the OS shows AppuBot's notifications (the user may have just changed it in System Settings).
- * It is this Mac that shows them, also for an AppuBot computer's bots, so this Mac's own gateway is asked whichever
+ * Reads afresh whether the OS shows Zuby Agent's notifications (the user may have just changed it in System Settings).
+ * It is this Mac that shows them, also for an Zuby Agent computer's bots, so this Mac's own gateway is asked whichever
  * computer is on screen (the cloud computer's answer is always "can't tell").
  */
 export async function refreshNotificationAccess(): Promise<void> {
@@ -36,7 +36,7 @@ export function useNotificationAccess() {
   return access;
 }
 
-/** The OS hides them although AppuBot's own switch is on (`unknown`, e.g. Linux, never counts). */
+/** The OS hides them although Zuby Agent's own switch is on (`unknown`, e.g. Linux, never counts). */
 export function useNotificationsBlocked(): boolean {
   const access = useNotificationAccess();
   const wanted = useStore((s) => macSettingsOf(s)?.notifications.desktop ?? false);
@@ -45,7 +45,7 @@ export function useNotificationsBlocked(): boolean {
 
 /**
  * Turn them on: while macOS hasn't asked yet, its own prompt; once the user said no (or on Windows), System Settings ›
- * Notifications › AppuBot, where they flip it themselves.
+ * Notifications › Zuby Agent, where they flip it themselves.
  */
 export async function turnOnNotifications(): Promise<void> {
   const access = getState().notificationAccess;

@@ -6,7 +6,7 @@
  * Pure: parsing and the script only.
  */
 
-/** what was read about the window in front (the pid tells AppuBot's own windows apart) */
+/** what was read about the window in front (the pid tells Zuby Agent's own windows apart) */
 export interface ForegroundInfo { pid?: number; app?: string; title?: string }
 
 /** `_NET_ACTIVE_WINDOW: window id # 0x3a00007` → `0x3a00007` (none, or 0x0: nothing in front) */

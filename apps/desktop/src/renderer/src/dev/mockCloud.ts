@@ -1,5 +1,5 @@
 /**
- * Dev-only: AppuBot Cloud for the mock gateway. `?cloud=<state>` picks the account (default `signed-out`):
+ * Dev-only: Zuby Agent Cloud for the mock gateway. `?cloud=<state>` picks the account (default `signed-out`):
  *   signed-out | no-plan | sold-out | provisioning | running | asleep | waking | on-hold | past-due | ending |
  *   scheduled (a downgrade waits for the period's end) | export-only | failed | suspended
  * `&on=cloud` starts with the cloud computer on screen (its bots, through a second mock gateway, which sends threads
@@ -217,7 +217,7 @@ function computerFor(s: MockCloudState): CloudComputer | undefined {
   switch (s) {
     case 'signed-out': return undefined;
     case 'no-plan': case 'sold-out': return { state: 'none', noticeSeq: 0 };
-    case 'provisioning': return { state: 'provisioning', plan: planInfo(), progress: 'Starting AppuBot', noticeSeq: 0 };
+    case 'provisioning': return { state: 'provisioning', plan: planInfo(), progress: 'Starting Zuby Agent', noticeSeq: 0 };
     case 'failed': return { state: 'failed', plan: planInfo(), noticeSeq: 0 };
     case 'running': case 'past-due': case 'ending': return { state: 'running', ...withPlan, awake: awake(37.5), computer: machine };
     case 'asleep': case 'scheduled': return { state: 'asleep', ...withPlan, awake: awake(37.5), computer: machine };
@@ -329,7 +329,7 @@ function computersDb(): MockComputer[] | null {
 
 /** what the first computer is called: where the account lists more computers, its own host name (a rename changes it) */
 function ownHostName(): string {
-  return computersDb() ? (ownRenamed ?? computerDisplayName({ person: mockPerson() })) : 'AppuBot computer';
+  return computersDb() ? (ownRenamed ?? computerDisplayName({ person: mockPerson() })) : 'Zuby Agent computer';
 }
 
 /** The host name a cloud computer's mock gateway goes by, from what the window asks its saved copy by (`slotTarget`). */
@@ -350,7 +350,7 @@ export function mockComputerView(c: MockComputer): CloudWorkspaceView {
     ...(c.scheduled ? { scheduledChange: { ...c.scheduled, at: now + 19 * DAY } } : {}),
   };
   const repair = repairs.get(`c:${c.id}`);
-  const computer: CloudComputer = c.phase === 'provisioning' ? { state: 'provisioning', plan, progress: 'Starting AppuBot', noticeSeq: 0 } : {
+  const computer: CloudComputer = c.phase === 'provisioning' ? { state: 'provisioning', plan, progress: 'Starting Zuby Agent', noticeSeq: 0 } : {
     state: c.phase === 'on-hold' ? 'on-hold' : c.phase === 'asleep' ? 'asleep' : 'running', plan,
     noticeSeq: c.id === 'ws_mock_1' ? noticesOf(1, 'computer') : 1, credit: mockCredit(c.plan), awake: awake(8.5), fix: fixLine(), ...(repair ? { repair } : {}),
     ...(c.phase === 'on-hold' ? { exportUntil: now + DAY } : {}),
@@ -639,9 +639,9 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       const own = view.account?.status;
       if (own === 'suspended') throw new GatewayError('suspended', 'This account is paused; write to sarthak@appubot.com.');
       if (own === 'on_hold') throw new GatewayError('on_hold', 'Your payment is on hold; update your card from Manage billing, then add a computer.');
-      if (own !== 'active' && own !== 'past_due' && own !== 'cancelling') throw new GatewayError('no_subscription', 'Start your AppuBot plan first, from Settings › Billing. Then you can add more computers.');
+      if (own !== 'active' && own !== 'past_due' && own !== 'cancelling') throw new GatewayError('no_subscription', 'Start your Zuby Agent plan first, from Settings › Billing. Then you can add more computers.');
       const max = Number(q().get('addcap')) || 5;
-      if (all.length >= max) throw new GatewayError('plan_limit', `An account can have ${max} more AppuBot computer${max === 1 ? '' : 's'} beside its first, and you have ${all.length === 1 ? 'it' : `all ${all.length}`}. End one’s plan to add another.`);
+      if (all.length >= max) throw new GatewayError('plan_limit', `An account can have ${max} more Zuby Agent computer${max === 1 ? '' : 's'} beside its first, and you have ${all.length === 1 ? 'it' : `all ${all.length}`}. End one’s plan to add another.`);
       // paid a moment later: listed while it is set up, then ready (this Mac pairs with it on the first switch)
       const made: MockComputer = { id: `ws_mock_${++mockSeq + 10}`, name: p.name ?? `${computerDisplayName({ person: mockPerson() })} ${all.length + 2}`, plan: p.plan, interval: p.interval, phase: 'provisioning', paired: false };
       g.later(() => { computerDb = [...(computerDb ?? []), made]; refresh(); }, 1500);
@@ -740,7 +740,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       }
       // `?devices=stuck`: the computer is full and no room could be made, so it refuses (CloudDevicesDialog lists them);
       // `?devices=full`: the backend makes room, the device unused longest goes, and the answer says which
-      if (paired.length >= 3 && q().get('devices') === 'stuck') throw new GatewayError('device_limit', 'Your AppuBot computer already has 3 devices paired, the most it allows. Remove one in Settings › Devices, then try again.');
+      if (paired.length >= 3 && q().get('devices') === 'stuck') throw new GatewayError('device_limit', 'Your Zuby Agent computer already has 3 devices paired, the most it allows. Remove one in Settings › Devices, then try again.');
       const replaced = paired.length >= 3 ? [...paired].sort((a, b) => (a.lastSeenAt ?? 0) - (b.lastSeenAt ?? 0)).slice(0, paired.length - 2) : [];
       paired = paired.filter((d) => !replaced.includes(d));
       if (p.computer) { needComputer(p.computer).paired = true; g.later(refresh, 100); }
@@ -762,7 +762,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       }
       return view.paired ? {
         publicUrl: 'https://k3v9x2mq8p0w4rt7zb1c.agent37.app', key: 'A'.repeat(43), token: 'mock-cloud-token', deviceId: 'dev_mock_mac',
-        hostName: 'AppuBot computer', role: 'owner' as const, pairedAt: Date.now() - DAY,
+        hostName: 'Zuby Agent computer', role: 'owner' as const, pairedAt: Date.now() - DAY,
       } : null;
     },
     // `?vnc=ws://127.0.0.1:<port>/websockify`: a real screen port to stream from (renders of a live screen)
@@ -800,7 +800,7 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       };
     },
     'cloudAccount.exportStart': () => ({ ...computer(), state: 'waking' as const }),
-    'cloud.export': () => ({ fileId: 'file_export', name: 'AppuBot bots.zip', size: 48_200_000 }),
+    'cloud.export': () => ({ fileId: 'file_export', name: 'Zuby Agent bots.zip', size: 48_200_000 }),
     'cloudAccount.backups': (p) => { if (p.computer) needComputer(p.computer); if (p.team) needAdmin(p.team); return { backups: mockBackups(), asOf: Date.now() }; },
     'cloudAccount.repair': (p) => {
       if (p.team) needAdmin(p.team);
@@ -808,9 +808,9 @@ export function createCloudHandlers(g: MockGateway): CloudHandlers {
       const running = repairs.get(key);
       if (running && running.state !== 'done' && running.state !== 'failed') {
         if (running.kind === p.kind) return { repair: running };
-        throw new GatewayError('repair_running', `${running.kind === 'update' ? 'Update' : running.kind === 'recover' ? 'Recover' : 'Reset'} is already running on your AppuBot computer. Wait for it to finish, then try again.`);
+        throw new GatewayError('repair_running', `${running.kind === 'update' ? 'Update' : running.kind === 'recover' ? 'Recover' : 'Reset'} is already running on your Zuby Agent computer. Wait for it to finish, then try again.`);
       }
-      if (p.kind === 'update' && updated) return { repair: null, message: `Your AppuBot computer is already on the newest version (${LATEST_VERSION}). If it isn’t working, try Recover.` };
+      if (p.kind === 'update' && updated) return { repair: null, message: `Your Zuby Agent computer is already on the newest version (${LATEST_VERSION}). If it isn’t working, try Recover.` };
       if (p.kind === 'reset' && p.confirm !== 'reset') throw new GatewayError('invalid_request', 'Reset needs confirming: type reset.');
       const backup = p.kind === 'reset' ? mockBackups().find((b) => b.id === p.backupId) ?? mockBackups().find((b) => b.kind === 'nightly') : undefined;
       let r = mockRepair(p.kind, 'queued', backup);

@@ -4,7 +4,7 @@
  * from its stream, the gate, the grammar and instant commands, the agent cursor, the draw layer (the `heyAppu.draw`
  * event), the one-actor lease shared with the bots, Private mode's app, and the person's models. Element tables are
  * read from the helper when a turn asks for the frame's table; held frames come from its events.
- * Requests are routed (route.ts): long jobs go to a bot through `chat.send`, and the bot's turn leaves AppuBot behind.
+ * Requests are routed (route.ts): long jobs go to a bot through `chat.send`, and the bot's turn leaves Zuby Agent behind.
  */
 import { writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -45,7 +45,7 @@ export interface HeyAppuParts {
 /** how long a turn waits for the helper to read the frame's element table (ms) */
 const TABLE_WAIT_MS = 1_500;
 
-/** The agent cursor's look while Hey Appu works: AppuBot's own orange circle. */
+/** The agent cursor's look while Hey Appu works: Zuby Agent's own orange circle. */
 const LOOK = { figure: 'circle' as const, color: '#F58056', seed: 0.5 };
 
 export function createHeyAppu(ctx: CoreCtx, parts: HeyAppuParts): HeyAppuSession {

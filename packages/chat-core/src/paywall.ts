@@ -30,7 +30,7 @@ export type PaywallIcon =
 
 /** one line of a plan card, with the website's icon beside it */
 export interface PlanRow { icon: PaywallIcon; text: string }
-/** a card's rows under a small heading ("AppuBot computer", "AI", "Team") */
+/** a card's rows under a small heading ("Zuby Agent computer", "AI", "Team") */
 export interface PlanGroup { title: string; rows: PlanRow[] }
 
 export interface PaywallCard {
@@ -75,7 +75,7 @@ export const paywallIntervalLabel = (interval: CloudInterval): string => t(`shar
 export const paywallBadge = (which: 'mostPopular' | 'bestValue' | 'currentPlan'): string => t(`shared.paywall.badge.${which}`);
 export const creditBonusNote = (): string => t('shared.paywall.creditBonusNote');
 export const ownPlansLine = (): string => t('shared.paywall.ownPlans');
-/** `ownPlansLine` where bots work in AppuBot Cloud: the plans they can use there */
+/** `ownPlansLine` where bots work in Zuby Agent Cloud: the plans they can use there */
 export const ownPlansCloudLine = (): string => t('shared.paywall.ownPlansCloud');
 const ownPlansCloudUseLine = (): string => t('shared.paywall.ownPlansCloudUse');
 export const ownPlansUseLine = (): string => t('shared.paywall.ownPlansUse');
@@ -208,7 +208,7 @@ const cloudCard = (g: CloudPlanGives, s: CloudShape, first: boolean, people: Pla
   ...(g.credits > 0 ? { stat: groupThousands(String(g.credits)), statSub: t('shared.plan.creditsMonth') } : {}),
   groups: [
     {
-      title: 'AppuBot Cloud',
+      title: 'Zuby Agent Cloud',
       rows: [
         ...people,
         { icon: 'storage', text: t('shared.plan.storage', { disk: planStorageGb(s, quotaBytes) }) },
@@ -526,7 +526,7 @@ export function freeCard(catalog?: Pick<CloudCatalog, 'freeCloud'> | null): type
         title: t('shared.plan.free.group'),
         rows: (['unlimited', 'computerUse', 'telegram', 'routines', 'apps'] as const).map((k) => ({ icon: 'check' as const, text: t(`shared.plan.free.${k}`) })),
       },
-      ...(cloud ? [{ title: 'AppuBot Cloud', rows: [{ icon: 'cloud', text: tn('shared.plan.free.cloudDays', cloud.days) }, { icon: 'chip', text: tn('shared.plan.free.credits', cloud.credits) }] }] : []),
+      ...(cloud ? [{ title: 'Zuby Agent Cloud', rows: [{ icon: 'cloud', text: tn('shared.plan.free.cloudDays', cloud.days) }, { icon: 'chip', text: tn('shared.plan.free.credits', cloud.credits) }] }] : []),
       { title: t('shared.plan.group.ai'), rows: [{ icon: 'key', text: ownPlansUseLine() }] },
     ],
   } as typeof FREE_CARD;

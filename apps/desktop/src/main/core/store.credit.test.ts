@@ -14,7 +14,7 @@ const bot = (over: Record<string, unknown>) => BotSchema.parse({ id: 'bot_a', sl
 const thread = (over: Record<string, unknown>) => ThreadSchema.parse({ id: 'thr_a', botId: 'bot_a', title: 'Chat', providerId: APPUBOT_AI_PROVIDER_ID, cwd: '/tmp/a', createdAt: now, updatedAt: now, ...over });
 const MODELS = [{ id: 'default', name: 'Default' }, { id: 'opus', name: 'Opus 5.5' }, { id: 'sonnet', name: 'Sonnet 5.5' }, { id: 'haiku', name: 'Haiku 5.5' }];
 
-describe('AppuBot AI picks saved before the launch bonus was Sonnet and Haiku only', () => {
+describe('Zuby Agent AI picks saved before the launch bonus was Sonnet and Haiku only', () => {
   it('drops the other models and fast mode from its bots, threads and the model for new bots; other agents keep theirs', () => {
     writeFileSync(join(dir, 'bots.json'), JSON.stringify([bot({ modelId: 'claude-opus-5-5', fast: true }), bot({ id: 'bot_b', slug: 'b', providerId: 'claude-code', modelId: 'claude-opus-5-5', fast: true })]));
     writeFileSync(join(dir, 'threads.json'), JSON.stringify([thread({ models: MODELS, modelId: 'opus', fast: true, fastAvailable: true }), thread({ id: 'thr_b', botId: 'bot_b', providerId: 'claude-code', models: MODELS, modelId: 'opus', fast: true, fastAvailable: true })]));

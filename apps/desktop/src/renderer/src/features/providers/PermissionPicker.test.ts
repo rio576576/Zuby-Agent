@@ -1,4 +1,4 @@
-/** The permission menu's level names: the agent's own, a level it hasn't listed yet by AppuBot's name, else the id. */
+/** The permission menu's level names: the agent's own, a level it hasn't listed yet by Zuby Agent's name, else the id. */
 import { describe, expect, it } from 'vitest';
 import { modeName } from './PermissionPicker';
 

@@ -64,11 +64,11 @@ export function ProviderActions({ provider: p, className, compact }: { provider:
 
   const install = async () => {
     setBusy('install');
-    // on an AppuBot Cloud computer the install runs there and the call ends when it is done (a minute or two)
+    // on an Zuby Agent Cloud computer the install runs there and the call ends when it is done (a minute or two)
     const r = await call('providers.install', { id: p.id }, { errorTitle: tr('agents.install.failed', { name: p.name }), timeoutMs: 15 * 60_000 });
     if (r && onCloud && r.ok && deviceSignIn(p)) { await refreshProviders([p.id]); setSignIn(true); }
     else if (r && r.terminal) pushToast({ title: tr('agents.install.title', { name: p.name }), body: r.output.slice(-240) || tr('agents.install.followSteps', { terminal: terminalLabel() }), level: 'info' });
-    // installed by AppuBot itself (its own download or its maker's installer): the row reads "Not logged in" now
+    // installed by Zuby Agent itself (its own download or its maker's installer): the row reads "Not logged in" now
     else if (r) pushToast({ title: r.ok ? tr('agents.install.done', { name: p.name }) : tr('agents.install.notDone', { name: p.name }), body: r.output.slice(-240), level: r.ok ? 'success' : 'warning' });
     setBusy(null);
   };

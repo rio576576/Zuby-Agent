@@ -76,7 +76,7 @@ function parseJson(text: string): Record<string, unknown> | undefined {
 /** One account as Composio lists it. */
 interface ListedAccount { id?: unknown; status?: unknown; alias?: unknown; user_info?: unknown; is_default?: unknown }
 
-/** A listed account as AppuBot keeps it; `isDefault` is still Composio's own default here (`defaultAccount` decides ours). */
+/** A listed account as Zuby Agent keeps it; `isDefault` is still Composio's own default here (`defaultAccount` decides ours). */
 function accountOf(slug: string, a: ListedAccount): AppConnection {
   const label = accountLabel(a.user_info);
   return {
@@ -110,7 +110,7 @@ export function toolkitOfTool(tool: string, slugs: Iterable<string>): string | u
 
 /** Composio's meta tools as the bot knows them (the bridge's apps tools); the others aren't the bot's. */
 const OUR_NAMES: Record<string, string> = { COMPOSIO_SEARCH_TOOLS: 'apps_search', COMPOSIO_GET_TOOL_SCHEMAS: 'apps_tool_schemas', COMPOSIO_MULTI_EXECUTE_TOOL: 'apps_execute' };
-/** Composio's tools a bot doesn't get: connecting apps (that's AppuBot's Apps page) and the remote workbench. */
+/** Composio's tools a bot doesn't get: connecting apps (that's Zuby Agent's Apps page) and the remote workbench. */
 const NOT_OURS = /COMPOSIO_(?:MANAGE_CONNECTIONS|WAIT_FOR_CONNECTIONS|REMOTE_WORKBENCH|REMOTE_BASH_TOOL)/;
 
 /** Composio's words to a person: its first sentence, without the instructions it writes for an agent. */
@@ -126,7 +126,7 @@ export function cantConnectText(name: string, why: UnavailableReason): string {
   return t('main.composio.notOffered', { name });
 }
 
-/** The code AppuBot runs in Composio's sandbox to get a link to a file there (its own `upload_local_file` helper). */
+/** The code Zuby Agent runs in Composio's sandbox to get a link to a file there (its own `upload_local_file` helper). */
 export function fileLinkCode(remotePath: string): string {
   return `r, e = upload_local_file(${JSON.stringify(remotePath)})\nprint(${JSON.stringify(FILE_ERROR_MARK)} + str(e) if e else ${JSON.stringify(FILE_URL_MARK)} + str((r or {}).get("s3_url") or ""))`;
 }
@@ -148,7 +148,7 @@ export function ourToolNames(text: string): string {
 }
 
 interface Pending { accountId: string; stop: () => void }
-/** A device's own return address for the sign-in: the AppuBot app's link, or Expo Go's while developing. */
+/** A device's own return address for the sign-in: the Zuby Agent app's link, or Expo Go's while developing. */
 export function isDeviceRedirect(uri: string): boolean {
   return /^(appubot|exps?):\/\/[^\s]+$/i.test(uri) && !/[\s<>"']/.test(uri);
 }
@@ -212,11 +212,11 @@ export class ComposioService {
   }
 
   /**
-   * Where the user connects apps, for the bots' and apps' wording: on an AppuBot Cloud computer it's the AppuBot app
+   * Where the user connects apps, for the bots' and apps' wording: on an Zuby Agent Cloud computer it's the Zuby Agent app
    * on their phone or computer (this one has no window of theirs).
    */
   private get appsPage(): string {
-    return this.ctx.deps.cloud ? 'AppuBot → Apps (on their phone or computer)' : 'AppuBot → Apps';
+    return this.ctx.deps.cloud ? 'Zuby Agent → Apps (on their phone or computer)' : 'Zuby Agent → Apps';
   }
 
   /** An app's name as the directory has it. */
@@ -236,7 +236,7 @@ export class ComposioService {
    */
   async signIn(deviceUri?: string): Promise<AppsStatus & { url?: string }> {
     if (deviceUri !== undefined && !isDeviceRedirect(deviceUri)) throw new RpcError('invalid_params', t('main.composio.badReturn'));
-    // an AppuBot Cloud computer has no browser of the user's and no loopback page they could reach: the device signing
+    // an Zuby Agent Cloud computer has no browser of the user's and no loopback page they could reach: the device signing
     // in (the phone, or the desktop app with its own `appubot://` link) names its own return address, always
     if (deviceUri === undefined && this.ctx.deps.cloud) throw new RpcError('unsupported', t('main.composio.signInElsewhere'));
     const url = await this.beginSignIn(deviceUri ?? this.redirectUri(), deviceUri !== undefined);
@@ -246,7 +246,7 @@ export class ComposioService {
   }
 
   /**
-   * Starts the sign-in for the web account on an AppuBot Cloud computer: asked by the AppuBot backend on the control
+   * Starts the sign-in for the web account on an Zuby Agent Cloud computer: asked by the Zuby Agent backend on the control
    * API (never by a device), the page comes back to the web account's `returnUrl` and the backend hands what came back
    * to `finishSignIn`.
    */
@@ -513,7 +513,7 @@ export class ComposioService {
     this.sweepIfDue(SWEEP_ON_VIEW_MS);
     return [...[...this.accounts].flatMap(([slug, accounts]) => {
       const first = this.defaultOf(slug);
-      // `isDefault` as the clients read it: AppuBot's default, not Composio's
+      // `isDefault` as the clients read it: Zuby Agent's default, not Composio's
       return accounts.map(({ isDefault: _theirs, ...a }) => (a.connectedAccountId === first?.connectedAccountId ? { ...a, isDefault: true } : a));
     }), ...own];
   }
@@ -541,7 +541,7 @@ export class ComposioService {
    */
   async connect(slug: string, onCaller = false): Promise<MethodResult<'apps.connect'>> {
     if (this.direct.has(slug)) return this.direct.connect(slug, onCaller);
-    // an AppuBot Cloud computer's browser is on a desktop the user isn't looking at: the device that asked opens the
+    // an Zuby Agent Cloud computer's browser is on a desktop the user isn't looking at: the device that asked opens the
     // page, always
     if (this.ctx.deps.cloud) onCaller = true;
     const name = this.appName(slug);
@@ -621,7 +621,7 @@ export class ComposioService {
       if (outcome !== 'active' && (!last || STARTING.has(last))) void this.remove(slug, accountId).catch(() => undefined);
       // stopped: replaced by a newer sign-in or signed out, and whoever stopped it reports the state
       if (stopped) return;
-      // back from the browser to AppuBot, where the app now shows as added
+      // back from the browser to Zuby Agent, where the app now shows as added
       if (outcome === 'active') { if (!onCaller) this.ctx.deps.showApp?.(); this.connected(slug, name, accountId); return; }
       if (outcome === 'failed') this.ctx.s.notifications.notify({ title: t('notify.composio.notConnectedTitle', { name }), body: t('notify.composio.notFinishedBody'), level: 'warning' });
       // nobody finished the page within its ten minutes: said quietly, in the app only
@@ -806,7 +806,7 @@ export class ComposioService {
     return `Your apps: ${mine.length ? named(mine) : 'none connected'}.${also}${accounts} Run tools with apps_execute; read a tool's inputs with apps_tool_schemas when they aren't below. Only these apps' tools work for you.`;
   }
 
-  /** Whether an app has several working accounts: only then does AppuBot name the account on its calls. */
+  /** Whether an app has several working accounts: only then does Zuby Agent name the account on its calls. */
   private several(slug: string): boolean {
     return workingAccounts(this.accounts.get(slug)).length > 1;
   }
@@ -858,7 +858,7 @@ export class ComposioService {
     try { this.note(await this.list(slugs)); } catch (e) { this.ctx.log.warn('apps: could not check the connections', errMsg(e)); }
   }
 
-  /** A search answer with only this bot's apps' tools, and statuses that point at AppuBot rather than Composio's tools. */
+  /** A search answer with only this bot's apps' tools, and statuses that point at Zuby Agent rather than Composio's tools. */
   filterSearch(data: SearchData, apps: Set<string>): SearchData {
     const ok = (tool: unknown) => typeof tool === 'string' && apps.has(this.toolkitOf(tool) ?? '');
     // plans written for Composio's own workbench (code the bot can't run) go; so do steps that send it there
@@ -876,7 +876,7 @@ export class ComposioService {
       const slug = String(c.toolkit ?? '');
       const name = this.appName(slug);
       if (!apps.has(slug)) return { toolkit: slug, has_active_connection: false, status_message: `${name} isn't one of your apps: ask the user to connect it in ${this.appsPage}, or to turn it on for you there if it is connected.` };
-      // several accounts: as AppuBot names them and with its default, which is not always Composio's
+      // several accounts: as Zuby Agent names them and with its default, which is not always Composio's
       if (c.has_active_connection && this.several(slug)) {
         const { accounts: _accounts, account_selection: _selection, ...rest } = c;
         const working = workingAccounts(this.accounts.get(slug));
@@ -931,7 +931,7 @@ export class ComposioService {
   }
 
   /**
-   * One tool of a connected app run for AppuBot itself, not for a bot (the star prompt: `githubStar.ts`), on the app's
+   * One tool of a connected app run for Zuby Agent itself, not for a bot (the star prompt: `githubStar.ts`), on the app's
    * default account: whether the app answered with success, else its error.
    */
   async runForApp(tool: string, args: Record<string, unknown>): Promise<{ successful: boolean; error?: string }> {
@@ -942,7 +942,7 @@ export class ComposioService {
 
   /**
    * Composio wouldn't run a tool because its app has several accounts and the call named none: one was connected
-   * elsewhere since AppuBot last looked. It looks again and tells the bot the accounts; the next call names the default
+   * elsewhere since Zuby Agent last looked. It looks again and tells the bot the accounts; the next call names the default
    * itself.
    */
   private async accountsNote(slugs: string[]): Promise<string> {
@@ -953,7 +953,7 @@ export class ComposioService {
 
   /**
    * An answer too large for Composio to return comes as a preview, with the whole of it in a file in Composio's
-   * sandbox and a note to read it there with the workbench, which a bot doesn't have. AppuBot fetches that file
+   * sandbox and a note to read it there with the workbench, which a bot doesn't have. Zuby Agent fetches that file
    * itself and puts it in the bot's folder, so the bot reads it with its own tools; the answer then names that path.
    */
   private async withWholeAnswer(botId: string, label: string, text: string): Promise<string> {
@@ -971,11 +971,11 @@ export class ComposioService {
       const saved = await this.bringBack(botId, label, String(remote.file_path ?? ''));
       full = {
         path: saved.path, bytes: saved.bytes,
-        note: 'The whole answer was too large to return here, so AppuBot saved all of it as a JSON file at `path`. What is above is only a preview: `structure_info` is the shape of each result and `data_preview` a few samples, cut short. In the file every tool\'s full result is under results[n].response.data. Read what you need from it with your own tools (jq, a short script, or reading it in parts); never print it whole.',
+        note: 'The whole answer was too large to return here, so Zuby Agent saved all of it as a JSON file at `path`. What is above is only a preview: `structure_info` is the shape of each result and `data_preview` a few samples, cut short. In the file every tool\'s full result is under results[n].response.data. Read what you need from it with your own tools (jq, a short script, or reading it in parts); never print it whole.',
       };
     } catch (e) {
       this.ctx.log.warn('apps: could not fetch a large answer', errMsg(e));
-      full = { note: `The whole answer was too large to return here and AppuBot couldn't fetch it (${errMsg(e)}). What is above is only a preview, cut short. Ask again for less: fewer items, only the fields you need, or one item at a time.` };
+      full = { note: `The whole answer was too large to return here and Zuby Agent couldn't fetch it (${errMsg(e)}). What is above is only a preview, cut short. Ask again for less: fewer items, only the fields you need, or one item at a time.` };
     }
     return JSON.stringify({ ...whole, data: { ...rest, results, full_answer: full } });
   }

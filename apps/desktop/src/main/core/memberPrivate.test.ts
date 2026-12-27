@@ -266,13 +266,13 @@ describe('on a computer several people use', () => {
 
   it.skipIf(!hasUnzip)('“Download everything” holds what the one who asks may use, and is theirs alone', async () => {
     const theirs = await exported(cy);
-    expect(theirs.names).toContain(join('AppuBot', basename(w.open.workspace), 'open.md'));
+    expect(theirs.names).toContain(join('Zuby Agent', basename(w.open.workspace), 'open.md'));
     expect(theirs.names.filter((n) => n.includes(basename(w.zed.workspace)))).toEqual([]);
     expect(mentions(theirs.words)).toBe(false);
     const admins = await exported(ada);
     expect(mentions(admins.words) || admins.names.some((n) => mentions(n))).toBe(false);
     const mine = await exported(bo);
-    expect(mine.names).toContain(join('AppuBot', basename(w.zed.workspace), 'plan.md'));
+    expect(mine.names).toContain(join('Zuby Agent', basename(w.zed.workspace), 'plan.md'));
     for (const word of ['zedplan', 'zedword', 'zedfile', 'zedbrief', 'zedroom', 'Zed flow', 'Zed card']) expect(mine.words, word).toContain(word);
     // each has their own, and fetches no one else's
     for (const p of [ada, cy]) expect((await p.get(`/files/${mine.id}`)).status).toBe(404);

@@ -33,14 +33,14 @@ const PORT = Number(process.env.FAKE_PORT ?? 8799);
 const SHARED = process.env.FAKE_SHARED === '1';
 const OWN_BRAIN = process.env.FAKE_BRAIN === '1';
 const BRAIN = OWN_BRAIN || SHARED;
-const COOKIE = 'appubot_web_fake';
-const root = mkdtempSync(join(tmpdir(), 'appubot-web-fake-'));
+const COOKIE = 'APPUBOT_web_fake';
+const root = mkdtempSync(join(tmpdir(), 'Zuby Agent-web-fake-'));
 const cloud: CloudDeps = { publicUrl: '', controlToken: 'fake', backendUrl: 'http://127.0.0.1:1', backendToken: 'fake', maxLiveSessions: 3 };
 const core = createCore({
   paths: { dataDir: join(root, 'data'), botsRoot: join(root, 'bots'), filesDir: join(root, 'data', 'files'), logsDir: join(root, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
   runtime: (hooks) => new FakeRuntime(hooks),
   openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: async () => ({ shown: false, error: 'headless' }),
-  version: '2026.1208.2', hostName: 'AppuBot computer', log: silentLogger, validate: true, port: 0, quiet: true,
+  version: '2026.1208.2', hostName: 'Zuby Agent computer', log: silentLogger, validate: true, port: 0, quiet: true,
   computerBackends: () => [], helperTransport: () => null,
   cloud,
 });
@@ -64,7 +64,7 @@ const refused = (named: string | null | undefined): string | null => (named ? (s
 const computer = (): CloudComputer => CloudComputerSchema.parse({
   state: 'running', noticeSeq: 0,
   plan: { id: 'pro', name: 'Pro', interval: 'monthly', region: 'us', shape: { cpu: 2, memory: 4, disk: 40 } },
-  computer: { id: 'inst_fake', region: 'us', publicUrl: cloud.publicUrl, hostName: 'AppuBot computer', recentWakes: [] },
+  computer: { id: 'inst_fake', region: 'us', publicUrl: cloud.publicUrl, hostName: 'Zuby Agent computer', recentWakes: [] },
 });
 
 const signedIn = (req: IncomingMessage) => (req.headers.cookie ?? '').split(/;\s*/).includes(`${COOKIE}=1`);
@@ -86,10 +86,10 @@ const server = createServer((req, res) => {
       res.writeHead(200, { 'set-cookie': `${COOKIE}=; Path=/app; Max-Age=0`, 'content-type': 'application/json' });
       return res.end('{"ok":true}');
     }
-    if (path.startsWith('/account')) return page(res, '<!doctype html><title>Account</title><body style="font-family:system-ui;padding:40px">The account pages live on appu.bot. <a href="/app">Back to AppuBot</a>');
+    if (path.startsWith('/account')) return page(res, '<!doctype html><title>Account</title><body style="font-family:system-ui;padding:40px">The account pages live on appu.bot. <a href="/app">Back to Zuby Agent</a>');
     if (!path.startsWith('/v1/')) return json(res, 404, { error: { code: 'not_found', message: 'No such route.' } });
     if (path === '/v1/billing/catalog') return json(res, 404, { error: { code: 'not_found', message: 'No catalog here.' } });
-    if (req.headers['x-appubot-web'] !== '1' || !signedIn(req)) return json(res, 401, { error: { code: 'unauthorized', message: 'Sign in again.' } });
+    if (req.headers['x-Zuby Agent-web'] !== '1' || !signedIn(req)) return json(res, 401, { error: { code: 'unauthorized', message: 'Sign in again.' } });
     if (path === '/v1/overview') return json(res, 200, CloudOverviewSchema.parse({ account, computer: BRAIN ? { state: 'none', noticeSeq: 0 } : computer(), teams: shared ? [{ team: { ...sam, used: 2, minMembers: 1, maxMembers: 3, people: [], canManage: false }, computer: { state: 'stopped', noticeSeq: 0 }, brain: true }] : [], ...(OWN_BRAIN ? { brain: true } : {}) }));
     if (SHARED && path === '/v1/fake/unshare') {
       shared = false;
@@ -351,7 +351,7 @@ function fakeScreen(ws: WebSocket): void {
     if (step === 'security') { step = 'init'; ws.send(Buffer.from([0, 0, 0, 0])); return; }
     if (step === 'init') {
       step = 'on';
-      const name = Buffer.from('AppuBot computer');
+      const name = Buffer.from('Zuby Agent computer');
       const init = Buffer.alloc(24);
       init.writeUInt16BE(W, 0); init.writeUInt16BE(H, 2);
       // 32 bits, depth 24, little endian, true colour, red first

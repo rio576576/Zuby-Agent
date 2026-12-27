@@ -1,6 +1,6 @@
 /**
  * Whose logins a bot runs on (a team admin's setting, `CloudInfo.logins`): on a team's
- * AppuBot Cloud computer set to `own`, every person has a login scope of their own, `member:<id>`: the agent CLIs run
+ * Zuby Agent Cloud computer set to `own`, every person has a login scope of their own, `member:<id>`: the agent CLIs run
  * with a home folder of theirs (`<dataDir>/members/<id>/home`: Claude Code, Codex, OpenCode, Gemini and every other
  * agent keep their sign-in under their home, so one folder per person separates them all, new agents included), and
  * their saved API keys (`agent-keys.json`), Vault (`vault.json`) and connected apps (`apps.json`) live in that folder

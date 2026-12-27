@@ -1,6 +1,6 @@
 /**
- * Claude Code setting itself up on your AppuBot computer (its first start, core `services/agentSetup.ts`): above the
- * composer of a chat on Claude (AppuBot AI included), "Setting up Claude…" while it installs (messages sent meanwhile
+ * Claude Code setting itself up on your Zuby Agent computer (its first start, core `services/agentSetup.ts`): above the
+ * composer of a chat on Claude (Zuby Agent AI included), "Setting up Claude…" while it installs (messages sent meanwhile
  * wait for it), "Claude couldn’t be set up" with Try again once it gave up. It reads what the computer itself says
  * (`SystemInfo.cloud.agentSetup`), so it shows on any computer that sets it up, and nowhere else.
  */

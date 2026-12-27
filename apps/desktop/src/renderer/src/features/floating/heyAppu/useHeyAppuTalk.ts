@@ -1,5 +1,5 @@
 // Hey Appu's voice on the island. Main sends the talk key to the island on the pointer's screen (`onHeyAppuTalk`):
-// held, the request goes when the keys come up (the island holds the keyboard meanwhile, without bringing AppuBot
+// held, the request goes when the keys come up (the island holds the keyboard meanwhile, without bringing Zuby Agent
 // forward); tapped, or the mic button, it listens until the speech ends or the key comes again. The mic's samples go
 // through the VAD and a `TalkTurn` (talkTurn.ts), which hears each phrase as it is said and starts nothing before the
 // keys come up; the pointer at that moment goes with the request (for "click"). A second press while the last words are

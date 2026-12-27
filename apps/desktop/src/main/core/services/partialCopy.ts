@@ -2,7 +2,7 @@
  * One person's part of a computer several people use, for "Download everything" (`cloudExport.ts`) and a backup's
  * download (`backup.ts`): the bots they may use with their folders, chats, files and the rest, by the rules every list
  * keeps to (memberAccess.ts). What isn't known to be theirs or everyone's stays out: a folder of no bot, a file of the
- * data folder that isn't listed here, and the search indexes, which AppuBot makes again.
+ * data folder that isn't listed here, and the search indexes, which Zuby Agent makes again.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';

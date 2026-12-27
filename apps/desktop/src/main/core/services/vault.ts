@@ -1,6 +1,6 @@
 /**
  * The Vault (Settings › Vault): logins, cards, contact info and API keys every bot can use without seeing the secrets.
- * A bot lists items (`agent.vault.list`: names and what's not secret), has AppuBot type a password, card number or
+ * A bot lists items (`agent.vault.list`: names and what's not secret), has Zuby Agent type a password, card number or
  * security code into an app window (`agent.vault.fill`, a computer-use typing step whose text is masked everywhere and
  * after which nothing of the window comes back), or gets an API key in a private file it reads (`agent.vault.key`:
  * `<dataDir>/vault-keys/<botId>.env`, `KEY=value` lines). The first use of an item in a chat waits for the user's
@@ -19,7 +19,7 @@ import { errMsg, notFound, RpcError } from '../util';
 import { t } from '../i18n';
 
 const FILE = 'vault.json';
-/** API keys AppuBot itself no longer uses, dropped from the Vault the first time it's read (the old Fast computer use key) */
+/** API keys Zuby Agent itself no longer uses, dropped from the Vault the first time it's read (the old Fast computer use key) */
 const RETIRED_KEYS = new Set(['JEV_API_KEY']);
 
 /** A saved secret: sealed by the keychain (`enc`), else as typed (the file is this user's only). */
@@ -72,7 +72,7 @@ export function envLine(name: string, value: string): string {
 export class VaultService {
   /** items by login scope (`''` the computer's own `vault.json`, a team member's their own) */
   private items = new Map<string, StoredItem[]>();
-  /** items a chat was allowed to use, by thread id (until AppuBot quits) */
+  /** items a chat was allowed to use, by thread id (until Zuby Agent quits) */
   private allowed = new Map<string, Set<string>>();
   /** while `saveMany` runs: items change in memory only */
   private holdWrites = false;
@@ -164,7 +164,7 @@ export class VaultService {
     return { value: this.open(s) };
   }
 
-  /** the computer's own API key saved as `envName`, for AppuBot's own use of it (cloud voices); null without one */
+  /** the computer's own API key saved as `envName`, for Zuby Agent's own use of it (cloud voices); null without one */
   keyFor(envName: string): string | null {
     const item = this.read('').find((i) => i.kind === 'apiKey' && i.envName === envName && i.secrets.key);
     return item?.secrets.key ? this.open(item.secrets.key) : null;
@@ -255,7 +255,7 @@ export class VaultService {
   }
 
   /**
-   * A bot asks the user to add a Vault item on a card in its chat (`vault_request`): the card's fields are AppuBot's
+   * A bot asks the user to add a Vault item on a card in its chat (`vault_request`): the card's fields are Zuby Agent's
    * own for the kind, its secrets go straight into this bot's Vault (never to the bot, the chat or a phone that may
    * not save secrets), or the user picks an item of that kind already saved. Either way this chat may then use it.
    */
@@ -384,10 +384,10 @@ export class VaultService {
     const names = new Set(items.filter((i) => !kept.includes(i)).map((i) => i.envName!));
     try {
       this.write(scope, kept);
-      this.ctx.log.info(`vault: removed ${items.length - kept.length} key${items.length - kept.length === 1 ? '' : 's'} AppuBot no longer uses`);
+      this.ctx.log.info(`vault: removed ${items.length - kept.length} key${items.length - kept.length === 1 ? '' : 's'} Zuby Agent no longer uses`);
     } catch (e) {
       this.items.set(scope, items);
-      this.ctx.log.warn('vault: removing keys AppuBot no longer uses could not be written', errMsg(e));
+      this.ctx.log.warn('vault: removing keys Zuby Agent no longer uses could not be written', errMsg(e));
       return items;
     }
     for (const n of names) {
@@ -397,7 +397,7 @@ export class VaultService {
   }
 
   /**
-   * Secrets kept as typed (saved while this computer had nothing to seal them with: an AppuBot computer before it
+   * Secrets kept as typed (saved while this computer had nothing to seal them with: an Zuby Agent computer before it
    * had a key of its own, a Mac whose keychain wasn't there) are sealed the first time the file is read with a
    * `secretBox`. One that can't be sealed stays as it was: nothing is ever lost to this.
    */

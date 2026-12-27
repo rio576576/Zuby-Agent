@@ -1,9 +1,9 @@
 /**
  * The gateway on a person's own server: it listens on loopback alone and admits nobody else, whatever the settings;
- * its devices come through AppuBot Connect's relay (route `connect`), admitted whenever the relay runs; and nothing
+ * its devices come through Zuby Agent Connect's relay (route `connect`), admitted whenever the relay runs; and nothing
  * of a hosted computer's public port applies: no channel socket of its own, no `*.agent37.app` name, no address
  * taken from a forwarded header, no Telegram webhook route, no team member on a connection. Each beside the same
- * thing on a computer AppuBot hosts and on a Mac, which answer as they always did.
+ * thing on a computer Zuby Agent hosts and on a Mac, which answer as they always did.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -123,19 +123,19 @@ describe('the channel’s replays (checkPeer)', () => {
     expect(await core.gateway.checkPeer('203.0.113.5', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toMatchObject({ ok: false });
     // the relay not running (stopped, or the server not claimed): nothing comes that way
     await core.services.connect.stop('test');
-    expect(await core.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'AppuBot Connect is off' });
+    expect(await core.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'Zuby Agent Connect is off' });
     const unclaimed = make('server');
     await unclaimed.start();
-    expect(await unclaimed.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'AppuBot Connect is off' });
+    expect(await unclaimed.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'Zuby Agent Connect is off' });
   });
 
   it('a hosted computer never admits the relay’s header; a Mac only with Connect on', async () => {
     const hosted = make('hosted');
     await hosted.start();
-    expect(await hosted.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'AppuBot Connect is off on AppuBot Cloud' });
+    expect(await hosted.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'Zuby Agent Connect is off on Zuby Agent Cloud' });
     const mac = make('mac');
     await mac.start();
-    expect(await mac.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'AppuBot Connect is off' });
+    expect(await mac.gateway.checkPeer('127.0.0.1', { [CONNECT_PEER_HEADER]: '198.51.100.4' })).toEqual({ ok: false, reason: 'Zuby Agent Connect is off' });
   });
 
   it('a server has no channel socket of its own, so its header opens nothing; hosted it is the public port’s phone', async () => {

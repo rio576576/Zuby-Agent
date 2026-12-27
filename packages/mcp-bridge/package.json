@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Stdio MCP servers: the one ACP agents spawn (computer-use and user-facing tools, through the AppuBot gateway), and AppuBot's MCP mode for MCP clients on the computer (outside.ts).",
+  "description": "Stdio MCP servers: the one ACP agents spawn (computer-use and user-facing tools, through the Zuby Agent gateway), and Zuby Agent's MCP mode for MCP clients on the computer (outside.ts).",
   "bin": {
     "appubot-mcp-bridge": "./dist/bridge.mjs"
   },

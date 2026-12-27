@@ -188,7 +188,7 @@ async function askNative(working: number): Promise<boolean> {
 }
 
 
-/** Once ever: AppuBot went out of sight but keeps running (closing the window on Windows and Linux). */
+/** Once ever: Zuby Agent went out of sight but keeps running (closing the window on Windows and Linux). */
 export function stillRunningHint(): void {
   const seen = join(app.getPath('userData'), 'quit-hint-shown');
   try {
@@ -196,7 +196,7 @@ export function stillRunningHint(): void {
     writeFileSync(seen, '');
   } catch { /* shown again next time */ }
   if (Notification.isSupported()) {
-    // where AppuBot's icon lives once its window is closed, in the words of each system (macOS keeps it in the Dock)
+    // where Zuby Agent's icon lives once its window is closed, in the words of each system (macOS keeps it in the Dock)
     new Notification({ title: t('notify.stillRunning.title'), body: t(process.platform === 'win32' ? 'notify.stillRunning.windows' : 'notify.stillRunning.tray') }).show();
   }
 }

@@ -20,7 +20,7 @@ describe('this Mac’s own state', () => {
     expect(macSettingsOf({ settings: null, ...mac })?.theme).toBe('dark');
   });
 
-  it('is this Mac’s, never the screen computer’s, with an AppuBot computer on screen', () => {
+  it('is this Mac’s, never the screen computer’s, with an Zuby Agent computer on screen', () => {
     setCloudGateway({} as GatewayLike);
     setActiveComputer('cloud');
     // the app's own update, colour scheme and notifications: the cloud computer's "doesn't update itself" hid them

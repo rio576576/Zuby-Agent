@@ -1,5 +1,5 @@
 /**
- * Installing an agent's CLI on an AppuBot Cloud computer. The image ships no
+ * Installing an agent's CLI on an Zuby Agent Cloud computer. The image ships no
  * agent: each person installs only the ones they use, from Settings › Agents (desktop or phone) or onboarding, and
  * `providers.install` runs the agent's own installer there, non-interactively, into the home folder (the instance's
  * disk: it survives sleep and image updates). Where a Mac opens Terminal with `installHint`, the cloud runs it itself:

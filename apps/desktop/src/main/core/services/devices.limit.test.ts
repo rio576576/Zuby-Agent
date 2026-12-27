@@ -1,7 +1,7 @@
 /**
  * The most devices a computer keeps paired (protocol `PAIRED_DEVICES_MAX`): a new one past it is refused with 409 and
  * words the phone shows as they are; the same device pairing again takes its old place (its old token revoked); on a
- * team's AppuBot computer the count is each member's own.
+ * team's Zuby Agent computer the count is each member's own.
  */
 import { afterAll, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';

@@ -23,7 +23,7 @@ import { t } from '../i18n';
 const terminalName = (): string => (process.platform === 'darwin' ? 'Terminal' : t('main.providers.terminalWindow'));
 
 const NO_CAPS = { loadSession: false, image: false, audio: false, embeddedContext: false };
-/** How often, and how long, a login started from AppuBot is watched for. */
+/** How often, and how long, a login started from Zuby Agent is watched for. */
 const LOGIN_POLL_MS = 3000;
 const LOGIN_WATCH_MS = 5 * 60_000;
 
@@ -61,7 +61,7 @@ export class ProvidersService {
     this.catalog = new ModelCatalog(ctx);
   }
 
-  /** Push custom specs into the runtime (and, on an AppuBot Cloud computer with included credit, the AppuBot AI agent: `CreditService.spec`). */
+  /** Push custom specs into the runtime (and, on an Zuby Agent Cloud computer with included credit, the Zuby Agent AI agent: `CreditService.spec`). */
   applyCustom(): void {
     try {
       const credit = this.ctx.s.credit?.spec();
@@ -70,7 +70,7 @@ export class ProvidersService {
   }
 
   /**
-   * Built-ins AppuBot dropped (Gemini CLI, Qwen Code, Goose, Kimi): forget their saved switches, and move the default
+   * Built-ins Zuby Agent dropped (Gemini CLI, Qwen Code, Goose, Kimi): forget their saved switches, and move the default
    * agent, the bots and their chats off them (to the default agent, else Claude Code) so nothing points at an agent
    * that no longer exists. A chat moved over starts a fresh session on the new agent; its transcript stays. A custom
    * agent the user added under one of those ids is theirs and stays. Runs at startup, after `applyCustom`.
@@ -140,7 +140,7 @@ export class ProvidersService {
     });
   }
 
-  /** The install line to show (none for an agent AppuBot downloads itself), and Node.js when only npm installs it and npm isn't here. */
+  /** The install line to show (none for an agent Zuby Agent downloads itself), and Node.js when only npm installs it and npm isn't here. */
   private installFields(spec: ProviderSpec): Pick<Provider, 'installHint' | 'installNeeds'> {
     const route = this.installRouteOf(spec);
     return {
@@ -150,7 +150,7 @@ export class ProvidersService {
   }
 
   /**
-   * How `install` gets `spec` onto this computer (`nativeInstall.ts` `installRoute`). An AppuBot Cloud computer runs
+   * How `install` gets `spec` onto this computer (`nativeInstall.ts` `installRoute`). An Zuby Agent Cloud computer runs
    * the agent's own installer there (`cloudInstall.ts`: npm into the home folder, the makers' scripts), OpenCode's
    * download aside.
    */
@@ -187,11 +187,11 @@ export class ProvidersService {
   /**
    * Claude Code with a pasted token or an API key (`builtinKeyLogins`: `CLAUDE_CODE_OAUTH_TOKEN`, `ANTHROPIC_API_KEY`,
    * given to it at every start) needs no login of its own on this computer: its CLI's check says signed out, the key
-   * says signed in. How a phone signs it in on an AppuBot Cloud computer, where nobody can type into a terminal.
+   * says signed in. How a phone signs it in on an Zuby Agent Cloud computer, where nobody can type into a terminal.
    */
   private keysLogin(id: string, st: ProviderStatus | undefined, scope = ''): Partial<Provider> {
     if (providerBase(id) !== 'claude-code' || !st || st.authStatus === 'not_installed') return {};
-    // AppuBot AI needs no login: the included credit is its sign-in; a plan on hold (or ended) pauses it
+    // Zuby Agent AI needs no login: the included credit is its sign-in; a plan on hold (or ended) pauses it
     if (id === APPUBOT_AI_PROVIDER_ID && this.ctx.s.credit?.offered()) {
       const on = this.ctx.s.credit.active();
       const account = t(this.ctx.s.credit.promo() ? (on ? 'main.providers.giftOn' : 'main.providers.giftEnded') : !on ? 'main.providers.bonusPaused' : this.ctx.s.credit.ended() ? 'main.providers.bonusEnded' : 'main.providers.bonusOn');
@@ -338,7 +338,7 @@ export class ProvidersService {
 
   /** The keys saved for an agent's login in a scope, for its environment (the runtime's `secretEnv`): never on the wire. */
   secretEnv(id: string, scope = ''): Record<string, string> | undefined {
-    // AppuBot AI (§6.13): the pass-through's address and the credit token, nothing of the user's keys
+    // Zuby Agent AI (§6.13): the pass-through's address and the credit token, nothing of the user's keys
     const credit = this.ctx.s.credit?.env(id);
     if (credit) return credit;
     const keys = this.readKeys(scope)[id];
@@ -569,7 +569,7 @@ export class ProvidersService {
 
   /**
    * Add a profile of `of` as an agent of its own (`<of>@<slug>`): `home` is a config folder that already exists (a
-   * found one keeps its source); without one AppuBot makes `<dataDir>/profiles/<of>/<slug>`, to log in to.
+   * found one keeps its source); without one Zuby Agent makes `<dataDir>/profiles/<of>/<slug>`, to log in to.
    */
   async addProfile(p: MethodParams<'providers.addProfile'>): Promise<Provider> {
     // a built-in, or an agent added from the ACP registry (Antigravity)
@@ -654,7 +654,7 @@ export class ProvidersService {
     return { ok: true, message: t('main.providers.openedNotice', { terminal: terminalName() }) };
   }
 
-  /** `id` runs one of AppuBot's built-in agents (a profile of one included): its logins are its CLI's, not its handshake's. */
+  /** `id` runs one of Zuby Agent's built-in agents (a profile of one included): its logins are its CLI's, not its handshake's. */
   private isBuiltinAgent(id: string): boolean {
     return this.ctx.runtime.getProviders().some((s) => s.id === providerBase(id) && s.builtin);
   }
@@ -696,7 +696,7 @@ export class ProvidersService {
   }
 
   /**
-   * Install an agent. AppuBot does it here, in the background, wherever it can (`installRouteOf`): the maker's native
+   * Install an agent. Zuby Agent does it here, in the background, wherever it can (`installRouteOf`): the maker's native
    * program downloaded, or the maker's installer run with no window; the call ends when it is done and `installing`
    * rides on the provider meanwhile. Otherwise the install line opens in a terminal (`terminal: true`); an npm line
    * where Node.js isn't installed says so instead. `quiet` (the free Claude day's setup: `PromoService`) never opens a
@@ -720,7 +720,7 @@ export class ProvidersService {
   }
 
   /**
-   * The install AppuBot runs itself, awaited (the apps give the call 15 minutes) and once per agent at a time (a second
+   * The install Zuby Agent runs itself, awaited (the apps give the call 15 minutes) and once per agent at a time (a second
    * click joins the first). `installing` rides on the provider meanwhile (`provider.updated` at the start and the end),
    * so every connected app shows it; the refresh after it finds the program, and the agent is ready for its sign-in.
    */
@@ -774,7 +774,7 @@ export class ProvidersService {
   }
 
   /**
-   * Remove the program AppuBot downloaded for a built-in agent (Codex, Copilot: `nativeDir`) and its link, then look
+   * Remove the program Zuby Agent downloaded for a built-in agent (Codex, Copilot: `nativeDir`) and its link, then look
    * for the agent again (one installed some other way is still found). Settings › Storage.
    */
   async removeDownload(agent: string): Promise<void> {
@@ -784,7 +784,7 @@ export class ProvidersService {
     this.ctx.bus.emit('providers.updated', this.list());
   }
 
-  /** where AppuBot keeps the programs it downloads for an agent (OpenCode's: `FreeAgentService.installPaths`) */
+  /** where Zuby Agent keeps the programs it downloads for an agent (OpenCode's: `FreeAgentService.installPaths`) */
   nativeDir(agent: string): string {
     return join(this.ctx.paths.dataDir, 'agents', agent);
   }

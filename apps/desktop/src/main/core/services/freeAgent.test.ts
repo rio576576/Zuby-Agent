@@ -1,7 +1,7 @@
 /**
  * The free agent on every computer (`freeAgent.ts`): OpenCode is installed where it is missing (through a fake
  * downloader), reads as ready with nothing signed in, is switched on once, and becomes the default where the owner's
- * rule says: an AppuBot Cloud computer and a computer not set up yet start on it, a computer in use only when its own
+ * rule says: an Zuby Agent Cloud computer and a computer not set up yet start on it, a computer in use only when its own
  * agent can't run, and someone signed in keeps everything.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -79,7 +79,7 @@ describe('OpenCode with nothing signed in', () => {
     expect(providerLogin(p)).toMatchObject({ kind: 'logged_in', label: 'Ready', detail: 'Free models · No account needed' });
   });
 
-  it('is installed by AppuBot itself where it is missing, with no terminal', async () => {
+  it('is installed by Zuby Agent itself where it is missing, with no terminal', async () => {
     const r = await rig({ onboarded: true });
     expect(openCode(r).installed).toBe(false);
     expect(await r.core.services.freeAgent.ensure('test')).toBe(true);
@@ -116,7 +116,7 @@ describe('OpenCode with nothing signed in', () => {
 });
 
 describe('a person’s own server', () => {
-  it('installs OpenCode by itself only for a turn on it; the start installs nothing, as an AppuBot Cloud computer’s does', async () => {
+  it('installs OpenCode by itself only for a turn on it; the start installs nothing, as an Zuby Agent Cloud computer’s does', async () => {
     const server = await rig({ server: true });
     expect(await server.core.services.freeAgent.ensure('start')).toBe(false);
     expect(server.installs).toBe(0);
@@ -139,7 +139,7 @@ describe('a person’s own server', () => {
 });
 
 describe('who starts on OpenCode', () => {
-  it('an AppuBot Cloud computer: the default for new bots, and bots never talked to move; one in use stays', async () => {
+  it('an Zuby Agent Cloud computer: the default for new bots, and bots never talked to move; one in use stays', async () => {
     const r = await rig({ cloud: true });
     const s = r.core.services;
     const used = s.bots.create({ name: 'Busy', providerId: 'claude-code' });

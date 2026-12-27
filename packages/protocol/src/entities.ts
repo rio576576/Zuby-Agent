@@ -60,7 +60,7 @@ export const ProviderUpdateSchema = z.object({
   checkedAt: Timestamp.optional(),
   /**
    * How `providers.update` updates it, for display: the command it runs ("claude update", "brew upgrade codex",
-   * "npm i -g @openai/codex@latest") or "the ACP registry". Absent: AppuBot can't tell how it was installed.
+   * "npm i -g @openai/codex@latest") or "the ACP registry". Absent: Zuby Agent can't tell how it was installed.
    */
   via: z.string().optional(),
   /** `providers.update` is under way */
@@ -84,12 +84,12 @@ export const ProviderProfileSchema = z.object({
   name: z.string(),
   /** its config folder (absolute) */
   home: z.string(),
-  /** `appubot`: a folder AppuBot made for it; `synara`: one of Synara's; `folder`: one the user had; `credit`: AppuBot AI, the included Claude credit's own (cloud.ts §6.13) */
+  /** `appubot`: a folder Zuby Agent made for it; `synara`: one of Synara's; `folder`: one the user had; `credit`: Zuby Agent AI, the included Claude credit's own (cloud.ts §6.13) */
   source: z.enum(['appubot', 'synara', 'folder', 'credit']).default('appubot'),
 });
 export type ProviderProfile = z.infer<typeof ProviderProfileSchema>;
 
-/** A profile folder on this computer that isn't an agent in AppuBot yet (`providers.profiles`). */
+/** A profile folder on this computer that isn't an agent in Zuby Agent yet (`providers.profiles`). */
 export const FoundProfileSchema = ProviderProfileSchema.extend({ source: z.enum(['synara', 'folder']) });
 export type FoundProfile = z.infer<typeof FoundProfileSchema>;
 
@@ -149,17 +149,17 @@ export const ProviderSchema = z.object({
   lastError: z.string().optional(),
   /** the CLI's own login (absent until checked); see ProviderAuthSchema */
   auth: ProviderAuthSchema.optional(),
-  /** AppuBot can sign the CLI out (`providers.logout`) */
+  /** Zuby Agent can sign the CLI out (`providers.logout`) */
   canLogOut: z.boolean().default(false),
   /** added from the ACP registry (`providers.addFromRegistry`): its entry and the version installed */
   registry: z.object({ id: z.string(), version: z.string() }).optional(),
-  /** the registry's icon: a small monochrome SVG drawn in `currentColor` (agents without a mark of AppuBot's own) */
+  /** the registry's icon: a small monochrome SVG drawn in `currentColor` (agents without a mark of Zuby Agent's own) */
   iconSvg: z.string().optional(),
   /** newest version out (npm's `latest` for the CLI, the ACP registry's for an added agent); absent until checked */
   latestVersion: z.string().optional(),
   /** `latestVersion` is newer than `update.current` (`providers.update` installs it); absent until checked */
   updateAvailable: z.boolean().optional(),
-  /** the update check (`providers.checkUpdates`); absent for agents AppuBot can't check (Cursor, Grok, custom ones) */
+  /** the update check (`providers.checkUpdates`); absent for agents Zuby Agent can't check (Cursor, Grok, custom ones) */
   update: ProviderUpdateSchema.optional(),
   /** a profile of a built-in (another account of the same agent); see ProviderProfileSchema */
   profile: ProviderProfileSchema.optional(),
@@ -169,7 +169,7 @@ export const ProviderSchema = z.object({
 export type Provider = z.infer<typeof ProviderSchema>;
 
 /**
- * An agent in the ACP registry (agentclientprotocol.com/registry) that can run on this Mac. `install` is how AppuBot
+ * An agent in the ACP registry (agentclientprotocol.com/registry) that can run on this Mac. `install` is how Zuby Agent
  * would run it: a download of its own (`binary`), or Node's `npx` / uv's `uvx`, which must be on the Mac.
  */
 export const RegistryAgentSchema = z.object({
@@ -181,7 +181,7 @@ export const RegistryAgentSchema = z.object({
   repository: z.string().optional(),
   iconSvg: z.string().optional(),
   install: z.enum(['binary', 'npx', 'uvx']),
-  /** one of AppuBot's built-in agents (nothing to add) */
+  /** one of Zuby Agent's built-in agents (nothing to add) */
   builtinId: Id.optional(),
   /** added: the agent it became, and the registry version it runs */
   providerId: Id.optional(),
@@ -318,14 +318,14 @@ export const BotSchema = z.object({
   /** its own voice (a speech service's or this computer's); unset, Settings › Voice's reads. `''` in `bots.update` takes it off. */
   voice: z.union([BotVoiceSchema, z.literal('')]).optional(),
   /**
-   * A team's AppuBot Cloud computer (`CloudInfo.logins`): the team member whose logins, keys, Vault and connected
+   * A team's Zuby Agent Cloud computer (`CloudInfo.logins`): the team member whose logins, keys, Vault and connected
    * apps this bot uses while the team's setting is "each person uses their own" (set from the device that made it;
    * an admin can move it with `bots.update`). Absent on a Mac, on a personal cloud computer, and on a team bot that
    * runs on the team's shared logins.
    */
   memberId: z.string().optional(),
   /**
-   * A team's AppuBot Cloud computer: its owner (`memberId`, or with none the computer's own account) lets every member
+   * A team's Zuby Agent Cloud computer: its owner (`memberId`, or with none the computer's own account) lets every member
    * of the team chat with it and read its chats (Shared). It still runs on its owner's logins, keys, Vault and apps;
    * changing it stays with its owner. Absent or false: Personal, only its owner reaches it (every new bot, unless made
    * shared).
@@ -373,7 +373,7 @@ export const ThreadStatus = z.enum(['idle', 'running', 'waiting', 'error']);
  */
 /**
  * A goal a bot works toward on its own in one thread, turn after turn, until it says it's done or stuck, or its
- * budget runs out. The bot proposes it (`start_goal`, an Allow card); AppuBot then prompts it again after each turn
+ * budget runs out. The bot proposes it (`start_goal`, an Allow card); Zuby Agent then prompts it again after each turn
  * (`GoalsService`). `paused`: stopped by the user (Stop, Pause) or out of turns or time, kept to resume.
  */
 export const GoalSchema = z.object({
@@ -385,7 +385,7 @@ export const GoalSchema = z.object({
   maxTurns: z.number().int().positive().default(20),
   /** no new turn after this moment */
   until: Timestamp.optional(),
-  /** the bot's word when it finished (done: what it did; blocked: what it needs), or why AppuBot paused it */
+  /** the bot's word when it finished (done: what it did; blocked: what it needs), or why Zuby Agent paused it */
   note: z.string().optional(),
   startedAt: Timestamp,
   updatedAt: Timestamp,
@@ -477,7 +477,7 @@ export const ThreadSchema = z.object({
    */
   startError: z.object({ message: z.string(), providerId: Id, at: Timestamp }).optional().catch(undefined),
   /**
-   * AppuBot has asked its agent about the bot's memory here, in turns nobody sees. The agent titles a session from
+   * Zuby Agent has asked its agent about the bot's memory here, in turns nobody sees. The agent titles a session from
    * everything said in it, those prompts too, so its titles for this thread are no longer taken.
    */
   memoryTurns: z.boolean().optional(),
@@ -508,7 +508,7 @@ export const ToolStatus = z.enum(['pending', 'in_progress', 'completed', 'failed
 export const DiffContentSchema = z.object({ type: z.literal('diff'), path: z.string(), oldText: z.string().nullable(), newText: z.string() });
 export const TerminalContentSchema = z.object({ type: z.literal('terminal'), terminalId: z.string(), output: z.string().optional(), exitCode: z.number().nullable().optional() });
 export const TextContentSchema = z.object({ type: z.literal('text'), text: z.string() });
-/** `url`: AppuBot keeps a big picture as a file of the chat (gateway-relative `/files/<id>`), and `data` is empty then */
+/** `url`: Zuby Agent keeps a big picture as a file of the chat (gateway-relative `/files/<id>`), and `data` is empty then */
 export const ImageContentSchema = z.object({ type: z.literal('image'), mimeType: z.string(), data: z.string(), /* base64 */ uri: z.string().optional(), url: z.string().optional() });
 export const ResourceLinkSchema = z.object({ type: z.literal('resource_link'), uri: z.string(), name: z.string(), mimeType: z.string().optional(), title: z.string().optional(), size: z.number().optional() });
 export const ToolContentSchema = z.discriminatedUnion('type', [TextContentSchema, ImageContentSchema, ResourceLinkSchema, DiffContentSchema, TerminalContentSchema]);
@@ -519,7 +519,7 @@ export const FileAttachmentSchema = z.object({
   url: z.string(),            // gateway-relative, e.g. /files/<id>
   path: z.string().optional(),// absolute path on the laptop
   caption: z.string().optional(),
-  /** a document AppuBot made (`create_document`): the id of an HTML page of it as it looks, served like a bot's page */
+  /** a document Zuby Agent made (`create_document`): the id of an HTML page of it as it looks, served like a bot's page */
   preview: Id.optional(),
 });
 export type FileAttachment = z.infer<typeof FileAttachmentSchema>;
@@ -610,12 +610,12 @@ export const FormSavedItemSchema = z.object({ id: Id, name: z.string(), detail: 
 
 /**
  * A question that is a form (`ask_form`) or a request for a Vault item (`vault_request`): fields the user fills in on the
- * card. A Vault card's fields are AppuBot's own (by `vault.kind`), its secrets go straight into the Vault, and the bot
+ * card. A Vault card's fields are Zuby Agent's own (by `vault.kind`), its secrets go straight into the Vault, and the bot
  * only learns the saved item's name and id; it may also offer the items of that kind already saved (`vault.saved`).
  */
 export const QuestionFormSchema = z.object({
   /**
-   * `form`: the bot's own fields; `vault`: a Vault item (fields AppuBot's own); `app`: connect an app or turn it on
+   * `form`: the bot's own fields; `vault`: a Vault item (fields Zuby Agent's own); `app`: connect an app or turn it on
    * for the bot (`apps_request`: no fields, the card's buttons do it); `telegram`: connect a Telegram bot to this
    * bot (`telegram_request`: a token field, typed in on the computer only); `routine`: a routine the bot proposes
    * (`create_routine`: its schedule as fields the user can adjust before allowing it; `update_routine`: its changes,
@@ -641,7 +641,7 @@ export const QuestionFormSchema = z.object({
     /** `sign-in`: not signed in to Composio; `connect`: not connected; `turn-on`: connected, off for this bot */
     state: z.enum(['sign-in', 'connect', 'turn-on']),
   }).optional(),
-  /** a `telegram` card: the AppuBot bot the Telegram bot will answer as */
+  /** a `telegram` card: the Zuby Agent bot the Telegram bot will answer as */
   telegram: z.object({
     botName: z.string(),
     reason: z.string().max(500).optional(),
@@ -859,7 +859,7 @@ export type PermissionRequest = z.infer<typeof PermissionRequestSchema>;
 /* ---------- devices & pairing ---------- */
 /**
  * Where a phone can reach the Mac directly: a Tailscale address (100.64.0.0/10 or fd7a:115c:a1e0::/48), its MagicDNS
- * name (`*.ts.net`), a private local-network address (the Mac's Wi-Fi/Ethernet IP), or this Mac itself. AppuBot
+ * name (`*.ts.net`), a private local-network address (the Mac's Wi-Fi/Ethernet IP), or this Mac itself. Zuby Agent
  * Connect is not a host in this list: it is one relay (connect.appubot.com) plus a room id, tracked on its own.
  */
 export const HostKind = z.enum(['tailscale', 'lan', 'loopback', 'magicdns']);
@@ -867,14 +867,14 @@ export type HostKind = z.infer<typeof HostKind>;
 export const HostCandidateSchema = z.object({ host: z.string(), port: z.number(), kind: HostKind });
 export type HostCandidate = z.infer<typeof HostCandidateSchema>;
 /**
- * The way a connection runs: over Tailscale (an address or MagicDNS name), the local network, AppuBot Connect (the relay),
- * on the Mac itself, or from the internet to an AppuBot Cloud computer's public port (`cloud`: every peer of a cloud
+ * The way a connection runs: over Tailscale (an address or MagicDNS name), the local network, Zuby Agent Connect (the relay),
+ * on the Mac itself, or from the internet to an Zuby Agent Cloud computer's public port (`cloud`: every peer of a cloud
  * gateway that isn't the computer itself; only the end-to-end channel is served there).
  */
 export const NetRoute = z.enum(['tailscale', 'lan', 'local', 'connect', 'cloud']);
 
 /**
- * AppuBot Connect on this computer: `off` (switched off, or no phone paired yet), `starting` (dialing the relay and
+ * Zuby Agent Connect on this computer: `off` (switched off, or no phone paired yet), `starting` (dialing the relay and
  * claiming its room), `up` (the relay socket is live, so phones can reach this Mac from anywhere), `down` (lost the
  * relay; it retries by itself), `error` (what went wrong is in `error`). `connectId` is the room a paired phone joins.
  */
@@ -882,7 +882,7 @@ export const ConnectStatusSchema = z.object({
   state: z.enum(['off', 'starting', 'up', 'down', 'error']),
   connectId: z.string().optional(),
   /**
-   * the Mac's X25519 public key (base64url) for end-to-end encryption, through AppuBot Connect and on the same Wi-Fi
+   * the Mac's X25519 public key (base64url) for end-to-end encryption, through Zuby Agent Connect and on the same Wi-Fi
    * (sent whether Connect is on or not). The pairing QR carries it too; a phone takes it from here only over a route
    * that is itself authenticated (Tailscale, or the channel itself), never from anything unencrypted on the Wi-Fi,
    * where someone on it could swap it.
@@ -901,7 +901,7 @@ export const DeviceSchema = z.object({
   pairedAt: Timestamp, lastSeenAt: Timestamp.optional(), lastIp: z.string().optional(), tailscaleUser: z.string().optional(), online: z.boolean().default(false),
   /** how it reached the Mac on its latest connection (absent from Macs that predate it) */
   route: NetRoute.optional(),
-  /** the AppuBot version it ran on its latest connection (absent from devices that didn't say) */
+  /** the Zuby Agent version it ran on its latest connection (absent from devices that didn't say) */
   appVersion: z.string().max(40).optional(),
   /** it gets notifications from this computer: it registered for them and they aren't turned off here (never its token) */
   pushOn: z.boolean().optional(),
@@ -918,7 +918,7 @@ export const PUSH_KINDS: readonly PushKind[] = PushKindSchema.options;
 /**
  * What a bot's notice is about, for the desktop's own switches (Settings › General › Notifications): needing the
  * person (a question, an approval) or news (a finished reply, a failure, a routine's result, a reply to a channel, a
- * group's message). Notices about AppuBot itself (updates, storage, plan limits) have none and follow the switches made for them.
+ * group's message). Notices about Zuby Agent itself (updates, storage, plan limits) have none and follow the switches made for them.
  */
 export const NotifyAboutSchema = z.enum(['question', 'approval', 'done', 'failed', 'routine', 'channel', 'group']);
 export type NotifyAbout = z.infer<typeof NotifyAboutSchema>;
@@ -941,7 +941,7 @@ export const PairingInfoSchema = z.object({
   expiresAt: Timestamp,
   /** direct addresses the phone may use, Tailscale and local network alike (the QR carries them all) */
   hosts: z.array(HostCandidateSchema),
-  /** AppuBot Connect room this Mac listens on (absent when Connect is off): the phone reaches it from anywhere */
+  /** Zuby Agent Connect room this Mac listens on (absent when Connect is off): the phone reaches it from anywhere */
   connectId: z.string().optional(),
   /**
    * the Mac's X25519 public key (base64url) for end-to-end encryption, on the same Wi-Fi and over the relay; the phone
@@ -979,14 +979,14 @@ export const CONTROL_IDLE_MS = 2 * 60_000;
 export const CONTROL_WARN_MS = 20_000;
 /**
  * A bot's computer step waiting: `control`, for the person in control to give it back; `screen`, for another bot's
- * turn on the one screen to end (your AppuBot computer, where bots take turns on its real screen: `holder` is the
+ * turn on the one screen to end (your Zuby Agent computer, where bots take turns on its real screen: `holder` is the
  * thread that has it).
  */
 export const ScreenWaitSchema = z.object({ threadId: Id, for: z.enum(['control', 'screen']), since: Timestamp, holder: Id.optional() });
 export type ScreenWait = z.infer<typeof ScreenWaitSchema>;
 
 /**
- * Your AppuBot computer: a bot's own screen (a display of its own on the computer, beside the computer's own), so bots
+ * Your Zuby Agent computer: a bot's own screen (a display of its own on the computer, beside the computer's own), so bots
  * use their computers at the same time without taking turns. `on`: its display is up (`starting` until its computer use
  * is ready); `asleep`: stopped after a while unused, started again by the bot's next computer step or a viewer.
  * `busy`/`activeThreadId`/`control`/`waits` are that screen's own, as in ComputerStatus.
@@ -1034,12 +1034,12 @@ export const ComputerStatusSchema = z.object({
   control: ScreenControlSchema.optional(),
   /** bots' computer steps waiting for control to come back, or for their turn on the screen */
   waits: z.array(ScreenWaitSchema).optional(),
-  /** your AppuBot computer: the thread whose bot has the screen now (bots take turns on it) */
+  /** your Zuby Agent computer: the thread whose bot has the screen now (bots take turns on it) */
   screenThreadId: Id.optional(),
-  /** the bots always work on the real screen here (your AppuBot computer: it is theirs); no background mode */
+  /** the bots always work on the real screen here (your Zuby Agent computer: it is theirs); no background mode */
   onScreenOnly: z.boolean().optional(),
   /**
-   * Your AppuBot computer: every bot has a screen of its own there (listed once it has been started; the others are
+   * Your Zuby Agent computer: every bot has a screen of its own there (listed once it has been started; the others are
    * asleep). Absent where bots share one screen.
    */
   screens: z.array(BotScreenSchema).optional(),
@@ -1141,7 +1141,7 @@ export const LiveInputSchema = z.discriminatedUnion('kind', [
 export type LiveInput = z.infer<typeof LiveInputSchema>;
 
 /**
- * What a viewer that drives the screen another way (the desktop app's noVNC view of your AppuBot computer) tells a
+ * What a viewer that drives the screen another way (the desktop app's noVNC view of your Zuby Agent computer) tells a
  * teach session it did, so the recording there is the same as from live view (`computer.liveInput`): 0..1 of the
  * screen, like live input.
  */
@@ -1237,7 +1237,7 @@ export type RoutineRun = z.infer<typeof RoutineRunSchema>;
 
 /* ---------- channels (Telegram etc.) ---------- */
 /**
- * One Telegram bot (its own token and @handle) wired to one AppuBot bot. There can be several, so each bot can have
+ * One Telegram bot (its own token and @handle) wired to one Zuby Agent bot. There can be several, so each bot can have
  * its own handle; the first one made before that existed keeps the id `telegram`. Its chats are threads with
  * `channel: "<channel id>:<telegram chat id>"`.
  */
@@ -1332,8 +1332,8 @@ export const AppsStatusSchema = z.object({
 export type AppsStatus = z.infer<typeof AppsStatusSchema>;
 
 /**
- * The desktop app's own return address for a Composio sign-in it runs for an AppuBot Cloud computer (`apps.signIn
- * {redirectUri}`): the browser on the user's computer comes back to AppuBot with `?code=…&state=…` (or `?error=…`),
+ * The desktop app's own return address for a Composio sign-in it runs for an Zuby Agent Cloud computer (`apps.signIn
+ * {redirectUri}`): the browser on the user's computer comes back to Zuby Agent with `?code=…&state=…` (or `?error=…`),
  * and the window hands them to the cloud with `apps.finishSignIn`. This computer's own sign-in keeps its loopback page.
  */
 export const APPS_SIGNED_IN_LINK = 'appubot://apps/signed-in';
@@ -1458,7 +1458,7 @@ export const SettingsSchema = z.object({
    * needs a paired device's token (pairing itself needs the code shown on the Mac).
    */
   gateway: z.object({ port: z.number().default(7890), bind: z.enum(['tailscale', 'all', 'loopback']).default('tailscale'), requireTailscalePeer: z.boolean().default(true), allowLan: z.boolean().default(true) }).default({ port: 7890, bind: 'tailscale', requireTailscalePeer: true, allowLan: true }),
-  /** AppuBot Connect: a Cloudflare tunnel into this computer, so paired phones reach it from anywhere (on by default; it only runs once a phone is paired) */
+  /** Zuby Agent Connect: a Cloudflare tunnel into this computer, so paired phones reach it from anywhere (on by default; it only runs once a phone is paired) */
   connect: z.object({ enabled: z.boolean().default(true) }).default({ enabled: true }),
   // agentCursor: draw the bot's pointer (with its avatar) on the Mac's screen while it uses the computer
   // background: act on app windows without bringing them to the front, so the user keeps working meanwhile; a step
@@ -1478,10 +1478,10 @@ export const SettingsSchema = z.object({
    * (absent: off). `off`: the kinds of bot news this computer's desktop notifications leave out (absent: none).
    */
   notifications: z.object({ desktop: z.boolean().default(true), mobile: z.boolean().default(true), digest: z.boolean().optional(), limits: z.boolean().optional(), limitBack: z.boolean().optional(), off: z.array(NotifyAboutSchema).optional() }).default({ desktop: true, mobile: true }),
-  /** start AppuBot (hidden, in the menu bar or tray) when the user logs in; turned on at the first launch */
+  /** start Zuby Agent (hidden, in the menu bar or tray) when the user logs in; turned on at the first launch */
   launchAtLogin: z.boolean().default(true),
   /**
-   * Keeping this Mac on for the bots. keepAwake: block idle sleep while AppuBot runs (the display may still sleep).
+   * Keeping this Mac on for the bots. keepAwake: block idle sleep while Zuby Agent runs (the display may still sleep).
    * lidClosed: also stay awake with the lid shut, by switching system sleep off (`pmset disablesleep`, through a
    * one-time rule the Mac's password installs); it is undone on quit, after a crash, on low battery and when hot.
    */
@@ -1501,7 +1501,7 @@ export const SettingsSchema = z.object({
   /** the language every bot writes to the user in (a language tag, Settings › Global); absent or empty: the device's */
   replyLanguage: z.string().max(35).optional(),
   /**
-   * The person's time zone (an IANA name), for an account in AppuBot Cloud with no computer of its own: the bots'
+   * The person's time zone (an IANA name), for an account in Zuby Agent Cloud with no computer of its own: the bots'
    * sense of the time and the routines made without a zone use it. Absent: the zone the account was last read from.
    * A computer runs on its own clock (`SystemInfo.timeZone`) and leaves it unused.
    */
@@ -1533,7 +1533,7 @@ export const SettingsSchema = z.object({
     cloudVoice: CloudVoiceId.optional(),
   }).default({ sttModel: DEFAULT_VOICE_STT_MODEL, language: 'auto', ttsModel: DEFAULT_VOICE_TTS_MODEL, voice: 'F1', telegramVoiceReplies: true }),
   /**
-   * Clearing out what AppuBot keeps (Settings › Storage, `StorageService`): files in chats (attachments, files bots
+   * Clearing out what Zuby Agent keeps (Settings › Storage, `StorageService`): files in chats (attachments, files bots
    * sent, pages, voice recordings) older than `filesDays` days are deleted (0: kept for good), and its own log files
    * older than `logsDays`.
    */
@@ -1541,7 +1541,7 @@ export const SettingsSchema = z.object({
     filesDays: z.number().int().min(0).default(0),
     logsDays: z.number().int().min(1).default(14),
     /**
-     * The most the desktop keeps of each AppuBot computer's pages and files on this Mac (`<dataDir>/cloud-files/`),
+     * The most the desktop keeps of each Zuby Agent computer's pages and files on this Mac (`<dataDir>/cloud-files/`),
      * in MB: the least recently shown go first (`CLOUD_COPY_MB` choices in Settings › Storage).
      */
     cloudCopyMb: z.number().int().min(50).max(20_000).default(500),
@@ -1574,7 +1574,7 @@ export const SettingsSchema = z.object({
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 
-/* ---------- storage: what AppuBot keeps on this computer (Settings › Storage) ---------- */
+/* ---------- storage: what Zuby Agent keeps on this computer (Settings › Storage) ---------- */
 export const StorageItemSchema = z.object({
   id: z.enum(['files', 'logs', 'voice', 'agents']),
   bytes: z.number(),
@@ -1587,7 +1587,7 @@ export type StorageItem = z.infer<typeof StorageItemSchema>;
 export const StorageSummarySchema = z.object({
   items: z.array(StorageItemSchema),
   /**
-   * What the desktop keeps of AppuBot computers' pages and files to show them at once (`<dataDir>/cloud-files/`):
+   * What the desktop keeps of Zuby Agent computers' pages and files to show them at once (`<dataDir>/cloud-files/`):
    * absent from a computer that keeps none (not an item, so an app that predates it lists the rest as before).
    */
   cloudCopies: z.object({ bytes: z.number(), count: z.number(), path: z.string() }).optional(),
@@ -1624,7 +1624,7 @@ export type StorageEntry = z.infer<typeof StorageEntrySchema>;
 export const PowerStatusSchema = z.object({
   keepingAwake: z.boolean(),
   lidClosed: z.enum(['off', 'on', 'setup', 'paused-battery', 'paused-heat', 'error']),
-  /** the one-time rule that lets AppuBot switch sleep off and on without asking for the password is installed */
+  /** the one-time rule that lets Zuby Agent switch sleep off and on without asking for the password is installed */
   lidRule: z.boolean(),
   onBattery: z.boolean().optional(),
   batteryPct: z.number().optional(),
@@ -1633,16 +1633,16 @@ export const PowerStatusSchema = z.object({
 export type PowerStatus = z.infer<typeof PowerStatusSchema>;
 
 /**
- * Whether the OS lets AppuBot's notifications show: `on`; `off` (turned off, or no banners/alerts); `not-asked` (macOS
+ * Whether the OS lets Zuby Agent's notifications show: `on`; `off` (turned off, or no banners/alerts); `not-asked` (macOS
  * hasn't asked the user yet: asking shows its prompt); `unknown` (no way to tell: Linux, dev builds).
  */
 export const NotificationAccessSchema = z.enum(['on', 'off', 'not-asked', 'unknown']);
 export type NotificationAccess = z.infer<typeof NotificationAccessSchema>;
 
 /**
- * AppuBot's own updates (electron-updater, from the public GitHub releases repo). `unsupported`: this build can't update
+ * Zuby Agent's own updates (electron-updater, from the public GitHub releases repo). `unsupported`: this build can't update
  * itself (dev builds, a Linux build that isn't the AppImage or the .deb); `idle`: not checked yet; `downloading` and
- * `ready` name the new `version` (`ready`: downloaded, it installs when AppuBot restarts); `error` says why in `error`.
+ * `ready` name the new `version` (`ready`: downloaded, it installs when Zuby Agent restarts); `error` says why in `error`.
  */
 export const AppUpdateStatusSchema = z.object({
   state: z.enum(['unsupported', 'idle', 'checking', 'up-to-date', 'downloading', 'ready', 'error']),
@@ -1653,7 +1653,7 @@ export const AppUpdateStatusSchema = z.object({
   checkedAt: Timestamp.optional(),
   error: z.string().optional(),
   /**
-   * This version was stopped (the releases repo's version-policy.json): AppuBot refuses everything but updating
+   * This version was stopped (the releases repo's version-policy.json): Zuby Agent refuses everything but updating
    * (`update_required`) and shows `message` over the whole window until it is updated.
    */
   required: z.object({ message: z.string() }).optional(),
@@ -1687,7 +1687,7 @@ export const VoiceStatusSchema = z.object({
   /** why not, when it can't */
   reason: z.string().optional(),
   /**
-   * It reads aloud (`voice.speak`) though it doesn't hear (`supported` false): an AppuBot computer, whose phone hears
+   * It reads aloud (`voice.speak`) though it doesn't hear (`supported` false): an Zuby Agent computer, whose phone hears
    * you itself. Absent elsewhere (a computer that is `supported` speaks too) and from computers before this.
    */
   speaks: z.boolean().optional(),
@@ -1740,7 +1740,7 @@ export const VOICE_SPEAK_MAX_CHARS = 4000;
 export const VOICE_WARM_MS = 45_000;
 
 /**
- * What an AppuBot Cloud computer is allowed to do right now, set by the AppuBot Cloud backend through the computer's
+ * What an Zuby Agent Cloud computer is allowed to do right now, set by the Zuby Agent Cloud backend through the computer's
  * control API: `ok` (working), `on-hold` (the subscription's payment failed: no turns, no routines, until it is paid),
  * `export-only` (the plan ended: stopped until it is deleted or the plan comes back; the name is historical). Plans have no hour limit, so there is no "out of
  * hours" state. The apps hide what doesn't apply and explain refusals with it.
@@ -1758,7 +1758,7 @@ export type CloudTeamLogins = z.infer<typeof CloudTeamLogins>;
 export const CloudMemberSchema = z.object({ id: z.string(), email: z.string() });
 export type CloudMember = z.infer<typeof CloudMemberSchema>;
 /**
- * The included Claude credit as this computer knows it: the agent "AppuBot AI"
+ * The included Claude credit as this computer knows it: the agent "Zuby Agent AI"
  * (`APPUBOT_AI_PROVIDER_ID`) runs on it. Amounts in USD cents; the token itself never leaves the core.
  */
 export const CloudCreditStatusSchema = z.object({
@@ -1769,9 +1769,9 @@ export const CloudCreditStatusSchema = z.object({
 });
 export type CloudCreditStatus = z.infer<typeof CloudCreditStatusSchema>;
 /**
- * Claude Code being set up on an AppuBot Cloud computer: the image
+ * Claude Code being set up on an Zuby Agent Cloud computer: the image
  * ships no agent, so a computer with a plan installs Claude Code by itself at its first start (and one from before that
- * never had it, at its next), in the background, so the launch bonus's AppuBot AI works on the first message. Absent
+ * never had it, at its next), in the background, so the launch bonus's Zuby Agent AI works on the first message. Absent
  * once Claude Code is there (or the computer has no plan). `installing`: the installer runs (a turn on Claude waits for
  * it); `retrying`: a try failed, the next at `retryAt`; `failed`: it gave up for now (the next message to a Claude bot,
  * Settings › Agents' Install or a later timer tries again).
@@ -1793,22 +1793,22 @@ export const CloudInfoSchema = z.object({
   logins: CloudTeamLogins.optional(),
   /** a team's computer: the people whose devices are paired to it, for naming whose logins a bot uses */
   members: z.array(CloudMemberSchema).optional(),
-  /** the included Claude credit (§6.13), while the plan has it; absent without (the AppuBot AI agent isn't offered then) */
+  /** the included Claude credit (§6.13), while the plan has it; absent without (the Zuby Agent AI agent isn't offered then) */
   credit: CloudCreditStatusSchema.optional(),
   /** Claude Code being installed at the computer's first start (absent once it's there; absent from computers that predate it) */
   agentSetup: CloudAgentSetupSchema.optional(),
   /**
-   * Where this computer runs when that is not AppuBot's own hosting: `self`, a person's own server (it has no
-   * `publicUrl`: its devices reach it through AppuBot Connect). A plain word, so one added later still reads; absent
-   * on a computer AppuBot hosts.
+   * Where this computer runs when that is not Zuby Agent's own hosting: `self`, a person's own server (it has no
+   * `publicUrl`: its devices reach it through Zuby Agent Connect). A plain word, so one added later still reads; absent
+   * on a computer Zuby Agent hosts.
    */
   host: z.string().optional().catch(undefined),
 });
 export type CloudInfo = z.infer<typeof CloudInfoSchema>;
 
 /**
- * The free Claude day on this computer (2026-11-10; a person's own computer only, never an AppuBot Cloud one): for a
- * set window AppuBot AI runs Claude for free here. `offer`: a day is on and this computer hasn't taken it (the window
+ * The free Claude day on this computer (2026-11-10; a person's own computer only, never an Zuby Agent Cloud one): for a
+ * set window Zuby Agent AI runs Claude for free here. `offer`: a day is on and this computer hasn't taken it (the window
  * shows it once); `starting`: Start was pressed (`step`: the account's place, Claude Code being installed); `on`: its
  * agent is there to pick for any bot until `endsAt`; `over`: it ended here (`why`) and the bots that were on it are
  * back on what they used, said once. Absent: nothing to show. Never an amount.
@@ -1821,7 +1821,7 @@ export const PromoStatusSchema = z.object({
   why: z.enum(['ended', 'used-up']).optional(),
   /** the last Start didn't go through: why, in words */
   error: z.string().optional(),
-  /** signed in to AppuBot here (Start needs it) */
+  /** signed in to Zuby Agent here (Start needs it) */
   signedIn: z.boolean(),
   /** how many bots are on it now (the person picks them: none move by themselves) */
   bots: z.number().int().nonnegative().optional(),
@@ -1832,7 +1832,7 @@ export type PromoStatus = z.infer<typeof PromoStatusSchema>;
 
 /**
  * What this computer takes in a transfer from another one (Settings › Transfer, the Move dialog, the cloud's first
- * visit): the biggest upload it accepts at once (`POST /api/files`, also through AppuBot Connect's channel), and whether
+ * visit): the biggest upload it accepts at once (`POST /api/files`, also through Zuby Agent Connect's channel), and whether
  * it can take a group's room (`groups.restore`). Absent from computers that predate it: `UPLOAD_MAX_BEFORE` and no room.
  */
 export const TransferTakesSchema = z.object({
@@ -1858,9 +1858,9 @@ export const SystemInfoSchema = z.object({
   power: PowerStatusSchema.optional(),
   /** absent from Macs that predate it */
   update: AppUpdateStatusSchema.optional(),
-  /** AppuBot Connect (absent from computers that predate it) */
+  /** Zuby Agent Connect (absent from computers that predate it) */
   connect: ConnectStatusSchema.optional(),
-  /** this computer is an AppuBot Cloud computer: its state (absent on a Mac, and from computers that predate it) */
+  /** this computer is an Zuby Agent Cloud computer: its state (absent on a Mac, and from computers that predate it) */
   cloud: CloudInfoSchema.optional(),
   /** the free Claude day, while there is something to show (absent otherwise, and from computers that predate it) */
   promo: PromoStatusSchema.optional(),
@@ -1896,7 +1896,7 @@ export const SystemLoadSchema = z.object({
   cores: z.number().int().positive(),
   /** memory in use (on macOS: app memory, wired and compressed), in bytes */
   memory: z.object({ used: z.number().nonnegative(), total: z.number().positive() }),
-  /** the disk AppuBot's data is on, when it could be read */
+  /** the disk Zuby Agent's data is on, when it could be read */
   disk: z.object({ used: z.number().nonnegative(), total: z.number().positive() }).optional(),
 });
 export type SystemLoad = z.infer<typeof SystemLoadSchema>;

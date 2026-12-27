@@ -1,6 +1,6 @@
 /**
  * The end-to-end channel on the same Wi-Fi (the gateway's SECURE_PATH): a phone on the local network pairs and
- * connects only through it, with AppuBot Connect off; nothing that carries a token, the pairing code or a file answers
+ * connects only through it, with Zuby Agent Connect off; nothing that carries a token, the pairing code or a file answers
  * it in the clear; the QR always carries the key; a recorded stream replayed opens nothing; the gateway judges the
  * phone by the address its channel socket really comes from. The local network is played on loopback: the gateway is
  * told the plain peer's address is 192.168.1.30 (the channel's own replays still go through the real check).
@@ -92,7 +92,7 @@ const uploadForm = async (bytes: Uint8Array<ArrayBuffer>) => {
 };
 
 describe('the channel on the same Wi-Fi', () => {
-  it('with AppuBot Connect off the QR still carries the key, and a phone on the Wi-Fi pairs and connects only through the channel', async () => {
+  it('with Zuby Agent Connect off the QR still carries the key, and a phone on the Wi-Fi pairs and connects only through the channel', async () => {
     const core = makeCore();
     await core.start();
     const info = await core.services.devices.startPairing(120);
@@ -222,7 +222,7 @@ describe('the channel on the same Wi-Fi', () => {
     expect(await core.gateway.checkPeer('127.0.0.1', {})).toEqual({ ok: true, route: 'local', ip: '127.0.0.1' });
   });
 
-  it('waking up, unlocking or a network change nudges AppuBot Connect', async () => {
+  it('waking up, unlocking or a network change nudges Zuby Agent Connect', async () => {
     let wake: ((why: string) => void) | null = null;
     const core = makeCore({ onWake: (fn) => { wake = fn; return () => { wake = null; }; } });
     const nudge = vi.spyOn(core.services.connect, 'nudge');

@@ -127,7 +127,7 @@ export function safeGatewayPath(url: unknown): string | null {
   return null;
 }
 
-/** What a direct host (an address or a name, as saved by the phone) is: MagicDNS names end in `.ts.net`; other names count as local. AppuBot Connect is tracked as a room id, not a host, so it never appears here. */
+/** What a direct host (an address or a name, as saved by the phone) is: MagicDNS names end in `.ts.net`; other names count as local. Zuby Agent Connect is tracked as a room id, not a host, so it never appears here. */
 export function hostKind(host: string): HostKind {
   const h = plainIp(host);
   if (isLoopbackAddress(h)) return 'loopback';
@@ -158,7 +158,7 @@ export function hostOfUrl(baseUrl: string): string {
 }
 
 /**
- * AppuBot Connect as a base URL: `connect://<room>` (the room id from the QR). The phone saves it like any address,
+ * Zuby Agent Connect as a base URL: `connect://<room>` (the room id from the QR). The phone saves it like any address,
  * and its client sends what would go to that URL through the relay, end to end encrypted, instead of over the network.
  */
 export const CONNECT_URL_SCHEME = 'connect:';
@@ -177,7 +177,7 @@ export function connectIdOfUrl(baseUrl: string): string | null {
   return m ? m[1]!.toLowerCase() : null;
 }
 
-/** The route a base URL takes: `connect` for AppuBot Connect, else that of its host. */
+/** The route a base URL takes: `connect` for Zuby Agent Connect, else that of its host. */
 export function urlRoute(baseUrl: string): NetRoute {
   return isConnectUrl(baseUrl) ? 'connect' : hostRoute(hostOfUrl(baseUrl));
 }
@@ -190,7 +190,7 @@ export function orderHosts(hosts: readonly string[], prefer?: string): string[] 
 }
 
 /**
- * How good a route is, lower first: this computer, the same Wi-Fi, Tailscale, then AppuBot Connect (the relay, only
+ * How good a route is, lower first: this computer, the same Wi-Fi, Tailscale, then Zuby Agent Connect (the relay, only
  * when no direct address answers).
  */
 export function routeRank(route: NetRoute): number {

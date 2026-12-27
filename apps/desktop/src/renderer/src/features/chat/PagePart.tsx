@@ -6,7 +6,7 @@
 // even the click to expand button, just it inside, like a native look"): the reply bubble's fill and corners with the
 // page filling it, no title bar and no Expand; the page's document lays flat a card it draws round itself and is set
 // in the app's own face (`core/pageDocument.ts`, `&font=app`). Its title is the frame's label only.
-// A remote computer's page (your AppuBot computer, a team's) is framed from this Mac's copy of it
+// A remote computer's page (your Zuby Agent computer, a team's) is framed from this Mac's copy of it
 // (features/cloud/remotePages.ts), brought through the computer's channel once it is connected and shown from then on
 // even while the computer sleeps.
 // Instant on the way back: where a page loads from is kept for the run (`usePageSrcs`), its height across launches
@@ -220,7 +220,7 @@ export function PageViewerBody({ file, title }: { file: { id: string; name: stri
 const DOC_MAX_H = 420;
 
 /**
- * A document AppuBot made (`create_document`): the file as it looks (its preview page: a PDF's or Word file's pages, a
+ * A document Zuby Agent made (`create_document`): the file as it looks (its preview page: a PDF's or Word file's pages, a
  * deck's slides, a workbook's sheets) in the chat's own card, its name and actions under it.
  */
 export function DocumentCard({ file, children }: { file: { id: string; name: string; preview?: string }; children: ReactNode }) {

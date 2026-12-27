@@ -1,6 +1,6 @@
 /**
  * An app's own MCP server, reached with the person's own account: the standard MCP sign-in (the server names its
- * authorization server, AppuBot registers itself there as a public client, PKCE, refresh tokens) and a minimal MCP
+ * authorization server, Zuby Agent registers itself there as a public client, PKCE, refresh tokens) and a minimal MCP
  * client over fetch (JSON or SSE answers). `composioConnect.ts` is the same thing for the one server Composio runs;
  * this one takes any server's address, and reads everything else off the server.
  *
@@ -143,7 +143,7 @@ export function remoteMcp(fetchImpl: typeof fetch = fetch, opts: { loopback?: bo
   });
 
   const initialize = (url: string, token: string | undefined): Promise<Response> =>
-    post(url, token, { jsonrpc: '2.0', id: nextId++, method: 'initialize', params: { protocolVersion: PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'AppuBot', version: '1' } } }, undefined, CALL_TIMEOUT_MS);
+    post(url, token, { jsonrpc: '2.0', id: nextId++, method: 'initialize', params: { protocolVersion: PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'Zuby Agent', version: '1' } } }, undefined, CALL_TIMEOUT_MS);
 
   const key = (url: string, token: string | undefined) => `${url}\n${token ?? ''}`;
 
@@ -246,7 +246,7 @@ export function remoteMcp(fetchImpl: typeof fetch = fetch, opts: { loopback?: bo
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({
-          client_name: 'AppuBot', redirect_uris: [redirectUri], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'],
+          client_name: 'Zuby Agent', redirect_uris: [redirectUri], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'],
           token_endpoint_auth_method: 'none', ...(at.scopes.length ? { scope: at.scopes.join(' ') } : {}),
         }),
         signal: AbortSignal.timeout(CALL_TIMEOUT_MS),

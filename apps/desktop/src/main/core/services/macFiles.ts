@@ -1,8 +1,8 @@
 /**
- * The person's own computer's files, for the bots on this one (their AppuBot computer; protocol `carry.ts`, the
+ * The person's own computer's files, for the bots on this one (their Zuby Agent computer; protocol `carry.ts`, the
  * lending end is `macLink.ts`). The window that talks to both computers hands this one a link (`link`): the other
- * computer's room on AppuBot Connect, the key that pins it and a token. When a bot asks (`agent.mac.list/find/fetch`,
- * the bridge's `mac_files_*` tools), this computer dials the other through AppuBot Connect as a phone would
+ * computer's room on Zuby Agent Connect, the key that pins it and a token. When a bot asks (`agent.mac.list/find/fetch`,
+ * the bridge's `mac_files_*` tools), this computer dials the other through Zuby Agent Connect as a phone would
  * (end to end: the relay copies bytes it can't read), asks with the token, and hangs up when idle. Nothing is held
  * open, so the link never keeps this computer awake, and the other one is only reached when a bot needs a file.
  *
@@ -13,10 +13,10 @@
  * A bot may also use that computer (`agent.desktop.control`, the bridge's `desktop_*` tools; there `desktopControl.ts`):
  * run a command, look at the screen, open an app or an address, work in a window. Its level there decides; at `ask`
  * that computer answers 428 and the user's Allow is asked in this chat first ("Allow for this chat" is kept per chat,
- * for commands, opening and the screen apart, until AppuBot restarts).
+ * for commands, opening and the screen apart, until Zuby Agent restarts).
  *
  * The link (with its token) is kept in the system folder where there is one (`<systemDir>/mac-files.json`, 0600): on
- * an AppuBot computer that is out of the bots' reach, so a bot can't take the token and read the other computer
+ * an Zuby Agent computer that is out of the bots' reach, so a bot can't take the token and read the other computer
  * outside these tools. While a computer is linked the bots' instructions say so (`linkedName`).
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -164,18 +164,18 @@ export class MacFilesService {
     }
     // asked first: a computer from before, or a folder that is read-only, is said without sending the file; and an
     // answered request lets the channel stream stay, however long a big file then takes to arrive
-    const tooOld = `AppuBot on ${link.name} is too old to take changes from bots. The user can update it there (Settings › About), then switch on “Bots can save changes here” for the folder in Settings › Transfer.`;
+    const tooOld = `Zuby Agent on ${link.name} is too old to take changes from bots. The user can update it there (Settings › About), then switch on “Bots can save changes here” for the folder in Settings › Transfer.`;
     const roots = LinkRootsSchema.parse(await this.ask(LINK_ROOTS_PATH, {}));
     if (!roots.saves) throw new RpcError('unavailable', tooOld);
     const typed = p.path.trim();
     const folder = roots.folders.find((f) => inFolder(typed, f.path));
-    if (folder && !folder.writable) throw new RpcError('forbidden', `${folder.name} is read-only: the user hasn’t let bots save changes there. They can switch it on in AppuBot → Settings › Transfer › Files on that computer.`);
+    if (folder && !folder.writable) throw new RpcError('forbidden', `${folder.name} is read-only: the user hasn’t let bots save changes there. They can switch it on in Zuby Agent → Settings › Transfer › Files on that computer.`);
     const res = await this.request('POST', LINK_PUT_PATH, { path: p.path }, FILE_SILENCE_MS, body);
     if (res.status !== 200) throw this.refused(res, link, tooOld);
     try {
       return { mac: link.name, ...LinkPutSchema.parse(JSON.parse(Buffer.from(res.body).toString('utf8'))) };
     } catch {
-      throw new RpcError('unavailable', `${link.name} answered with something AppuBot couldn’t read. It may need an update.`);
+      throw new RpcError('unavailable', `${link.name} answered with something Zuby Agent couldn’t read. It may need an update.`);
     }
   }
 
@@ -189,7 +189,7 @@ export class MacFilesService {
     const kind: ControlKind = op.kind === 'run' ? 'run' : op.kind === 'open' ? 'open' : 'screen';
     const timeoutMs = op.kind === 'run' ? ((op.timeoutSec ?? CONTROL_RUN_DEFAULT_SEC) + 30) * 1000 : STEP_TIMEOUT_MS;
     const send = (approved: boolean) => this.request('POST', LINK_CONTROL_PATH, {}, timeoutMs, Buffer.from(JSON.stringify({ bot: { id: bot.id, name: bot.name, color: bot.color, shape: bot.shape }, ...(approved ? { approved: true } : {}), op }), 'utf8'), 'application/json');
-    const tooOld = `AppuBot on ${link.name} is too old for bots to use it. The user can update it there (Settings › About).`;
+    const tooOld = `Zuby Agent on ${link.name} is too old for bots to use it. The user can update it there (Settings › About).`;
     let res = await send(this.allowed.get(a.threadId)?.has(kind) ?? false);
     if (res.status === 428) {
       await this.askToAllow(a, link.name, bot.name, op, kind);
@@ -199,7 +199,7 @@ export class MacFilesService {
     try {
       return { mac: link.name, ...LinkControlResultSchema.parse(JSON.parse(Buffer.from(res.body).toString('utf8'))) };
     } catch {
-      throw new RpcError('unavailable', `${link.name} answered with something AppuBot couldn’t read. It may need an update.`);
+      throw new RpcError('unavailable', `${link.name} answered with something Zuby Agent couldn’t read. It may need an update.`);
     }
   }
 
@@ -229,7 +229,7 @@ export class MacFilesService {
 
   private require(): StoredLink {
     const l = this.file.get().link;
-    if (!l) throw new RpcError('unavailable', 'None of the user’s own computers is linked to this one. They can link one in AppuBot → Settings › Transfer › Files on your computer, from that computer.');
+    if (!l) throw new RpcError('unavailable', 'None of the user’s own computers is linked to this one. They can link one in Zuby Agent → Settings › Transfer › Files on your computer, from that computer.');
     return l;
   }
 
@@ -252,11 +252,11 @@ export class MacFilesService {
   private async ask(path: string, query: Record<string, string>, timeoutMs = ASK_TIMEOUT_MS): Promise<unknown> {
     const res = await this.request('GET', path, query, timeoutMs);
     if (res.status !== 200) throw this.refused(res, this.require());
-    try { return JSON.parse(Buffer.from(res.body).toString('utf8')); } catch { throw new RpcError('unavailable', `${this.require().name} answered with something AppuBot couldn’t read. It may need an update.`); }
+    try { return JSON.parse(Buffer.from(res.body).toString('utf8')); } catch { throw new RpcError('unavailable', `${this.require().name} answered with something Zuby Agent couldn’t read. It may need an update.`); }
   }
 
   /** `tooOld`: what to say when the other computer has no such path (it answers 404 with no `code` of the link's) */
-  private refused(res: RelayResponse, l: StoredLink, tooOld = `AppuBot on ${l.name} is too old to lend files. The user can update it there (Settings › About).`): RpcError {
+  private refused(res: RelayResponse, l: StoredLink, tooOld = `Zuby Agent on ${l.name} is too old to lend files. The user can update it there (Settings › About).`): RpcError {
     let said = '';
     let code = '';
     try {
@@ -264,7 +264,7 @@ export class MacFilesService {
       said = String(b.error ?? '');
       code = typeof b.code === 'string' ? b.code : '';
     } catch { /* not JSON */ }
-    if (res.status === 401) return new RpcError('forbidden', `${l.name} no longer lends its files to this computer. The user can link it again in AppuBot → Settings › Transfer, from that computer.`);
+    if (res.status === 401) return new RpcError('forbidden', `${l.name} no longer lends its files to this computer. The user can link it again in Zuby Agent → Settings › Transfer, from that computer.`);
     if (res.status === 404 && !code) return new RpcError('unavailable', tooOld);
     return new RpcError(res.status === 403 ? 'forbidden' : res.status === 404 ? 'not_found' : res.status === 413 ? 'too_large' : 'unavailable', said || `${l.name} answered ${res.status}.`);
   }
@@ -273,8 +273,8 @@ export class MacFilesService {
 /** Why the other computer couldn't be reached, for a bot to pass on. */
 export function unreachableText(name: string, e: unknown): string {
   const code = e instanceof GatewayError ? e.code : '';
-  if (code === 'busy') return `AppuBot Connect is busy right now, so ${name} couldn’t be reached. Try again in a minute.`;
-  return `${name} isn’t reachable right now: it may be asleep, offline, or AppuBot isn’t open on it. Tell the user; its files can be read once it is on. (${errMsg(e)})`;
+  if (code === 'busy') return `Zuby Agent Connect is busy right now, so ${name} couldn’t be reached. Try again in a minute.`;
+  return `${name} isn’t reachable right now: it may be asleep, offline, or Zuby Agent isn’t open on it. Tell the user; its files can be read once it is on. (${errMsg(e)})`;
 }
 
 /**

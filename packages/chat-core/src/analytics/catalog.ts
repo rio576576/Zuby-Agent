@@ -1,5 +1,5 @@
 /**
- * The one list of usage analytics every AppuBot app sends to Databuddy (the site, the web app, desktop, the phone,
+ * The one list of usage analytics every Zuby Agent app sends to Databuddy (the site, the web app, desktop, the phone,
  * cloud computers and the backend), so the same name means the same thing everywhere and no app can send anything
  * else. Each event names the properties it may carry and what kind of value each is; `cleanEvent` drops anything
  * outside that, so a message, a name, an email, a file name or a URL a bot visits can never ride along. The one
@@ -111,7 +111,7 @@ export type EventProps<E extends AnalyticsEvent> = { -readonly [P in keyof (type
 /**
  * What a profile (one person: their account id) keeps from the apps, never a name or an email: where they first came
  * from, set once by the backend from the checkout's or sign-in's first touch, and the onboarding's "Where did you hear
- * about AppuBot?". The apps clean their traits with `cleanProfileTraits`, so an `email` from an app is dropped.
+ * about Zuby Agent?". The apps clean their traits with `cleanProfileTraits`, so an `email` from an app is dropped.
  */
 export const PROFILE_TRAITS = {
   heard_from: HEARD_FROM,

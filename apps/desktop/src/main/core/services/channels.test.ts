@@ -1,5 +1,5 @@
 /**
- * The Telegram bot wears its AppuBot bot's face: name, job as description, avatar as photo, each pushed only when it
+ * The Telegram bot wears its Zuby Agent bot's face: name, job as description, avatar as photo, each pushed only when it
  * changed since the last push (and all of it again for another Telegram bot).
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -261,7 +261,7 @@ describe('telegram messages', () => {
       await voiceNote(voice, 6);
       const notes = sent.filter((x) => x[0] === 'message');
       expect(notes).toHaveLength(1);
-      expect(notes[0]![2]).toMatch(/^🎙 To have your voice messages understood, open AppuBot on your .+ → Settings → Voice and download the speech model\.$/);
+      expect(notes[0]![2]).toMatch(/^🎙 To have your voice messages understood, open Zuby Agent on your .+ → Settings → Voice and download the speech model\.$/);
     });
 
     it('on a computer that hears nothing (it only reads aloud): the file goes, and nobody is sent to Settings › Voice', async () => {

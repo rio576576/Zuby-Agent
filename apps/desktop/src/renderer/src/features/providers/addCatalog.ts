@@ -7,7 +7,7 @@
 import { PROVIDER_PRESETS, type ProviderPreset } from '@appubot/connections';
 import type { PlanId, PlanOption, Provider, RegistryAgent, RegistryUnavailableAgent } from '@appubot/protocol';
 
-/** An agent: one built into AppuBot (`provider`), one from the registry to add, or one that can't run here. */
+/** An agent: one built into Zuby Agent (`provider`), one from the registry to add, or one that can't run here. */
 export interface AgentWay {
   kind: 'agent';
   name: string;

@@ -19,7 +19,7 @@ function translated<T>(o: T, prefix: string): T {
 }
 
 export const CLOUD_PROMO = {
-  eyebrow: 'AppuBot Cloud',
+  eyebrow: 'Zuby Agent Cloud',
   title: 'Keep your bots working 24/7',
   line: 'A computer in the cloud for your bots, on even when this one sleeps.',
   cta: 'See plans',
@@ -44,11 +44,11 @@ export function cloudPromoShows(_s: { eligible: boolean; loaded: boolean; snooze
 }
 
 /**
- * Setup's cloud offer (desktop onboarding): what an AppuBot computer gives, for people without one. `{machine}` is
+ * Setup's cloud offer (desktop onboarding): what an Zuby Agent computer gives, for people without one. `{machine}` is
  * "Mac" / "PC" / "computer". The Claude line is the plans' included Claude (its amount is on the plan cards).
  */
 export const CLOUD_ONBOARDING = {
-  eyebrow: 'AppuBot Cloud',
+  eyebrow: 'Zuby Agent Cloud',
   title: 'Keep your bots working 24/7',
   body: 'Give them a computer of their own in the cloud. Nothing to set up, and your {machine} can sleep.',
   points: [

@@ -126,7 +126,7 @@ export const COMPOSER = 'chat-composer-surface squircle flex items-end gap-2 rou
 /** The field in it: the composer's own type and placeholder. */
 export const FIELD = 'min-w-0 flex-1 bg-transparent ps-2.5 py-[3.5px] text-copy leading-[1.5] text-fg outline-none placeholder:text-muted/50 placeholder:opacity-100';
 
-/** A header's icon button (open in AppuBot, close): the app's quiet Button, its tooltip the app's. */
+/** A header's icon button (open in Zuby Agent, close): the app's quiet Button, its tooltip the app's. */
 export function HeaderButton({ label, icon, onClick }: { label: string; icon: IconComponent; onClick: () => void }) {
   return (
     <Tooltip label={label}>

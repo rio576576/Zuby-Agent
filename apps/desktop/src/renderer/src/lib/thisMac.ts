@@ -1,6 +1,6 @@
 /**
  * This Mac's own app state, whichever computer is on screen. The store's `settings` and `system` are the screen
- * computer's, so with an AppuBot computer on screen everything that belongs to this app (its own update, the stopped
+ * computer's, so with an Zuby Agent computer on screen everything that belongs to this app (its own update, the stopped
  * version screen, its colour scheme, its notifications, opening at login) used to read the wrong computer or was
  * hidden: the app must update, notify and start at login whether its bots work here or in the cloud.
  *
@@ -46,7 +46,7 @@ export function useMacSystem<T>(pick: (s: SystemInfo) => T, fallback: T): T {
   return useStore((s) => { const m = macSystemOf(s); return m ? pick(m) : fallback; });
 }
 
-/** This app's own update status (this Mac's, also with an AppuBot computer on screen). */
+/** This app's own update status (this Mac's, also with an Zuby Agent computer on screen). */
 export function useAppUpdate(): SystemInfo['update'] {
   return useStore((s) => macSystemOf(s)?.update);
 }
@@ -83,7 +83,7 @@ export async function macCall<M extends MethodName>(method: M, params?: MethodPa
 
 /** Reads this Mac's system info afresh (after asking it to check for an update). */
 export async function refreshMacSystem(): Promise<void> {
-  // a browser has no AppuBot of its own behind it to ask
+  // a browser has no Zuby Agent of its own behind it to ask
   if (IS_WEB) return;
   const info = await macCall('system.info', {}, { errorTitle: t('app.error.systemInfo') });
   if (!info) return;

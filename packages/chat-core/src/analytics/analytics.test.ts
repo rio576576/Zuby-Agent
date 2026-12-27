@@ -84,7 +84,7 @@ describe('the event catalog', () => {
     expect(cleanEvent('feature_used', { feature: 'carrier_pigeon' })).toEqual({});
     expect(cleanEvent('app_connected', { app: 'Gmail Inbox for sarthak@x.com' })).toEqual({});
     expect(cleanEvent('app_connected', { app: 'gmail' })).toEqual({ app: 'gmail' });
-    expect(cleanEvent('update_installed', { version: '/Users/me/AppuBot' })).toEqual({});
+    expect(cleanEvent('update_installed', { version: '/Users/me/Zuby Agent' })).toEqual({});
     expect(cleanEvent('task_finished', { seconds: 12.3456, steps: -1, success: 'yes' })).toEqual({ seconds: 12.35 });
     expect(cleanEvent('usage_daily', { model: 'Claude-Opus-4-5[1m]', messages: 3 })).toEqual({ model: 'claude-opus-4-5[1m]', messages: 3 });
     expect(cleanEvent('usage_daily', { model: 'my model has spaces' })).toEqual({});
@@ -473,7 +473,7 @@ describe('no personal data', () => {
     expect(scrubMessage('fetch https://x.com/a?b=c failed for ann@x.io')).toBe('fetch <url> failed for <email>');
     expect(scrubMessage('Cannot read properties of undefined (reading \'id\')')).toBe("Cannot read properties of undefined (reading 'id')");
     expect(scrubFilename('/Users/ann/Applications/AppuBot.app/Contents/Resources/app.asar/out/main/index.js')).toBe('app.asar/out/main/index.js');
-    expect(scrubFilename('C:\\Users\\Ann\\AppData\\Local\\Programs\\AppuBot\\resources\\app.asar\\out\\renderer\\x.js')).toBe('app.asar/out/renderer/x.js');
+    expect(scrubFilename('C:\\Users\\Ann\\AppData\\Local\\Programs\\Zuby Agent\\resources\\app.asar\\out\\renderer\\x.js')).toBe('app.asar/out/renderer/x.js');
     expect(scrubFilename('https://appu.bot/_next/static/chunks/12.js?v=1')).toBe('_next/static/chunks/12.js');
     expect(scrubFilename('/home/ann/secret/thing.js')).toBe('thing.js');
     const err = new TypeError('x is not a function', { cause: new Error('at /home/ann/x/y.txt') });

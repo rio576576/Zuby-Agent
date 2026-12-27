@@ -9,7 +9,7 @@
  *    exists only while the MCP switch is on and is written again at each launch (the gateway's port may move).
  *
  * Both count only from this computer (route `local`), or from Tailscale too while `tailscale` is on: never from the
- * Wi-Fi, AppuBot Connect or an AppuBot Cloud computer's public port. None of it runs on an AppuBot Cloud computer.
+ * Wi-Fi, Zuby Agent Connect or an Zuby Agent Cloud computer's public port. None of it runs on an Zuby Agent Cloud computer.
  */
 import { rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -53,7 +53,7 @@ export class OutsideApiService {
   private get accessPath(): string { return join(this.ctx.paths.dataDir, MCP_ACCESS_FILE); }
   private get url(): string { return `http://127.0.0.1:${this.ctx.gateway.port}`; }
   private assertHere(): void {
-    if (this.ctx.deps.cloud) throw new RpcError('unavailable', 'Not on an AppuBot computer.');
+    if (this.ctx.deps.cloud) throw new RpcError('unavailable', 'Not on an Zuby Agent computer.');
   }
 
   /** At launch, once the gateway listens: keys of bots gone are dropped, and the MCP access names this run's port. */

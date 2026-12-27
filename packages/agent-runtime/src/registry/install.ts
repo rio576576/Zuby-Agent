@@ -82,7 +82,7 @@ export function npmBin(prefix: string, name: string, id: string, platform: strin
   return existsSync(file) ? file : undefined;
 }
 
-/** The script behind that command, for running it with a Node of AppuBot's own (no shim, no Node on PATH needed). */
+/** The script behind that command, for running it with a Node of Zuby Agent's own (no shim, no Node on PATH needed). */
 export function npmBinScript(prefix: string, name: string, id: string, platform: string = process.platform): string | undefined {
   const entry = npmBinEntry(prefix, name, id, platform);
   if (!entry) return undefined;
@@ -185,7 +185,7 @@ export class RegistryInstaller {
   }
 
   /**
-   * The npm or uv to install with: the machine's own, else AppuBot's own Node.js or uv (downloaded once). Throws
+   * The npm or uv to install with: the machine's own, else Zuby Agent's own Node.js or uv (downloaded once). Throws
    * `needsTool` when there is neither.
    */
   private async tool(entry: RegistryEntry, kind: 'npx' | 'uvx'): Promise<{ command: string; argsFirst: string[]; pathFirst: string[]; node?: string }> {
@@ -195,7 +195,7 @@ export class RegistryInstaller {
     const runtime: RuntimeKind = kind === 'npx' ? 'node' : 'uv';
     try {
       const r = await ensureRuntime(runtime, { dir: this.o.runtimesDir, fetch: this.fetchFn, platform: this.platform, ...(this.o.arch ? { arch: this.o.arch } : {}), ...(this.o.runtimes?.[runtime] ? { release: this.o.runtimes[runtime] } : {}) });
-      this.o.log?.info(`acp registry: using AppuBot's own ${runtime} ${r.version} for ${entry.id}`);
+      this.o.log?.info(`acp registry: using Zuby Agent's own ${runtime} ${r.version} for ${entry.id}`);
       return kind === 'npx'
         ? { command: r.node!, argsFirst: [r.npmCli!], pathFirst: [r.binDir], node: r.node! }
         : { command: r.uv!, argsFirst: [], pathFirst: [r.binDir] };
@@ -214,7 +214,7 @@ export class RegistryInstaller {
    * Install an `npx` entry's npm package or a `uvx` entry's Python package at its pinned version into the agent's own
    * folder (`npm install --global --prefix …`, `uv tool install` with its tool and bin folders there), once; returns
    * how it starts. Installed in place (a venv's scripts name their own absolute path), its folder removed when the
-   * install fails, and reused only once it finished. With AppuBot's own Node.js, the agent's script runs on it.
+   * install fails, and reused only once it finished. With Zuby Agent's own Node.js, the agent's script runs on it.
    */
   private async installPackage(entry: RegistryEntry, kind: 'npx' | 'uvx', spec: string): Promise<{ command: string; args: string[] }> {
     const dir = join(this.o.agentsDir, entry.id, entry.version);

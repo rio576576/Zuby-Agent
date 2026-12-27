@@ -1,4 +1,4 @@
-// The work trail's rules, after MonoCode's transcriptActivity.test.ts (MIT, Copyright (c) 2026 Nick), on AppuBot's parts.
+// The work trail's rules, after MonoCode's transcriptActivity.test.ts (MIT, Copyright (c) 2026 Nick), on Zuby Agent's parts.
 import { describe, expect, it } from 'vitest';
 import type { Part } from '@appubot/protocol';
 import { bridgeTool, type ToolCallPart } from './toolText';
@@ -150,7 +150,7 @@ describe('summary line', () => {
     expect(workSummaryLine(steps([shell('rg -n theme src')]))).toBe('Searched files');
   });
 
-  it('names AppuBot’s own kinds of work', () => {
+  it('names Zuby Agent’s own kinds of work', () => {
     const click = tool('computer', { title: 'Click', computer: { action: { type: 'click', app: 'Numbers', pid: 1 } } });
     const open = tool('computer', { title: 'Open app', computer: { action: { type: 'open_app', app: 'Numbers' } } });
     expect(workSummaryLine(steps([open, click]))).toBe('Used Numbers');
@@ -219,7 +219,7 @@ describe('words', () => {
     expect(proseSummary('```ts\ncode\n```\n\n- the list item')).toBe('the list item');
   });
 
-  it('names AppuBot’s own tools in words', () => {
+  it('names Zuby Agent’s own tools in words', () => {
     expect(bridgeTool('mcp__appubot__apps_execute')).toBe('apps_execute');
     expect(bridgeTool('appubot_apps_execute')).toBe('apps_execute');
     expect(bridgeTool('Read a.ts')).toBeUndefined();

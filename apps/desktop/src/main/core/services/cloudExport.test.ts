@@ -49,7 +49,7 @@ beforeAll(async () => {
     paths: { dataDir, botsRoot, filesDir: join(dataDir, 'files'), logsDir: join(dataDir, 'logs'), bridgePath: '/nonexistent/bridge.mjs' },
     runtime: (hooks) => new FakeRuntime(hooks),
     openExternal: () => undefined, openTerminal: () => undefined, nativeNotify: () => undefined,
-    version: '0.0.0-test', hostName: 'AppuBot Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
+    version: '0.0.0-test', hostName: 'Zuby Agent Cloud', log: silentLogger, validate: true, port: 0, quiet: true,
     computerBackends: () => [], helperTransport: () => null,
     cloud: { publicUrl: 'https://ab12cd34ef.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 },
   });
@@ -101,8 +101,8 @@ describe('the cloud export', () => {
       execFileSync('unzip', ['-tqq', rec.storedPath]);
       const names = listing(rec.storedPath);
       expect(names).toContain('README.txt');
-      expect(names.some((n) => /^AppuBot\/[^/]+\/MEMORY\.md$/.test(n))).toBe(true);
-      expect(names.some((n) => /^AppuBot\/[^/]+\/outbox\/report\.txt$/.test(n))).toBe(true);
+      expect(names.some((n) => /^Zuby Agent\/[^/]+\/MEMORY\.md$/.test(n))).toBe(true);
+      expect(names.some((n) => /^Zuby Agent\/[^/]+\/outbox\/report\.txt$/.test(n))).toBe(true);
       expect(names.some((n) => n.includes('node_modules'))).toBe(false);
       expect(names.some((n) => n.includes('outbox-link'))).toBe(false);
       expect(names).toContain('appubot-data/channels.json');

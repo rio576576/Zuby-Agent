@@ -272,7 +272,7 @@
     "kind": "service",
     "name": "Agent Client Protocol",
     "url": "https://agentclientprotocol.com",
-    "used": "How AppuBot talks to every agent, and the registry behind More agents."
+    "used": "How Zuby Agent talks to every agent, and the registry behind More agents."
   },
   {
     "kind": "service",
@@ -292,7 +292,7 @@
     "kind": "service",
     "name": "noVNC",
     "url": "https://github.com/novnc/noVNC",
-    "used": "Showing your AppuBot computer's screen in the app."
+    "used": "Showing your Zuby Agent computer's screen in the app."
   },
   {
     "kind": "service",

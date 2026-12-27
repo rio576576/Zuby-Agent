@@ -125,7 +125,7 @@ describe('a person’s own servers', () => {
   const room = roomIdForPublicKey(createIdentity().edPublic);
   const key = toBase64Url(createIdentity().xPublic);
 
-  it('a server is an entry of the list with its own part, beside the computers AppuBot hosts', () => {
+  it('a server is an entry of the list with its own part, beside the computers Zuby Agent hosts', () => {
     const o = CloudOverviewSchema.parse({ account, computer, teams: [], computers: [extra, own], servers: { slots: 2, used: 1 } });
     expect(o.computers).toEqual([extra, own]);
     expect(o.servers).toEqual({ slots: 2, used: 1 });

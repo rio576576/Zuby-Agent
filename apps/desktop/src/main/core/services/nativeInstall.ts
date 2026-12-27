@@ -1,7 +1,7 @@
 /**
  * Installing an agent's own program by itself, on a person's computer, with nothing else needed there: no Node, no
  * npm, no Homebrew, no terminal. Codex, GitHub Copilot and OpenCode publish their native programs as one npm package
- * per platform (a tarball holding the program, no JavaScript to run), so AppuBot reads the right one's record from the npm registry, downloads
+ * per platform (a tarball holding the program, no JavaScript to run), so Zuby Agent reads the right one's record from the npm registry, downloads
  * the tarball, checks it against the registry's sha512, unpacks it with the system's `tar` into
  * `<dir>/<version>/` and links it as `~/.local/bin/<command>`, one of the places the runtime looks for agents after
  * the person's own PATH. An agent the person installed themselves is found first and nothing here runs.
@@ -33,7 +33,7 @@ const META_TIMEOUT_MS = 30_000;
 const DOWNLOAD_TIMEOUT_MS = 20 * 60_000;
 const INSTALLED_MARK = '.installed';
 
-/** The agents AppuBot can download by themselves. */
+/** The agents Zuby Agent can download by themselves. */
 export type NativeAgent = 'codex' | 'copilot' | 'opencode';
 export const NATIVE_AGENTS: readonly NativeAgent[] = ['codex', 'copilot', 'opencode'];
 
@@ -297,7 +297,7 @@ export function removeNativeAgent(agent: NativeAgent, dir: string, home: string,
 
 /**
  * How a person's own computer gets an agent installed from its row's Install:
- * - `download`: AppuBot downloads its maker's native program itself (`installNativeAgent`): Codex, Copilot and
+ * - `download`: Zuby Agent downloads its maker's native program itself (`installNativeAgent`): Codex, Copilot and
  *   OpenCode, on every platform their makers build for;
  * - `installer`: a built-in's maker's own native installer, run in the background with no window (Claude Code's,
  *   Cursor's and Grok's: `irm … | iex` on Windows, `curl … | bash` elsewhere, `quietInstall`);
@@ -318,7 +318,7 @@ export interface InstallRouteOptions {
   home: string;
   /** npm is on this computer's PATH */
   npm: boolean;
-  /** one of AppuBot's own agents (an added agent's install line is the person's, shown in a terminal) */
+  /** one of Zuby Agent's own agents (an added agent's install line is the person's, shown in a terminal) */
   builtin: boolean;
 }
 

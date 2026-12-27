@@ -11,7 +11,7 @@ type StorageHandlers = Pick<Handlers, 'storage.summary' | 'storage.clean' | 'sto
 
 const PATHS: Record<StoragePartId, string> = {
   files: '/Users/you/Library/Application Support/AppuBot/files',
-  logs: '/Users/you/Library/Logs/AppuBot',
+  logs: '/Users/you/Library/Logs/Zuby Agent',
   voice: '/Users/you/Library/Application Support/AppuBot/voice-models',
   agents: '/Users/you/Library/Application Support/AppuBot/agents',
 };

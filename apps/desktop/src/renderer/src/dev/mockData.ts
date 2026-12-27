@@ -77,7 +77,7 @@ export interface MockOptions {
   updateRequired: boolean;
   /** `?update=downloading|ready`: the app's own update on its way or downloaded (the sidebar's update row) */
   updateState?: 'downloading' | 'ready';
-  /** `?gift=1|signedout|on|over`: AppuBot's launch gift card (the free Claude day) */
+  /** `?gift=1|signedout|on|over`: Zuby Agent's launch gift card (the free Claude day) */
   gift?: 'offer' | 'signedout' | 'on' | 'over';
   /**
    * `?computer=on-screen|background|waiting`: Appu is using the computer in its main thread, with its window in front,
@@ -123,7 +123,7 @@ export interface MockOptions {
   held?: 'on' | 'wait';
   /**
    * `?agents=signin`: a fresh Windows PC's Agents page: Claude Code installed but signed out (its logins as the runtime
-   * lists them, the subscription first), Codex not installed (AppuBot downloads it itself); `?agents=installing`: Codex
+   * lists them, the subscription first), Codex not installed (Zuby Agent downloads it itself); `?agents=installing`: Codex
    * being installed
    */
   agents?: 'signin' | 'installing';
@@ -352,7 +352,7 @@ const providers: Provider[] = [
     icon: 'github', builtin: true, enabled: true, installHint: 'npm i -g @github/copilot', installed: true, authStatus: 'authenticated',
     authMethods: [], capabilities: NO_CAPS, version: '1.0.68',
     auth: { state: 'logged_in', account: '@sarthak', plan: 'GitHub CLI', checkedAt: T0 }, canLogOut: false, keysSaved: [],
-    // installed some way AppuBot can't update
+    // installed some way Zuby Agent can't update
     latestVersion: '1.0.71', updateAvailable: true, update: { current: '1.0.68', checkedAt: T0, running: false },
   },
   {
@@ -487,7 +487,7 @@ export const computerStatus: ComputerStatus = {
   // starts with neither (`&perms=granted`: both)
   permissions: mockPermissions(),
   screen: { width: 1512, height: 982, scale: 2 }, busy: false, paused: false, liveView: true, background: true,
-  // `?botscreens=1`: your AppuBot computer with bots' own screens (Appu working on its own, Ledger's asleep)
+  // `?botscreens=1`: your Zuby Agent computer with bots' own screens (Appu working on its own, Ledger's asleep)
   ...(new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('botscreens') === '1' ? {
     onScreenOnly: true, background: false,
     screens: [{ botId: IDS.appu, state: 'on' as const, busy: true, activeThreadId: IDS.main }, { botId: IDS.ledger, state: 'asleep' as const, busy: false }],
@@ -505,7 +505,7 @@ const system: SystemInfo = {
   rosterFolders: true,
   messageSearch: true,
   version: '0.1.0', hostName: HOST_NAME, platform: 'darwin', arch: 'arm64', homeDir: '/Users/sarthak',
-  dataDir: '/Users/sarthak/Library/Application Support/AppuBot',
+  dataDir: '/Users/sarthak/Library/Application Support/Zuby Agent',
   tailscale: { installed: true, running: true, ips: [TS_IP], dnsName: TS_DNS, tailnet: 'tail1234.ts.net', loginName: 'sarthak@github' },
   gateway: {
     port: PORT, hosts: [TS_IP, TS_DNS, LAN_IP],
@@ -688,7 +688,7 @@ export function buildSeed(opts: MockOptions): Seed {
       pendingPermissions: opts.approval ? [permissionRequest(opts.purchase, opts.thread === 'report')] : [],
       computer,
       settings,
-      system: { ...system, uptimeSec: system.uptimeSec, ...(opts.updateRequired ? { update: { state: 'up-to-date' as const, checkedAt: Date.now(), required: { message: 'This version of AppuBot has stopped working. Update to keep using it.' } } } : {}), ...(opts.updateState ? { update: { state: opts.updateState, version: '2026.1118.1', ...(opts.updateState === 'downloading' ? { percent: 42 } : {}) } } : {}), ...(opts.gift ? { promo: { id: 'free-claude-day', model: 'claude-haiku-5-5', endsAt: Date.now() + 21 * 3_600_000, state: opts.gift === 'on' ? 'on' as const : opts.gift === 'over' ? 'over' as const : 'offer' as const, signedIn: opts.gift !== 'signedout', ...(opts.gift === 'over' ? { why: 'ended' as const } : {}) } } : {}) },
+      system: { ...system, uptimeSec: system.uptimeSec, ...(opts.updateRequired ? { update: { state: 'up-to-date' as const, checkedAt: Date.now(), required: { message: 'This version of Zuby Agent has stopped working. Update to keep using it.' } } } : {}), ...(opts.updateState ? { update: { state: opts.updateState, version: '2026.1118.1', ...(opts.updateState === 'downloading' ? { percent: 42 } : {}) } } : {}), ...(opts.gift ? { promo: { id: 'free-claude-day', model: 'claude-haiku-5-5', endsAt: Date.now() + 21 * 3_600_000, state: opts.gift === 'on' ? 'on' as const : opts.gift === 'over' ? 'over' as const : 'offer' as const, signedIn: opts.gift !== 'signedout', ...(opts.gift === 'over' ? { why: 'ended' as const } : {}) } } : {}) },
       devices: devices.map((d) => ({ ...d })),
       // `?planning=empty|loading|error`: Planning with no routines, still reading them, or unable to
       routines: planningState() ? [] : routines.map((r) => ({ ...r })),

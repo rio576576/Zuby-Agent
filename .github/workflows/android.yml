@@ -86,7 +86,7 @@ jobs:
           cp .github/scripts/play.mjs "$RUNNER_TEMP/scripts/"
       - uses: actions/checkout@v7
         with:
-          repository: sarthakguptadev/appubot-source
+          repository:     rio576576/Zuby Agent-source
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           # the app and its packages: this repository's code, the source's public/ submodule
@@ -105,11 +105,11 @@ jobs:
             app.expo.android.versionCode = Number(process.env.CODE);
             fs.writeFileSync(file, JSON.stringify(app, null, 2) + "\n");
           '
-          git -c user.name=AppuBot -c user.email=build@appubot.invalid commit -q -m "Android version code $code" apps/mobile/app.json
+          git -c user.name=Zuby Agent -c user.email=build@appubot.invalid commit -q -m "Android version code $code" apps/mobile/app.json
           version=$(node -p "require('./apps/mobile/app.json').expo.version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          echo "AppuBot for Android $version ($code)"
+          echo "Zuby Agent for Android $version ($code)"
       # Play refuses a key that isn't invited, a track it hasn't got and a version code it has seen: say so before the build
       - if: inputs.upload && vars.PLAY_WIF_PROVIDER != ''
         id: google

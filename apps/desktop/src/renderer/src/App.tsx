@@ -55,7 +55,7 @@ export default function App() {
     if (to === 'settings') { if (ready()) openSettingsHere((id as SettingsSection | 'cloud' | undefined) ?? 'general'); }
     // a workflow, an app or a Marketplace item asked for mid-setup opens once setup is done
     else if (to === 'workflow') { if (id) followWhenReady(ready, () => openWorkflow(id, step)); }
-    // Open in AppuBot on an app's page at appu.bot: the Marketplace's Apps with that app open, adding it (a link that
+    // Open in Zuby Agent on an app's page at appu.bot: the Marketplace's Apps with that app open, adding it (a link that
     // launched the app waits until the window is on its computer)
     else if (to === 'apps') whenPlaced(() => followWhenReady(ready, () => openMarketApps({ slug: id || undefined, add: true })));
     // Add on a bot's or a skill's page at appu.bot: the Marketplace with it open, added only by its Add
@@ -92,7 +92,7 @@ export default function App() {
   useEffect(() => (hydrated && !isSideView() ? watchAttention() : undefined), [hydrated]);
   useEffect(() => (hydrated && !isSideView() ? watchAddedComputer() : undefined), [hydrated]);
   // typing or clicking here tells main the app is in use, so a downloaded update doesn't restart it under someone
-  // working on an AppuBot computer (this Mac's gateway only hears of work done on this Mac); at most every 20 s
+  // working on an Zuby Agent computer (this Mac's gateway only hears of work done on this Mac); at most every 20 s
   useEffect(() => {
     const used = native().usedApp;
     if (!used) return undefined;

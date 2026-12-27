@@ -320,9 +320,9 @@ export const Maximize2 = createIcon(lucide.Maximize2, 'Maximize2');
 export const MonitorUp = createIcon(lucide.MonitorUp, 'MonitorUp');
 export const MonitorSmartphone = createIcon(lucide.MonitorSmartphone, 'MonitorSmartphone');
 export const Smartphone = createIcon(lucide.Smartphone, 'Smartphone');
-/** AppuBot Cloud: the managed computer (features/cloud) */
+/** Zuby Agent Cloud: the managed computer (features/cloud) */
 export const Cloud = createIcon(lucide.Cloud, 'Cloud');
-/** A person's own server running AppuBot (features/cloud) */
+/** A person's own server running Zuby Agent (features/cloud) */
 export const Server = createIcon(lucide.Server, 'Server');
 export const Minus = createIcon(lucide.Minus, 'Minus');
 export const Users = createIcon(lucide.Users, 'Users');

@@ -1,5 +1,5 @@
 /**
- * Putting a downloaded update on: AppuBot restarts into it. Shared by Settings › About and the sidebar's update row.
+ * Putting a downloaded update on: Zuby Agent restarts into it. Shared by Settings › About and the sidebar's update row.
  * The update is this app's own, so every call goes to this Mac's gateway, whichever computer is on screen.
  */
 import { confirm } from '../../lib/actions';

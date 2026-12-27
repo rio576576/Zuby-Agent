@@ -13,7 +13,7 @@ import { SettingRow, SettingsGroup } from '../settings/sections/shared';
 import { busyKey, fixStart, loadBackups, repairComputer, useCloud } from './cloudAccount';
 
 /*
- * Fix your computer (plan §6.9, D34): Update, Recover and Reset for the person's AppuBot computer (a team's for its
+ * Fix your computer (plan §6.9, D34): Update, Recover and Reset for the person's Zuby Agent computer (a team's for its
  * admins), each with what it keeps and one note, a confirmation (Reset: pick a saved copy and type "reset"), and
  * the repair's progress and result as the backend reports it (`computer.repair`, read every few seconds while it runs).
  * A computer on the newest version shows "Up to date · version N" in Update's place.

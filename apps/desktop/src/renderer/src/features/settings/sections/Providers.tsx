@@ -254,7 +254,7 @@ export function ProvidersSection() {
   const t = useT();
   const every = useStore((s) => s.providers);
   const brain = useBrainCloud();
-  // on the new cloud AppuBot AI has its own row (its old profile of Claude Code has nothing to sign in to), and OpenCode one once a key is saved for it (Add has it until then)
+  // on the new cloud Zuby Agent AI has its own row (its old profile of Claude Code has nothing to sign in to), and OpenCode one once a key is saved for it (Add has it until then)
   const providers = useMemo(() => (brain ? every.filter(offeredInCloud) : every), [every, brain]);
   const [refreshing, setRefreshing] = useState(false);
   const [checking, setChecking] = useState(false);

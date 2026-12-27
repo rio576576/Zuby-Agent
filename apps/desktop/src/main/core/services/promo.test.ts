@@ -2,7 +2,7 @@
  * The free Claude day on a person's own computer (`services/promo.ts`) against a fake backend: nothing without a day,
  * the offer and "Not now", Start needing the sign-in, Start getting the day's token (kept 0600, never on the wire),
  * installing Claude Code in the background where it is missing, the gift's agent offered (shown only as "Claude"
- * under "AppuBot Launch Gift") with no bot moved by itself, the person's own picks remembered, and the end (its time, a day closed early, the account's fair-use limit) putting each back
+ * under "Zuby Agent Launch Gift") with no bot moved by itself, the person's own picks remembered, and the end (its time, a day closed early, the account's fair-use limit) putting each back
  * on what it used, with a bot made during the day on the agent for new bots; and nothing of it on a cloud computer.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -120,9 +120,9 @@ describe('the free Claude day on a Mac', () => {
     expect(JSON.stringify(s.system.info())).not.toContain('cp_day_token');
     expect(w.runtime.hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toMatchObject({ ANTHROPIC_BASE_URL: 'https://cloud.test/v1/ai', ANTHROPIC_AUTH_TOKEN: 'cp_day_token', ANTHROPIC_MODEL: MODEL });
     const gift = s.providers.list().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)!;
-    // "Claude" under the profile "AppuBot Launch Gift"; its one model is "Claude" too, and no alias of Claude Code's runs another
-    expect(gift).toMatchObject({ name: 'Claude', authStatus: 'authenticated', auth: { account: 'AppuBot Launch Gift' }, profile: { of: 'claude-code', name: 'AppuBot Launch Gift', source: 'credit' } });
-    expect(agentDisplayName(gift, s.providers.list())).toBe('Claude · AppuBot Launch Gift');
+    // "Claude" under the profile "Zuby Agent Launch Gift"; its one model is "Claude" too, and no alias of Claude Code's runs another
+    expect(gift).toMatchObject({ name: 'Claude', authStatus: 'authenticated', auth: { account: 'Zuby Agent Launch Gift' }, profile: { of: 'claude-code', name: 'Zuby Agent Launch Gift', source: 'credit' } });
+    expect(agentDisplayName(gift, s.providers.list())).toBe('Claude · Zuby Agent Launch Gift');
     expect(w.runtime.getProviders().find((p) => p.id === APPUBOT_AI_PROVIDER_ID)!.oneModel).toEqual({ id: MODEL, name: 'Claude' });
     expect(w.runtime.hooks.secretEnv?.(APPUBOT_AI_PROVIDER_ID)).toMatchObject({ ANTHROPIC_DEFAULT_SONNET_MODEL: MODEL, ANTHROPIC_DEFAULT_OPUS_MODEL: MODEL, ANTHROPIC_DEFAULT_FABLE_MODEL: MODEL, CLAUDE_CODE_SUBAGENT_MODEL: MODEL });
     expect(JSON.stringify(gift)).not.toMatch(/haiku/i);
@@ -215,7 +215,7 @@ describe('the free Claude day on a Mac', () => {
     expect(promoOf(closed)).toMatchObject({ state: 'over', why: 'ended' });
     expect(closed.core.services.bots.list().some((b) => b.providerId === APPUBOT_AI_PROVIDER_ID)).toBe(false);
 
-    // AppuBot closed over the day's end: the next launch puts everything back before anything else
+    // Zuby Agent closed over the day's end: the next launch puts everything back before anything else
     const late = make();
     await late.core.start();
     await late.core.services.promo.check();
@@ -295,8 +295,8 @@ describe('the free Claude day on a Mac', () => {
   });
 });
 
-describe('on an AppuBot Cloud computer', () => {
-  it('there is no free day to start: its plan’s AppuBot AI is paid by the day without it', async () => {
+describe('on an Zuby Agent Cloud computer', () => {
+  it('there is no free day to start: its plan’s Zuby Agent AI is paid by the day without it', async () => {
     const w = make({ cloud: { publicUrl: 'https://abc.agent37.app', controlToken: 'ctl', backendUrl: 'https://cloud.test', backendToken: 'bk', maxLiveSessions: 3 } });
     await w.core.start();
     await w.core.services.promo.check().catch(() => undefined);

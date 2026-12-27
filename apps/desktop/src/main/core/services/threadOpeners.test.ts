@@ -1,6 +1,6 @@
 /**
  * A thread never sits empty (`ChatService.openThread`): the bot opens a new one itself with a short line, in a quiet
- * turn of AppuBot's own; a bot nobody has talked to sets itself up instead; a thread nobody has written in yet is the
+ * turn of Zuby Agent's own; a bot nobody has talked to sets itself up instead; a thread nobody has written in yet is the
  * new thread already.
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -60,7 +60,7 @@ describe('a new thread is opened by its bot', () => {
     expect(said).toHaveLength(1);
     expect(said[0]).toMatchObject({ role: 'agent', via: 'system', status: 'complete' });
     expect(texts(said[0]!)).toBe('Morning! Want me to check the inbox?');
-    // its prompt is AppuBot's own, never stored: one short line, no tools, no setup questions
+    // its prompt is Zuby Agent's own, never stored: one short line, no tools, no setup questions
     const opener = promptsOf().find((p) => p.includes('Open the thread yourself'))!;
     expect(opener).toContain(`as ${bot.name}`);
     expect(opener).toContain('Use no tools');

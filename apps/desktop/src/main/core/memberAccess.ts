@@ -1,5 +1,5 @@
 /**
- * Whose bots a person reaches on a team's AppuBot Cloud computer (§6.11). A bot belongs to the team member whose
+ * Whose bots a person reaches on a team's Zuby Agent Cloud computer (§6.11). A bot belongs to the team member whose
  * device made it (`Bot.memberId`) and runs on that person's logins, keys, Vault and connected apps, so only that
  * person's devices may chat with it, read its chats or change it. Its owner may share it (`Bot.shared`): then every
  * member may chat with it and read its chats, and it still runs on its owner's logins and apps, never the caller's;

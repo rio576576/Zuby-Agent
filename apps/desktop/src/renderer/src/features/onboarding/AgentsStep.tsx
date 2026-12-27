@@ -21,11 +21,11 @@ const HINTS: Record<string, () => string> = {
 };
 /**
  * always shown; the others once they are on this computer (or behind "More agents"). OpenCode leads: it needs no
- * account, AppuBot installs it by itself (core `freeAgent.ts`) and a new setup starts on it
+ * account, Zuby Agent installs it by itself (core `freeAgent.ts`) and a new setup starts on it
  */
 const MAIN = ['opencode', 'claude-code', 'codex'];
 
-/** it can run a bot now: signed in, or installed with a login AppuBot can't check */
+/** it can run a bot now: signed in, or installed with a login Zuby Agent can't check */
 const usable = (p: Provider): boolean => {
   const k = providerLogin(p).kind;
   return k === 'logged_in' || k === 'unknown';

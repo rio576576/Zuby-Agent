@@ -13,7 +13,7 @@ interface Seen { index?: number; token: string; role?: string; label?: string; p
 const LINE_PX = 120;
 
 /**
- * One app window as AppuBot knows it on Windows: where its elements were at the bot's last look, and which kinds of
+ * One app window as Zuby Agent knows it on Windows: where its elements were at the bot's last look, and which kinds of
  * input it refused in the background. A step whose point lands on a button or a scrolling list goes straight to that
  * element through UI Automation (a few ms, no pointer, no focus), where a pixel makes Cua search the whole window
  * again first (as long as a look: a second in a window of 200 controls).
@@ -137,7 +137,7 @@ export class WindowsWindow {
   }
 }
 
-/** The windows AppuBot has looked at, by "pid:windowId" (the newest 64). */
+/** The windows Zuby Agent has looked at, by "pid:windowId" (the newest 64). */
 export class WindowsWindows {
   private windows = new Map<string, WindowsWindow>();
 

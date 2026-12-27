@@ -76,7 +76,7 @@ describe('StorageService', () => {
     expect(t.records().map((r) => r.id)).toEqual(['file_recent']);
   });
 
-  it("deletes only AppuBot's own logs older than logsDays", async () => {
+  it("deletes only Zuby Agent's own logs older than logsDays", async () => {
     const t = setup({ storage: { logsDays: 7 } });
     const old = t.log('2026-01-01', 10);
     const recent = t.log('2026-01-05', 2);

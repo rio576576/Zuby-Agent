@@ -15,7 +15,7 @@ import { Timestamp } from './entities';
 export const UsageRange = z.enum(['today', '7d', '30d', '90d', '1y']);
 export type UsageRange = z.infer<typeof UsageRange>;
 
-/** Everything the agents did on this computer, or only what AppuBot's bots did (requests run in a bot's folder). */
+/** Everything the agents did on this computer, or only what Zuby Agent's bots did (requests run in a bot's folder). */
 export const UsageScope = z.enum(['all', 'bots']);
 
 /**
@@ -78,7 +78,7 @@ export const UsageSummarySchema = z.object({
   from: Timestamp,
   to: Timestamp,
   totals: UsageTotalsSchema,
-  /** the part of it that ran in a bot's folder (the rest is the agents used outside AppuBot) */
+  /** the part of it that ran in a bot's folder (the rest is the agents used outside Zuby Agent) */
   byBots: z.object({ tokens: z.number().int().nonnegative(), costUsd: z.number().nonnegative() }),
   bucket: z.enum(['hour', 'day', 'week', 'month']),
   series: z.array(UsageBucketSchema),

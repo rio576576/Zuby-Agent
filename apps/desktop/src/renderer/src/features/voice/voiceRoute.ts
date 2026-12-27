@@ -1,5 +1,5 @@
 // Where voice's two halves run. With this Mac's own bots on screen, both run on this Mac, as they always did. With
-// another computer on screen (your AppuBot computer: it hears nothing, there's no room there for the speech models,
+// another computer on screen (your Zuby Agent computer: it hears nothing, there's no room there for the speech models,
 // and reads aloud once its voice is downloaded: `VoiceStatus.speaks`), this Mac's own speech model hears you (the
 // words go to the bot there as text, with the turn's recording), and the reply is read by that computer's voice
 // where it has one, else by this Mac's. So voice mode and dictation work there too (the owner's ask, 2026-11-12:

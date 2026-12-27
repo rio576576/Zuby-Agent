@@ -1,6 +1,6 @@
 /**
  * A question an agent asks with a tool of its own (OpenCode's `question`, ACP elicitation) reaches the chat as one of
- * AppuBot's cards and its answer goes back under the agent's field ids (`agentInput.ts`, `ChatService.onInput`); and a
+ * Zuby Agent's cards and its answer goes back under the agent's field ids (`agentInput.ts`, `ChatService.onInput`); and a
  * turn the agent itself ends as `cancelled` isn't one the user stopped.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';

@@ -349,7 +349,7 @@ export class CuaBackend implements ComputerBackend {
   private lastCall = 0;
 
   /**
-   * Windows and Linux: Cua draws a cursor overlay of its own there, beside the one AppuBot draws for the bot. It is
+   * Windows and Linux: Cua draws a cursor overlay of its own there, beside the one Zuby Agent draws for the bot. It is
    * hidden on this connection's implicit session (no session named: Cua uses that one), and again after a quiet spell,
    * since a new session shows it again. A refusal only means a second cursor, never a failed action.
    */

@@ -1,5 +1,5 @@
 /**
- * Pages kept of AppuBot computers (services/cloudPages.ts) and the size rule they share with the file copies
+ * Pages kept of Zuby Agent computers (services/cloudPages.ts) and the size rule they share with the file copies
  * (services/cloudFiles.ts): a hit, a miss, a check that finds the same page, a changed page, another account's copy,
  * and the least recently shown going first past a computer's cap.
  */

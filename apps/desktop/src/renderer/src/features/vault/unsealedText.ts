@@ -1,5 +1,5 @@
 /**
- * What a page says about an AppuBot computer whose Vault isn't encrypted (cloud-gateway `secretBox.ts`: it has no key
+ * What a page says about an Zuby Agent computer whose Vault isn't encrypted (cloud-gateway `secretBox.ts`: it has no key
  * of its own yet). "Update it" is only said while an update is there to take (`CloudComputer.fix.upToDate` false):
  * until 2026-11-15 no computer could make a key on its host whatever its version, and the pages told people on the
  * newest one to update all the same.

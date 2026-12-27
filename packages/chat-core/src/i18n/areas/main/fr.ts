@@ -147,7 +147,7 @@ export default {
   'telegram.routines.none': '{name} n’en a pas encore. Demandez-lui-en une, comme « chaque jour de semaine à 9 h, envoie-moi les actualités ».',
   'telegram.routines.pause': 'Suspendre',
   'telegram.routines.resume': 'Reprendre',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent va réessayer.',
   'telegram.error.tokenElsewhere': 'Ce bot Telegram est connecté à un autre ordinateur Zuby Agent. Déconnectez-le là-bas d’abord, puis connectez-le ici.',
   'telegram.error.noPublicUrl': 'En attente de l’adresse Zuby Agent Cloud de cet ordinateur.',

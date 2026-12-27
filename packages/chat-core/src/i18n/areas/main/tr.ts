@@ -147,7 +147,7 @@ export default {
   'telegram.routines.none': '{name} adlı botun henüz rutini yok. Ondan bir tane isteyin, örneğin “her hafta içi saat 9’da bana haberleri gönder”.',
   'telegram.routines.pause': 'Duraklat',
   'telegram.routines.resume': 'Sürdür',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent yeniden deneyecek.',
   'telegram.error.tokenElsewhere': 'Bu Telegram botu başka bir Zuby Agent bilgisayarına bağlı. Önce orada bağlantısını kesin, sonra burada bağlayın.',
   'telegram.error.noPublicUrl': 'Bu bilgisayarın Zuby Agent Cloud adresi bekleniyor.',
@@ -615,7 +615,7 @@ export default {
   'main.github.noKeygen': 'Bu bilgisayarda ssh-keygen kurulu değil, bu yüzden SSH anahtarı oluşturulamıyor.',
   'main.github.sshDir': '~/.ssh oluşturulamadı: {error}',
   'main.github.keyFailed': 'SSH anahtarı oluşturulamadı: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect şu anda dolu. Denemeye devam edecek.',
   'main.connect.relayBusy': 'Zuby Agent Connect şu anda meşgul. Denemeye devam edecek.',
   'main.connect.rateLimited': 'Zuby Agent Connect bu bilgisayardan yavaşlamasını istedi. Kısa süre sonra yeniden deneyecek.',
@@ -664,7 +664,7 @@ export default {
   'main.deviceLogin.noToken': '{name} bir belirteç yazdırmadı. Oturum açmayı yeniden başlatın.',
   'main.deviceLogin.tokenRefused': '{name} belirteci kabul etmedi.',
   'main.deviceLogin.keepFailed': 'Belirteç saklanamadı: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'Önce Zuby Agent’ta oturum açın.',
   'main.cloudAccount.manageElsewhere': 'Zuby Agent hesabınızı telefonunuzdaki veya bilgisayarınızdaki Zuby Agent’tan yönetin.',
   'main.cloudAccount.signInFailed': 'Zuby Agent’ta oturum açma tamamlanmadı: {error}',
@@ -684,7 +684,7 @@ export default {
   'main.authReturn.notThisSignIn': 'Bu adres bu oturum açmaya ait değil. Yeniden başlatın ve son sayfanın kaldığı adresi yapıştırın.',
   'main.authReturn.refused': 'Ajan bu oturum açmayı kabul etmedi ({status}). Yeniden başlatın.',
   'main.authReturn.ended': 'Oturum açma burada zaten sona ermişti. Yeniden başlatın.',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Bir Zuby Agent bilgisayarı dosyalarını bu şekilde paylaşmaz.',
   'main.macLink.loopback': 'Bu bilgisayar yalnızca kendine yanıt verecek şekilde ayarlı (Ayarlar › Cihazlar), bu yüzden dosyalarına başka hiçbir şey ulaşamaz.',
   'main.macLink.connectOff': 'Bu bilgisayarda Zuby Agent Connect kapalı (Ayarlar › Cihazlar). Zuby Agent bilgisayarınızın bu dosyalara ulaşabilmesi için açın.',

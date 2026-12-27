@@ -34,8 +34,8 @@ describe('a failed turn, as something to act on', () => {
   });
 
   it('a turn the plan has no AI for asks for a plan, whatever its words', () => {
-    for (const error of ['Join a plan to use AppuBot AI.', 'This bot’s agent comes with a paid plan.', undefined]) {
-      expect(turnFailure(error, { botName: 'Olive', agentName: 'AppuBot AI', asked: true, stopReason: 'plan_required' })).toMatchObject({ kind: 'plan', title: 'Join a plan to chat with Olive', body: '', detail: '', fixes: ['plans', 'model'] });
+    for (const error of ['Join a plan to use Zuby Agent AI.', 'This bot’s agent comes with a paid plan.', undefined]) {
+      expect(turnFailure(error, { botName: 'Olive', agentName: 'Zuby Agent AI', asked: true, stopReason: 'plan_required' })).toMatchObject({ kind: 'plan', title: 'Join a plan to chat with Olive', body: '', detail: '', fixes: ['plans', 'model'] });
     }
     expect(turnFailure('fetch failed', { botName: 'Olive', stopReason: 'end_turn' }).kind).toBe('network');
   });

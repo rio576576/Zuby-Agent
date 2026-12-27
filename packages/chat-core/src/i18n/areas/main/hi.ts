@@ -147,7 +147,7 @@ export default {
   'telegram.routines.none': '{name} का अभी कोई रूटीन नहीं है। इससे एक माँगें, जैसे “हर कार्यदिवस 9 बजे मुझे ख़बरें भेजो”।',
   'telegram.routines.pause': 'रोकें',
   'telegram.routines.resume': 'फिर शुरू करें',
-  // Telegram: AppuBot's own replies
+  // Telegram: Zuby Agent's own replies
   'telegram.error.tryAgain': '{error} Zuby Agent फिर कोशिश करेगा।',
   'telegram.error.tokenElsewhere': 'यह Telegram बॉट किसी दूसरे Zuby Agent कंप्यूटर से जुड़ा है। पहले वहाँ इसे डिस्कनेक्ट करें, फिर यहाँ कनेक्ट करें।',
   'telegram.error.noPublicUrl': 'इस कंप्यूटर के Zuby Agent Cloud पते का इंतज़ार है।',
@@ -615,7 +615,7 @@ export default {
   'main.github.noKeygen': 'इस कंप्यूटर पर ssh-keygen इंस्टॉल नहीं है, इसलिए SSH कुंजी नहीं बन सकती।',
   'main.github.sshDir': '~/.ssh नहीं बन सका: {error}',
   'main.github.keyFailed': 'SSH कुंजी नहीं बन सकी: {error}',
-  // AppuBot Connect
+  // Zuby Agent Connect
   'main.connect.relayFull': 'Zuby Agent Connect अभी भरा हुआ है। यह कोशिश करता रहेगा।',
   'main.connect.relayBusy': 'Zuby Agent Connect अभी व्यस्त है। यह कोशिश करता रहेगा।',
   'main.connect.rateLimited': 'Zuby Agent Connect ने इस कंप्यूटर से धीमा होने को कहा। यह जल्द ही फिर कोशिश करेगा।',
@@ -664,7 +664,7 @@ export default {
   'main.deviceLogin.noToken': '{name} ने कोई टोकन नहीं दिया। लॉगिन फिर से शुरू करें।',
   'main.deviceLogin.tokenRefused': '{name} ने टोकन स्वीकार नहीं किया।',
   'main.deviceLogin.keepFailed': 'टोकन सेव नहीं हो सका: {error}',
-  // AppuBot account and cloud computers
+  // Zuby Agent account and cloud computers
   'main.cloudAccount.signInFirst': 'पहले Zuby Agent में साइन इन करें।',
   'main.cloudAccount.manageElsewhere': 'अपना Zuby Agent खाता अपने फ़ोन या कंप्यूटर पर Zuby Agent से मैनेज करें।',
   'main.cloudAccount.signInFailed': 'Zuby Agent में साइन इन पूरा नहीं हुआ: {error}',
@@ -684,7 +684,7 @@ export default {
   'main.authReturn.notThisSignIn': 'यह पता इस साइन-इन का नहीं है। इसे फिर से शुरू करें और इसका आखिरी पेज जिस पते पर खत्म हुआ, वह पेस्ट करें।',
   'main.authReturn.refused': 'एजेंट ने यह साइन-इन स्वीकार नहीं किया ({status})। इसे फिर से शुरू करें।',
   'main.authReturn.ended': 'यह साइन-इन यहाँ पहले ही खत्म हो चुका था। इसे फिर से शुरू करें।',
-  // folders lent to your AppuBot computer
+  // folders lent to your Zuby Agent computer
   'main.macLink.cloudNoLend': 'Zuby Agent कंप्यूटर इस तरह अपनी फ़ाइलें नहीं देता।',
   'main.macLink.loopback': 'यह कंप्यूटर सिर्फ़ खुद को जवाब देने के लिए सेट है (सेटिंग्स › डिवाइस), इसलिए कोई और इसकी फ़ाइलों तक नहीं पहुँच सकता।',
   'main.macLink.connectOff': 'इस कंप्यूटर पर Zuby Agent Connect बंद है (सेटिंग्स › डिवाइस)। इसे चालू करें ताकि आपका Zuby Agent कंप्यूटर इन फ़ाइलों तक पहुँच सके।',

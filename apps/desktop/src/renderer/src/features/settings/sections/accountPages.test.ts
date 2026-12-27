@@ -20,7 +20,7 @@ vi.mock('../../cloud/cloudAccount', async (orig) => {
 
 const STATES: MockCloudState[] = ['signed-out', 'no-plan', 'sold-out', 'provisioning', 'running', 'asleep', 'waking', 'on-hold', 'past-due', 'ending', 'scheduled', 'export-only', 'failed', 'suspended', 'team-admin', 'team-member', 'team-invite', 'personal-team'];
 // "cloud computer" only as a name ("your cloud computer"): the plan cards say the site's "…on a cloud computer"
-const GONE = /Awake this month|What woke it|Open desktop|Its bots|Show This|Refresh|AppuBot Cloud|(?:[Yy]our|[Tt]he|[Yy]our team’s) cloud computer|Cloud computer|Settings › Cloud/;
+const GONE = /Awake this month|What woke it|Open desktop|Its bots|Show This|Refresh|Zuby Agent Cloud|(?:[Yy]our|[Tt]he|[Yy]our team’s) cloud computer|Cloud computer|Settings › Cloud/;
 /** the page's words: no tags, no stylesheet (the plan cards carry the site's CSS) */
 const words = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
 
@@ -68,7 +68,7 @@ describe('account pages', async () => {
     const paid = raw.replace(/<[^>]+>/g, ' ');
     expect(paid).toContain('Your plans');
     expect(paid).toMatch(/My Cloud Computer\s+Pro\s+Active/);
-    expect(raw).not.toMatch(/alt="AppuBot"/); // a cloud tile on the person's own computer, not the app icon
+    expect(raw).not.toMatch(/alt="Zuby Agent"/); // a cloud tile on the person's own computer, not the app icon
     expect(paid).toContain('Acme');
     expect(paid).toContain('Change plan');
     expect(paid).toMatch(/\$49 \/ month/);
@@ -91,7 +91,7 @@ describe('account pages', async () => {
     expect(member).toContain('its admins handle the plan and billing');
     expect(member).toContain('Open Team');
     expect(member).not.toContain('Acme’s payments');
-    expect(member).toContain('Your own AppuBot computer');
+    expect(member).toContain('Your own Zuby Agent computer');
     expect(member).not.toContain('Most popular');
   });
 

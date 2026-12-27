@@ -14,7 +14,7 @@ import { Id, Timestamp } from './entities';
  * Apart from `Device` (`entities.ts`), which is a phone, a browser or an app that is signed in.
  */
 
-/** `stays`: a computer in AppuBot Cloud that keeps its disk. `server` and `laptop`: the person's own; one this build doesn't know is shown by its name */
+/** `stays`: a computer in Zuby Agent Cloud that keeps its disk. `server` and `laptop`: the person's own; one this build doesn't know is shown by its name */
 export const WORK_DEVICE_KINDS = ['stays', 'server', 'laptop'] as const;
 
 /**

@@ -1,10 +1,10 @@
 /**
- * The desktop’s AppuBot computer screens, Billing and Account, onboarding, the paywall, the launch gift, updates, What’s new and support.
+ * The desktop’s Zuby Agent computer screens, Billing and Account, onboarding, the paywall, the launch gift, updates, What’s new and support.
  * The English source: every other language in this folder translates it, and i18n.test.ts checks each has every key
  * with the same {parameters}. A key ending in _one/_other is a plural form picked by tn().
  */
 export const en = {
-  // what the desktop calls the paid computer (machine.cloud is “AppuBot computer”)
+  // what the desktop calls the paid computer (machine.cloud is “Zuby Agent computer”)
   'cloud.names.yourComputerCap': 'Your Zuby Agent computer',
   'cloud.names.teamComputer': '{team}’s Zuby Agent computer',
   'cloud.names.theTeamComputer': 'The team’s Zuby Agent computer',
@@ -849,7 +849,7 @@ export const en = {
   'onboarding.perms.allDone': 'Everything is allowed. You’re good to go.',
   // {name} is one of the four permissions above
   'onboarding.perms.isOn': '{name} is on.',
-  // {app} is “AppuBot” in bold; {allow} is the bold name of macOS’s Allow button (onboarding.mac.allow)
+  // {app} is “Zuby Agent” in bold; {allow} is the bold name of macOS’s Allow button (onboarding.mac.allow)
   'onboarding.perms.howAccessibility': 'In System Settings, turn on {app}.',
   'onboarding.perms.howScreen': 'Turn on {app}. If macOS asks to reopen it, say yes: you’ll be back right here.',
   'onboarding.perms.howNotifications': 'macOS asks at the top right. Choose {allow}.',
@@ -1025,7 +1025,7 @@ export const en = {
   // the support chat panel; Sarthak is the person who answers
   'support.chatAria': 'Chat with Sarthak',
   'support.failed': 'Couldn’t load the chat',
-  // asking once for a star on GitHub (shown only where AppuBot can star it itself)
+  // asking once for a star on GitHub (shown only where Zuby Agent can star it itself)
   'star.title': 'Enjoying Zuby Agent?',
   'star.body': 'A star on GitHub helps others find it.',
   'star.star': 'Star on GitHub',

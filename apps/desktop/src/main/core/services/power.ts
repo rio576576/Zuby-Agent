@@ -1,5 +1,5 @@
 /**
- * Keeping this Mac on for the bots. `keepAwake` holds an idle-sleep blocker for as long as AppuBot runs (powerd drops
+ * Keeping this Mac on for the bots. `keepAwake` holds an idle-sleep blocker for as long as Zuby Agent runs (powerd drops
  * it if the app dies). `lidClosed` also switches system sleep off (`pmset -a disablesleep 1`, through a one-time
  * sudoers rule the Mac's password installs), so closing the lid doesn't sleep the Mac. That switch is system-wide and
  * survives a reboot, so it is undone on quit, at the next start after a crash (each run's marker file), by a watchdog
@@ -121,7 +121,7 @@ const xml = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'
 
 /**
  * The LaunchAgent: runs the script once at login (paths go in as arguments, never through a shell). Attributed to the
- * app's bundle id, so Login Items lists it as AppuBot rather than "sh" (a user switching "sh" off would lose recovery).
+ * app's bundle id, so Login Items lists it as Zuby Agent rather than "sh" (a user switching "sh" off would lose recovery).
  */
 export function recoveryPlist(o: { label: string; script: string; markerDir: string; plistPath: string; bundleId?: string }): string {
   const args = ['/bin/sh', '-c', o.script, o.label, o.markerDir, o.plistPath];

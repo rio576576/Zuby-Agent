@@ -1,8 +1,8 @@
 /**
  * Backups: the sealed file opens only with its password and only whole (a changed byte, a dropped frame or a file cut
- * short is refused), a backup carries the bots' folders, AppuBot's records and the Vault while leaving this computer's
+ * short is refused), a backup carries the bots' folders, Zuby Agent's records and the Vault while leaving this computer's
  * secrets and Chromium's files out, the schedule's settings and the newest-N rule hold, and a restore (here, or on a
- * computer with other folders) puts everything back as AppuBot starts again.
+ * computer with other folders) puts everything back as Zuby Agent starts again.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -94,8 +94,8 @@ describe('what a backup carries', () => {
   });
 
   it('moves the old computer\'s paths to this one\'s', () => {
-    const moved = movePaths({ a: '/old/AppuBot/bot', b: ['/old/data/files/f1/x.png'], c: '/old/AppuBotx', d: 'C:\\Users\\me\\AppuBot\\b' }, [
-      { from: '/old/AppuBot', to: '/new/AppuBot' }, { from: '/old/data', to: '/new/data' }, { from: 'C:\\Users\\me\\AppuBot', to: '/new/AppuBot' },
+    const moved = movePaths({ a: '/old/AppuBot/bot', b: ['/old/data/files/f1/x.png'], c: '/old/AppuBotx', d: 'C:\\Users\\me\\Zuby Agent\\b' }, [
+      { from: '/old/Zuby Agent', to: '/new/Zuby Agent' }, { from: '/old/data', to: '/new/data' }, { from: 'C:\\Users\\me\\Zuby Agent', to: '/new/Zuby Agent' },
     ]) as Record<string, unknown>;
     expect(moved).toEqual({ a: '/new/AppuBot/bot', b: ['/new/data/files/f1/x.png'], c: '/old/AppuBotx', d: '/new/AppuBot/b' });
   });
@@ -222,7 +222,7 @@ describe('backups on a computer', () => {
     expect(relaunch).not.toHaveBeenCalled();
   }, 30_000);
 
-  it('puts a backup back as AppuBot starts again, and keeps what it replaced aside', async () => {
+  it('puts a backup back as Zuby Agent starts again, and keeps what it replaced aside', async () => {
     const root = newRoot();
     const relaunch = vi.fn();
     const core = await started(root, relaunch);

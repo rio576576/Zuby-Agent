@@ -9,7 +9,7 @@
  *   a press, a scroll or another key; any other key is a `key` event with its modifiers;
  * - wheel turns add up into one `scroll` until they stop for 0.3s (dy > 0 is down).
  * Clicks, right clicks and drags carry a picture of the display (`screenshot_base64`, taken at the press). Events in
- * AppuBot's own windows are left out (macOS drops them by app name, teach.ts `SELF_APPS`).
+ * Zuby Agent's own windows are left out (macOS drops them by app name, teach.ts `SELF_APPS`).
  * Keys are uiohook's (libuiohook `VC_*`) codes, which are layout independent: typed text is read as a US layout.
  * Pure (no Electron), so it runs in tests.
  */
@@ -33,7 +33,7 @@ type MouseInput = Extract<RawInput, { button: number }>;
 type WheelInput = Extract<RawInput, { type: 'wheel' }>;
 type KeyInput = Extract<RawInput, { keycode: number }>;
 
-/** The window an event went to: its app and title when the host can tell, and whether it is one of AppuBot's own. */
+/** The window an event went to: its app and title when the host can tell, and whether it is one of Zuby Agent's own. */
 export interface Foreground { app?: string; title?: string; self: boolean }
 
 /** What the recorder needs from the desktop (Electron in the app: `electron/inputWatch.ts`; a fake in tests). */

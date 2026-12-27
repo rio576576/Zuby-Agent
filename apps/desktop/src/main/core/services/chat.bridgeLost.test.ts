@@ -1,5 +1,5 @@
 /**
- * A chat's agent whose AppuBot tools bridge went away while the agent itself kept running (the bridge crashed, or the
+ * A chat's agent whose Zuby Agent tools bridge went away while the agent itself kept running (the bridge crashed, or the
  * agent dropped it) starts again before its next turn, resuming the conversation, so it has its tools back. A bridge
  * that reconnects, or one that never connected (an agent that starts its tools later), restarts nothing.
  */

@@ -16,7 +16,7 @@ import { computerOfBot, sandboxScreenState, useBrainComputer, useSandbox } from 
 import { SandboxList } from '../brain/SandboxList';
 
 /*
- * The side panel's Computer tab (only while the app is on your AppuBot computer or a team's: watching this Mac from
+ * The side panel's Computer tab (only while the app is on your Zuby Agent computer or a team's: watching this Mac from
  * itself makes no sense): a small live picture of the screen (16:10, one picture a second at the cheapest quality:
  * `screenSession.ts` paces it), nothing under it, and its states: waking up, asleep (Wake), connecting, live, can't
  * reach (the Fix your computer choices). View only; a click opens the full-screen viewer (`DesktopView`) straight

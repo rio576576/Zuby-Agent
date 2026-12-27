@@ -286,7 +286,7 @@ describe('TurnAssembler', () => {
 });
 
 describe('friendlyToolTitle', () => {
-  it('labels AppuBot bridge tools and leaves others alone', () => {
+  it('labels Zuby Agent bridge tools and leaves others alone', () => {
     expect(friendlyToolTitle('mcp__appubot__send_file')).toBe('Send file to you');
     expect(friendlyToolTitle('appubot.computer_click')).toBe('Click');
     expect(friendlyToolTitle('mcp__appubot__unknown_tool')).toBe('mcp__appubot__unknown_tool');
@@ -321,7 +321,7 @@ describe('friendlyToolTitle', () => {
 });
 
 describe('bridge tools behind friendly titles', () => {
-  it('keeps which AppuBot tool a call is', () => {
+  it('keeps which Zuby Agent tool a call is', () => {
     const a = new TurnAssembler();
     a.applyToolCallUpdate({ toolCallId: 't1', title: 'mcp__appubot__ask_user' });
     expect(a.getToolCall('t1')?.title).toBe('Ask you');

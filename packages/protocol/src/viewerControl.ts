@@ -1,5 +1,5 @@
 /**
- * The noVNC viewers' control channel (your AppuBot computer's screen port, 6080): the viewer's WebSocket carries the
+ * The noVNC viewers' control channel (your Zuby Agent computer's screen port, 6080): the viewer's WebSocket carries the
  * VNC (RFB) bytes as binary frames and, beside them, these JSON messages as text frames. The computer's gateway serves
  * that port itself (the cloud computer's gateway): it opens with a `hello` of its own, so a viewer knows it
  * speaks this (a computer from before answered only RFB bytes: the viewer then has no Take control to offer that

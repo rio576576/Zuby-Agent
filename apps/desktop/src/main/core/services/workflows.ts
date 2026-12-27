@@ -275,7 +275,7 @@ export class WorkflowsService {
   }
 
   /**
-   * When the earliest schedule trigger fires next; undefined with none scheduled. On an AppuBot Cloud computer it goes
+   * When the earliest schedule trigger fires next; undefined with none scheduled. On an Zuby Agent Cloud computer it goes
    * out in every heartbeat beside the routines' (`nextWakeAt`), so the computer is awake for it.
    */
   nextRunAt(): number | undefined {
@@ -1064,7 +1064,7 @@ export class WorkflowsService {
     // the workflows from before people were kept, while nobody else is on the computer
     if (!hasTeam(this.ctx)) for (const w of this.list()) if (this.peopleFile.get()[w.id] === undefined) this.setPerson(w.id, '');
     for (const w of this.list()) this.schedule(w);
-    // an AppuBot Cloud computer starts and stops with its work: a scheduled run whose minute passed while it was asleep
+    // an Zuby Agent Cloud computer starts and stops with its work: a scheduled run whose minute passed while it was asleep
     // or starting (within CATCH_UP_MS, as routines) runs now, once
     if (o.catchUp ?? !!this.ctx.deps.cloud) this.catchUp(o.now ?? Date.now());
     this.stopResting();

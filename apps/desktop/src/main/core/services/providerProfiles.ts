@@ -3,7 +3,7 @@
  * default one, which become agents of their own (ProvidersService.adoptFound / addProfile). Where they are found:
  * - Synara's: each Claude provider instance in `~/.synara/userdata/settings.json` (`providerInstances`, driver
  *   `claudeAgent`) keeps its config in `provider-homes/claude/instance-<hex of its id>/.claude`, which is the
- *   CLAUDE_CONFIG_DIR it runs with, so the same folder is signed in for AppuBot too (Claude keys its Keychain item by
+ *   CLAUDE_CONFIG_DIR it runs with, so the same folder is signed in for Zuby Agent too (Claude keys its Keychain item by
  *   the folder's path). Instance folders without a settings entry are found as well, named after their id.
  * - `~/.claude-<name>` / `~/.codex-<name>` folders, and `claude*` / `codex*` folders in `~/.config` (the usual ways
  *   to keep a second account).

@@ -4,7 +4,7 @@
  * keeps what drawModel.ts lets through, and draws boxes, ellipses, circles, lines, arrows, strokes, step badges,
  * labels, cards, words, ink and answer cards. Clicks go through everywhere but a drawing's line and its words' bodies
  * (`appubot:drawHit`): a click there takes the drawing away, a right-click offers Erase and Erase all, and the session
- * hears both (`heyAppu.drawn`). Every drawn word carries AppuBot's mark.
+ * hears both (`heyAppu.drawn`). Every drawn word carries Zuby Agent's mark.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';

@@ -138,17 +138,17 @@ export interface AppuBotDesktopApi {
   /** Opens Terminal.app running a command (used for provider login flows). */
   openTerminal(command: string): Promise<void>;
   openSystemSettings(pane: 'accessibility' | 'screen_recording' | 'input_monitoring' | 'microphone'): Promise<void>;
-  /** Asks the OS to let AppuBot use the microphone (macOS prompts once); elsewhere 'unknown' and the browser's own prompt applies. */
+  /** Asks the OS to let Zuby Agent use the microphone (macOS prompts once); elsewhere 'unknown' and the browser's own prompt applies. */
   requestMicrophone(): Promise<'granted' | 'denied' | 'unknown'>;
-  /** Whether macOS lets AppuBot use the microphone, without asking ('not-asked' until it has); elsewhere 'unknown'. */
+  /** Whether macOS lets Zuby Agent use the microphone, without asking ('not-asked' until it has); elsewhere 'unknown'. */
   microphoneAccess(): Promise<'granted' | 'denied' | 'not-asked' | 'unknown'>;
   /** This Mac's name as Finder shows it ("Sarthak’s MacBook Pro"), read again on every ask. Optional: a preload from before. */
   computerName?(): Promise<string>;
   /** Whether the person is at this Mac: the window in front, or the keyboard or mouse used lately with the screen unlocked. Optional: a preload from before. */
   atComputer?(): Promise<boolean>;
   /**
-   * The person just typed or clicked in the window: an update waiting to install doesn't restart AppuBot under them.
-   * The Mac's own gateway only hears of work done on this Mac, so with an AppuBot computer on screen nothing else
+   * The person just typed or clicked in the window: an update waiting to install doesn't restart Zuby Agent under them.
+   * The Mac's own gateway only hears of work done on this Mac, so with an Zuby Agent computer on screen nothing else
    * says the app is in use.
    */
   usedApp?(): void;
@@ -190,11 +190,11 @@ export interface AppuBotDesktopApi {
   talkHide(): void;
   /** The push-to-talk shortcut was pressed: `fresh` when it just opened the panel, else while the panel is up. */
   onTalkKey(cb: (key: { fresh: boolean }) => void): () => void;
-  /** Settings: the push-to-talk shortcut in use (null: off), whether the system gave it to AppuBot, and the ones to pick from. */
+  /** Settings: the push-to-talk shortcut in use (null: off), whether the system gave it to Zuby Agent, and the ones to pick from. */
   talkStatus(): Promise<{ shortcut: string | null; registered: boolean; choices: string[] }>;
   /**
    * Settings › Hey Appu: its talk and open shortcuts as they apply (null: none free), the ones to pick from, push to
-   * talk's (null: off), and whether the system gave AppuBot the open one. Null before the settings were first read.
+   * talk's (null: off), and whether the system gave Zuby Agent the open one. Null before the settings were first read.
    */
   heyAppuKeys(): Promise<{ talk: string | null; open: string | null; choices: string[]; pushToTalk: string | null; openRegistered: boolean; talkRegistered?: boolean } | null>;
   /** The bots at the top of the screen moved to another screen: around its notch, or a pill. */

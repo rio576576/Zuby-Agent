@@ -1,6 +1,6 @@
 /**
  * A message sent while the bot works: an agent that takes messages into its running turn (ACP steering: Claude Code,
- * Codex, OpenCode) gets it at once with a line of AppuBot's telling it to answer and carry on, and its answer is a
+ * Codex, OpenCode) gets it at once with a line of Zuby Agent's telling it to answer and carry on, and its answer is a
  * reply of its own under that message. Any other agent's job is never cut short by it: the message waits for the turn
  * to end and runs next (Stop is the composer's own button, `chat.cancel`). And what the bot sends on its own while it
  * works (`send_message`): short, not too often, never twice, and no notification.
@@ -77,7 +77,7 @@ describe('a message sent while the bot works', () => {
 
     // no second prompt: the agent took it into the turn
     expect(runtime.prompts.length).toBe(prompts);
-    // what the agent was given: AppuBot's line, then the message; what the chat keeps: the message alone
+    // what the agent was given: Zuby Agent's line, then the message; what the chat keeps: the message alone
     expect(runtime.steered.at(-1)?.blocks).toEqual([{ type: 'text', text: `${MID_JOB_HINT}\nalso check the logs` }]);
     expect(MID_JOB_HINT).toMatch(/send_message/);
     expect(MID_JOB_HINT).toMatch(/carry on/);

@@ -1,7 +1,7 @@
 /**
  * A phone whose connection dropped before `chat.send` answered sends the message again with the same `clientId`: the
  * bot gets it once, and the phone gets back the message it already sent. The ids are each device's own, and are
- * remembered across a restart of AppuBot (a phone's outbox outlives both); answers to a bot's question too.
+ * remembered across a restart of Zuby Agent (a phone's outbox outlives both); answers to a bot's question too.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -73,7 +73,7 @@ describe('sent ids, per device and across a restart', () => {
     expect(userMessages()).toHaveLength(before + 2);
   });
 
-  it('hold after AppuBot restarts: the message sent before comes back, not a second one', async () => {
+  it('hold after Zuby Agent restarts: the message sent before comes back, not a second one', async () => {
     const first = core.services.chat.send({ threadId: thread.id, text: 'sent just before the restart', attachments: [], images: [], clientId: 'local:restart-1' }, 'mobile', { device: 'phone-a' });
     await vi.waitFor(() => expect(core.services.threads.get(thread.id)?.status).toBe('idle'));
     await core.stop();

@@ -7,7 +7,7 @@
  *   (`screen.screenToDipPoint`); on X11, libuiohook shifts points by its first CRTC's origin when there are several,
  *   so the pointer's own position (`screen.getCursorScreenPoint`, a click doesn't move it) is used there;
  * - the window in front: Linux `xprop`, Windows one PowerShell process for the whole recording (core `foreground.ts`);
- *   a window of this process is AppuBot's own. When neither tells, AppuBot's focused window does;
+ *   a window of this process is Zuby Agent's own. When neither tells, Zuby Agent's focused window does;
  * - a picture of the display under a click (`desktopCapturer`, one at a time so input never waits on it).
  * Everything here fails soft: no module, no xprop, no PowerShell just means less detail (or manual mode).
  */
@@ -82,7 +82,7 @@ function toDip(x: number, y: number): Point {
 
 const inside = (b: Electron.Rectangle, p: Point): boolean => p.x >= b.x && p.y >= b.y && p.x < b.x + b.width && p.y < b.y + b.height;
 
-/** without a reading of the window in front: AppuBot's focused (and, for a mouse event, under the point) */
+/** without a reading of the window in front: Zuby Agent's focused (and, for a mouse event, under the point) */
 function ownWindowInFront(at?: Point): boolean {
   if (!BrowserWindow.getFocusedWindow()) return false;
   if (!at) return true;

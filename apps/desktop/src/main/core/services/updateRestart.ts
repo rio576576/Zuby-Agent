@@ -10,17 +10,17 @@ import type { MethodName } from '@appubot/protocol';
 
 /** how often a downloaded update looks for a moment to restart */
 export const RESTART_CHECK_MS = 30_000;
-/** the user did something in AppuBot this recently (sent, answered, talked): not now */
+/** the user did something in Zuby Agent this recently (sent, answered, talked): not now */
 export const USER_QUIET_MS = 2 * 60_000;
 /** bots still busy this long after the download: restart anyway, their work is picked up afterwards */
 export const FORCE_AFTER_MS = 6 * 3600_000;
-/** an install that hasn't quit AppuBot after this long failed: the quit prompt works again and Restart to update can be retried */
+/** an install that hasn't quit Zuby Agent after this long failed: the quit prompt works again and Restart to update can be retried */
 export const INSTALL_GIVE_UP_MS = 15_000;
-/** a resume file older than this is stale (the update never happened, or AppuBot stayed closed) */
+/** a resume file older than this is stale (the update never happened, or Zuby Agent stayed closed) */
 export const RESUME_MAX_AGE_MS = 24 * 3600_000;
 
 /**
- * Calls that mean someone is using AppuBot right now: writing, answering, reacting, a voice conversation (voice mode
+ * Calls that mean someone is using Zuby Agent right now: writing, answering, reacting, a voice conversation (voice mode
  * calls `voice.warm` every 20 s while it's open, so it counts as long as it lasts).
  */
 export const ACTIVITY_METHODS: ReadonlySet<MethodName> = new Set<MethodName>([
@@ -42,16 +42,16 @@ export interface RestartState {
   voiceCall: boolean;
   /** this version was stopped by the version policy: its turns were cancelled already, nothing waits on the user */
   required: boolean;
-  /** AppuBot's window is in front and focused: the user may be writing (drafts live only in the window) */
+  /** Zuby Agent's window is in front and focused: the user may be writing (drafts live only in the window) */
   focused: boolean;
-  /** this version's install was tried before and AppuBot is still here: it failed, so only the user restarts for it */
+  /** this version's install was tried before and Zuby Agent is still here: it failed, so only the user restarts for it */
   triedBefore: boolean;
 }
 
 /**
  * Whether to restart for the update now. Idle: no turns, no call, the window not in use (not focused, nothing sent,
  * answered or said in the last 2 minutes). Bots still busy 6 hours after the download don't hold it back any longer
- * (their work resumes after the restart), but a call or someone using AppuBot always does. A stopped version restarts
+ * (their work resumes after the restart), but a call or someone using Zuby Agent always does. A stopped version restarts
  * as soon as nothing runs. A version whose install was already tried never restarts by itself again (no loop when
  * installing fails and the old version comes back): Restart to update still works.
  */
@@ -65,7 +65,7 @@ export function shouldRestart(s: RestartState): boolean {
 /** A thread whose work the restart stops. */
 const ResumeThreadSchema = z.object({
   threadId: z.string(),
-  /** the agent message that was streaming when AppuBot quit; absent when only queued messages waited */
+  /** the agent message that was streaming when Zuby Agent quit; absent when only queued messages waited */
   interrupted: z.string().optional(),
   /** where the interrupted turn came from (a Telegram turn's reply goes back there) */
   via: z.enum(['desktop', 'mobile', 'routine', 'channel', 'system', 'bot']).optional(),
@@ -91,7 +91,7 @@ export function writeResumeFile(dataDir: string, file: ResumeFile): void {
 }
 
 /**
- * What the resume file says for this version: `use` once AppuBot is the version it updated to (or a newer one),
+ * What the resume file says for this version: `use` once Zuby Agent is the version it updated to (or a newer one),
  * `pending` while it is still the version it left (the install hasn't happened, or failed: keep it), `stale` when it
  * is too old or unreadable (remove it), `none` when there is none.
  */
@@ -125,14 +125,14 @@ export function relaunchHidden(dataDir: string, version: string): boolean {
   return r.verdict === 'use' && !!r.file?.hidden;
 }
 
-/** The last install AppuBot tried (any version), so a failed one isn't tried again by itself. */
+/** The last install Zuby Agent tried (any version), so a failed one isn't tried again by itself. */
 const attemptPath = (dataDir: string): string => join(dataDir, 'update-attempt.json');
 
 export function noteInstallAttempt(dataDir: string, version: string, at = Date.now()): void {
   writeFileSync(attemptPath(dataDir), JSON.stringify({ version, at }));
 }
 
-/** Whether installing `version` was tried already (and AppuBot, still running the old one, is evidence it failed). */
+/** Whether installing `version` was tried already (and Zuby Agent, still running the old one, is evidence it failed). */
 export function installTried(dataDir: string, version: string): boolean {
   try {
     const a = JSON.parse(readFileSync(attemptPath(dataDir), 'utf8')) as { version?: unknown };
@@ -146,4 +146,4 @@ export function installTried(dataDir: string, version: string): boolean {
  * What the bot is told when its turn was cut short by the restart (a hidden prompt: never shown as a message). Its
  * reply lands in the chat like any other.
  */
-export const RESUME_PROMPT = 'AppuBot just restarted to install an update, which interrupted what you were doing in this chat. Continue where you left off. Start with one short sentence saying what you are picking up, then carry on. If the task was already done, say so briefly.';
+export const RESUME_PROMPT = 'Zuby Agent just restarted to install an update, which interrupted what you were doing in this chat. Continue where you left off. Start with one short sentence saying what you are picking up, then carry on. If the task was already done, say so briefly.';

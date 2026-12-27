@@ -1,5 +1,5 @@
 /**
- * Goals: the bot proposes one on an Allow card (`start_goal`); once allowed AppuBot sends it on after every turn with
+ * Goals: the bot proposes one on an Allow card (`start_goal`); once allowed Zuby Agent sends it on after every turn with
  * a hidden prompt until it calls `finish_goal`, or its turns run out (paused, to resume); the user's Stop pauses it,
  * and a goal never runs in a group's thread.
  */

@@ -78,10 +78,10 @@ export interface VoiceEngine {
 export type VoiceRuntime =
   | {
     addonPath: string;
-    /** the Node that runs the hosts (unsent: this process's own; an AppuBot computer's gateway runs on one its children can't start) */
+    /** the Node that runs the hosts (unsent: this process's own; an Zuby Agent computer's gateway runs on one its children can't start) */
     nodePath?: string;
     /**
-     * Set: this computer only reads aloud (no speech model runs here: an AppuBot computer, whose phone hears you
+     * Set: this computer only reads aloud (no speech model runs here: an Zuby Agent computer, whose phone hears you
      * itself), and this says so to whoever asks it to hear. `VoiceStatus.supported` stays false, `speaks` is true.
      */
     speakOnly?: string;
@@ -138,7 +138,7 @@ export class VoiceService {
 
   /**
    * Reads which models are on disk already, then fetches the ones the settings pick in the background
-   * (2026-11-17, the owner's call: they download once AppuBot is installed, not when the mic is first pressed; the
+   * (2026-11-17, the owner's call: they download once Zuby Agent is installed, not when the mic is first pressed; the
    * apps only show the download to someone who asked for voice). A computer that only speaks gets its voice at once
    * (nobody there has Settings › Voice to get it); elsewhere `VOICE_PREFETCH_DELAY_MS` after launch. A person's own
    * server (`relayReached`) downloads nothing at start: its voice comes with the first reading (`speak` fetches what is

@@ -1,5 +1,5 @@
 /**
- * The agents' upkeep at start (app.ts `startAgentUpkeep`): a Mac and an AppuBot Cloud computer as before (Claude
+ * The agents' upkeep at start (app.ts `startAgentUpkeep`): a Mac and an Zuby Agent Cloud computer as before (Claude
  * Code's setup, OpenCode's, the hourly update check, the model lists read in the background); a person's own server
  * only OpenCode's adoption, which installs nothing there (freeAgent.test.ts), and nothing that installs, updates or
  * reads an agent by itself.
@@ -26,7 +26,7 @@ function upkeep(deps: Pick<CoreDeps, 'cloud'>): string[] {
 describe('the agents’ upkeep at start', () => {
   const asOnMain = ['agentSetup.start', 'freeAgent.start', 'providerUpdates.start', 'providers.warmChoices'];
 
-  it('a Mac and an AppuBot Cloud computer: everything, as before', () => {
+  it('a Mac and an Zuby Agent Cloud computer: everything, as before', () => {
     expect(upkeep({})).toEqual(asOnMain);
     expect(upkeep({ cloud: { ...HOSTED } })).toEqual(asOnMain);
     expect(upkeep({ cloud: { ...HOSTED, host: 'a37' } })).toEqual(asOnMain);

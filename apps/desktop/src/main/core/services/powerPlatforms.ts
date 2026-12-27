@@ -67,7 +67,7 @@ export const LID_POLICY_KEY = 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\Power
  */
 export function windowsKeepAwakeScript(pid: number): string {
   return [
-    "$k = Add-Type -Name 'Awake' -Namespace 'AppuBot' -PassThru -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint esFlags);'",
+    "$k = Add-Type -Name 'Awake' -Namespace 'Zuby Agent' -PassThru -MemberDefinition '[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint esFlags);'",
     'if ($k::SetThreadExecutionState([uint32]2147483649) -eq 0) { exit 1 }',
     `while (Get-Process -Id ${pid} -ErrorAction SilentlyContinue) { Start-Sleep -Seconds 5 }`,
   ].join('\n');

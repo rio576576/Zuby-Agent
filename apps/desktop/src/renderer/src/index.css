@@ -610,7 +610,7 @@ button.gen-q-row:enabled:active, label.gen-q-row:active { background: color-mix(
 .gen-mark-dot { width: .375rem; height: .375rem; border-radius: 999px; background: currentColor; opacity: 0; transform: scale(.5); transition: opacity 150ms ease-out, transform 150ms cubic-bezier(.2, .8, .2, 1); }
 .gen-mark[data-checked] > .gen-mark-dot { opacity: 1; transform: scale(1); }
 
-/* the AppuBot computer's screen (features/cloud/screenSession.ts): noVNC draws the computer's own cursor as the
+/* the Zuby Agent computer's screen (features/cloud/screenSession.ts): noVNC draws the computer's own cursor as the
    canvas's CSS cursor, `none` when that is blank; while only watching, the Mac's pointer stays a normal arrow (it
    moves nothing there). In control the computer's cursor is the pointer again. */
 .ab-screen[data-watching] canvas { cursor: default !important; }

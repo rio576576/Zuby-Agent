@@ -1,6 +1,6 @@
 /**
  * Live calls: voice mode in real time through the Codex CLI on this computer and that CLI's own sign-in (a ChatGPT
- * plan; AppuBot holds no key for it). Codex's app-server (its documented JSON-RPC over stdio, the realtime part behind
+ * plan; Zuby Agent holds no key for it). Codex's app-server (its documented JSON-RPC over stdio, the realtime part behind
  * its `experimentalApi` capability) is started for the call with its apps, plugins, shell, web search and MCP servers
  * off, on an ephemeral read-only thread whose own turns are interrupted at once: Codex never works here, it only
  * carries the voice. The caller's WebRTC offer goes to `thread/realtime/start`; Codex answers with OpenAI's
@@ -236,7 +236,7 @@ export class LiveCallService {
     });
     this.call = call;
     try {
-      await call.rpc.ask('initialize', { clientInfo: { name: 'appubot', title: 'AppuBot', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } });
+      await call.rpc.ask('initialize', { clientInfo: { name: 'appubot', title: 'Zuby Agent', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } });
       call.rpc.write({ method: 'initialized' });
       const account = await call.rpc.ask<{ account?: unknown; requiresOpenaiAuth?: boolean }>('account/read', { refreshToken: false });
       if (!account?.account && account?.requiresOpenaiAuth !== false) throw new RpcError('unavailable', t('main.liveCall.signedOut'));
@@ -346,7 +346,7 @@ export class LiveCallService {
     child.on('error', () => undefined);
     const rpc = new Rpc(child, () => undefined);
     try {
-      await rpc.ask('initialize', { clientInfo: { name: 'appubot', title: 'AppuBot', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } }, 8000);
+      await rpc.ask('initialize', { clientInfo: { name: 'appubot', title: 'Zuby Agent', version: this.ctx.deps.version || '0.0.0' }, capabilities: { experimentalApi: true } }, 8000);
       rpc.write({ method: 'initialized' });
       const read = await rpc.ask<{ account?: { planType?: unknown } | null; requiresOpenaiAuth?: boolean }>('account/read', { refreshToken: false }, 8000).catch(() => undefined);
       const account = !read ? undefined

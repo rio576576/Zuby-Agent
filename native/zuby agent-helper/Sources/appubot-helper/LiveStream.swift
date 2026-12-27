@@ -19,7 +19,7 @@ enum DisplayAwake {
         guard Date().timeIntervalSince(lastWake) > 1 else { return }
         lastWake = Date()
         var id: IOPMAssertionID = 0
-        _ = IOPMAssertionDeclareUserActivity("AppuBot live view" as CFString, kIOPMUserActiveLocal, &id)
+        _ = IOPMAssertionDeclareUserActivity("Zuby Agent live view" as CFString, kIOPMUserActiveLocal, &id)
     }
 
     /// The Mac's screen is locked (macOS lets nothing capture it then, and only the person at the Mac can unlock it).
@@ -35,7 +35,7 @@ enum DisplayAwake {
         lock.lock(); defer { lock.unlock() }
         if on { holders.insert(who) } else { holders.remove(who) }
         if !holders.isEmpty, hold == 0 {
-            _ = IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleDisplaySleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn), "AppuBot live view" as CFString, &hold)
+            _ = IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleDisplaySleep as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn), "Zuby Agent live view" as CFString, &hold)
         } else if holders.isEmpty, hold != 0 {
             IOPMAssertionRelease(hold)
             hold = 0

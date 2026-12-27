@@ -1,5 +1,5 @@
 /**
- * The line AppuBot holds on what a bot sends while it works (`send_message`, `agent.say`): short, never its last one
+ * The line Zuby Agent holds on what a bot sends while it works (`send_message`, `agent.say`): short, never its last one
  * again, and no more in one turn than a bot caught in a loop would send. A refusal is the tool's own answer, in words the
  * bot can act on, so holding the line costs no model call beyond the turn that is running.
  */

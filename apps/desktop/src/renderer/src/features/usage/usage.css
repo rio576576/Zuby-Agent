@@ -1,0 +1,52 @@
+/* Settings › Usage: its limits' bars and its report, in Settings' own colours and sizes. */
+.usage-page {
+  --page-fg: var(--ab-fg); --page-fg-2: var(--ab-fg-2); --page-muted: var(--ab-muted); --page-hairline: var(--st-row-line);
+  --page-hover: var(--st-card-hover); --page-pressed: var(--st-selected);
+  color: var(--ab-fg);
+}
+.usage-report:not(:first-child) { margin-top: var(--st-gap); }
+.usage-muted { font-size: var(--st-text-2); line-height: var(--st-line-2); color: var(--ab-muted); }
+.usage-top-btn { display: inline-flex; min-width: 0; align-items: center; height: var(--st-control); padding: 0 var(--st-control-pad); border-radius: 9999px; color: var(--ab-fg); white-space: nowrap; outline: none; }
+.usage-top-btn:is(:hover, [aria-expanded='true']) { background: var(--st-hover); }
+
+/* a limit: its words, and at the other side a short bar of what is used with the percent (under them on a narrow page) */
+.settings-sheet .usage-limit { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; }
+.usage-limit > :first-child { flex: 1 1 240px; }
+.usage-line { font-variant-numeric: tabular-nums; text-wrap: pretty; white-space: pre-line; overflow-wrap: anywhere; }
+.usage-limit-used { display: flex; flex: 0 1 230px; align-items: center; gap: 12px; }
+.usage-bar { flex: 1; height: 8px; overflow: hidden; border-radius: 9999px; background: color-mix(in srgb, var(--ab-fg) 12%, transparent); }
+.usage-pct { min-width: 2.75em; text-align: end; font-size: var(--st-text); font-variant-numeric: tabular-nums; }
+
+/* The series' colours: one per agent (Codex, Claude, Grok, then the others in order), in both themes. */
+.usage-page {
+  --usage-lilac: #8f7cf0;
+  --usage-claude: #d97757;
+  --usage-cyan: #2fa9c9;
+  --usage-pink: #e0679f;
+  --usage-green: #3aa466;
+  --usage-amber: #d99a28;
+  --usage-blue: #4683e8;
+}
+.dark .usage-page {
+  --usage-lilac: #b0a2fa;
+  --usage-claude: #e3896a;
+  --usage-cyan: #63c8e2;
+  --usage-pink: #f08cbc;
+  --usage-green: #5cc98a;
+  --usage-amber: #f0bd55;
+  --usage-blue: #78acf8;
+}
+
+/* a table too wide for the page scrolls sideways, fading at the edge it hides */
+.usage-scroll { scrollbar-width: none; }
+.usage-scroll::-webkit-scrollbar { display: none; }
+.usage-scroll[data-fade~='start'] { mask-image: linear-gradient(to right, transparent, #000 24px); }
+.usage-scroll[data-fade~='end'] { mask-image: linear-gradient(to left, transparent, #000 24px); }
+.usage-scroll[data-fade~='start'][data-fade~='end'] { mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+
+/* a breakdown tab's table comes in */
+@keyframes usage-in {
+  from { opacity: 0; transform: translateY(4px); filter: blur(2px); }
+}
+.usage-in { animation: usage-in 150ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .usage-in { animation: none; } }

@@ -1,0 +1,26 @@
+node_modules/
+dist/
+out/
+build/
+.turbo/
+.vite/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+native/**/.build/
+native/**/bin/
+*.xcresult
+*.tsbuildinfo
+apps/desktop/release/
+
+.play-assets/
+
+# computer-use bench output
+apps/desktop/bench/computer/results/
+apps/desktop/bench/computer/results-recording.*
+apps/desktop/bench/computer/targets/.build/
+
+# the Cua driver built from source (native/cua-driver/build.sh)
+native/cua-driver/.build/

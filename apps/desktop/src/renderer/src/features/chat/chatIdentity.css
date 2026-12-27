@@ -1,0 +1,81 @@
+/* The bot chat's header (ChatHeader): the bot's face in a round disc, its name in a pill under it, both solid and
+   raised over the top of the chat, so nothing scrolling under them shows through. The strip they sit in is the
+   window's drag area; only the disc and its pill take clicks. */
+/* ThreadView's frame: with no bar above it the chat fills the frame up to the window's top, as on the glass frame, and
+   what sits at the chat's top (the messages, an empty chat's landing, the new-messages pill, the scroll rail) keeps
+   clear of the bot */
+.chat-identity-frame {
+  position: relative; --chat-top-room: 88px;
+  /* where the messages have gone on their way up, just under the name, and where they start to: the first one's rest */
+  --chat-fade-from: calc(var(--chat-top-room) - 8px); --chat-fade-to: calc(var(--chat-top-room) + 14px);
+}
+.chat-identity-frame > .page-panel { margin: 0; border-radius: 0; }
+.chat-identity-frame .chat-transcript { padding-top: calc(var(--chat-top-room) + 16px); }
+.chat-identity-frame .chat-landing { padding-top: var(--chat-top-room); }
+.chat-identity-frame .chat-unread { top: var(--chat-top-room); }
+.chat-identity-frame .chat-rail { top: var(--chat-top-room); }
+.chat-identity {
+  position: absolute; top: 0; inset-inline: 0; z-index: 35; height: 44px;
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 8px; overflow: visible;
+  --identity-right: 12px;
+}
+/* the side buttons by the window's edges: the window's frame stays left to right in Arabic too, so they're placed by
+   left and right; on Windows and Linux the right one keeps clear of the window buttons while the chat meets the
+   window's right edge (the side panel shut, --wco-right in index.css) */
+html:is([data-platform='win32'], [data-platform='linux']) .chat-frame-edge > .chat-identity { --identity-right: calc(12px + var(--wco-right)); }
+.chat-identity-side { position: absolute; top: 10px; left: 12px; display: flex; gap: 6px; align-items: center; }
+.chat-identity-side.end { left: auto; right: var(--identity-right); }
+[dir='rtl'] .chat-identity-side { left: auto; right: var(--identity-right); }
+[dir='rtl'] .chat-identity-side.end { right: auto; left: 12px; }
+.chat-identity-btn { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; border: 0; background: none; cursor: pointer; outline: none; }
+.chat-identity-orb, .chat-identity-name, .chat-identity-mini {
+  background: var(--ab-surface);
+  border: 1px solid color-mix(in srgb, var(--ab-fg) 12%, var(--ab-surface));
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, var(--raised-shade, .12));
+}
+html.dark { --raised-shade: .4; }
+.chat-identity-orb { position: relative; z-index: 1; width: 54px; height: 54px; border-radius: 9999px; display: grid; place-items: center; }
+/* in the chat header: an avatar-sized circle over a name capsule, as a contact header */
+.chat-identity { --orb-size: 46px; --orb-tuck: 6px; }
+.chat-identity .chat-identity-orb { width: var(--orb-size); height: var(--orb-size); }
+/* a reply unread in another of its threads: a dot on the disc's edge, at its top end */
+.chat-identity-dot { position: absolute; top: 5px; inset-inline-end: 5px; width: 8px; height: 8px; box-shadow: 0 0 0 1.5px var(--ab-surface); }
+/* the name: a pill tucked behind the disc's lower edge */
+.chat-identity-name {
+  position: relative; display: inline-flex; align-items: center; gap: 2px;
+  max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  margin-top: calc(-1 * var(--orb-tuck, 6px)); padding: 4px 8px 4px 12px;
+  border-radius: 9999px; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: -.005em;
+}
+.chat-identity-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chat-identity-chev { flex: none; opacity: .5; }
+.chat-identity-mini { width: 30px; height: 30px; border-radius: 9999px; display: grid; place-items: center; cursor: pointer; transition: scale 150ms var(--ease-out-quint); }
+.chat-identity-mini:active { scale: .94; }
+@media (prefers-reduced-motion: reduce) { .chat-identity-mini:active { scale: none; } }
+/* At rest the bot in its disc is never still: it floats and sways gently (its face still blinks and looks around).
+   Paused while the window is away, off for reduced motion. */
+@keyframes chat-orb-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2.5px) rotate(-5deg); }
+  50% { transform: translateY(0) rotate(0deg) scale(1.03); }
+  75% { transform: translateY(-1.5px) rotate(5deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-identity-orb > .ab-bot[data-mood='rest']:not([data-act]) { animation: chat-orb-idle 3.6s ease-in-out infinite; transform-origin: 50% 70%; }
+}
+:root[data-away] .chat-identity-orb > .ab-bot { animation-play-state: paused; }
+/* Messages fade out as they scroll up and are gone before they reach the name, so no cut-off words show around it: the
+   transcript's top edge fade (Transcript.tsx, GroupView.tsx), taller, laid over the scroller rather than a mask on it,
+   which would cost every scroll frame (bench/scroll.mjs). It stays on even with nothing scrolled past the top, where it
+   covers only the chat's own colour. A chat with a wallpaper or a picture behind it masks its rows instead, to the same
+   two heights. */
+.chat-identity-frame .chat-top-fade {
+  height: var(--chat-fade-to); opacity: 1;
+  background: linear-gradient(to bottom, var(--ab-content) var(--chat-fade-from), transparent 100%);
+}
+.chat-identity-frame .chat-top-mask {
+  --top-mask: linear-gradient(to bottom, transparent var(--chat-fade-from), #000 var(--chat-fade-to));
+  -webkit-mask-image: var(--top-mask); mask-image: var(--top-mask);
+}
+/* the header's disc casts no shadow on the name under it */
+.chat-identity .chat-identity-orb { box-shadow: none; }

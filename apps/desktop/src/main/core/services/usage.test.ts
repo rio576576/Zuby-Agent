@@ -61,7 +61,7 @@ describe('parseClaudeLine', () => {
     expect(botPlace(undefined, '/Users/me/Zuby Agent', 'darwin')).toEqual({ bot: false });
   });
   it('knows a bot’s folder on Windows whatever its slashes and case', () => {
-    expect(inBotsRoot('c:/users/me/zuby/zuby', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(true);
+    expect(inBotsRoot('c:/users/me/Zuby Agent/zuby', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(true);
     expect(inBotsRoot('C:\\Users\\me\\Zuby Agent\\', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(true);
     expect(inBotsRoot('C:\\Users\\me\\ZubyAgentOther', 'C:\\Users\\me\\Zuby Agent', 'win32')).toBe(false);
     expect(inBotsRoot('/Users/me/zuby/zuby', '/Users/me/Zuby Agent', 'darwin')).toBe(false);

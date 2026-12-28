@@ -208,7 +208,7 @@ describe('which scheme a build answers', async () => {
   it('reads a link in its own scheme as the zuby link it stands for, and no other', () => {
     expect(asAppLink('zuby://apps/open?app=gmail', 'zuby')).toBe('zuby://apps/open?app=gmail');
     expect(asAppLink('zuby-dev://apps/open?app=gmail', 'zuby-dev')).toBe('zuby://apps/open?app=gmail');
-    expect(asAppLink('Zuby Agent-Dev://marketplace/add?bot=news-brief', 'zuby-dev')).toBe('zuby://marketplace/add?bot=news-brief');
+    expect(asAppLink('zuby-dev://marketplace/add?bot=news-brief', 'zuby-dev')).toBe('zuby://marketplace/add?bot=news-brief');
     expect(asAppLink('zuby-dev://apps/open?app=gmail', 'zuby')).toBeNull();
     expect(asAppLink('zuby://apps/open?app=gmail', 'zuby-dev')).toBeNull();
     expect(asAppLink('https://zuby.bot/apps/gmail', 'zuby')).toBeNull();

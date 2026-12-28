@@ -73,7 +73,7 @@ describe('how a CLI updates', () => {
     const appDirs = ['/home/me/.config/Zuby Agent/agents', 'C:\\Users\\Ana Lima\\AppData\\Roaming\\Zuby Agent\\agents'];
     expect(installKind('/home/me/.config/Zuby Agent/agents/codex/0.172.0-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex', appDirs)).toBe('app');
     // Windows paths compare without case (the shim's target as the runtime reads it)
-    expect(installKind('c:\\users\\ana lima\\appdata\\roaming\\zuby\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', appDirs)).toBe('app');
+    expect(installKind('c:\\users\\ana lima\\appdata\\roaming\\Zuby Agent\\agents\\codex\\0.172.0-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe', appDirs)).toBe('app');
     expect(installKind('/home/me/.config/Zuby Agent/agents-old/codex', appDirs)).toBe('other');
     expect(updateCommand(codex, 'app', '/home/me/.local/bin/codex')).toBeUndefined();
     const src = latestSource(codex, 'app', 'codex');
